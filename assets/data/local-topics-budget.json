@@ -49,12 +49,6 @@
    "region": "West Georgia"
   },
   {
-   "placeId": "fort-oglethorpe",
-   "placeName": "City of Fort Oglethorpe",
-   "placeType": "city",
-   "region": "Northwest Georgia"
-  },
-  {
    "placeId": "lafayette",
    "placeName": "City of LaFayette",
    "placeType": "city",
@@ -91,12 +85,6 @@
    "region": "Metro Atlanta"
   },
   {
-   "placeId": "douglas",
-   "placeName": "Douglas County",
-   "placeType": "county",
-   "region": "Metro Atlanta"
-  },
-  {
    "placeId": "gordon",
    "placeName": "Gordon County",
    "placeType": "county",
@@ -107,12 +95,6 @@
    "placeName": "Hall County",
    "placeType": "county",
    "region": "Northeast Georgia"
-  },
-  {
-   "placeId": "houston",
-   "placeName": "Houston County",
-   "placeType": "county",
-   "region": "Middle Georgia"
   },
   {
    "placeId": "liberty",
@@ -1601,6 +1583,27 @@
    "vendors": []
   },
   {
+   "body": "Board of County Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-11-03",
+   "docType": "agenda",
+   "excerpt": "… blic Comments No comments were offered during this time. SWA Agenda 1. Consideration of the Solid Waste Authority Annual Budget Authorization for Fiscal Year 2027 (July 1, 2026 to June 30, 2027) for the Solid Waste Fund and …",
+   "excerptTerm": "annual budget",
+   "fips": "13039",
+   "placeId": "camden",
+   "placeName": "Camden County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.camdencountyga.gov/AgendaCenter/ViewFile/Agenda/_11032026-675",
+   "tags": [],
+   "terms": [
+    "annual budget"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "agenda-action",
@@ -1617,6 +1620,32 @@
    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-316917c0725e497aae63bdadede47f5a.pdf",
    "tags": [],
    "terms": [
+    "budget public hearing",
+    "proposed budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "public-comment",
+   "date": "2026-11-02",
+   "docType": "agenda",
+   "excerpt": "… l Project Management Day and recognizing all of the Project Managers in Douglas County Governement (Julia Janka) BUDGET PRESENTATION Work Session 2 November 2, 2026 8. 2027 Proposed Budget Prese …",
+   "excerptTerm": "budget presentation",
+   "fips": "13097",
+   "followThrough": "not-in-minutes",
+   "meetingId": "1377",
+   "outcomes": [],
+   "placeId": "douglas",
+   "placeName": "Douglas County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7623,plainText=false)",
+   "tags": [],
+   "terms": [
+    "budget presentation",
     "budget public hearing",
     "proposed budget"
    ],
@@ -1686,6 +1715,74 @@
    "vendors": []
   },
   {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-10-20",
+   "docType": "agenda",
+   "excerpt": "… local match of $75,022.41, for a total project cost of $187,556.03. The County’s matching funds are included in the MIS operating budget; therefore, no additional appropriation is required during the initial grant period. Following the grant period, contin …",
+   "excerptTerm": "operating budget",
+   "fips": "13153",
+   "placeId": "houston",
+   "placeName": "Houston County",
+   "placeType": "county",
+   "region": "Middle Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.houstoncountyga.gov/minutes/2026-10-20%20Department%20Head%20Copy.pdf",
+   "tags": [],
+   "terms": [
+    "operating budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-10-20",
+   "docType": "agenda",
+   "excerpt": "… of $66,000 with no match, to implement the Bridge Court Program for Children In Need of Services (CHINS) youth, amend the budget and authorize the Chairman to sign all related documents pending final legal review. 16. Approval to accept a Grant …",
+   "excerptTerm": "amend the budget",
+   "fips": "13097",
+   "followThrough": "not-in-minutes",
+   "meetingId": "1179",
+   "outcomes": [],
+   "placeId": "douglas",
+   "placeName": "Douglas County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7604,plainText=false)",
+   "tags": [],
+   "terms": [
+    "amend the budget",
+    "operating budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of County Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-10-20",
+   "docType": "agenda",
+   "excerpt": "… for General Fund, SPLOST 8, & SPLOST 9 Accounts as presented. The motion carried unanimously. 8. Approval of Budget Amendments for the Fiscal Year 2026 budget. Chairman Cheek made a motion, seconded by Commissioner Casey to approve the request …",
+   "excerptTerm": "budget amendment",
+   "fips": "13039",
+   "placeId": "camden",
+   "placeName": "Camden County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.camdencountyga.gov/AgendaCenter/ViewFile/Agenda/_10202026-671",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "operating budget"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Public Safety Committee",
    "confidence": "high",
    "context": "agenda-action",
@@ -1704,6 +1801,31 @@
    "terms": [
     "amend the budget",
     "budget amendment"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "public-comment",
+   "date": "2026-10-19",
+   "docType": "agenda",
+   "excerpt": "… t of $66,000 with no match, to implement the Bridge Court Program for Children In Need of Services (CHINS) youth, amend the budget and authorize the Chairman to sign all related documents pending final legal review. (Jamie Dapremont) 10. Approval …",
+   "excerptTerm": "amend the budget",
+   "fips": "13097",
+   "followThrough": "no-results",
+   "meetingId": "1138",
+   "outcomes": [],
+   "placeId": "douglas",
+   "placeName": "Douglas County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7601,plainText=false)",
+   "tags": [],
+   "terms": [
+    "amend the budget",
+    "operating budget"
    ],
    "vendors": []
   },
@@ -1775,6 +1897,49 @@
    "vendors": []
   },
   {
+   "body": "Board of County Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-10-13",
+   "docType": "agenda",
+   "excerpt": "… Commissioner for the following purposes; General Fund Countywide millage rate. 1. 13.139 mills for the general operating budget for the County. Tax Service District millage rate. 1. 1.290 mills for the Incorporated Service District. 2. 1 …",
+   "excerptTerm": "operating budget",
+   "fips": "13039",
+   "placeId": "camden",
+   "placeName": "Camden County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.camdencountyga.gov/AgendaCenter/ViewFile/Agenda/_10132026-669",
+   "tags": [],
+   "terms": [
+    "operating budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of County Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-10-06",
+   "docType": "agenda",
+   "excerpt": "… rnment Investment Pool (LGIP) account users for General Fund, SPLOST 8, & SPLOST 9 Accounts. 8. Approval of Budget Amendments for the Fiscal Year 2026 budget. Fire Rescue Deputy Chief Lisa Boyett 9. Purchase two (2) Power Pro 2 stretcher …",
+   "excerptTerm": "budget amendment",
+   "fips": "13039",
+   "placeId": "camden",
+   "placeName": "Camden County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.camdencountyga.gov/AgendaCenter/ViewFile/Agenda/_10062026-668",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "budget resolution"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "agenda-action",
@@ -1833,6 +1998,78 @@
    "terms": [
     "capital budget",
     "operating budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-09-15",
+   "docType": "agenda",
+   "excerpt": "… the amount of $22,500 from GaDOE and GSAN from Building Opportunities in Out of School Time (BOOST) Grant Program, amend the budget and authorize the Chairman to sign all related documents pending final legal review. 11. Approval for Parks and Rec …",
+   "excerptTerm": "amend the budget",
+   "fips": "13097",
+   "followThrough": "not-in-minutes",
+   "meetingId": "1178",
+   "outcomes": [],
+   "placeId": "douglas",
+   "placeName": "Douglas County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7551,plainText=false)",
+   "tags": [],
+   "terms": [
+    "amend the budget",
+    "annual budget",
+    "budget adoption"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of County Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-09-15",
+   "docType": "agenda",
+   "excerpt": "… ow that we just went through that budget period, so this is for you to be thinking about and discussing before the next budget hearing to say what we are doing in the future to create this and sustain it. 18 Commissioner Comments Commissioner Cody …",
+   "excerptTerm": "budget hearing",
+   "fips": "13039",
+   "placeId": "camden",
+   "placeName": "Camden County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.camdencountyga.gov/AgendaCenter/ViewFile/Agenda/_09152026-661",
+   "tags": [],
+   "terms": [
+    "annual budget",
+    "budget hearing"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-09-14",
+   "docType": "agenda",
+   "excerpt": "… the amount of $22,500 from GaDOE and GSAN from Building Opportunities in Out of School Time (BOOST) Grant Program, amend the budget and authorize the Chairman to sign all related documents pending final legal review. (Chadwick Griffin) BUSINESS I …",
+   "excerptTerm": "amend the budget",
+   "fips": "13097",
+   "followThrough": "not-in-minutes",
+   "meetingId": "1137",
+   "outcomes": [],
+   "placeId": "douglas",
+   "placeName": "Douglas County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7542,plainText=false)",
+   "tags": [],
+   "terms": [
+    "amend the budget"
    ],
    "vendors": []
   },
@@ -1916,6 +2153,96 @@
    "sourceUrl": "https://toombscountyga.gov/wp-content/uploads/2026/09/08_2026_REGULAR_BOARD_MEETING_MINUTES.pdf",
    "tags": [],
    "terms": [],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-08-18",
+   "docType": "agenda",
+   "excerpt": "… Board action at this time is not an appropriation of funds. Individual projects will still require approval through the annual budget process, project approvals, grant awards, or separate Board actions as applicable. 2. 2026 Millage Rate Resolutions – …",
+   "excerptTerm": "annual budget",
+   "fips": "13153",
+   "placeId": "houston",
+   "placeName": "Houston County",
+   "placeType": "county",
+   "region": "Middle Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.houstoncountyga.gov/minutes/2026-08-18%20Department%20Heads.pdf",
+   "tags": [],
+   "terms": [
+    "annual budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-08-18",
+   "docType": "agenda",
+   "excerpt": "… Memorial Justice Assistance . Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. 13 Authorization to submit a …",
+   "excerptTerm": "amend the budget",
+   "fips": "13097",
+   "followThrough": "not-in-minutes",
+   "meetingId": "1315",
+   "outcomes": [],
+   "placeId": "douglas",
+   "placeName": "Douglas County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7495,plainText=false)",
+   "tags": [],
+   "terms": [
+    "amend the budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of County Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-08-18",
+   "docType": "agenda",
+   "excerpt": "… nt meetings and trainings. So really, to get into it, what is a PAFR? So I've said PAFR a lot. You're familiar with our annual budget book and our comprehensive financial report, which is a 300- page document that contains our end-of-the-year audited fi …",
+   "excerptTerm": "annual budget",
+   "fips": "13039",
+   "placeId": "camden",
+   "placeName": "Camden County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.camdencountyga.gov/AgendaCenter/ViewFile/Agenda/_08182026-655",
+   "tags": [],
+   "terms": [
+    "annual budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "public-comment",
+   "date": "2026-08-17",
+   "docType": "agenda",
+   "excerpt": "… emorial Justice Assistance Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. (Jamie Dapremont) 8. Authori …",
+   "excerptTerm": "amend the budget",
+   "fips": "13097",
+   "followThrough": "not-in-minutes",
+   "meetingId": "1136",
+   "outcomes": [],
+   "placeId": "douglas",
+   "placeName": "Douglas County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7477,plainText=false)",
+   "tags": [],
+   "terms": [
+    "amend the budget"
+   ],
    "vendors": []
   },
   {
@@ -2301,6 +2628,27 @@
    "context": "agenda-action",
    "date": "2026-06-16",
    "docType": "agenda",
+   "excerpt": "… Robinson 7. Personnel Request (MIS) – Commissioner Gottwals 8. Approval of Bills – Commissioner Gottwals 9. FY27 Budget Adoption Resolution – Commissioner Gottwals Public Comments Commissioner Comments Motion for Adjournment 1. Boa …",
+   "excerptTerm": "budget adoption",
+   "fips": "13153",
+   "placeId": "houston",
+   "placeName": "Houston County",
+   "placeType": "county",
+   "region": "Middle Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.houstoncountyga.gov/minutes/2026-06-16%20Department%20Head%20Copy.pdf",
+   "tags": [],
+   "terms": [
+    "budget adoption"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-06-16",
+   "docType": "agenda",
    "excerpt": "… or with the UGA Extension. REPORT 4. Receive a presentation regarding pavement preservation. (R. Talbert) REPORT Public Hearing - Budget Public Hearings will be limited to 30 minutes for each opposing side, with 5 minutes allocated to each individual speak …",
    "excerptTerm": "decision-then-budget",
    "fips": "13127",
@@ -2462,6 +2810,25 @@
    "terms": [
     "budget work session"
    ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-06-02",
+   "docType": "agenda",
+   "excerpt": "… Support (Houston County Family Connection) – Commissioner Talton 10. Approval of Bills – Commissioner Talton 11. Public Hearing (FY27 Budget) – Chairman Perdue Commissioner Comments Motion for Adjournment Please note there will be no open public …",
+   "excerptTerm": "decision-then-budget",
+   "fips": "13153",
+   "placeId": "houston",
+   "placeName": "Houston County",
+   "placeType": "county",
+   "region": "Middle Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.houstoncountyga.gov/minutes/2026-06-02%20Department%20Head%20Copy.pdf",
+   "tags": [],
+   "terms": [],
    "vendors": []
   },
   {
@@ -2651,6 +3018,25 @@
    "vendors": []
   },
   {
+   "body": "City Council",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-04-27",
+   "docType": "agenda",
+   "excerpt": "… • Ordinances 1. Ordinance No. 2026-22 – Third and Final Reading (Stultz) An ordinance to amend the 2025 Fiscal Year Budget (amending Ordinance No. 2024-33) 2. Ordinance No. 2026-23 – Second and Final Reading (Stultz) …",
+   "excerptTerm": "decision-then-budget",
+   "fips": null,
+   "placeId": "fort-oglethorpe",
+   "placeName": "City of Fort Oglethorpe",
+   "placeType": "city",
+   "region": "Northwest Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://fortogov.com/wp-content/uploads/2020/07/26-AGENDA-Preliminary-April-27.pdf",
+   "tags": [],
+   "terms": [],
+   "vendors": []
+  },
+  {
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "unknown",
@@ -2712,6 +3098,65 @@
    "terms": [
     "capital budget"
    ],
+   "vendors": []
+  },
+  {
+   "body": "City Council",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-04-13",
+   "docType": "agenda",
+   "excerpt": "… athan Connell abstaining); March 5, 2026 2. Ordinance No. 2026-22 – Ordinance Amendment (Stultz) An ordinance to amend the 2025 Fiscal Year Budget (amending Ordinance No. 2024-33) 3. Ordinance No. 2026-23 – Historic Overlay District Compliance (Stultz) Requested …",
+   "excerptTerm": "decision-then-budget",
+   "fips": null,
+   "placeId": "fort-oglethorpe",
+   "placeName": "City of Fort Oglethorpe",
+   "placeType": "city",
+   "region": "Northwest Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://fortogov.com/wp-content/uploads/2020/07/26-AGENDA-Preliminary-April-13.pdf",
+   "tags": [],
+   "terms": [],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-04-07",
+   "docType": "minutes",
+   "excerpt": "… ner Bennie Calloway, Commissioner John Mooney and Chairman Hal Wiley all voting for the motion. Resolution for FY 2025 Budget Amendment Commissioner John Mooney made a motion to approve the Resolution for FY 2025 Budget Amendment. Vice-Chair Hope Harmon s …",
+   "excerptTerm": "budget amendment",
+   "fips": "13017",
+   "placeId": "ben-hill",
+   "placeName": "Ben Hill County",
+   "placeType": "county",
+   "region": "South Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.benhillcounty-ga.gov/wp-content/uploads/2026/05/April2026monthlymeetingminutes.pdf",
+   "tags": [],
+   "terms": [
+    "budget amendment"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "City Council",
+   "confidence": "high",
+   "context": null,
+   "date": "2026-03-23",
+   "docType": "agenda",
+   "excerpt": null,
+   "excerptTerm": null,
+   "fips": null,
+   "placeId": "fort-oglethorpe",
+   "placeName": "City of Fort Oglethorpe",
+   "placeType": "city",
+   "region": "Northwest Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://fortogov.com/wp-content/uploads/2020/07/20260323-CCM-Agenda.pdf",
+   "tags": [],
+   "terms": [],
    "vendors": []
   },
   {
@@ -2777,6 +3222,28 @@
    "tags": [],
    "terms": [
     "budget amendment"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-02-03",
+   "docType": "agenda",
+   "excerpt": "… Board action at this time is not an appropriation of funds. Individual projects will still require approval through the annual budget process, project approvals, grant awards, or separate board actions as applicable. Houston C …",
+   "excerptTerm": "annual budget",
+   "fips": "13153",
+   "placeId": "houston",
+   "placeName": "Houston County",
+   "placeType": "county",
+   "region": "Middle Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.houstoncountyga.gov/minutes/2026-02-03%20Department%20Head%20Copy%20(002).pdf",
+   "tags": [],
+   "terms": [
+    "annual budget",
+    "operating budget"
    ],
    "vendors": []
   },
@@ -2954,13 +3421,13 @@
  "metadata": {
   "citiesScanned": 10,
   "consolidatedScanned": 4,
-  "countiesScanned": 54,
+  "countiesScanned": 55,
   "emoji": "💰",
-  "generatedAt": "2026-11-27T20:43:14Z",
+  "generatedAt": "2026-11-28T12:53:42Z",
   "label": "Budgets",
   "mentionsWithOutcomes": 7,
-  "placesScanned": 68,
-  "placesWithMentions": 40,
+  "placesScanned": 69,
+  "placesWithMentions": 44,
   "topic": "budget",
   "universeCities": 537,
   "universeConsolidated": 9,
