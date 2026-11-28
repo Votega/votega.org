@@ -73,13 +73,13 @@ try:
     w.flush()
 
     # Stand in for the committed sidecars so the test does not depend on live data.
-    scorer.sidecar_tags = lambda: {
+    scorer.sidecar_tags = lambda: {key: [{'tags': tags}] for key, tags in {
         'bibb/1': ['alpr'],
         'bibb/2': ['contract'],
         'bibb/3': ['rezoning'],
         'carrollton/4': ['appointment'],
         'cobb/5': ['appointment'],
-    }
+    }.items()}
 
     # The scorer reports to stdout; capture it and assert on the summary lines.
     import io

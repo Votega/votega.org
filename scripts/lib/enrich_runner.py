@@ -80,6 +80,7 @@ import os
 import sys
 import traceback
 
+from lib.meeting_identity import find_meeting, meeting_urls
 from lib.meeting_topics import write_flags_file
 
 # A place that could not read more than this share of its window is skipped
@@ -149,6 +150,31 @@ def run_places(places, out_dir, enrich_place):
     return done, failed
 
 
+def index_prior(records):
+    """A prior sidecar's records as {id: [records]} - the incremental cache.
+
+    A list per id because one place can repeat an id (lib/meeting_identity.py).
+    """
+    out = {}
+    for rec in records:
+        if rec.get('id'):
+            out.setdefault(rec['id'], []).append(rec)
+    return out
+
+
+def prior_record(cache, mid, meeting):
+    """This meeting's own record in `cache`, or None - never a namesake's.
+
+    `cache` values are the lists index_prior() builds, or a single record where the
+    ids are unique by construction (Legistar's eventId).
+    """
+    found = (cache or {}).get(mid)
+    if not found:
+        return None
+    return find_meeting(found if isinstance(found, list) else [found],
+                        meeting.get('date'), meeting.get('body'), meeting_urls(meeting))
+
+
 def run_meetings(slug, window, enrich_one, meeting_id=None, cache=None):
     """Run `enrich_one` over one place's meetings, containing a failure to one.
 
@@ -160,8 +186,7 @@ def run_meetings(slug, window, enrich_one, meeting_id=None, cache=None):
     it (nothing to read — a video-only row). `meeting_id` extracts the id used
     for logging and for the cache lookup (default: `meeting['id']`, which is what
     the Granicus and OCR sidecars key on). `cache` is the prior sidecar indexed
-    by id — the drivers' incremental cache — or None for a driver that keeps
-    none (Legistar reads the structured API every run).
+    by id (see prior_record) — or None for a driver that keeps none.
 
     Returns (records, lost): the records to write, and the ids of meetings that
     raised with no cached record to stand in for them. A meeting that raised and
@@ -180,7 +205,7 @@ def run_meetings(slug, window, enrich_one, meeting_id=None, cache=None):
             # whatever a county's server serves, and one unreadable document
             # must cost one meeting. The traceback goes to stderr so the run
             # still shows what actually broke.
-            cached = cache.get(mid)
+            cached = prior_record(cache, mid, meeting)
             print('    %s: enrichment raised %s (%s) — %s'
                   % (mid, type(e).__name__, e,
                      'kept its cached record' if cached else 'NO cached record, lost'))

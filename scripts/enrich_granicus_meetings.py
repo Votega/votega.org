@@ -76,6 +76,7 @@ from lib.meeting_topics import (  # noqa: E402
 )
 from lib.enrich_runner import (  # noqa: E402
     run_places, run_meetings, report, too_lossy, text_regressed, PlaceOutcome,
+    index_prior, prior_record,
 )
 from lib.atomic_io import write_json_atomic  # noqa: E402
 from lib.pdf_text import extract_text  # noqa: E402
@@ -230,7 +231,7 @@ def load_cache(slug):
             prior = json.load(f)
     except (ValueError, OSError):
         return {}
-    return {m['id']: m for m in prior.get('meetings', []) if m.get('id')}
+    return index_prior(prior.get('meetings', []))
 
 
 def text_source(meeting):
@@ -263,7 +264,7 @@ def enrich_meeting(meeting, cache, reclassify=False, slug=None, text_cache=None,
     if not url:
         return None
 
-    cached = cache.get(mid)
+    cached = prior_record(cache, mid, meeting)
     if not reclassify and cached and cached.get('textSourceUrl') == url and 'tags' in cached \
             and cached.get('textMethod') != 'none':
         # A 'none' reading (a failed download or unreadable PDF) is NOT a result worth
@@ -274,9 +275,9 @@ def enrich_meeting(meeting, cache, reclassify=False, slug=None, text_cache=None,
     # Offline re-tag path: cached text replaces the fetch entirely.
     text = None
     if from_text_cache and text_cache is not None:
-        text = text_cache.text_for(slug, mid)
+        text = text_cache.text_for(slug, mid, meeting)
     if text is not None:
-        method = (text_cache.entry(slug, mid) or {}).get('method') or 'html'
+        method = (text_cache.entry(slug, mid, meeting) or {}).get('method') or 'html'
         # No bytes were fetched on this path, so the document hash cannot be
         # recomputed — carry the one the last networked run recorded. It still
         # identifies the document this record was derived from; it is simply not

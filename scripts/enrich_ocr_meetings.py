@@ -53,6 +53,7 @@ from lib.meeting_topics import (  # noqa: E402
 )
 from lib.enrich_runner import (  # noqa: E402
     run_places, run_meetings, report, too_lossy, text_regressed, PlaceOutcome,
+    index_prior, prior_record,
 )
 from lib.gdrive import drive_download_url  # noqa: E402
 from lib.text_cache import open_cache  # noqa: E402
@@ -128,7 +129,7 @@ def load_cache(slug):
             prior = json.load(f)
     except (ValueError, OSError):
         return {}
-    return {m['id']: m for m in prior.get('meetings', []) if m.get('id')}
+    return index_prior(prior.get('meetings', []))
 
 
 def text_source(meeting, minutes_only=False):
@@ -188,7 +189,7 @@ def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
     public_url = meeting.get('agendaUrl' if kind == 'agenda' else 'minutesUrl') or url
     private = url != public_url and session_fetch is not None
 
-    cached = cache.get(mid)
+    cached = prior_record(cache, mid, meeting)
     if not reclassify and cached and cached.get('textSourceUrl') == url and 'tags' in cached \
             and cached.get('textMethod') != 'none':
         # A 'none' reading (a failed download or unreadable PDF) is NOT a result worth
@@ -204,9 +205,9 @@ def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
     # Offline re-tag path: cached text replaces the download entirely.
     text = None
     if from_text_cache and text_cache is not None:
-        text = text_cache.text_for(slug, mid)
+        text = text_cache.text_for(slug, mid, meeting)
     if text is not None:
-        ent = text_cache.entry(slug, mid) or {}
+        ent = text_cache.entry(slug, mid, meeting) or {}
         # The cache holds RAW extracted text, so apply this place's trim policy here
         # exactly as the fetching path below does.
         if trimmed:

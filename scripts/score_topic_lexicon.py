@@ -55,6 +55,7 @@ from lib.meeting_topics import (  # noqa: E402
     agenda_head, alpr_vendors, classify, drop_empty_headings, matched_terms,
     topic_excerpts,
 )
+from lib.meeting_identity import find_meeting  # noqa: E402
 from lib.text_cache import open_cache  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -85,11 +86,12 @@ def topic_terms(topic):
 
 
 def sidecar_tags():
-    """{'<slug>/<meeting id>': [tags]} from every committed enriched sidecar.
+    """{'<slug>/<meeting id>': [rows]} from every committed enriched sidecar.
 
     The baseline the corpus is diffed against: what the site currently says about
     each document. Keys mirror TextCache.key() — the OCR/Granicus enrichers record a
-    meeting under 'id', the Legistar one under 'eventId'.
+    meeting under 'id', the Legistar one under 'eventId'. A list per key because a
+    place can repeat an id; baseline_for() picks a document's own row.
     """
     out = {}
     for path in sorted(glob.glob(os.path.join(DATA_DIR,
@@ -105,8 +107,22 @@ def sidecar_tags():
             mid = m.get('id', m.get('eventId'))
             if mid is None:
                 continue
-            out['%s/%s' % (slug, mid)] = m.get('tags') or sorted(m.get('topics') or {})
+            out.setdefault('%s/%s' % (slug, mid), []).append({
+                'date': m.get('date'),
+                'body': m.get('body'),
+                # the public link, which is what the corpus records as its source
+                'textSourceUrl': m.get('sourceUrl') or m.get('textSourceUrl'),
+                'tags': m.get('tags') or sorted(m.get('topics') or {}),
+            })
     return out
+
+
+def baseline_for(baseline, key, ent):
+    """The committed tags for one corpus entry's meeting, or None if unpublished."""
+    url = ent.get('textSourceUrl')
+    row = find_meeting(baseline.get(key.split('#', 1)[0]), ent.get('date'),
+                       ent.get('body'), {url} if url else set())
+    return None if row is None else row['tags']
 
 
 def main():
@@ -164,7 +180,7 @@ def main():
             for v in alpr_vendors(evidence):
                 vendor_hits[v] += 1
 
-        was = baseline.get(key)
+        was = baseline_for(baseline, key, ent)
         if was is None:
             unknown += 1           # cached but not in any committed sidecar
         was_hit = was is not None and bool(want & set(was))
