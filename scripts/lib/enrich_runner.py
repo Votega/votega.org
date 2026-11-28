@@ -150,6 +150,21 @@ def run_places(places, out_dir, enrich_place):
     return done, failed
 
 
+def select_places(places, slugs, kind):
+    """`places` narrowed to the comma-separated `slugs` (None or '' means all).
+
+    Every requested slug must be there: running the ones that matched would leave a
+    misspelled place silently un-enriched in a run that reports success.
+    """
+    wanted = [s.strip() for s in (slugs or '').split(',') if s.strip()]
+    if not wanted:
+        return places
+    missing = sorted(set(wanted) - {p['slug'] for p, _ in places})
+    if missing:
+        sys.exit('not a (visible) %s place: %s' % (kind, ', '.join(missing)))
+    return [(p, arg) for p, arg in places if p['slug'] in wanted]
+
+
 def index_prior(records):
     """A prior sidecar's records as {id: [records]} - the incremental cache.
 
