@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:22:58Z",
+  "generatedAt": "2026-11-28T17:32:44Z",
   "source": "Augusta-Richmond County (teammunicode agenda/minutes PDFs, poppler+OCR)",
   "place": "Augusta-Richmond County",
   "count": 25
@@ -10,8 +10,7 @@
    "budget",
    "data-center",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2026-12-01",
   "topicTotals": {
@@ -22,7 +21,7 @@
    "rezoning": 2,
    "appointment": 2,
    "budget": 2,
-   "millage-budget": 1
+   "special-land-use": 2
   },
   "dataCenterItems": [
    {
@@ -48,6 +47,16 @@
     ]
    },
    {
+    "title": "Commission Meeting",
+    "date": "2026-11-17",
+    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/augustaga-pubu/MEET-Agenda-c5e56db0440c4de896b5fc2547f70a32.pdf",
+    "tags": [
+     "special-land-use"
+    ],
+    "excerpt": "… request to amend the Comprehensive Zoning Ordinance by amending Section 26-1 to establish criteria for granting a special exception pertaining to vape shops. The proposed amendment would establish a 5,000-foot separation requirement for vape shops, …",
+    "excerptTerm": "special exception"
+   },
+   {
     "title": "Engineering Services Committee Meeting",
     "date": "2026-10-27",
     "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/augustaga-pubu/MEET-Agenda-638f847b0a8141e594f3feaf99df0515.pdf",
@@ -60,13 +69,14 @@
     "date": "2026-10-20",
     "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/augustaga-pubu/MEET-Agenda-2be765c71368411b88ac3be97ee6b878.pdf",
     "tags": [
-     "rezoning"
+     "rezoning",
+     "special-land-use"
     ],
     "excerpt": "… Augusta Planning Commission to APPROVE a petition by DQR Construction LLC on behalf of Darrain Rudolph requesting a rezoning from zone R-1A (One-Family Residential) to R-1C (One-Family Residential) affecting property containing approxi …",
     "excerptTerm": "rezon"
    }
   ],
-  "landUseMeetings": 6,
+  "landUseMeetings": 7,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -106,7 +116,7 @@
    }
   ],
   "budgetCitations": 2,
-  "landUseCitations": 3,
+  "landUseCitations": 4,
   "alprCitations": 0,
   "dataCenterCitations": 2
  },
@@ -385,12 +395,14 @@
    "topics": {
     "appointment": 1,
     "budget": 1,
-    "contract": 1
+    "contract": 1,
+    "special-land-use": 1
    },
    "tags": [
     "appointment",
     "budget",
-    "contract"
+    "contract",
+    "special-land-use"
    ],
    "matchedTerms": [
     "appoint",
@@ -398,7 +410,8 @@
     "budget transfer",
     "contract",
     "decision-then-budget",
-    "procurement"
+    "procurement",
+    "special exception"
    ],
    "topicExcerpts": {
     "appointment": {
@@ -415,9 +428,15 @@
      "term": "contract",
      "excerpt": "… nd support across the region. (Requested by Commissioner Don Clark) E. Mr. Moses Todd regarding egregious fees, no bid contracts, wrong budget priorities, wrong revenue priorities, and waste, and abuse of government money. F. Update on the Ad …",
      "context": "unknown"
+    },
+    "special-land-use": {
+     "term": "special exception",
+     "excerpt": "… request to amend the Comprehensive Zoning Ordinance by amending Section 26-1 to establish criteria for granting a special exception pertaining to vape shops. The proposed amendment would establish a 5,000-foot separation requirement for vape shops, …",
+     "context": "agenda-action"
     }
    },
    "flags": [
+    "land-use",
     "budget"
    ],
    "dataCenterItems": []
@@ -811,22 +830,22 @@
    "topics": {
     "appointment": 1,
     "contract": 1,
-    "millage-budget": 1,
-    "rezoning": 1
+    "rezoning": 1,
+    "special-land-use": 1
    },
    "tags": [
     "appointment",
     "contract",
-    "millage-budget",
-    "rezoning"
+    "rezoning",
+    "special-land-use"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
     "contract",
     "procurement",
     "reappoint",
-    "rezon"
+    "rezon",
+    "special exception"
    ],
    "topicExcerpts": {
     "appointment": {
@@ -839,20 +858,19 @@
      "excerpt": "… ht Industrial) to Zone R-3B (Multiple-Family Residential) PUBLIC SERVICES 10. Approve Change Order #1 to CW Matthews Contracting, Co. for Southeast Apron Construct in the amount of $29,013.39 (25BFA366). ENGINEERING SERVICES 11. Approve 2026 …",
      "context": "agenda-action"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… and City Partnership Update. F. Ms. Chastanae Cherry- Presentation in support of preserving the Transit Department budget for the next budget cycle. G. Ms. Christie Stewart regarding Manhood & Womanhood Tour. H. Ms. Debra Estep Guardra …",
-     "context": "unknown"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… Augusta Planning Commission to APPROVE a petition by DQR Construction LLC on behalf of Darrain Rudolph requesting a rezoning from zone R-1A (One-Family Residential) to R-1C (One-Family Residential) affecting property containing approxi …",
      "context": "agenda-action"
+    },
+    "special-land-use": {
+     "term": "special exception",
+     "excerpt": "… ith the Augusta Planning Commission to APPROVE a petition by Shannon Franklin on behalf of Dennis Lamb requesting a special exception per Section 26-1(b) of the Comprehensive Zoning Ordinance to establish a private school affecting property con …",
+     "context": "agenda-action"
     }
    },
    "flags": [
-    "land-use",
-    "millage-budget"
+    "land-use"
    ],
    "dataCenterItems": []
   },
