@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:22:59Z",
+  "generatedAt": "2026-11-28T17:36:42Z",
   "source": "Baker County (wixtable agenda/minutes PDFs, poppler+OCR)",
   "place": "Baker County",
   "count": 24
@@ -8,17 +8,17 @@
  "summary": {
   "flags": [
    "alpr",
+   "budget",
    "data-center",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2026-12-01",
   "topicTotals": {
    "data-center": 6,
    "local-taxes": 6,
    "appointment": 2,
-   "millage-budget": 6,
+   "budget": 3,
    "contract": 3,
    "comprehensive-plan": 1,
    "alpr": 1
@@ -129,8 +129,38 @@
    }
   ],
   "localTaxCitations": 6,
-  "budgetItems": [],
-  "budgetCitations": 0,
+  "budgetItems": [
+   {
+    "title": "July 7, 2026 Regular Meeting",
+    "date": "2026-07-07",
+    "sourceUrl": "https://www.bakercountyga.com/_files/ugd/551ef8_228c67cb481a4a2baff3fdc9fcf54c06.pdf",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "June 2, 2026 Regular Meeting",
+    "date": "2026-06-02",
+    "sourceUrl": "https://www.bakercountyga.com/_files/ugd/551ef8_1944d963c1364d869ba2d825a87fec3a.pdf",
+    "terms": [
+     "budget amendment",
+     "budget work session",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "May 5, 2026 Regular Meeting",
+    "date": "2026-05-05",
+    "sourceUrl": "https://www.bakercountyga.com/_files/ugd/551ef8_2681a8bea0be4fa98919033eda2df31c.pdf",
+    "terms": [
+     "budget public hearing",
+     "budget work session",
+     "budget-then-decision"
+    ]
+   }
+  ],
+  "budgetCitations": 3,
   "landUseCitations": 1,
   "alprCitations": 1,
   "dataCenterCitations": 6
@@ -404,19 +434,20 @@
    "pdfSha256": "382f4fea7d353b7718a51479fc8ef8581c64122a9ad6a407a8037fb9c4c2502c",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "data-center": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "data-center",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
+    "budget amendment",
+    "budget-then-decision",
     "data center",
     "lhost",
     "splost"
@@ -425,7 +456,7 @@
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": [
@@ -534,19 +565,21 @@
    "pdfSha256": "ce398094c400852de4c3346daf2659c5dca8a469766e32beceda79167e13f2e2",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
-    "data-center": 1,
-    "millage-budget": 1
+    "data-center": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "contract",
-    "data-center",
-    "millage-budget"
+    "data-center"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
+    "budget amendment",
+    "budget work session",
+    "budget-then-decision",
     "contract",
     "data center"
    ],
@@ -554,7 +587,7 @@
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": [
     {
@@ -576,24 +609,26 @@
    "textChars": 760,
    "pdfSha256": "de7af8274c2e472999ebeb0b7735d29f1c71cd52441fa0430fe9060754f9248c",
    "topics": {
+    "budget": 1,
     "comprehensive-plan": 1,
-    "contract": 1,
-    "millage-budget": 1
+    "contract": 1
    },
    "tags": [
+    "budget",
     "comprehensive-plan",
-    "contract",
-    "millage-budget"
+    "contract"
    ],
    "matchedTerms": [
-    "budget",
+    "budget public hearing",
+    "budget work session",
+    "budget-then-decision",
     "comprehensive plan",
     "contract"
    ],
    "topicExcerpts": {},
    "flags": [
     "land-use",
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -608,19 +643,11 @@
    "textMethod": "ocr",
    "textChars": 286,
    "pdfSha256": "80451761cadbc1109f3a1dea38c40a5c81fbd6ea829b7acc35596a617f653168",
-   "topics": {
-    "millage-budget": 1
-   },
-   "tags": [
-    "millage-budget"
-   ],
-   "matchedTerms": [
-    "budget"
-   ],
+   "topics": {},
+   "tags": [],
+   "matchedTerms": [],
    "topicExcerpts": {},
-   "flags": [
-    "millage-budget"
-   ],
+   "flags": [],
    "dataCenterItems": []
   },
   {
@@ -634,19 +661,11 @@
    "textMethod": "ocr",
    "textChars": 235,
    "pdfSha256": "f9106cc169d0712c2d98574b3c0282dc1ae6a1df3b8402417758ca15c1092840",
-   "topics": {
-    "millage-budget": 1
-   },
-   "tags": [
-    "millage-budget"
-   ],
-   "matchedTerms": [
-    "budget"
-   ],
+   "topics": {},
+   "tags": [],
+   "matchedTerms": [],
    "topicExcerpts": {},
-   "flags": [
-    "millage-budget"
-   ],
+   "flags": [],
    "dataCenterItems": []
   },
   {
@@ -661,21 +680,16 @@
    "textChars": 722,
    "pdfSha256": "9dab24c11c429cc794391826559b177cde4fd44b5421fb1cfe2018a96617e377",
    "topics": {
-    "contract": 1,
-    "millage-budget": 1
+    "contract": 1
    },
    "tags": [
-    "contract",
-    "millage-budget"
+    "contract"
    ],
    "matchedTerms": [
-    "budget",
     "contract"
    ],
    "topicExcerpts": {},
-   "flags": [
-    "millage-budget"
-   ],
+   "flags": [],
    "dataCenterItems": []
   },
   {

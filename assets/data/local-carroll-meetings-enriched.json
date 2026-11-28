@@ -1,16 +1,16 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:23:00Z",
+  "generatedAt": "2026-11-28T17:37:06Z",
   "source": "Carroll County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Carroll County",
   "count": 25
  },
  "summary": {
   "flags": [
+   "budget",
    "data-center",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2026-12-10",
   "topicTotals": {
@@ -21,7 +21,7 @@
    "contract": 8,
    "local-taxes": 3,
    "appointment": 3,
-   "millage-budget": 6,
+   "budget": 5,
    "annexation": 3
   },
   "dataCenterItems": [
@@ -182,8 +182,60 @@
    }
   ],
   "localTaxCitations": 3,
-  "budgetItems": [],
-  "budgetCitations": 0,
+  "budgetItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-09-01",
+    "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3008,plainText=false)",
+    "terms": [
+     "budget work session",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-08-04",
+    "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2987,plainText=false)",
+    "terms": [
+     "budget work session",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-07-07",
+    "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2961,plainText=false)",
+    "terms": [
+     "budget work session",
+     "budget-then-decision"
+    ],
+    "excerpt": "… ica - Commissioner McClendon 5. APPROVAL OF AGENDA 6. APPROVAL OF MINUTES 6.I. Approval of Minutes for Budget Work Session May 28, 2026 6.II. Approval of Minutes from BOC Regular Meeting June 2, 2026 7. SPECIAL PRESENTATIONS 7. …",
+    "excerptTerm": "budget work session"
+   },
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-06-02",
+    "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2936,plainText=false)",
+    "terms": [
+     "budget amendment",
+     "budget resolution",
+     "budget work session",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "Board of Commissioners FY 2026-2027 Budget Work Session",
+    "date": "2026-04-29",
+    "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2901,plainText=false)",
+    "terms": [
+     "budget work session",
+     "budget-then-decision",
+     "decision-then-budget",
+     "proposed budget"
+    ]
+   }
+  ],
+  "budgetCitations": 5,
   "landUseCitations": 12,
   "alprCitations": 0,
   "dataCenterCitations": 2
@@ -494,19 +546,20 @@
    "pdfSha256": "82dadbc09033eebfac70a1207be931f575b5e386d92dcb4e23c6c47202e3665c",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "contract",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
+    "budget work session",
+    "budget-then-decision",
     "contract",
     "splost"
    ],
@@ -515,6 +568,11 @@
      "term": "appoint",
      "excerpt": "… ther documents necessary for the transaction. -Stacey Blackmon, County Attorney 11.V. Appointment – Three Rivers Workforce Development Consideration of the appointment of Jason Powell to the vacation posi …",
      "context": "agenda-action"
+    },
+    "budget": {
+     "term": "budget work session",
+     "excerpt": "… EGIANCE - Commissioner Fuller 5. APPROVAL OF AGENDA 6. APPROVAL OF MINUTES 6.I. Approval of Minutes for BOC Budget Work Session on July 30, 2026 6.II. Approval of Minutes for BOC Regular Meeting on August 4, 2026 7. FINANCIAL RECAP …",
+     "context": "unknown"
     },
     "contract": {
      "term": "contract",
@@ -525,15 +583,10 @@
      "term": "splost",
      "excerpt": "… e will be taken. 11.I. Consideration to Purchase Vehicles in the amount of $466,560 as a Capital Project (SPLOST) for FY 2026-2027, authorize the Chairman to negotiate and execute the contract and to take all necessary acti …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… EGIANCE - Commissioner Fuller 5. APPROVAL OF AGENDA 6. APPROVAL OF MINUTES 6.I. Approval of Minutes for BOC Budget Work Session on July 30, 2026 6.II. Approval of Minutes for BOC Regular Meeting on August 4, 2026 7. FINANCIAL …",
-     "context": "unknown"
     }
    },
    "flags": [
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -569,23 +622,24 @@
    "pdfSha256": "4d0fb75613c1d2dbd312a0007f90b60c63fee11da2428a6f0633e4aa64f4eeda",
    "topics": {
     "annexation": 1,
+    "budget": 1,
     "contract": 1,
     "data-center": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "rezoning": 1
    },
    "tags": [
     "annexation",
+    "budget",
     "contract",
     "data-center",
     "local-taxes",
-    "millage-budget",
     "rezoning"
    ],
    "matchedTerms": [
     "annexation",
-    "budget",
+    "budget work session",
+    "budget-then-decision",
     "contract",
     "data center",
     "homestead exemption",
@@ -597,6 +651,11 @@
      "term": "annexation",
      "excerpt": "… ons in connection with the project. -Danny Yates, Director, Public Works 10.IV. Request for Annexation into the City of Carrollton, Georgia Consideration to Object to the Proposed Annexation of Parcel #089 0374 …",
      "context": "agenda-action"
+    },
+    "budget": {
+     "term": "budget work session",
+     "excerpt": "… MERICA - Commissioner Chance 5. APPROVAL OF AGENDA 6. APPROVAL OF MINUTES 6.I. Approval of Minutes for Budget Work Session June 25, 2026 6.II. Approval of Minutes for BOC Regular Meeting July 7, 2026 7. SPECIAL PRESENTATIONS 7. …",
+     "context": "unknown"
     },
     "contract": {
      "term": "contract",
@@ -613,11 +672,6 @@
      "excerpt": "… ipment Consideration to Purchase a Used 2018 Sky Jack SJ86T Boom Lift for $25,000 moving from SPLOST Roads Account to the SPLOST Equipment Purchases Account, authorize the Chairman to negotiate and execute t …",
      "context": "agenda-action"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… MERICA - Commissioner Chance 5. APPROVAL OF AGENDA 6. APPROVAL OF MINUTES 6.I. Approval of Minutes for Budget Work Session June 25, 2026 6.II. Approval of Minutes for BOC Regular Meeting July 7, 2026 7. SPECIAL PRESENTAT …",
-     "context": "unknown"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… r or against the application shall be allowed a TOTAL of five minutes to speak in rebuttal. 9.I. Z-26-06-02: Rezoning request for 4.52 acres from Commercial to Industrial for a contractor yard at 931 Carrollton Hwy. Parcel # …",
@@ -627,7 +681,7 @@
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": [
@@ -704,21 +758,22 @@
    "topics": {
     "annexation": 1,
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
-    "millage-budget": 1,
     "rezoning": 1
    },
    "tags": [
     "annexation",
     "appointment",
+    "budget",
     "contract",
-    "millage-budget",
     "rezoning"
    ],
    "matchedTerms": [
     "annexation",
     "appoint",
-    "budget",
+    "budget work session",
+    "budget-then-decision",
     "contract",
     "rezon"
    ],
@@ -733,15 +788,15 @@
      "excerpt": "… and to execute the Agreement -Hubert Sparks, Chief Tax Appraiser 10.II. Hospital Authority Appointment Approve the submission of the nominees on the attached list for the available positions on the …",
      "context": "agenda-action"
     },
+    "budget": {
+     "term": "budget work session",
+     "excerpt": "… ica - Commissioner McClendon 5. APPROVAL OF AGENDA 6. APPROVAL OF MINUTES 6.I. Approval of Minutes for Budget Work Session May 28, 2026 6.II. Approval of Minutes from BOC Regular Meeting June 2, 2026 7. SPECIAL PRESENTATIONS 7. …",
+     "context": "agenda-action"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… mmunity Development 9.II. Z-26-06-02: Rezoning request for 4.52 acres from Commercial to Industrial for a contractor yard at 931 Carrollton Hwy. Parcel #125-0001, Land Lot 116 of the 6th District. Applicant/Owner: Elite Engin …",
      "context": "public-comment"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… ica - Commissioner McClendon 5. APPROVAL OF AGENDA 6. APPROVAL OF MINUTES 6.I. Approval of Minutes for Budget Work Session May 28, 2026 6.II. Approval of Minutes from BOC Regular Meeting June 2, 2026 7. SPECIAL PRESENTAT …",
-     "context": "agenda-action"
     },
     "rezoning": {
      "term": "rezon",
@@ -751,7 +806,7 @@
    },
    "flags": [
     "land-use",
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -858,31 +913,38 @@
    "pdfSha256": "a00145495028e0bd4ab30f50a26247f9b00a47ba1d29504588f2ea157b47261b",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
     "data-center": 1,
-    "millage-budget": 1,
     "special-land-use": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "contract",
     "data-center",
-    "millage-budget",
     "special-land-use"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
+    "budget amendment",
+    "budget resolution",
+    "budget work session",
+    "budget-then-decision",
     "conditional use",
     "contract",
-    "data center",
-    "fiscal year"
+    "data center"
    ],
    "topicExcerpts": {
     "appointment": {
      "term": "appoint",
      "excerpt": "… y; To Provide an Effective Date; And for Other Purposes. -Alecia Searcy, Finance Director 10.VI. Appointment - Department of Family and Children Services Advisory Board Consideration for the appointment of Steve Schn …",
      "context": "public-comment"
+    },
+    "budget": {
+     "term": "budget work session",
+     "excerpt": "… ALLEGIANCE - Commissioner Bailey 5. APPROVAL OF AGENDA 6. APPROVAL OF MINUTES 6.I. Approval of Minutes for Budget Work Session I 4-15-2026 6.II. Approval of Budget Work Session II 4-29-2026 6.III. Approval of Minutes from BOC Work …",
+     "context": "unknown"
     },
     "contract": {
      "term": "contract",
@@ -894,11 +956,6 @@
      "excerpt": "… lications, the Issuance of Land Disturbance Permits, and the Issuance of Other Permits for Development of Any Data Center, Battery Energy Storage System, and Solar Power Farms; and for Other Lawful Purposes …",
      "context": "public-comment"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… ALLEGIANCE - Commissioner Bailey 5. APPROVAL OF AGENDA 6. APPROVAL OF MINUTES 6.I. Approval of Minutes for Budget Work Session I 4-15-2026 6.II. Approval of Budget Work Session II 4-29-2026 6.III. Approval of Minutes f …",
-     "context": "unknown"
-    },
     "special-land-use": {
      "term": "conditional use",
      "excerpt": "… gainst the application shall be allowed a TOTAL of five minutes to speak in rebuttal. 9.I. 5.11. C-26-05-02: Conditional Use request to construct a 225 ft tall telecommunication tower facility at 4212 W HWY 166. Parcel #060-0096, Land …",
@@ -908,7 +965,7 @@
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": [
     {
@@ -1014,20 +1071,17 @@
    "topics": {
     "annexation": 1,
     "contract": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "special-land-use": 1
    },
    "tags": [
     "annexation",
     "contract",
-    "millage-budget",
     "rezoning",
     "special-land-use"
    ],
    "matchedTerms": [
     "annexation",
-    "budget",
     "conditional use",
     "contract",
     "rezon"
@@ -1043,11 +1097,6 @@
      "excerpt": "… s, Inc. as the Structural Engineer and authorize the Chairman to negotiate and approve the Engineer's contract and take all necessary action in connection therewith. -Danny Yates, Public Works Director 10. …",
      "context": "agenda-action"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… lopment (Located in District 6) – Commissioner Danny Bailey 11.II. FY 2026 - 2027 Carroll County Budget Notice to the Commission of the advertisement for the proposed FY2025-2026 Carroll County Budgets and …",
-     "context": "agenda-action"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… the application shall be allowed a TOTAL of five minutes to speak in rebuttal. 9.I. Z-26-04-01 and C-26-04-01: Rezoning request with a Conditional Use to rezone 1 acre from Agriculture to Industrial for bulk storage of propane a …",
@@ -1060,8 +1109,7 @@
     }
    },
    "flags": [
-    "land-use",
-    "millage-budget"
+    "land-use"
    ],
    "dataCenterItems": []
   },
@@ -1095,31 +1143,34 @@
    "textChars": 864,
    "pdfSha256": "70171d50a724b76624bc03e68134f7dfce7a8daf6c4bc331097d7a0013390342",
    "topics": {
-    "contract": 1,
-    "millage-budget": 1
+    "budget": 1,
+    "contract": 1
    },
    "tags": [
-    "contract",
-    "millage-budget"
-   ],
-   "matchedTerms": [
     "budget",
     "contract"
    ],
+   "matchedTerms": [
+    "budget work session",
+    "budget-then-decision",
+    "contract",
+    "decision-then-budget",
+    "proposed budget"
+   ],
    "topicExcerpts": {
+    "budget": {
+     "term": "budget work session",
+     "excerpt": "… Room 9:00 AM WORK SESSION 1. FY 2026-2027 BUDGET WORK SESSION 1.I. 1.1 Discussion of the FY 2026-2027 Proposed Budget, including Capital Projects and Contracts …",
+     "context": "unknown"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… T WORK SESSION 1.I. 1.1 Discussion of the FY 2026-2027 Proposed Budget, including Capital Projects and Contracts -Alecia Searcy, Finance Director Persons with special needs relating to handicapped accessibility, …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… Room 9:00 AM WORK SESSION 1. FY 2026-2027 BUDGET WORK SESSION 1.I. 1.1 Discussion of the FY 2026-2027 Proposed Budget, including Capital Projects and C …",
-     "context": "unknown"
     }
    },
    "flags": [
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   }

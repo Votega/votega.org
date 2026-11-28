@@ -1,24 +1,24 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:23:00Z",
+  "generatedAt": "2026-11-28T17:36:58Z",
   "source": "Bartow County (revize agenda/minutes PDFs, poppler+OCR)",
   "place": "Bartow County",
   "count": 13
  },
  "summary": {
   "flags": [
+   "budget",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2026-11-04",
   "topicTotals": {
-   "contract": 9,
    "comprehensive-plan": 1,
+   "contract": 8,
    "annexation": 2,
    "appointment": 9,
    "local-taxes": 2,
-   "millage-budget": 3,
+   "budget": 1,
    "development": 3,
    "rezoning": 2,
    "special-land-use": 1,
@@ -123,8 +123,18 @@
    }
   ],
   "localTaxCitations": 2,
-  "budgetItems": [],
-  "budgetCitations": 0,
+  "budgetItems": [
+   {
+    "title": "Agenda",
+    "date": "2026-07-01",
+    "sourceUrl": "https://www.bartowcountyga.gov/CommissionerOffice/AGENDA.PUBLIC_MEETING_7-1-2026.pdf",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision"
+    ]
+   }
+  ],
+  "budgetCitations": 1,
   "landUseCitations": 8,
   "alprCitations": 0,
   "dataCenterCitations": 0
@@ -134,29 +144,17 @@
    "id": "2026-11-04",
    "date": "2026-11-04",
    "body": "Board of Commissioners",
-   "title": "Tentative Agenda",
+   "title": "Agenda",
    "sourceUrl": "https://www.bartowcountyga.gov/CommissionerOffice/AGENDA.PUBLIC_MEETING_11-4-2026.pdf",
    "textSource": "agenda",
    "textSourceUrl": "https://www.bartowcountyga.gov/CommissionerOffice/AGENDA.PUBLIC_MEETING_11-4-2026.pdf",
    "textMethod": "pdftotext",
-   "textChars": 1097,
-   "pdfSha256": "4a3065878c4c7e594ac95a50c5b7d334881377de27401885497a43075a927334",
-   "topics": {
-    "contract": 1
-   },
-   "tags": [
-    "contract"
-   ],
-   "matchedTerms": [
-    "contract"
-   ],
-   "topicExcerpts": {
-    "contract": {
-     "term": "contract",
-     "excerpt": "… rty purchase on Cass Pine Log Road (Peter Olson) • Surplus County Property o 2014 F-250 (Animal Control) • Award a contract for renovations to the Transit Department (Brielle Shinall) PUBLIC SERVICES • Asset Management Plan for Bartow Transit …",
-     "context": "unknown"
-    }
-   },
+   "textChars": 895,
+   "pdfSha256": "ca7ec79f95d876e95d8f08dcf017e9492b2acb93ddc4220461ec78fb67716648",
+   "topics": {},
+   "tags": [],
+   "matchedTerms": [],
+   "topicExcerpts": {},
    "flags": [],
    "dataCenterItems": []
   },
@@ -234,15 +232,13 @@
     "annexation": 1,
     "appointment": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "annexation",
     "appointment",
     "contract",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "annexation",
@@ -270,16 +266,10 @@
      "term": "millage",
      "excerpt": "… Personnel Policies to include guidelines and procedures for the use of AI Technology (Andy Findley) • 2026 Property Millage Rate (Peter Olson) PROPERTY • Lease Agreement w/Army Corp of Engineers for Macedonia Campground on Lake Allatoona (P …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… Personnel Policies to include guidelines and procedures for the use of AI Technology (Andy Findley) • 2026 Property Millage Rate (Peter Olson) PROPERTY • Lease Agreement w/Army Corp of Engineers for Macedonia Campground on Lake Allatoona (P …",
-     "context": "unknown"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -298,19 +288,20 @@
    "topics": {
     "annexation": 1,
     "appointment": 1,
-    "contract": 1,
-    "millage-budget": 1
+    "budget": 1,
+    "contract": 1
    },
    "tags": [
     "annexation",
     "appointment",
-    "contract",
-    "millage-budget"
+    "budget",
+    "contract"
    ],
    "matchedTerms": [
     "annexation",
     "appoint",
-    "budget",
+    "budget amendment",
+    "budget-then-decision",
     "contract"
    ],
    "topicExcerpts": {
@@ -324,20 +315,20 @@
      "excerpt": "… S • Approve the minutes of the June 3rd Public Meeting ALCOHOL LICENSES • AL26-00006; Festival – Waterfowl Foundation APPOINTMENTS • Deputy County Clerk o Stephanie Wilkes • Planning Commission Appointment o Greg Bowen o Randy Liv …",
      "context": "unknown"
     },
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… (Claire Mulkey) • Accepting Right of Way along Maude White Road and Wade Road (Kayla Campbell) FINANCE • FY2025 Final Budget Amendments (John Greene) • Amendments to the County Financial Policies (John Greene) PROPERTY • Great Valley Road De-Annexation …",
+     "context": "unknown"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… her/Western • Paga Mine Road Purchase Option Agreement • HAC Utilities Development Agreement • John Kay Road Water Main Contract Award • Code Amendments • Water and Sewer Service Rate/Fee Adjustments • Sewer Service Area IGA/City of White • Carters …",
-     "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… (Claire Mulkey) • Accepting Right of Way along Maude White Road and Wade Road (Kayla Campbell) FINANCE • FY2025 Final Budget Amendments (John Greene) • Amendments to the County Financial Policies (John Greene) PROPERTY • Great Valley Road De-A …",
      "context": "unknown"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -356,7 +347,6 @@
     "appointment": 1,
     "development": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "special-land-use": 1,
     "variance": 1
@@ -365,7 +355,6 @@
     "appointment",
     "development",
     "local-taxes",
-    "millage-budget",
     "rezoning",
     "special-land-use",
     "variance"
@@ -395,11 +384,6 @@
      "excerpt": "… • Commissioner Taylor approved and authorized an Intergovernmental Agreement with the City of Kingston to provide ad valorem property tax services for the City. PROPERTY • A Verizon Cell Tower Lease Buyout Agreement was approved and executed …",
      "context": "unknown"
     },
-    "millage-budget": {
-     "term": "ad valorem",
-     "excerpt": "… • Commissioner Taylor approved and authorized an Intergovernmental Agreement with the City of Kingston to provide ad valorem property tax services for the City. PROPERTY • A Verizon Cell Tower Lease Buyout Agreement was approved and executed …",
-     "context": "unknown"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… Office for Commissioner Taylor’s ruling: o RZ-26-00006; an application by The Revive Land Group requesting to rezone 55.05 acres located at 264 Euharlee Road from A-1 to R-1 for a 96-lot subdivision. This application was …",
@@ -418,7 +402,6 @@
    },
    "flags": [
     "land-use",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
