@@ -79,6 +79,7 @@ from lib.enrich_runner import (  # noqa: E402
     index_prior, prior_record, select_places,
 )
 from lib.atomic_io import write_json_atomic  # noqa: E402
+from lib.http import HostBreaker, no_answer  # noqa: E402
 from lib.pdf_text import extract_text  # noqa: E402
 from lib.text_cache import open_cache  # noqa: E402
 
@@ -120,7 +121,10 @@ def _path_style(url):
 
 
 def _get(url, timeout=30):
-    """GET without following redirects. Returns (code, location, body_or_None)."""
+    """GET without following redirects. Returns (code, location, body_or_None).
+
+    `code` is 0 when the host did not answer (timeout, refused connection, DNS) and
+    None when the request failed some other way, e.g. a URL urllib rejects."""
     opener = urllib.request.build_opener(_NoRedirect)
     try:
         # Request() is built INSIDE the try on purpose: it raises
@@ -136,25 +140,41 @@ def _get(url, timeout=30):
         except Exception:
             body = None
         return e.code, e.headers.get('Location'), body
-    except Exception:
-        return None, None, None
+    except Exception as e:
+        return 0 if no_answer(e) else None, None, None
 
 
-def fetch_agenda_html(viewer_url, timeout=30, retries=3, backoff=5):
+def fetch_agenda_html(viewer_url, timeout=30, retries=3, backoff=5, breaker=None):
     """Resolve a Granicus AgendaViewer/MinutesViewer link to its agenda HTML bytes.
 
     Returns the raw HTML bytes, or None (missing document, error page, or a
     network/5xx failure after retries). Follows the one Granicus 302 by hand and
     rewrites an S3 virtual-host target to path-style so TLS verifies.
+
+    `breaker` (lib.http.HostBreaker) is keyed on the viewer's host, and a document
+    counts against it when the last attempt got no answer from the viewer or from
+    the file it redirects to. Once open, nothing is requested.
     """
+    if breaker is not None and breaker.is_open(viewer_url):
+        return None
+    body, silent = _resolve_agenda(viewer_url, timeout, retries, backoff)
+    if breaker is not None:
+        breaker.record(viewer_url, answered=not silent)
+    return body
+
+
+def _resolve_agenda(viewer_url, timeout, retries, backoff):
+    """fetch_agenda_html's retry loop. Returns (body_or_None, host_was_silent)."""
+    silent = False
     for attempt in range(retries):
         code, loc, body = _get(viewer_url, timeout=timeout)
+        silent = code == 0
         # Direct 2xx (no indirection) — take the body as-is.
         if code and 200 <= code < 300 and body:
-            return body
+            return body, False
         if code and 300 <= code < 400 and loc:
             if '/core/error/' in loc.lower():
-                return None  # missing / unpublished agenda
+                return None, False  # missing / unpublished agenda
             # ⚠ A Location may be RELATIVE (RFC 7231 §7.1.2). Catoosa
             # answers with `/DocumentViewer.php?file=<hash>.pdf&view=1`;
             # handing that to urllib raises "unknown url type". Resolve
@@ -162,15 +182,16 @@ def fetch_agenda_html(viewer_url, timeout=30, retries=3, backoff=5):
             # no-op for anything that is not an S3 virtual host.
             target = _path_style(urljoin(viewer_url, loc))
             code2, _, body2 = _get(target, timeout=timeout)
+            silent = code2 == 0
             if code2 and 200 <= code2 < 300 and body2:
-                return body2
+                return body2, False
             if code2 and code2 < 500:
-                return None  # 4xx on the document — nothing to read
+                return None, False  # 4xx on the document — nothing to read
         elif code and 400 <= code < 500:
-            return None  # non-retryable
+            return None, False  # non-retryable
         if attempt < retries - 1:
             time.sleep(backoff)
-    return None
+    return None, silent
 
 
 def html_to_text(raw):
@@ -257,7 +278,7 @@ def with_listing_title(record, meeting):
 
 
 def enrich_meeting(meeting, cache, reclassify=False, slug=None, text_cache=None,
-                   from_text_cache=False):
+                   from_text_cache=False, breaker=None):
     """Classify one meeting's agenda HTML. Returns an enriched record, or None.
 
     Reuses the cached record when the viewer URL is unchanged (no re-fetch);
@@ -302,7 +323,7 @@ def enrich_meeting(meeting, cache, reclassify=False, slug=None, text_cache=None,
             print('    %s: no cached text — keeping prior tags (no fetch)' % mid)
             return cached
 
-        raw = fetch_agenda_html(url)
+        raw = fetch_agenda_html(url, breaker=breaker)
         if raw is None:
             print('    %s: agenda fetch failed/unpublished (%s) — skipping' % (mid, kind))
             return cached  # keep prior derived data rather than dropping the meeting
@@ -404,11 +425,13 @@ def enrich_place(place, cfg, since, limit, reclassify=False, text_cache=None,
 
     # Per-MEETING boundary: one unreadable document costs one meeting, not this
     # place's whole window, and a meeting that raises keeps its cached tags.
+    breaker = HostBreaker()  # per place: see lib.http
     enriched, lost = run_meetings(
         slug, window,
         lambda m: enrich_meeting(m, cache, reclassify=reclassify, slug=slug,
                                  text_cache=text_cache,
-                                 from_text_cache=from_text_cache),
+                                 from_text_cache=from_text_cache,
+                                 breaker=breaker),
         cache=cache)
 
     # Guard like generate/validate: never overwrite a good sidecar with nothing.
