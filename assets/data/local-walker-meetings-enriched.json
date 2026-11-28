@@ -1,16 +1,16 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:24:12Z",
+  "generatedAt": "2026-11-28T18:43:53Z",
   "source": "Walker County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Walker County",
   "count": 22
  },
  "summary": {
   "flags": [
+   "budget",
    "data-center",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2026-11-05",
   "topicTotals": {
@@ -19,7 +19,7 @@
    "data-center": 3,
    "local-taxes": 9,
    "appointment": 5,
-   "millage-budget": 12,
+   "budget": 11,
    "rezoning": 9
   },
   "dataCenterItems": [
@@ -198,8 +198,113 @@
    }
   ],
   "localTaxCitations": 9,
-  "budgetItems": [],
-  "budgetCitations": 0,
+  "budgetItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-09-03",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4274,plainText=false)",
+    "terms": [
+     "budget work session",
+     "budget-then-decision",
+     "decision-then-budget"
+    ]
+   },
+   {
+    "title": "Budget Work Session",
+    "date": "2026-08-18",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3266,plainText=false)",
+    "terms": [
+     "budget work session",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-08-06",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3264,plainText=false)",
+    "terms": [
+     "budget work session",
+     "budget-then-decision",
+     "decision-then-budget"
+    ]
+   },
+   {
+    "title": "One Time Event",
+    "date": "2026-07-30",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3258,plainText=false)",
+    "terms": [
+     "budget work session",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-07-09",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3252,plainText=false)",
+    "terms": [
+     "budget work session",
+     "budget-then-decision",
+     "decision-then-budget"
+    ]
+   },
+   {
+    "title": "FY2027 Budget Work Session Day 3 - June 11, 2026",
+    "date": "2026-06-11",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3237,plainText=false)",
+    "terms": [
+     "budget workshop",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "FY2027 Budget Work Session Day 2",
+    "date": "2026-06-10",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3236,plainText=false)",
+    "terms": [
+     "budget workshop",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "One Time Event",
+    "date": "2026-06-09",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3234,plainText=false)",
+    "terms": [
+     "budget workshop",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-04-02",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3211,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ],
+    "excerpt": "… homas Drive and East Armuchee Road as requested by abutting property owners. 16.5. Resolution R-030-26 to Amend the Fiscal Year 2026 Budget 16.6. Resolution R-031-26 to Amend Project List and Budget for the 2020 Special Purpose Local Option Sale …",
+    "excerptTerm": "decision-then-budget"
+   },
+   {
+    "title": "One Time Event",
+    "date": "2026-03-24",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3206,plainText=false)",
+    "terms": [
+     "budget work session",
+     "budget workshop",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-03-05",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3192,plainText=false)",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision"
+    ]
+   }
+  ],
+  "budgetCitations": 11,
   "landUseCitations": 9,
   "alprCitations": 0,
   "dataCenterCitations": 1
@@ -334,22 +439,24 @@
    "pdfSha256": "22d6cf5222b217be3eb4c9dae88073027b10e966964292c6c3c67be85674e71f",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "rezoning": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "contract",
     "local-taxes",
-    "millage-budget",
     "rezoning"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
+    "budget work session",
+    "budget-then-decision",
     "contract",
+    "decision-then-budget",
     "millage",
     "purchase order",
     "rezon",
@@ -361,6 +468,11 @@
      "excerpt": "… ant 11.3. Resolution R-061-26 Adoption of the Walker County Hazard Mitigation Plan 11.4. Resolution R-062-26 to Appoint Nancy Langley Debord to the Walker County Department of Family and Children Services (DFCS) Board 12. New Bus …",
      "context": "agenda-action"
     },
+    "budget": {
+     "term": "budget work session",
+     "excerpt": "… the Regular Meeting held on August 6, 2026, at 6:30 p.m. 5.2. Approval of Minutes for the Special Called Budget Work Session held on August 18, 2026, at 1:00 p.m. 6. Proclamations 6.1. Proclamation for September to be recogniz …",
+     "context": "unknown"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… Rate for the Unincorporated and Incorporated Areas of Walker County 12.4. Resolution R-064-26 to Award a Contract for the Walker County Courthouse Attic Remediation and Roof Repair in the amount of $2,200,000.00 to F.H. …",
@@ -371,11 +483,6 @@
      "excerpt": "… o Adopt an Enterprise Funds & Special Revenue Budget for Fiscal 2027 12.3. Resolution R-063-26 to Adopt a Millage Rate for the Unincorporated and Incorporated Areas of Walker County 12.4. Resolution R-064-26 to Award a …",
      "context": "agenda-action"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… the Regular Meeting held on August 6, 2026, at 6:30 p.m. 5.2. Approval of Minutes for the Special Called Budget Work Session held on August 18, 2026, at 1:00 p.m. 6. Proclamations 6.1. Proclamation for September t …",
-     "context": "unknown"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… presentation by all speakers for each side shall not exceed 12 minutes per side. 8.1. Eugene Hester: Requests a rezone from R-2 (Residential) to CN (Commercial Neighborhood) for property located at 5724 N. Hwy 27 LaFa …",
@@ -384,7 +491,7 @@
    },
    "flags": [
     "land-use",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -401,32 +508,32 @@
    "textChars": 866,
    "pdfSha256": "858905bf50ad7b2782b613d59d2e9e1898255c32e9496673f45c6fd56f6f7a13",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "budget": 1,
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "budget",
+    "local-taxes"
    ],
    "matchedTerms": [
-    "budget",
-    "fiscal year",
+    "budget work session",
+    "budget-then-decision",
     "millage"
    ],
    "topicExcerpts": {
+    "budget": {
+     "term": "budget work session",
+     "excerpt": "… r County Commissioners Office, 101 S. Duke Street, LaFayette, GA. 30728 The following constitutes the agenda for the Budget Work Session of the Board of Commissioners of Walker County, Georgia to be held at 1:00 PM on August 18, 2026 …",
+     "context": "unknown"
+    },
     "local-taxes": {
      "term": "millage",
      "excerpt": "… rwoman Teems will Call the Budget Work Session to Order 2. Clerk to take attendance. 3. Fiscal Year 2027 Budget & Millage Rate Discussion 4. Adjourn As set forth in the Americans with Disabilities Act of 1992, Walker County does not discr …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… r County Commissioners Office, 101 S. Duke Street, LaFayette, GA. 30728 The following constitutes the agenda for the Budget Work Session of the Board of Commissioners of Walker County, Georgia to be held at 1:00 PM on August 18, 2026 …",
-     "context": "unknown"
     }
    },
    "flags": [
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -443,29 +550,35 @@
    "textChars": 6239,
    "pdfSha256": "03ca4d5886388080b30a5ed0220e2f8f5c21aae0cb0a215247bbdd0295874a37",
    "topics": {
+    "budget": 1,
     "contract": 1,
     "data-center": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "variance": 1
    },
    "tags": [
+    "budget",
     "contract",
     "data-center",
     "local-taxes",
-    "millage-budget",
     "variance"
    ],
    "matchedTerms": [
-    "budget",
+    "budget work session",
+    "budget-then-decision",
     "contract",
     "data center",
-    "fiscal year",
+    "decision-then-budget",
     "purchase order",
     "splost",
     "variance"
    ],
    "topicExcerpts": {
+    "budget": {
+     "term": "budget work session",
+     "excerpt": "… Approve Minutes 5.1. Minutes for the Regular Meeting held on July 9, 2026 at 6:30 p.m. 5.2. Minutes for the Budget Work Session held on July 30, 2026 at 8:30 a.m. 6. Chairwoman’s Report 7. Financial Report 7.1. CFO Christian Roach will …",
+     "context": "unknown"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… a, it is restored to the place it would have otherwise been considered on the regular agenda. 15.1. Independent Contractor Agreement for Correctional Medical Services with Bridgepoint Correctional Health, LLC. (Sheriff’s Office) …",
@@ -481,11 +594,6 @@
      "excerpt": "… se Reline, Inc. for the slip line or PVC fold-in-place liners for the Ivy Street Project. (Funded by TSPLOST) 16.10. Purchase Order 2026-00002314 in the amount of $44,811.00 to NABCO Electric Company for Emergency t …",
      "context": "unknown"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… Approve Minutes 5.1. Minutes for the Regular Meeting held on July 9, 2026 at 6:30 p.m. 5.2. Minutes for the Budget Work Session held on July 30, 2026 at 8:30 a.m. 6. Chairwoman’s Report 7. Financial Report 7.1. CFO Christia …",
-     "context": "unknown"
-    },
     "variance": {
      "term": "variance",
      "excerpt": "… all speakers for each side shall not exceed 12 minutes per side. 11.1. Gary & Patricia Baker: Requests a setback variance for property located at 794 Rock Creek Road, Flintstone, GA. 30725. Tax map and parcel number 0- …",
@@ -495,7 +603,7 @@
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": [
@@ -520,24 +628,24 @@
    "textChars": 1117,
    "pdfSha256": "64e426a98f529e996d8d0f7d84de8de01e69c9a3093382ec42faddc29cdec623",
    "topics": {
-    "millage-budget": 1
+    "budget": 1
    },
    "tags": [
-    "millage-budget"
+    "budget"
    ],
    "matchedTerms": [
-    "budget",
-    "fiscal year"
+    "budget work session",
+    "budget-then-decision"
    ],
    "topicExcerpts": {
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… rence room of Courthouse Annex I, located at 101 S. Duke Street in LaFayette. BUDGET WORK SESSION 1. Chairwoman Teems will Call the Work Session to Order 2. Clerk to take attendance 3. Fis …",
+    "budget": {
+     "term": "budget work session",
+     "excerpt": "… rence room of Courthouse Annex I, located at 101 S. Duke Street in LaFayette. BUDGET WORK SESSION 1. Chairwoman Teems will Call the Work Session to Order 2. Clerk to take attendance 3. Fiscal Year 2026 …",
      "context": "unknown"
     }
    },
    "flags": [
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -554,26 +662,27 @@
    "pdfSha256": "be38e7438fedc32ab06132ba29088f7a2bd739891571bd7fc9a7ed6557d37807",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
     "data-center": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "variance": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "contract",
     "data-center",
-    "millage-budget",
     "rezoning",
     "variance"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
+    "budget work session",
+    "budget-then-decision",
     "contract",
     "data center",
-    "fiscal year",
+    "decision-then-budget",
     "purchase order",
     "reappoint",
     "rezon",
@@ -585,6 +694,11 @@
      "excerpt": "… stored to the place it would have otherwise been considered on the regular agenda. 15.1. Resolution R-047-26 to Reappoint Members to the Chickamauga and LaFayette-Walker County Walker County Public Library Board. 15.2. Resolution …",
      "context": "agenda-action"
     },
+    "budget": {
+     "term": "budget work session",
+     "excerpt": "… Approve Minutes 5.1. Minutes for the Regular Meeting held on June 4, 2026 at 6:30 p.m. 5.2. Minutes for the Budget Work Session held on June 9, 2026 at 9:00 a.m. 5.3. Minutes for the Budget Work Session held on June 10, 2026 at 9:00 a.m. …",
+     "context": "unknown"
+    },
     "contract": {
      "term": "purchase order",
      "excerpt": "… 054-26 to Direct the Sale of Certain County Owned Real Property. Tax Map and Parcel Number#2007 032 16.6. Purchase Order 2026-00002086 in the amount of $60,534.90 to Standby Service Solutions, LLC. for the purchase of a generator …",
@@ -594,11 +708,6 @@
      "term": "data center",
      "excerpt": "… urrently being prepared by County Counsel) 16.4. Resolution R-053-26 Establishing a Temporary Moratorium on Data Centers 16.5. Resolution R-054-26 to Direct the Sale of Certain County Owned Real Property. Tax Map and Parcel Num …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… Approve Minutes 5.1. Minutes for the Regular Meeting held on June 4, 2026 at 6:30 p.m. 5.2. Minutes for the Budget Work Session held on June 9, 2026 at 9:00 a.m. 5.3. Minutes for the Budget Work Session held on June 10, 2026 at 9 …",
-     "context": "unknown"
     },
     "rezoning": {
      "term": "rezon",
@@ -614,7 +723,7 @@
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": [
     {
@@ -637,25 +746,11 @@
    "textMethod": "pdftotext",
    "textChars": 1016,
    "pdfSha256": "57e19bbe7a6b0e18f6a1dda7c93d7675f7fd1a4f30b35416c4087ebc271a57cb",
-   "topics": {
-    "millage-budget": 1
-   },
-   "tags": [
-    "millage-budget"
-   ],
-   "matchedTerms": [
-    "budget"
-   ],
-   "topicExcerpts": {
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… ting 3. Clerk to take Attendance 4. New Business 4.1. CFO Christian Roach to present and discuss the FY2027 Budget 5. Executive Session 6. Adjourn As set forth in the Americans with Disabilities Act of 1992, Walker County does no …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "millage-budget"
-   ],
+   "topics": {},
+   "tags": [],
+   "matchedTerms": [],
+   "topicExcerpts": {},
+   "flags": [],
    "dataCenterItems": []
   },
   {
@@ -670,23 +765,24 @@
    "textChars": 1193,
    "pdfSha256": "d76e9ef01fac815b218ef985d51ce20bb17078eeecc0872af348b76363091725",
    "topics": {
-    "millage-budget": 1
+    "budget": 1
    },
    "tags": [
-    "millage-budget"
-   ],
-   "matchedTerms": [
     "budget"
    ],
+   "matchedTerms": [
+    "budget workshop",
+    "budget-then-decision"
+   ],
    "topicExcerpts": {
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… Regular Scheduled Meeting 1. Invocation & Pledge 2. Chairwoman Teems will Call to Order the Budget Workshop 3. Clerk to Establish Attendance of Boardmembers 4. Presentations 4.1. Department Presentations 9: …",
+    "budget": {
+     "term": "budget workshop",
+     "excerpt": "… Regular Scheduled Meeting 1. Invocation & Pledge 2. Chairwoman Teems will Call to Order the Budget Workshop 3. Clerk to Establish Attendance of Boardmembers 4. Presentations 4.1. Department Presentations 9:00 a.m. - …",
      "context": "unknown"
     }
    },
    "flags": [
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -702,23 +798,24 @@
    "textChars": 993,
    "pdfSha256": "7fc20c38a6068e9eafce41bacea34c6aaf2b21f21559479eaba1edb761207acf",
    "topics": {
-    "millage-budget": 1
+    "budget": 1
    },
    "tags": [
-    "millage-budget"
-   ],
-   "matchedTerms": [
     "budget"
    ],
+   "matchedTerms": [
+    "budget workshop",
+    "budget-then-decision"
+   ],
    "topicExcerpts": {
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… Regular Scheduled Meeting 1. Invocation & Pledge 2. Chairwoman Teems will Call to Order the Budget Workshop 3. Clerk to Establish Attendance of Boardmembers 4. Presentation 4.1. Department Presentations 9:0 …",
+    "budget": {
+     "term": "budget workshop",
+     "excerpt": "… Regular Scheduled Meeting 1. Invocation & Pledge 2. Chairwoman Teems will Call to Order the Budget Workshop 3. Clerk to Establish Attendance of Boardmembers 4. Presentation 4.1. Department Presentations 9:00 a.m. - …",
      "context": "unknown"
     }
    },
    "flags": [
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -734,23 +831,24 @@
    "textChars": 1187,
    "pdfSha256": "c9abe7ed6054dc326bf72ca2b430c36fc3b55738b68a94e4a4bdb395dafdb23a",
    "topics": {
-    "millage-budget": 1
+    "budget": 1
    },
    "tags": [
-    "millage-budget"
-   ],
-   "matchedTerms": [
     "budget"
    ],
+   "matchedTerms": [
+    "budget workshop",
+    "budget-then-decision"
+   ],
    "topicExcerpts": {
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… Regular Scheduled Meeting 1. Invocation & Pledge 2. Chairwoman Teems will Call to Order the Budget Workshop 3. Clerk to Establish Attendance of Boardmembers 4. Presentations 4.1. Department Presentations 9: …",
+    "budget": {
+     "term": "budget workshop",
+     "excerpt": "… Regular Scheduled Meeting 1. Invocation & Pledge 2. Chairwoman Teems will Call to Order the Budget Workshop 3. Clerk to Establish Attendance of Boardmembers 4. Presentations 4.1. Department Presentations 9:00 a.m. - …",
      "context": "unknown"
     }
    },
    "flags": [
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -931,20 +1029,19 @@
    "textChars": 5576,
    "pdfSha256": "28009898a374c21b363a2c43726ab8f4dbd062ce8d50c7ffcc9e5b412b5011c4",
    "topics": {
+    "budget": 1,
     "contract": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "rezoning": 1
    },
    "tags": [
+    "budget",
     "contract",
     "local-taxes",
-    "millage-budget",
     "rezoning"
    ],
    "matchedTerms": [
-    "budget",
-    "fiscal year",
+    "decision-then-budget",
     "local option sales tax",
     "purchase order",
     "rezon",
@@ -952,6 +1049,11 @@
     "splost"
    ],
    "topicExcerpts": {
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… homas Drive and East Armuchee Road as requested by abutting property owners. 16.5. Resolution R-030-26 to Amend the Fiscal Year 2026 Budget 16.6. Resolution R-031-26 to Amend Project List and Budget for the 2020 Special Purpose Local Option Sale …",
+     "context": "agenda-action"
+    },
     "contract": {
      "term": "purchase order",
      "excerpt": "… 15.1. Resolution R-026-26 to Approve a Consulting Services Agreement with Atlantic Coast Consulting 15.2. Purchase Order 2026-00001363 to Jenkins Chrysler-Dodge-Jeep for $296,520.00 to purchase Seven (7) vehicles for the Walker Co …",
@@ -962,11 +1064,6 @@
      "excerpt": "… r-Dodge-Jeep for $296,520.00 to purchase Seven (7) vehicles for the Walker County Sheriff’s Office (SPLOST). 15.3. Purchase Order 2026-00001364 to Jacky Jones Automotive for $85,737.00 for the purchase of two (2) …",
      "context": "unknown"
     },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… . Department Reports 11. Presentation 11.1. Rushton Accounting & Business Advisors presenting the results of the Fiscal Year 2025 Walker County Government Audit 12. Public Hearing - Planning & Zoning Per Walker County Code Chapter 22-109, a …",
-     "context": "agenda-action"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… r the Planning and Zoning Meeting held on March 19, 2026, at 6:00 P.M. 12.3. Charles Skiles: Requests a rezone from A-1 (Agricultural) to RA (Residential/Agricultural) for property located at 938 Andrews Lane, …",
@@ -975,7 +1072,7 @@
    },
    "flags": [
     "land-use",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -992,24 +1089,25 @@
    "textChars": 895,
    "pdfSha256": "f98be45c038e2a9a28de533f2fdd63aa0e9e1ce2395a87363b3b42b5bcbfe3dc",
    "topics": {
-    "millage-budget": 1
+    "budget": 1
    },
    "tags": [
-    "millage-budget"
+    "budget"
    ],
    "matchedTerms": [
-    "budget",
-    "fiscal year"
+    "budget work session",
+    "budget workshop",
+    "budget-then-decision"
    ],
    "topicExcerpts": {
-    "millage-budget": {
-     "term": "budget",
+    "budget": {
+     "term": "budget work session",
      "excerpt": "… 01 S Main Street Lafayette, Georgia 30728 The following constitutes the agenda for the Budget Work Session of the Board of Commissioners of Walker County, Georgia to be held at 4:30 PM on March 24, 2026 …",
      "context": "unknown"
     }
    },
    "flags": [
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -1025,33 +1123,33 @@
    "textChars": 5239,
    "pdfSha256": "4b8f82bb27f5b68206dcdc8bbbb99ec4a06e425e40c7c82f0b400aa0634492cf",
    "topics": {
+    "budget": 1,
     "contract": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "variance": 1
    },
    "tags": [
+    "budget",
     "contract",
-    "millage-budget",
     "rezoning",
     "variance"
    ],
    "matchedTerms": [
-    "budget",
+    "budget amendment",
+    "budget-then-decision",
     "contract",
-    "fiscal year",
     "rezon",
     "variance"
    ],
    "topicExcerpts": {
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… y Employment Policy 14.2. R-019-26 To Amend the Employee PTO Policy 15. New Business 15.1. R-020-26 To Approve Budget Amendments for Fiscal Year 2025 15.2. R-021-26 To Award a Contract to WLA Studios for the Historic Resource Survey …",
+     "context": "unknown"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… cy 15. New Business 15.1. R-020-26 To Approve Budget Amendments for Fiscal Year 2025 15.2. R-021-26 To Award a Contract to WLA Studios for the Historic Resource Survey for Walker County Phase 2 15.3. R-022-26 To Award a Contr …",
-     "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… y Employment Policy 14.2. R-019-26 To Amend the Employee PTO Policy 15. New Business 15.1. R-020-26 To Approve Budget Amendments for Fiscal Year 2025 15.2. R-021-26 To Award a Contract to WLA Studios for the Historic Resource …",
      "context": "unknown"
     },
     "rezoning": {
@@ -1067,7 +1165,7 @@
    },
    "flags": [
     "land-use",
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },

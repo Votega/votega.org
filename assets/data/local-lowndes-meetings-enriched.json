@@ -1,16 +1,16 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:24:13Z",
+  "generatedAt": "2026-11-28T18:46:39Z",
   "source": "Lowndes County (civicplus agenda/minutes PDFs, poppler+OCR)",
   "place": "Lowndes County",
   "count": 25
  },
  "summary": {
   "flags": [
+   "budget",
    "data-center",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2026-11-30",
   "topicTotals": {
@@ -18,13 +18,13 @@
    "appointment": 6,
    "contract": 4,
    "comprehensive-plan": 2,
+   "special-land-use": 4,
    "variance": 3,
    "data-center": 2,
    "local-taxes": 2,
-   "millage-budget": 2,
    "development": 5,
    "rezoning": 3,
-   "special-land-use": 3
+   "budget": 1
   },
   "dataCenterItems": [
    {
@@ -58,6 +58,7 @@
     "sourceUrl": "https://www.lowndescounty.com/AgendaCenter/ViewFile/Agenda/_10262026-576",
     "tags": [
      "annexation",
+     "special-land-use",
      "variance"
     ]
    },
@@ -164,8 +165,21 @@
    }
   ],
   "localTaxCitations": 2,
-  "budgetItems": [],
-  "budgetCitations": 0,
+  "budgetItems": [
+   {
+    "title": "Lowndes County Board of Commissioners Meeting Agenda &amp; Minutes",
+    "date": "2026-07-14",
+    "sourceUrl": "https://www.lowndescounty.com/AgendaCenter/ViewFile/Agenda/_07142026-564",
+    "terms": [
+     "budget public hearing",
+     "budget-then-decision",
+     "decision-then-budget"
+    ],
+    "excerpt": "… e To The Flag 4. Minutes For Approval a. Work Session - June 22, 2026, Regular Session - June 23, 2026, FY 2027 Budget Public Hearing - June 23, 2026, Special Called Meeting To Adopt FY 2027 Budget - June 30, 2026 5. Appointments a. Lowndes Count …",
+    "excerptTerm": "budget public hearing"
+   }
+  ],
+  "budgetCitations": 1,
   "landUseCitations": 11,
   "alprCitations": 0,
   "dataCenterCitations": 1
@@ -286,20 +300,28 @@
    "pdfSha256": "145af803b7e0cf38cd5c5b1309bea75a4e3b2f4d6c0da17f2f11bb83c8d10572",
    "topics": {
     "annexation": 1,
+    "special-land-use": 1,
     "variance": 1
    },
    "tags": [
     "annexation",
+    "special-land-use",
     "variance"
    ],
    "matchedTerms": [
     "annexation",
+    "special exception",
     "variance"
    ],
    "topicExcerpts": {
     "annexation": {
      "term": "annexation",
      "excerpt": "… ing: R-10 (Single-Family Residential) (city) 5. HA-2026-04 Northside Property, M & P 0044 009 Annexation: 25.82 acres 6. HA-2026-05 Logan Mosley, 410 East Main Street, M & P 0046D 134 Special E …",
+     "context": "unknown"
+    },
+    "special-land-use": {
+     "term": "special exception",
+     "excerpt": "… nnexation: 25.82 acres 6. HA-2026-05 Logan Mosley, 410 East Main Street, M & P 0046D 134 Special Exception: R-P (Residential Professional) 7. HA-2026-06 Logan Mosley, 410 East Main Street, M & P 0046D 134 …",
      "context": "unknown"
     },
     "variance": {
@@ -430,13 +452,11 @@
    "pdfSha256": "fdff035cf2857478bae9f0e79a4dc3d3dcbcc5e25133186e05b6e3d112eb84c9",
    "topics": {
     "data-center": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "data-center",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "data center",
@@ -452,17 +472,11 @@
      "term": "millage",
      "excerpt": "… sion - August 10, 2026 & Regular Session - August 11, 2026 5. For Consideration a. Adoption Of The 2026 County-Wide Millage Rate Documents: ADOPTION OF THE 2026 COUNTY-WIDE MILLAGE RATE.HTML b. Adoption Of Special Distr …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… sion - August 10, 2026 & Regular Session - August 11, 2026 5. For Consideration a. Adoption Of The 2026 County-Wide Millage Rate Documents: ADOPTION OF THE 2026 COUNTY-WIDE MILLAGE RATE.HTML b. Adoption Of Special Distr …",
-     "context": "unknown"
     }
    },
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": [
@@ -609,19 +623,21 @@
    "pdfSha256": "b2bd820a3c421a9feadfca582b38e4bb785bf46de30eee95ac47517d04dc3da8",
    "topics": {
     "appointment": 1,
-    "contract": 1,
-    "millage-budget": 1
+    "budget": 1,
+    "contract": 1
    },
    "tags": [
     "appointment",
-    "contract",
-    "millage-budget"
+    "budget",
+    "contract"
    ],
    "matchedTerms": [
     "appoint",
     "award of",
-    "budget",
-    "contract"
+    "budget public hearing",
+    "budget-then-decision",
+    "contract",
+    "decision-then-budget"
    ],
    "topicExcerpts": {
     "appointment": {
@@ -629,19 +645,19 @@
      "excerpt": "… Y 2027 Budget Public Hearing - June 23, 2026, Special Called Meeting To Adopt FY 2027 Budget - June 30, 2026 5. Appointments a. Lowndes County Library System Board Of Trustees Documents: LOWNDES COUNTY LIBRARY SYSTEM …",
      "context": "agenda-action"
     },
+    "budget": {
+     "term": "budget public hearing",
+     "excerpt": "… e To The Flag 4. Minutes For Approval a. Work Session - June 22, 2026, Regular Session - June 23, 2026, FY 2027 Budget Public Hearing - June 23, 2026, Special Called Meeting To Adopt FY 2027 Budget - June 30, 2026 5. Appointments a. Lowndes Count …",
+     "context": "agenda-action"
+    },
     "contract": {
      "term": "award of",
      "excerpt": "… EW TELECOMMUNICATIONS TOWER NEAR NORTH VALDOSTA ROAD AND HYTA MEDERER DRIVE.HTML 7. For Consideration a. Award Of Pre-Event Disaster Logistics Support Services Contracts Documents: AWARD OF PRE-EVENT DISASTER LOGI …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… e To The Flag 4. Minutes For Approval a. Work Session - June 22, 2026, Regular Session - June 23, 2026, FY 2027 Budget Public Hearing - June 23, 2026, Special Called Meeting To Adopt FY 2027 Budget - June 30, 2026 5. Appointments a …",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -689,6 +705,7 @@
    "matchedTerms": [
     "conditional use",
     "rezon",
+    "special exception",
     "subdivision",
     "variance"
    ],
@@ -704,8 +721,8 @@
      "context": "agenda-action"
     },
     "special-land-use": {
-     "term": "conditional use",
-     "excerpt": "… Point of Contact: Matt Martin - Planning Director (229) 259-3529 9. CU-2026-05 Request by Tierra Inman for a Conditional Use Permit (CUP) for the placement of a mobile home in a Single-family Residential (R-6) zoning …",
+     "term": "special exception",
+     "excerpt": "… ifically described as Lowndes County Tax Map 0195 and Parcel 006. 6. DA-2026-0504 Request by Elwood Godwin for a Special Exception to allow Single-Family Residential in C-H (Highway-Commercial) at 4432 US Hwy 41 S Lake …",
      "context": "agenda-action"
     },
     "variance": {
