@@ -32,8 +32,12 @@ source URL, and it can be deleted and rebuilt at any time.
 
 LAYOUT
 
-    <root>/manifest.json              (slug, meeting id) -> entry, see `record()`
+    <root>/manifest.json              one entry per meeting, see `record()`
     <root>/text/<ab>/<sha256>.txt.gz  gzipped UTF-8 extracted text
+
+A manifest key is `<slug>/<meeting id>`. Some places repeat an id, so a second
+meeting under one already taken is keyed `<slug>/<meeting id>#<hash>`, and a lookup
+passes the meeting to get its own entry (lib/meeting_identity.py).
 
 Text is keyed by the sha256 OF THE TEXT, not of the PDF. That is uniform across all
 three enrichers — the Legistar enricher assembles its blob from API fields and has
@@ -54,6 +58,7 @@ import json
 import os
 
 from lib.atomic_io import atomic_write, write_json_atomic
+from lib.meeting_identity import find_meeting, meeting_urls
 
 MANIFEST = 'manifest.json'
 _TEXT_DIR = 'text'
@@ -115,14 +120,30 @@ class TextCache:
         except (OSError, ValueError, EOFError):
             return None  # corrupt member — treat as a miss, re-fetch repopulates
 
-    def entry(self, slug, meeting_id):
-        """The manifest entry for one meeting, or None."""
-        return self._manifest.get(self.key(slug, meeting_id))
+    def _find_key(self, slug, meeting_id, date, body, urls):
+        """The key already holding this meeting, or None."""
+        plain = self.key(slug, meeting_id)
+        keys = [plain] if plain in self._manifest else []
+        keys += sorted(k for k in self._manifest if k.startswith(plain + '#'))
+        found = find_meeting([self._manifest[k] for k in keys], date, body, urls)
+        return next((k for k in keys if self._manifest[k] is found), None)
 
-    def text_for(self, slug, meeting_id):
+    def entry(self, slug, meeting_id, meeting=None):
+        """The manifest entry for one meeting, or None.
+
+        Pass the links-file `meeting` whenever there is one: without it this is
+        the entry under the plain key, which for a repeated id may be a namesake's.
+        """
+        if meeting is None:
+            return self._manifest.get(self.key(slug, meeting_id))
+        key = self._find_key(slug, meeting_id, meeting.get('date'),
+                             meeting.get('body'), meeting_urls(meeting))
+        return self._manifest.get(key)
+
+    def text_for(self, slug, meeting_id, meeting=None):
         """Cached text for one meeting, or None on any miss (no entry, or the blob
         the entry points at is gone)."""
-        ent = self.entry(slug, meeting_id)
+        ent = self.entry(slug, meeting_id, meeting)
         if not ent:
             return None
         return self.get_text(ent.get('textSha') or '')
@@ -164,7 +185,7 @@ class TextCache:
     def record(self, slug, meeting_id, text, method=None, pdf_sha=None,
                source_url=None, date=None, body=None, title=None, trimmed=False,
                empty_headings_dropped=False):
-        """Store `text` and index it under (slug, meeting_id). Returns its sha.
+        """Store `text` and index it under this meeting. Returns its sha.
 
         No-op on a reader (`writable=False`) beyond returning the sha, so callers can
         stay branch-free. An identical blob already on disk is not rewritten — the
@@ -183,7 +204,13 @@ class TextCache:
                 with gzip.GzipFile(fileobj=fh, mode='wb', compresslevel=9,
                                    mtime=0) as gz:
                     gz.write((text or '').encode('utf-8'))
-        self._manifest[self.key(slug, meeting_id)] = {
+        key = self._find_key(slug, meeting_id, date, body,
+                             {source_url} if source_url else set())
+        if key is None:
+            key = self.key(slug, meeting_id)
+            if key in self._manifest:      # a namesake holds the plain key
+                key += '#' + text_sha(json.dumps([date, body, source_url]))[:12]
+        self._manifest[key] = {
             'textSha': sha,
             'chars': len(text or ''),
             'method': method,
@@ -203,7 +230,7 @@ class TextCache:
         }
         if empty_headings_dropped:
             # Same idea as `trimmed`, for meeting_topics.drop_empty_headings.
-            self._manifest[self.key(slug, meeting_id)]['emptyHeadingsDropped'] = True
+            self._manifest[key]['emptyHeadingsDropped'] = True
         self._dirty = True
         return sha
 
