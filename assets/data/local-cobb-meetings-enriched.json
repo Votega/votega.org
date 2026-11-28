@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:24:04Z",
+  "generatedAt": "2026-11-28T17:55:24Z",
   "source": "Cobb County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Cobb County",
   "count": 25
@@ -11,8 +11,7 @@
    "budget",
    "data-center",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2027-01-13",
   "topicTotals": {
@@ -24,10 +23,9 @@
    "rezoning": 6,
    "special-land-use": 6,
    "appointment": 6,
-   "budget": 2,
+   "budget": 6,
    "contract": 9,
-   "development": 5,
-   "millage-budget": 4
+   "development": 5
   },
   "dataCenterItems": [
    {
@@ -296,9 +294,57 @@
     ],
     "excerpt": "… Butcher Shop. 22. To approve the boundaries of the Battery Open Container District. Finance 23. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. 24. To approve the allocation and transfer of …",
     "excerptTerm": "decision-then-budget"
+   },
+   {
+    "title": "BOC Regular Meeting",
+    "date": "2026-10-27",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10304,plainText=false)",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision",
+     "decision-then-budget"
+    ],
+    "excerpt": "… AGENDA Page 4 of 6 21. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. County Manager 22. To authorize the appropriat …",
+    "excerptTerm": "decision-then-budget"
+   },
+   {
+    "title": "BOC Regular Meeting",
+    "date": "2026-10-13",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10282,plainText=false)",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision",
+     "decision-then-budget"
+    ],
+    "excerpt": "… on to re-open the matter related to Cobb County 3-1-1, originally filed in 2008. Finance 28. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. 29. To authorize the increase of fund balance …",
+    "excerptTerm": "decision-then-budget"
+   },
+   {
+    "title": "BOC Regular Meeting",
+    "date": "2026-09-22",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10246,plainText=false)",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision",
+     "decision-then-budget"
+    ],
+    "excerpt": "… and Mable House Historic Property Insurance coverage effective October 1, 2026. Finance 16. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. 17. To approve the carry forward of previousl …",
+    "excerptTerm": "decision-then-budget"
+   },
+   {
+    "title": "BOC Regular Meeting",
+    "date": "2026-09-08",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10216,plainText=false)",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision",
+     "decision-then-budget"
+    ],
+    "excerpt": "… nt 26. To adopt the resolution and approve the Economic Development Strategic Plan. Finance 27. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. CobbWorks 28. To approve the updates to the …",
+    "excerptTerm": "decision-then-budget"
    }
   ],
-  "budgetCitations": 2,
+  "budgetCitations": 6,
   "landUseCitations": 14,
   "alprCitations": 1,
   "dataCenterCitations": 2
@@ -816,23 +862,24 @@
    "topics": {
     "annexation": 1,
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "annexation",
     "appointment",
+    "budget",
     "contract",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "annexation",
     "appoint",
-    "budget",
+    "budget amendment",
+    "budget-then-decision",
     "contract",
-    "fiscal year",
+    "decision-then-budget",
     "procurement",
     "splost",
     "task order"
@@ -848,6 +895,11 @@
      "excerpt": "… er will be allotted a maximum of three (3) minutes. Speakers should address their comments toward the Chairwoman only. APPOINTMENTS 34. To announce the appointments to the Cobb Workforce Development Board. COMMISSIONERS' PUBLIC ADDRESS …",
      "context": "public-comment"
     },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… AGENDA Page 4 of 6 21. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. County Manager 22. To authorize the appropriat …",
+     "context": "agenda-action"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… AGENDA Page 2 of 6 6. To authorize the use of available State Contracts, Sourcewell (formerly NJPA), and other Contracted or Cooperative Pricing Agreements for the procurement of …",
@@ -857,16 +909,11 @@
      "term": "splost",
      "excerpt": "… rive, Smyrna, Georgia, to accommodate Highland Rivers Behavioral Health under Facilities Management’s 2022 SPLOST project, Program B0910. PUBLIC COMMENT Those persons wishing to address the Board of Commissioners will …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… b County Make A Wish 5k. Police Department 15. To authorize the application for grant funding for the Federal Fiscal Year 2027, Counter Unmanned Aircraft Systems (C-UAS) Grant Program, through the U.S. Department of H …",
-     "context": "agenda-action"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -982,26 +1029,27 @@
    "topics": {
     "annexation": 1,
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
     "data-center": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "annexation",
     "appointment",
+    "budget",
     "contract",
     "data-center",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "annexation",
     "appoint",
-    "budget",
+    "budget amendment",
+    "budget-then-decision",
     "contract",
     "data center",
-    "fiscal year",
+    "decision-then-budget",
     "procurement",
     "reappoint",
     "splost",
@@ -1018,6 +1066,11 @@
      "excerpt": "… er will be allotted a maximum of three (3) minutes. Speakers should address their comments toward the Chairwoman only. APPOINTMENTS 42. To announce the reappointment of Susan Hampton to the Neighborhood Safety Commission. …",
      "context": "public-comment"
     },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… on to re-open the matter related to Cobb County 3-1-1, originally filed in 2008. Finance 28. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. 29. To authorize the increase of fund balance …",
+     "context": "agenda-action"
+    },
     "contract": {
      "term": "procurement",
      "excerpt": "… OCTOBER 13, 2026 – 9:00 AM CALL TO ORDER PRESENTATIONS 1. To recognize Procurement Services for receiving the 2026 Achievement of Excellence in Procurement Award for the third consecutive ye …",
@@ -1032,17 +1085,12 @@
      "term": "splost",
      "excerpt": "… for sixty-five (65) additional User Licenses and Reporting. This Order Form is partially funded by 2016 SPLOST, Support Services Technology Improvements Program X0020. 41. To approve a Purchase Instrument an …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… related to Cobb County 3-1-1, originally filed in 2008. Finance 28. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. 29. To authorize the increase of fund balance …",
-     "context": "agenda-action"
     }
    },
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": [
@@ -1143,20 +1191,22 @@
    "pdfSha256": "60baab4021ac331222b68603413fb9a9327a771ee40e05adee5ab876ddb65802",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "contract",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
+    "budget amendment",
+    "budget-then-decision",
     "contract",
+    "decision-then-budget",
     "splost",
     "task order"
    ],
@@ -1165,6 +1215,11 @@
      "term": "appoint",
      "excerpt": "… DRESS Per Section 2.01.01 of the Rules of Procedure of the Board ADJOURNMENT NON AGENDA 35. To approve the appointment of Marlon Longacre to the Region 1 Behavioral Health and Developmental Disabilities Planning Board. …",
      "context": "public-comment"
+    },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… and Mable House Historic Property Insurance coverage effective October 1, 2026. Finance 16. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. 17. To approve the carry forward of previousl …",
+     "context": "agenda-action"
     },
     "contract": {
      "term": "contract",
@@ -1175,15 +1230,10 @@
      "term": "splost",
      "excerpt": "… platform, under provisions of an OMNIA Partners contract (OMNIA). This project is partially funded by 2022 SPLOST Projects Support Services Information Services program B0040 and Countywide Improvements program B0010. …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… ty Insurance coverage effective October 1, 2026. Finance 16. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. 17. To approve the carry forward of previousl …",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -1306,18 +1356,20 @@
    "pdfSha256": "b7c4d2b9042dad003d78604a46200f8e967f0cee3535d368f2a90bbbd8bd1d63",
    "topics": {
     "annexation": 1,
-    "contract": 1,
-    "millage-budget": 1
+    "budget": 1,
+    "contract": 1
    },
    "tags": [
     "annexation",
-    "contract",
-    "millage-budget"
+    "budget",
+    "contract"
    ],
    "matchedTerms": [
     "annexation",
-    "budget",
-    "contract"
+    "budget amendment",
+    "budget-then-decision",
+    "contract",
+    "decision-then-budget"
    ],
    "topicExcerpts": {
     "annexation": {
@@ -1325,20 +1377,20 @@
      "excerpt": "… y's Hazard Mitigation Plan. Withdrawn from the Agenda. Community Development 25. To approve the annexation notice of Non-Objection per HB 489 Intergovernmental Agreement and HB 2 regarding a petition for the annex …",
      "context": "agenda-action"
     },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… nt 26. To adopt the resolution and approve the Economic Development Strategic Plan. Finance 27. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. CobbWorks 28. To approve the updates to the …",
+     "context": "agenda-action"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… 5. To approve additional funding for the work order under the FY24 Stormwater Management Unit Price Contract with Ray Campbell Contracting Company, Inc. for 56 Old Fuller Mill Road, Program No. SW2095. 6. T …",
-     "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… solution and approve the Economic Development Strategic Plan. Finance 27. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. CobbWorks 28. To approve the updates to the …",
      "context": "agenda-action"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },

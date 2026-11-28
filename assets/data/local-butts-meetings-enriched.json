@@ -1,15 +1,15 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:24:06Z",
+  "generatedAt": "2026-11-28T18:13:45Z",
   "source": "Butts County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Butts County",
   "count": 19
  },
  "summary": {
   "flags": [
+   "budget",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2026-11-09",
   "topicTotals": {
@@ -17,8 +17,8 @@
    "comprehensive-plan": 2,
    "rezoning": 3,
    "local-taxes": 11,
-   "millage-budget": 11,
    "appointment": 8,
+   "budget": 1,
    "development": 5,
    "special-land-use": 1,
    "variance": 1
@@ -190,8 +190,20 @@
    }
   ],
   "localTaxCitations": 10,
-  "budgetItems": [],
-  "budgetCitations": 0,
+  "budgetItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-06-18",
+    "sourceUrl": "https://buttsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1050,plainText=false)",
+    "terms": [
+     "budget presentation",
+     "decision-then-budget"
+    ],
+    "excerpt": "… rman ◻ 2026-06-014 Reading of Hearing Instructions Michael Brewer ◻ 2026-06-015 FY2027 Budget Presentation Brad Johnson ◻ 2026-07-016 Public Hearing on FY2027 Budget Board C …",
+    "excerptTerm": "budget presentation"
+   }
+  ],
+  "budgetCitations": 1,
   "landUseCitations": 6,
   "alprCitations": 0,
   "dataCenterCitations": 0
@@ -357,12 +369,10 @@
    "textChars": 1147,
    "pdfSha256": "d8973544fa0da136de99f972965119753d51db2e362bd7dbfcccbf8d8447badf",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "millage"
@@ -372,15 +382,9 @@
      "term": "millage",
      "excerpt": "… ESENTING ◻ 2026-08-022 Public Hearing Instructions Michael Brewer ◻ 2026-08-023 Millage Presentation Brad Johnson ◻ 2026-08-024 Public Hearing | 2026 County M & O Milla …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… ESENTING ◻ 2026-08-022 Public Hearing Instructions Michael Brewer ◻ 2026-08-023 Millage Presentation Brad Johnson ◻ 2026-08-024 Public Hearing | 2026 County M & O Milla …",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -397,12 +401,10 @@
    "textChars": 969,
    "pdfSha256": "608b3dab90e767e1a83af73bd472065608e7a6fb63246a4cd99e837794eb2a02",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "millage"
@@ -412,15 +414,9 @@
      "term": "millage",
      "excerpt": "… ESENTING ◻ 2026-08-016 Public Hearing Instructions Michael Brewer ◻ 2026-08-017 Millage Presentation Brad Johnson ◻ 2026-08-018 Public Hearing …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… ESENTING ◻ 2026-08-016 Public Hearing Instructions Michael Brewer ◻ 2026-08-017 Millage Presentation Brad Johnson ◻ 2026-08-018 Public Hearing …",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -437,12 +433,10 @@
    "textChars": 969,
    "pdfSha256": "113edbc44f9b94a4806166a860cf1e32c46ec0098f1ef5ebfe2bcbda8eba77e1",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "millage"
@@ -452,15 +446,9 @@
      "term": "millage",
      "excerpt": "… Board Chairman SECTION 2: PUBLIC HEARING SERIES 1 | COUNTY MILLAGE RATE PRESENTING ◻ 2026-08-003 Public Hearing Instructions Michael Brewer ◻ 2026- …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… Board Chairman SECTION 2: PUBLIC HEARING SERIES 1 | COUNTY MILLAGE RATE PRESENTING ◻ 2026-08-003 Public Hearing Instructions Michael Brewer ◻ 2026- …",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -497,14 +485,12 @@
    "topics": {
     "appointment": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "appointment",
     "contract",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "appoint",
@@ -527,15 +513,9 @@
      "term": "millage",
      "excerpt": "… WS (B) Appointment to DBHDD Region 6 Advisory Council Michael Brewer ◻ WS (C) Update on Millage Hearings Michael Brewer ◻ WS (D) CR202607050 Acceptance of Fire Station 9 Progra …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… WS (B) Appointment to DBHDD Region 6 Advisory Council Michael Brewer ◻ WS (C) Update on Millage Hearings Michael Brewer ◻ WS (D) CR202607050 Acceptance of Fire Station 9 Progra …",
-     "context": "unknown"
     }
    },
    "flags": [
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -610,23 +590,24 @@
    "textChars": 703,
    "pdfSha256": "f1881dc19198c5e65970544d7096ef3aa6df0787be4f280e8cf26d1f6879538d",
    "topics": {
-    "millage-budget": 1
+    "budget": 1
    },
    "tags": [
-    "millage-budget"
-   ],
-   "matchedTerms": [
     "budget"
    ],
+   "matchedTerms": [
+    "budget presentation",
+    "decision-then-budget"
+   ],
    "topicExcerpts": {
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… rman ◻ 2026-06-014 Reading of Hearing Instructions Michael Brewer ◻ 2026-06-015 FY2027 Budget Presentation Brad Johnson ◻ 2026-07-016 Public Hearing on FY2027 Budget …",
+    "budget": {
+     "term": "budget presentation",
+     "excerpt": "… rman ◻ 2026-06-014 Reading of Hearing Instructions Michael Brewer ◻ 2026-06-015 FY2027 Budget Presentation Brad Johnson ◻ 2026-07-016 Public Hearing on FY2027 Budget Board C …",
      "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -647,7 +628,6 @@
     "contract": 1,
     "development": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "special-land-use": 1,
     "variance": 1
@@ -658,7 +638,6 @@
     "contract",
     "development",
     "local-taxes",
-    "millage-budget",
     "rezoning",
     "special-land-use",
     "variance"
@@ -666,7 +645,6 @@
    "matchedTerms": [
     "apartment",
     "appoint",
-    "budget",
     "comprehensive plan",
     "conditional use",
     "contract",
@@ -706,11 +684,6 @@
      "excerpt": "… Dollar Amount: _______________________ INSTRUCTIONS: THIS FORM SHOULD BE FILLED OUT BY THE □ SPLOST Dollar Amount: _______________________ DEPARTMENT HEAD WHO IS RESPONSIBLE FOR ALL …",
      "context": "agenda-action"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… ERATIONS (CHECK ALL THAT APPLY) (The item is budgeted in one or more of the following funding centers) …",
-     "context": "agenda-action"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… (A) CR202606039 | Batwing Mower Purchase Joey Lowe ◻ WS (B) CR202606040 | Rezoning Item Briefing Brad Vaughan ◻ WS (C) CR202606041 | 2026 Transit Agreement …",
@@ -729,7 +702,6 @@
    },
    "flags": [
     "land-use",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -748,18 +720,15 @@
    "topics": {
     "appointment": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "appointment",
     "contract",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
     "contract",
     "splost"
    ],
@@ -778,15 +747,9 @@
      "term": "splost",
      "excerpt": "… Dollar Amount: _______________________ INSTRUCTIONS: THIS FORM SHOULD BE FILLED OUT BY THE □ SPLOST Dollar Amount: _______________________ DEPARTMENT HEAD WHO IS RESPONSIBLE FOR ALL …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… TIONS (CHECK ALL THAT APPLY) (The item is budgeted in one or more of the following funding centers) …",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -806,20 +769,17 @@
     "appointment": 1,
     "contract": 1,
     "development": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "appointment",
     "contract",
     "development",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "appoint",
     "award of",
-    "budget",
     "contract",
     "procurement",
     "purchase order",
@@ -847,16 +807,10 @@
      "term": "splost",
      "excerpt": "… Dollar Amount: _______________________ INSTRUCTIONS: THIS FORM SHOULD BE FILLED OUT BY THE □ SPLOST Dollar Amount: _______________________ DEPARTMENT HEAD WHO IS RESPONSIBLE FOR ALL …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… TIONS (CHECK ALL THAT APPLY) (The item is budgeted in one or more of the following funding centers) …",
-     "context": "agenda-action"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -877,7 +831,6 @@
     "contract": 1,
     "development": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "rezoning": 1
    },
    "tags": [
@@ -885,12 +838,10 @@
     "contract",
     "development",
     "local-taxes",
-    "millage-budget",
     "rezoning"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
     "contract",
     "millage",
     "mixed use",
@@ -921,11 +872,6 @@
      "excerpt": "… Dollar Amount: _______________________ SUBMITTED TO THE BOC OFFICE FOR PROCESSING. □ SPLOST Dollar Amount: _______________________ INCOMPLETE FORMS OR REQUESTS THAT ARE UNCLEAR …",
      "context": "agenda-action"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… AL CONSIDERATIONS (CHECK ALL THAT APPLY) INSTRUCTIONS: THIS FORM SHOULD BE FILLED OUT BY THE (The item is budgeted in one or more of the following funding centers) DEPARTMENT HEAD WHO IS RESPONSIBLE FOR ALL INFORMATON THROUGH SECTI …",
-     "context": "agenda-action"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… ree Rivers Regional Commission, and the matter will come before the Butt County Planning & Zoning Commission for a rezoning hearing on September 12, and before the Butts County Board of Commissioners on October 7, 2019. Mr. Adams also …",
@@ -934,7 +880,6 @@
    },
    "flags": [
     "land-use",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -954,19 +899,16 @@
     "appointment": 1,
     "contract": 1,
     "development": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "appointment",
     "contract",
     "development",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
     "contract",
     "millage",
     "rollback rate",
@@ -993,16 +935,10 @@
      "term": "rollback rate",
      "excerpt": "… Discussion | Split Billing Brad Johnson ◻ WS (B) Discussion | Preliminary Rollback Rate Brad Johnson ◻ WS (C) Discussion | County Logo Revision Michael Brewer SEC …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… 3: NEW BUSINESS PRESENTATIONS PRESENTING ◻ 2026-03-011 Preliminary Rollback Millage Rate Brad Johnson ◻ 2026-03-012 Reports | Finance Rhonda Bl …",
-     "context": "agenda-action"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -1022,21 +958,17 @@
     "appointment": 1,
     "contract": 1,
     "development": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "appointment",
     "contract",
     "development",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
     "contract",
-    "fiscal year",
     "hotel/motel tax",
     "splost",
     "subdivision",
@@ -1062,16 +994,10 @@
      "term": "splost",
      "excerpt": "… Dollar Amount: _______________________ INSTRUCTIONS: THIS FORM SHOULD BE FILLED OUT BY THE □ SPLOST Dollar Amount: _______________________ DEPARTMENT HEAD WHO IS RESPONSIBLE FOR ALL …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… AL CONSIDERATIONS (CHECK ALL THAT APPLY) (The item is budgeted in one or more of the following funding centers) □ …",
-     "context": "agenda-action"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []

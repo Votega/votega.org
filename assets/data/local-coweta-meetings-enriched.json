@@ -1,16 +1,16 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:24:06Z",
+  "generatedAt": "2026-11-28T18:13:38Z",
   "source": "Coweta County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Coweta County",
   "count": 25
  },
  "summary": {
   "flags": [
+   "budget",
    "data-center",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2026-11-19",
   "topicTotals": {
@@ -21,9 +21,9 @@
    "development": 6,
    "rezoning": 9,
    "data-center": 4,
-   "millage-budget": 13,
    "comprehensive-plan": 3,
-   "local-taxes": 5
+   "local-taxes": 5,
+   "budget": 5
   },
   "dataCenterItems": [
    {
@@ -281,8 +281,56 @@
    }
   ],
   "localTaxCitations": 5,
-  "budgetItems": [],
-  "budgetCitations": 0,
+  "budgetItems": [
+   {
+    "title": "Coweta County Board of Commissioners - Public Hearing/Regular Meeting",
+    "date": "2026-08-25",
+    "sourceUrl": "https://cowetacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3605,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ]
+   },
+   {
+    "title": "Coweta County Board of Commissioners - Public Hearing/Regular Meeting",
+    "date": "2026-08-11",
+    "sourceUrl": "https://cowetacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3612,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ],
+    "excerpt": "… an will call for any comments regarding the following items after each item is presented) 4. Continuation of a Public Hearing Regarding the Proposed Fiscal Year 2027 Budget 5. First Public Hearing Regarding the Proposed 2026 Millage Rates Coweta County Board of Commissioners …",
+    "excerptTerm": "decision-then-budget"
+   },
+   {
+    "title": "Coweta County Board of Commissioners - Public Hearing/Regular Meeting",
+    "date": "2026-07-21",
+    "sourceUrl": "https://cowetacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3555,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ],
+    "excerpt": "… earing (The Chairman will call for any comments regarding the following items after each item is presented) 3. Public Hearing Regarding the Proposed Fiscal Year 2027 Budget 4. Public Hearing Regarding Petition # REZ 24-20 Filed by LDO Coweta, LLC Requesting to Rezone Property Located …",
+    "excerptTerm": "decision-then-budget"
+   },
+   {
+    "title": "Coweta County Board of Commissioners - Public Hearing/Regular Meeting",
+    "date": "2026-07-07",
+    "sourceUrl": "https://cowetacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3517,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ],
+    "excerpt": "… Repair at 70 Priscilla Way, Newnan - District 4 20. Request to Set a Public Hearing on July 21, 2026 Regarding the Proposed Fiscal Year 2027 Budget Supplemental and Non-Agenda Items 21. Request Acceptance of the Fiscal Year 2027 Family Treatment Court Grant 22. Req …",
+    "excerptTerm": "decision-then-budget"
+   },
+   {
+    "title": "Coweta County Board of Commissioners - Public Hearing/Regular Meeting",
+    "date": "2026-05-19",
+    "sourceUrl": "https://cowetacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3427,plainText=false)",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision"
+    ]
+   }
+  ],
+  "budgetCitations": 5,
   "landUseCitations": 17,
   "alprCitations": 0,
   "dataCenterCitations": 2
@@ -558,18 +606,15 @@
    "pdfSha256": "0d98dc30f7775560e179045dd665c602255f07beb9b90e296afe8260e16c79da",
    "topics": {
     "appointment": 1,
-    "contract": 1,
-    "millage-budget": 1
+    "contract": 1
    },
    "tags": [
     "appointment",
-    "contract",
-    "millage-budget"
+    "contract"
    ],
    "matchedTerms": [
     "appoint",
-    "contract",
-    "fiscal year"
+    "contract"
    ],
    "topicExcerpts": {
     "appointment": {
@@ -581,16 +626,9 @@
      "term": "contract",
      "excerpt": "… d Business 5. Request Appointments to Various Boards/Authorities Updates from Administration New Business Bids and Contracts 6. Request Approval/Execution of an Agreement with Jet Dental 7. Request Approval/Execution of Supplemental Agree …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… ll Project 13. Request Approval to Submit a 5307 Transit Funding Request to the Atlanta Transit Link Authority for Fiscal Year 2028 14. Request Approval forTemporary Closure of the State Court Clerk's Office Supplemental and Non-Agenda Items 15 …",
-     "context": "unknown"
     }
    },
-   "flags": [
-    "millage-budget"
-   ],
+   "flags": [],
    "dataCenterItems": []
   },
   {
@@ -648,7 +686,6 @@
     "appointment": 1,
     "comprehensive-plan": 1,
     "contract": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "special-land-use": 1,
     "variance": 1
@@ -657,7 +694,6 @@
     "appointment",
     "comprehensive-plan",
     "contract",
-    "millage-budget",
     "rezoning",
     "special-land-use",
     "variance"
@@ -667,7 +703,6 @@
     "comprehensive plan",
     "conditional use",
     "contract",
-    "fiscal year",
     "procurement",
     "rezon",
     "variance"
@@ -688,11 +723,6 @@
      "excerpt": "… ed Business 13. Request Appointments to Various Boards/Authorities Updates from Administration New Business Bids and Contracts 14. Request Approval/Execution of Amendment to the Indigent Defense Services Agreement with the Superior Court Pub …",
      "context": "unknown"
     },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… iagnostics Applications and Hardware Additional Action Items 17. Request Approval of an Updated Employee Pay Scale for Fiscal Year 2027 18. Request Approval to Renew Employee Life, Short Term Disability, and Long Term Disability Insurance Covera …",
-     "context": "unknown"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… Public Hearing Regarding Petition # REZ 26-13 Filed by J. Neal Shepard, Jr. and Phillip M. Shepard Requesting to Rezone Property Located at Lynhaven Drive and Thomas Way, Newnan - District 5 Coweta County Board of Commissioners …",
@@ -710,8 +740,7 @@
     }
    },
    "flags": [
-    "land-use",
-    "millage-budget"
+    "land-use"
    ],
    "dataCenterItems": []
   },
@@ -729,19 +758,16 @@
    "topics": {
     "appointment": 1,
     "contract": 1,
-    "development": 1,
-    "millage-budget": 1
+    "development": 1
    },
    "tags": [
     "appointment",
     "contract",
-    "development",
-    "millage-budget"
+    "development"
    ],
    "matchedTerms": [
     "appoint",
     "contract",
-    "fiscal year",
     "subdivision"
    ],
    "topicExcerpts": {
@@ -759,16 +785,10 @@
      "term": "subdivision",
      "excerpt": "… st Acceptance of Roadways and a Deed of Open Space Restriction Associated with Property Located in the Chapel Hill Subdivision, Phase 4A - District 5 Unfinished Business 7. Request Appointments to Various Boards/Authorities Updates from Admin …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… um and Johnny Brown Multipurpose Building to Host the 2026 Christmas in Coweta Drive 16. Request Acceptance of the Fiscal Year 2025 Emergency Management Performance Grant 17. Request Approval to Surplus a Fire Safety House Previously Utilized by …",
-     "context": "unknown"
     }
    },
    "flags": [
-    "land-use",
-    "millage-budget"
+    "land-use"
    ],
    "dataCenterItems": []
   },
@@ -784,12 +804,10 @@
    "textChars": 2480,
    "pdfSha256": "b0b3b7c06b0154fa366f9512ebfba95cc88ba5a1ecd8767584173d882ed37b68",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "millage"
@@ -799,15 +817,9 @@
      "term": "millage",
      "excerpt": "… ents regarding the following items after each item is presented) 1. Second Public Hearing Regarding the Proposed 2026 Millage Rates Public Comments Regarding Items Not on the Agenda – This section is for any public comments regarding items NOT …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… ents regarding the following items after each item is presented) 1. Second Public Hearing Regarding the Proposed 2026 Millage Rates Public Comments Regarding Items Not on the Agenda – This section is for any public comments regarding items NOT …",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -825,31 +837,30 @@
    "pdfSha256": "9ecbf89998dd2dbe88a609dcdb7d235c0801bdc0d317a17481cca7eb3efeb9fc",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "comprehensive-plan": 1,
     "contract": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "special-land-use": 1,
     "variance": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "comprehensive-plan",
     "contract",
     "local-taxes",
-    "millage-budget",
     "rezoning",
     "special-land-use",
     "variance"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
     "comprehensive plan",
     "conditional use",
     "contract",
-    "fiscal year",
+    "decision-then-budget",
     "millage",
     "rezon",
     "variance"
@@ -858,6 +869,11 @@
     "appointment": {
      "term": "appoint",
      "excerpt": "… ear 2027 Budget 15. Request Approval to Convert a Part-Time Associate Probate Judge Position to Full-Time 16. Request Appointments to Various Boards/Authorities Updates from Administration New Business Bids and Contracts Coweta County Boa …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… on September 22, 2026 Regarding the Draft Comprehensive Plan Update Unfinished Business 14. Decision Regarding the Proposed Fiscal Year 2027 Budget 15. Request Approval to Convert a Part-Time Associate Probate Judge Position to Full-Time 16. Request Appointments to …",
      "context": "unknown"
     },
     "comprehensive-plan": {
@@ -871,11 +887,6 @@
      "context": "unknown"
     },
     "local-taxes": {
-     "term": "millage",
-     "excerpt": "… ments regarding the following items after each item is presented) 3. Third Public Hearing Regarding the Proposed 2026 Millage Rates 4. Request to Set the 2026 Millage Rates 5. Public Hearing Regarding Petition # REZ 26-10 Filed by BAF Ente …",
-     "context": "agenda-action"
-    },
-    "millage-budget": {
      "term": "millage",
      "excerpt": "… ments regarding the following items after each item is presented) 3. Third Public Hearing Regarding the Proposed 2026 Millage Rates 4. Request to Set the 2026 Millage Rates 5. Public Hearing Regarding Petition # REZ 26-10 Filed by BAF Ente …",
      "context": "agenda-action"
@@ -898,7 +909,7 @@
    },
    "flags": [
     "land-use",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -948,23 +959,22 @@
    "pdfSha256": "2f2724e87e675fc5f19f9eb6949afc8bc8762f1ac4623179d37868ba3dba882d",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
     "development": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "contract",
     "development",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
     "contract",
-    "fiscal year",
+    "decision-then-budget",
     "millage",
     "subdivision"
    ],
@@ -973,6 +983,11 @@
      "term": "appoint",
      "excerpt": "… Restriction Associated with Smokey Hill Estates Subdivision, Phase 1 - District 2 Unfinished Business 11. Request Appointments to Various Boards/Authorities Updates from Administration New Business Bids and Contracts 12. Request Approval/ …",
      "context": "unknown"
+    },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… an will call for any comments regarding the following items after each item is presented) 4. Continuation of a Public Hearing Regarding the Proposed Fiscal Year 2027 Budget 5. First Public Hearing Regarding the Proposed 2026 Millage Rates Coweta County Board of Commissioners …",
+     "context": "agenda-action"
     },
     "contract": {
      "term": "contract",
@@ -988,16 +1003,11 @@
      "term": "millage",
      "excerpt": "… a Public Hearing Regarding the Proposed Fiscal Year 2027 Budget 5. First Public Hearing Regarding the Proposed 2026 Millage Rates Coweta County Board of Commissioners Page 1 of 3 6 …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… egarding the following items after each item is presented) 4. Continuation of a Public Hearing Regarding the Proposed Fiscal Year 2027 Budget 5. First Public Hearing Regarding the Proposed 2026 Millage Rates Coweta County Board of Commissione …",
-     "context": "agenda-action"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -1055,28 +1065,27 @@
    "pdfSha256": "a3bfc7b72feabec082f31d2b03d7adedb5397c99357157994d1ac464a69968fe",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "special-land-use": 1,
     "variance": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "contract",
     "local-taxes",
-    "millage-budget",
     "rezoning",
     "special-land-use",
     "variance"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
     "conditional use",
     "contract",
-    "fiscal year",
+    "decision-then-budget",
     "millage",
     "rezon",
     "variance"
@@ -1087,6 +1096,11 @@
      "excerpt": "… 12 Filed by W&W Realty for Property Located Along US Hwy 29 South, Newnan - District 2 Unfinished Business 10. Request Appointments to Various Boards/Authorities New Business Bids and Contracts 11. Request Approval/Execution of Supplemental Agr …",
      "context": "unknown"
     },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… earing (The Chairman will call for any comments regarding the following items after each item is presented) 3. Public Hearing Regarding the Proposed Fiscal Year 2027 Budget 4. Public Hearing Regarding Petition # REZ 24-20 Filed by LDO Coweta, LLC Requesting to Rezone Property Located …",
+     "context": "agenda-action"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… inutes from the Public Hearing/Regular Meeting Session Held on July 7, 2026 Consent Agenda 2. Confirm Execution of a Contract Associated with a Natural Gas Service at New Fire Station # 10 - District 1 Supplemental and Non-Agenda Items Pu …",
@@ -1096,11 +1110,6 @@
      "term": "millage",
      "excerpt": "… Community - District 3 17. Request to Schedule a Called Meeting and Set Public Hearings Regarding the Proposed 2026 Millage Rates Supplemental and Non-Agenda Items Public Comments Regarding Items Not on the Agenda – This section is for a …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… for any comments regarding the following items after each item is presented) 3. Public Hearing Regarding the Proposed Fiscal Year 2027 Budget 4. Public Hearing Regarding Petition # REZ 24-20 Filed by LDO Coweta, LLC Requesting to Rezone Property …",
-     "context": "agenda-action"
     },
     "rezoning": {
      "term": "rezon",
@@ -1120,7 +1129,7 @@
    },
    "flags": [
     "land-use",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -1138,18 +1147,14 @@
    "pdfSha256": "a07954c09d5252c6d01ed9ed6d4fe77cca3e9f983ba87da3d3d96d4252a2c720",
    "topics": {
     "data-center": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "data-center",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
-    "budget",
     "data center",
-    "fiscal year",
     "millage"
    ],
    "topicExcerpts": {
@@ -1162,17 +1167,11 @@
      "term": "millage",
      "excerpt": "… rder Pledge of Allegiance Invocation Regular Session 1. Discussion Regarding the Fiscal Year 2027 Budget and 2026 Millage Rate 2. Discussion Regarding the Coweta County Data Center Ordinance 3. Discussion Regarding the Georgia Cottag …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… Call to Order Meeting Called to Order Pledge of Allegiance Invocation Regular Session 1. Discussion Regarding the Fiscal Year 2027 Budget and 2026 Millage Rate 2. Discussion Regarding the Coweta County Data Center Ordinance 3. Discussion …",
-     "context": "agenda-action"
     }
    },
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": [
@@ -1198,23 +1197,22 @@
    "pdfSha256": "ad6a3da6e7491efba2f885d073f5e7ef41c8cce14d7fd18beff5513aa1969d6c",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
     "development": 1,
-    "millage-budget": 1,
     "rezoning": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "contract",
     "development",
-    "millage-budget",
     "rezoning"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
     "contract",
-    "fiscal year",
+    "decision-then-budget",
     "rezon",
     "subdivision"
    ],
@@ -1223,6 +1221,11 @@
      "term": "appoint",
      "excerpt": "… and Development, Article 26. Overlay Districts of the Coweta County Code of Ordinances Unfinished Business 10. Request Appointments to Various Boards/Authorities New Business Bids and Contracts 11. Request Approval/Execution of the Second Amend …",
      "context": "unknown"
+    },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… Repair at 70 Priscilla Way, Newnan - District 4 20. Request to Set a Public Hearing on July 21, 2026 Regarding the Proposed Fiscal Year 2027 Budget Supplemental and Non-Agenda Items 21. Request Acceptance of the Fiscal Year 2027 Family Treatment Court Grant 22. Req …",
+     "context": "agenda-action"
     },
     "contract": {
      "term": "contract",
@@ -1234,11 +1237,6 @@
      "excerpt": "… istrict 4 8. Request Acceptance of Roadways and Deed of Open Space Restriction Associated with Wimberly Estates Subdivision, Phase 2 - District 3 9. Request to Set a Public Hearing on August 11, 2026 Regarding a Proposed Amendment to Append …",
      "context": "agenda-action"
     },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… 70 Priscilla Way, Newnan - District 4 20. Request to Set a Public Hearing on July 21, 2026 Regarding the Proposed Fiscal Year 2027 Budget Supplemental and Non-Agenda Items 21. Request Acceptance of the Fiscal Year 2027 Family Treatment Court Gr …",
-     "context": "agenda-action"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… . Continuation of a Public Hearing Regarding Petition # REZ 25-08 Filed by P & L Acquisitions, LLC Requesting to Rezone Property Located at 441 Poplar Road, Newnan - District 2 Regular Session Public Comments Regarding Items On the Agen …",
@@ -1247,7 +1245,7 @@
    },
    "flags": [
     "land-use",
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -1306,7 +1304,6 @@
     "appointment": 1,
     "contract": 1,
     "data-center": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "variance": 1
    },
@@ -1314,7 +1311,6 @@
     "appointment",
     "contract",
     "data-center",
-    "millage-budget",
     "rezoning",
     "variance"
    ],
@@ -1322,7 +1318,6 @@
     "appoint",
     "contract",
     "data center",
-    "fiscal year",
     "rezon",
     "variance"
    ],
@@ -1342,11 +1337,6 @@
      "excerpt": "… County Accountability Courts 15. Request Approval/Execution of a Resolution to Enact a Moratorium Associated with Data Centers 16. Request Approval/Execution of a Right-of-Entry Associated with Storm Drain Pipe Repair at 110 Hazelridge Lane …",
      "context": "agenda-action"
     },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… ement of the Water Heater System at the Correctional Institution Additional Action Items 14. Request Acceptance of the Fiscal Year 2027 Grants to be Utilized by the Coweta County Accountability Courts 15. Request Approval/Execution of a Resoluti …",
-     "context": "unknown"
-    },
     "rezoning": {
      "term": "rezon",
      "excerpt": "… e D, Newnan - District 5 4. Public Hearing Regarding Petition # REZ 26-05 Filed by Brent Holdings, LLC Requesting to Rezone Property Located at 1612 South Highway 29, Newnan - District 2 Coweta County Board of Commissioners …",
@@ -1360,8 +1350,7 @@
    },
    "flags": [
     "land-use",
-    "data-center",
-    "millage-budget"
+    "data-center"
    ],
    "dataCenterItems": [
     {
@@ -1385,34 +1374,24 @@
    "textChars": 1984,
    "pdfSha256": "0fa4ac85da9eefdab5088a2d10ca1b351e0e7e0aacb8aa477faff96a37339d52",
    "topics": {
-    "data-center": 1,
-    "millage-budget": 1
+    "data-center": 1
    },
    "tags": [
-    "data-center",
-    "millage-budget"
+    "data-center"
    ],
    "matchedTerms": [
-    "budget",
-    "data center",
-    "fiscal year"
+    "data center"
    ],
    "topicExcerpts": {
     "data-center": {
      "term": "data center",
      "excerpt": "… n of Rules Regular Session 1. Discussion Regarding the Fiscal Year 2027 Budget 2. Discussion Regarding Proposed Data Center Ordinance and Authority 3. Discussion Regarding Potential Data Center Moratorium 4. Discussion Regarding an Int …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… er Pledge of Allegiance Invocation Notification of Location of Rules Regular Session 1. Discussion Regarding the Fiscal Year 2027 Budget 2. Discussion Regarding Proposed Data Center Ordinance and Authority 3. Discussion Regarding Potent …",
-     "context": "agenda-action"
     }
    },
    "flags": [
     "land-use",
-    "data-center",
-    "millage-budget"
+    "data-center"
    ],
    "dataCenterItems": [
     {
@@ -1438,7 +1417,6 @@
    "topics": {
     "appointment": 1,
     "contract": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "special-land-use": 1,
     "variance": 1
@@ -1446,7 +1424,6 @@
    "tags": [
     "appointment",
     "contract",
-    "millage-budget",
     "rezoning",
     "special-land-use",
     "variance"
@@ -1455,7 +1432,6 @@
     "appoint",
     "conditional use",
     "contract",
-    "fiscal year",
     "rezon",
     "variance"
    ],
@@ -1468,11 +1444,6 @@
     "contract": {
      "term": "contract",
      "excerpt": "… ewnan - District 2 Unfinished Business 8. Request Appointments to Various Boards/Authorities New Business Bids and Contracts 9. Request Approval/Execution of Supplemental Agreement with STV for Review of Shop Drawings, Madras Connector, …",
-     "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… eases Associated with Properties Utilized by the State Properties Commission 11. Request Approval/Execution of the Fiscal Year 2027 Capacity Agreement Associated with Housing State Inmates at the Correctional Institution 12. Request Approval …",
      "context": "unknown"
     },
     "rezoning": {
@@ -1492,8 +1463,7 @@
     }
    },
    "flags": [
-    "land-use",
-    "millage-budget"
+    "land-use"
    ],
    "dataCenterItems": []
   },
@@ -1542,25 +1512,25 @@
    "pdfSha256": "95516db4a812d736b30572502bb7ff59821ca67bc0a36c8fd2058f1eb0300491",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
     "development": 1,
-    "millage-budget": 1,
     "rezoning": 1,
     "variance": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "contract",
     "development",
-    "millage-budget",
     "rezoning",
     "variance"
    ],
    "matchedTerms": [
     "appoint",
-    "budget",
+    "budget amendment",
+    "budget-then-decision",
     "contract",
-    "fiscal year",
     "rezon",
     "subdivision",
     "variance"
@@ -1571,6 +1541,11 @@
      "excerpt": "… ion Associated with Property Located in Fox Hall Subdivision, Phase 6 - District 1 Unfinished Business 14. Request Appointments to Various Boards/Authorities New Business Bids and Contracts 15. Request Approval/Execution of a Master Service …",
      "context": "unknown"
     },
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… s from the Commissioners Regular Session Awards and Presentations 1. Request Approval of the Fiscal Year 2025 Final Budget Amendments 2. Presentation of the 2025 Audited Financial Statements by Nichols, Cauley & Associates Approval of Minutes 3. …",
+     "context": "unknown"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… hase 6 - District 1 Unfinished Business 14. Request Appointments to Various Boards/Authorities New Business Bids and Contracts 15. Request Approval/Execution of a Master Services Agreement with CorPay, Inc. of Atlanta Coweta County Board of C …",
@@ -1579,11 +1554,6 @@
     "development": {
      "term": "subdivision",
      "excerpt": "… of Open Space Restriction and Easement Over Private Right-of- Way for Property Located in Cresswind at Spring Haven Subdivision, Phase 3A - District 2 13. Request Acceptance of Roadways and a Deed of Open Space Restriction Associated with Propert …",
-     "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "fiscal year",
-     "excerpt": "… nouncements and Comments from the Commissioners Regular Session Awards and Presentations 1. Request Approval of the Fiscal Year 2025 Final Budget Amendments 2. Presentation of the 2025 Audited Financial Statements by Nichols, Cauley & Associate …",
      "context": "unknown"
     },
     "rezoning": {
@@ -1599,7 +1569,7 @@
    },
    "flags": [
     "land-use",
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
