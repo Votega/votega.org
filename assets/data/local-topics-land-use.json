@@ -13,6 +13,12 @@
    "region": "South Georgia"
   },
   {
+   "placeId": "laurens",
+   "placeName": "Laurens County",
+   "placeType": "county",
+   "region": "Middle Georgia"
+  },
+  {
    "placeId": "tift",
    "placeName": "Tift County",
    "placeType": "county",
@@ -643,6 +649,29 @@
     "rezon",
     "subdivision",
     "variance"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-01",
+   "docType": "agenda",
+   "excerpt": "… s meeting, per the applicant's written request for postponement under Sec. 18.3-5(A)(11)(g). 10.2 City of Holly Springs Annexation - Marble Quarry Road. Consider annexation request from the City of Holly Springs for 31.12 +/- acres along Marble Quarr …",
+   "excerptTerm": "annexation",
+   "fips": "13057",
+   "placeId": "cherokee",
+   "placeName": "Cherokee County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "granicus",
+   "sourceUrl": "https://cherokeega.granicus.com/AgendaViewer.php?view_id=1&event_id=1120",
+   "tags": [
+    "annexation"
+   ],
+   "terms": [
+    "annexation"
    ],
    "vendors": []
   },
@@ -24192,29 +24221,6 @@
     "variance"
    ],
    "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2025-12-02",
-   "docType": "agenda",
-   "excerpt": "… P.M.  CALL TO ORDER  INVOCATION  APPROVE MEETING MINUTES FOR NOVEMBER 18, 2025  DISCUSSION/APPROVAL TO REVISE SUBDIVISION ORDINANCE  DISCUSSION/APPROVAL OF HWY 257 TURN LANE BIDS  DISCUSSION/APPROVAL OF LICENSE RENEWAL FOR EXISTING R …",
-   "excerptTerm": "subdivision",
-   "fips": "13175",
-   "placeId": "laurens",
-   "placeName": "Laurens County",
-   "placeType": "county",
-   "region": "Middle Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://www.laurenscoga.org/AgendaCenter/ViewFile/Agenda/_12022025-382",
-   "tags": [
-    "development"
-   ],
-   "terms": [
-    "subdivision"
-   ],
-   "vendors": []
   }
  ],
  "metadata": {
@@ -24222,11 +24228,11 @@
   "consolidatedScanned": 4,
   "countiesScanned": 55,
   "emoji": "🏗️",
-  "generatedAt": "2026-11-28T19:19:43Z",
+  "generatedAt": "2026-11-28T20:41:44Z",
   "label": "Land use",
   "mentionsWithOutcomes": 67,
   "placesScanned": 69,
-  "placesWithMentions": 66,
+  "placesWithMentions": 65,
   "topic": "land-use",
   "universeCities": 537,
   "universeConsolidated": 9,
