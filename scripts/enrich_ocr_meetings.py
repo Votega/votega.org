@@ -44,7 +44,7 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
-from lib.http import fetch_bytes  # noqa: E402
+from lib.http import HostBreaker, fetch_bytes  # noqa: E402
 from lib.atomic_io import write_json_atomic  # noqa: E402
 from lib.pdf_text import extract_text, has_ocr  # noqa: E402
 from lib.meeting_topics import (  # noqa: E402
@@ -148,7 +148,7 @@ def text_source(meeting, minutes_only=False):
 
 def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
                    slug=None, text_cache=None, from_text_cache=False, session_fetch=None,
-                   minutes_only=False, drop_empty=False):
+                   minutes_only=False, drop_empty=False, breaker=None):
     """Classify one meeting's PDF. Returns an enriched record, or None to skip.
 
     Reuses the cached record when the agenda/minutes URL is unchanged (no
@@ -177,6 +177,9 @@ def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
     browser can download (SharePoint); it is used instead of a plain HTTP fetch when the
     text source is the meeting's `*FileUrl`. The link written to the sidecar is still the
     meeting's PUBLIC link, never that file URL, which a visitor cannot open.
+
+    `breaker` (lib.http.HostBreaker) stops a host that keeps timing out from being
+    asked for every remaining document; the meeting then keeps its cached record.
     """
     mid = meeting.get('id')
     url, kind = text_source(meeting, minutes_only)
@@ -221,7 +224,7 @@ def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
             pdf = session_fetch(url)
         else:
             pdf = fetch_bytes(drive_download_url(url), headers=_PDF_HEADERS,
-                              retries=3, backoff=5, label=url)
+                              retries=3, backoff=5, label=url, breaker=breaker)
         if pdf is None:
             print('    %s: PDF fetch failed (%s) — skipping' % (mid, kind))
             return cached  # keep prior derived data rather than dropping the meeting
@@ -343,6 +346,7 @@ def enrich_place(place, cfg, since, limit, reclassify=False, text_cache=None,
     agenda_packet = bool(cfg.get('agenda_packet'))
     session = None if from_text_cache else _place_session(cfg)
     session_fetch = session.get if session is not None else None
+    breaker = HostBreaker()  # per place: see lib.http
     # Per-MEETING boundary: one malformed PDF (or a poppler/OCR surprise) costs
     # one meeting, not this place's whole window, and a meeting that raises keeps
     # its cached tags.
@@ -355,7 +359,8 @@ def enrich_place(place, cfg, since, limit, reclassify=False, text_cache=None,
                                      from_text_cache=from_text_cache,
                                      session_fetch=session_fetch,
                                      minutes_only=topics_from == 'minutes',
-                                     drop_empty=bool(cfg.get('drop_empty_headings'))),
+                                     drop_empty=bool(cfg.get('drop_empty_headings')),
+                                     breaker=breaker),
             cache=cache)
     finally:
         if session is not None:

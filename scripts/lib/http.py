@@ -51,6 +51,7 @@ Import from a generator in scripts/ (sys.path[0] is scripts/ when run as
 import json
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 DEFAULT_TIMEOUT = 30
@@ -79,10 +80,58 @@ def _request(url, headers=None, timeout=DEFAULT_TIMEOUT, data=None):
     return urllib.request.urlopen(req, timeout=timeout)
 
 
+class HostBreaker:
+    """Stop requesting a host that has not answered `limit` documents in a row.
+
+    A site that times out costs every retry's full timeout on every document: two
+    such counties used up a whole enrichment step (run 46171164804), and the
+    places behind them were never read. Only silence counts - any response, a 403
+    or a 500 included, resets the count, because it comes back quickly.
+
+    Make one per unit of work (the enrichers: one per place), so a host that
+    recovers is tried again.
+    """
+
+    def __init__(self, limit=3):
+        self.limit = limit
+        self._silent = {}
+
+    def is_open(self, url):
+        """True when `url`'s host should not be requested again."""
+        return self._silent.get(_host(url), 0) >= self.limit
+
+    def record(self, url, answered):
+        """Note one document's outcome, after any retries."""
+        host = _host(url)
+        if answered:
+            self._silent.pop(host, None)
+            return
+        self._silent[host] = self._silent.get(host, 0) + 1
+        if self._silent[host] == self.limit:
+            print('::warning::%s did not answer %d documents in a row - not '
+                  'requesting it again for this place; meetings read before keep '
+                  'their earlier data' % (host, self.limit))
+
+
+def _host(url):
+    return urllib.parse.urlsplit(url).netloc
+
+
+def no_answer(exc):
+    """True when a fetch failed because the host did not answer.
+
+    OSError covers timeouts, refused connections and DNS failures. A URL urllib
+    rejects (a ValueError, or its "unknown url type" URLError) never reached a
+    host, so it says nothing about one.
+    """
+    return (isinstance(exc, OSError)
+            and not str(getattr(exc, 'reason', '')).startswith('unknown url type'))
+
+
 def fetch_bytes(url, headers=None, retries=DEFAULT_RETRIES,
                 backoff=DEFAULT_BACKOFF, rate_limit_backoff=None,
                 timeout=DEFAULT_TIMEOUT, redact=None, label=None,
-                quiet_statuses=(), verbose=True, data=None):
+                quiet_statuses=(), verbose=True, data=None, breaker=None):
     """Fetch a URL and return raw bytes, or None on failure.
 
     Retries on 429 and 5xx with linear backoff (backoff * attempt); returns
@@ -107,16 +156,25 @@ def fetch_bytes(url, headers=None, retries=DEFAULT_RETRIES,
             here because the only POST we make is a paginated *read*, not a
             mutation, so replaying it is harmless. Do NOT pass `data` for a
             request with side effects.
+        breaker: a HostBreaker. A URL whose host it has given up on returns None
+            without a request.
     """
+    if breaker is not None and breaker.is_open(url):
+        return None
     shown = _redact(label or url, redact)
     rl_backoff = rate_limit_backoff if rate_limit_backoff is not None else backoff
 
     for attempt in range(1, retries + 1):
         try:
             with _request(url, headers, timeout, data=data) as resp:
-                return resp.read()
+                body = resp.read()
+            if breaker is not None:
+                breaker.record(url, answered=True)
+            return body
 
         except urllib.error.HTTPError as exc:
+            if breaker is not None:
+                breaker.record(url, answered=True)
             if exc.code not in quiet_statuses and verbose:
                 detail = ''
                 try:
@@ -148,6 +206,8 @@ def fetch_bytes(url, headers=None, retries=DEFAULT_RETRIES,
                     print('  Retrying in %ss (attempt %s/%s)' % (wait, attempt, retries))
                 time.sleep(wait)
                 continue
+            if breaker is not None and no_answer(exc):
+                breaker.record(url, answered=False)
             return None
 
     return None
