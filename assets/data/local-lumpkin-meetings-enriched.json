@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:24:10Z",
+  "generatedAt": "2026-11-28T18:27:53Z",
   "source": "Lumpkin County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Lumpkin County",
   "count": 24
@@ -9,8 +9,7 @@
   "flags": [
    "budget",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2026-12-14",
   "topicTotals": {
@@ -19,8 +18,7 @@
    "appointment": 4,
    "contract": 7,
    "local-taxes": 9,
-   "budget": 3,
-   "millage-budget": 3
+   "budget": 6
   },
   "dataCenterItems": [],
   "landUseItems": [
@@ -227,9 +225,35 @@
     "terms": [
      "budget calendar"
     ]
+   },
+   {
+    "title": "BOC Special Called Meeting",
+    "date": "2026-10-15",
+    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4402,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Public Hearing",
+    "date": "2026-10-15",
+    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4393,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Special Called Meeting",
+    "date": "2026-09-15",
+    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4333,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ],
+    "excerpt": "… 5:00 PM • CALL TO ORDER • RESOLUTIONS 1. 2026-53 Resolution Establishing & Adopting the 2027 Budget (Finance Director Abby Branan) 2. 2026-54 Resolution Establishing 2026 Ad Valorem Tax Millage Rate (Finance …",
+    "excerptTerm": "decision-then-budget"
    }
   ],
-  "budgetCitations": 3,
+  "budgetCitations": 6,
   "landUseCitations": 10,
   "alprCitations": 0,
   "dataCenterCitations": 0
@@ -823,32 +847,32 @@
    "textChars": 591,
    "pdfSha256": "1116eb041f32b24281afe20e9bee5bdcac416b00aa2b474a79962f1282f6734f",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "budget": 1,
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "budget",
+    "local-taxes"
    ],
    "matchedTerms": [
     "ad valorem",
-    "budget",
+    "decision-then-budget",
     "millage"
    ],
    "topicExcerpts": {
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… 4:10 PM • CALL TO ORDER • PUBLIC COMMENTS • RESOLUTIONS 1. 2026-56 Amend the 2027 Budget (Finance Director Abby Branan) 2. 2026-57 Resolution Revising 2026 Ad Valorem Tax Millage Rate (Finance Directo …",
+     "context": "public-comment"
+    },
     "local-taxes": {
      "term": "ad valorem",
      "excerpt": "… RESOLUTIONS 1. 2026-56 Amend the 2027 Budget (Finance Director Abby Branan) 2. 2026-57 Resolution Revising 2026 Ad Valorem Tax Millage Rate (Finance Director Abby Branan) • ADJOURNMENT",
      "context": "public-comment"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… 4:10 PM • CALL TO ORDER • PUBLIC COMMENTS • RESOLUTIONS 1. 2026-56 Amend the 2027 Budget (Finance Director Abby Branan) 2. 2026-57 Resolution Revising 2026 Ad Valorem Tax Millage Rate (Finance Directo …",
-     "context": "public-comment"
     }
    },
    "flags": [
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -865,23 +889,23 @@
    "textChars": 461,
    "pdfSha256": "4efcafde3b33234d73d627c1efbffb57defcc4fb9878d1f85ee35e826577395c",
    "topics": {
-    "millage-budget": 1
+    "budget": 1
    },
    "tags": [
-    "millage-budget"
-   ],
-   "matchedTerms": [
     "budget"
    ],
+   "matchedTerms": [
+    "decision-then-budget"
+   ],
    "topicExcerpts": {
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… ctober 15, 2026 4:00 PM • CALL TO ORDER • PUBLIC COMMENT ON PROPOSED 2027 BUDGET 1. Public Comment on Proposed 2027 Budget • ADJOURNMENT",
-     "context": "public-comment"
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… October 15, 2026 4:00 PM • CALL TO ORDER • PUBLIC COMMENT ON PROPOSED 2027 BUDGET 1. Public Comment on Proposed 2027 Budget • ADJOURNMENT",
+     "context": "unknown"
     }
    },
    "flags": [
-    "millage-budget"
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -1077,32 +1101,32 @@
    "textChars": 613,
    "pdfSha256": "c6214d29395bf5b22c9d7c5f9c0f06a2425a4b1822a9fd02d71cff9568922880",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "budget": 1,
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "budget",
+    "local-taxes"
    ],
    "matchedTerms": [
     "ad valorem",
-    "budget",
+    "decision-then-budget",
     "millage"
    ],
    "topicExcerpts": {
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… 5:00 PM • CALL TO ORDER • RESOLUTIONS 1. 2026-53 Resolution Establishing & Adopting the 2027 Budget (Finance Director Abby Branan) 2. 2026-54 Resolution Establishing 2026 Ad Valorem Tax Millage Rate (Finance …",
+     "context": "agenda-action"
+    },
     "local-taxes": {
      "term": "ad valorem",
      "excerpt": "… Establishing & Adopting the 2027 Budget (Finance Director Abby Branan) 2. 2026-54 Resolution Establishing 2026 Ad Valorem Tax Millage Rate (Finance Director Abby Branan) • ADJOURNMENT",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… 5:00 PM • CALL TO ORDER • RESOLUTIONS 1. 2026-53 Resolution Establishing & Adopting the 2027 Budget (Finance Director Abby Branan) 2. 2026-54 Resolution Establishing 2026 Ad Valorem Tax Millage Rate (Finance …",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
