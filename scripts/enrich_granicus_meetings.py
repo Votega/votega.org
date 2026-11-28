@@ -244,6 +244,22 @@ def text_source(meeting):
     return None, None
 
 
+def with_listing_title(record, meeting):
+    """A prior record under the listing's current title.
+
+    The title is copied from the listing, not read from the document, so a record
+    kept from the cache must not hold an old one: a listing fix would never reach
+    a meeting that is not re-fetched.
+    """
+    title = (meeting.get('title') or meeting.get('body') or '').strip()
+    if not title or title == record.get('title'):
+        return record
+    out = dict(record, title=title)
+    if record.get('dataCenterItems'):
+        out['dataCenterItems'] = [dict(i, title=title) for i in record['dataCenterItems']]
+    return out
+
+
 def enrich_meeting(meeting, cache, reclassify=False, slug=None, text_cache=None,
                    from_text_cache=False):
     """Classify one meeting's agenda HTML. Returns an enriched record, or None.
@@ -265,6 +281,8 @@ def enrich_meeting(meeting, cache, reclassify=False, slug=None, text_cache=None,
         return None
 
     cached = prior_record(cache, mid, meeting)
+    if cached:
+        cached = with_listing_title(cached, meeting)
     if not reclassify and cached and cached.get('textSourceUrl') == url and 'tags' in cached \
             and cached.get('textMethod') != 'none':
         # A 'none' reading (a failed download or unreadable PDF) is NOT a result worth

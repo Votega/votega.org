@@ -56,6 +56,11 @@ _VIDEO_RE = re.compile(r'(//[^"\']*MediaPlayer\.php\?[^"\']+)', re.I)
 _CLIP_RE = re.compile(r'clip_id=(\d+)', re.I)
 _EVENT_RE = re.compile(r'event_id=(\d+)', re.I)
 _TAG_RE = re.compile(r'<[^>]+>')
+# Screen-reader labels some portals open each cell with ("Name, ", Cherokee's
+# "Meeting Name, ", "Date, "). They are not part of the cell's value, so the
+# whole element goes — stripping only its tags would keep the words.
+_HIDDEN_RE = re.compile(
+    r'<span[^>]*class="[^"]*\bvisuallyHidden\b[^"]*"[^>]*>.*?</span>', re.S | re.I)
 
 _MONTHS = {}
 for _i in range(1, 13):
@@ -65,8 +70,9 @@ for _i in range(1, 13):
 
 
 def _clean(text):
-    """Strip tags, decode the non-breaking spaces Granicus litters, collapse ws."""
-    text = (text or '').replace('&nbsp;', ' ').replace('\xa0', ' ')
+    """Strip hidden labels and tags, decode the non-breaking spaces Granicus
+    litters, collapse ws."""
+    text = _HIDDEN_RE.sub('', text or '').replace('&nbsp;', ' ').replace('\xa0', ' ')
     return re.sub(r'\s+', ' ', _TAG_RE.sub('', text)).strip()
 
 
