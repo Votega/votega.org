@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-27T20:23:52Z",
+  "generatedAt": "2026-11-28T12:53:40Z",
   "source": "Douglas County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Douglas County",
   "count": 25
@@ -8,10 +8,10 @@
  "summary": {
   "flags": [
    "alpr",
+   "budget",
    "data-center",
    "land-use",
-   "local-taxes",
-   "millage-budget"
+   "local-taxes"
   ],
   "lastActivity": "2026-12-01",
   "topicTotals": {
@@ -22,8 +22,9 @@
    "development": 5,
    "variance": 6,
    "comprehensive-plan": 2,
-   "millage-budget": 15,
+   "budget": 7,
    "annexation": 5,
+   "special-land-use": 1,
    "data-center": 2,
    "alpr": 2
   },
@@ -135,8 +136,11 @@
     "date": "2026-09-21",
     "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7554,plainText=false)",
     "tags": [
+     "special-land-use",
      "variance"
-    ]
+    ],
+    "excerpt": "… rom the July 20, 2026 Variance Meeting. AGENDA V2026-11 Andrew Wiseman/ Providential Signworks – a request for a special exception variance for the size and placement of a sign for Foamworks Auto Space at 369 West Fork Ct, Lithia Sprin …",
+    "excerptTerm": "special exception"
    },
    {
     "title": "Planning Zoning and BOC",
@@ -350,8 +354,89 @@
    }
   ],
   "localTaxCitations": 17,
-  "budgetItems": [],
-  "budgetCitations": 0,
+  "budgetItems": [
+   {
+    "title": "BOC Combined Work Session and Commission Meeting 11-02-26",
+    "date": "2026-11-02",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7623,plainText=false)",
+    "terms": [
+     "budget presentation",
+     "budget public hearing",
+     "budget-then-decision",
+     "decision-then-budget",
+     "proposed budget"
+    ]
+   },
+   {
+    "title": "BOC Commission Meeting",
+    "date": "2026-10-20",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7604,plainText=false)",
+    "terms": [
+     "amend the budget",
+     "budget-then-decision",
+     "decision-then-budget",
+     "operating budget"
+    ],
+    "excerpt": "… of $66,000 with no match, to implement the Bridge Court Program for Children In Need of Services (CHINS) youth, amend the budget and authorize the Chairman to sign all related documents pending final legal review. 16. Approval to accept a Grant …",
+    "excerptTerm": "amend the budget"
+   },
+   {
+    "title": "BOC Work Session",
+    "date": "2026-10-19",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7601,plainText=false)",
+    "terms": [
+     "amend the budget",
+     "budget-then-decision",
+     "decision-then-budget",
+     "operating budget"
+    ]
+   },
+   {
+    "title": "BOC Commission Meeting",
+    "date": "2026-09-15",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7551,plainText=false)",
+    "terms": [
+     "amend the budget",
+     "annual budget",
+     "budget adoption",
+     "budget-then-decision",
+     "decision-then-budget"
+    ],
+    "excerpt": "… the amount of $22,500 from GaDOE and GSAN from Building Opportunities in Out of School Time (BOOST) Grant Program, amend the budget and authorize the Chairman to sign all related documents pending final legal review. 11. Approval for Parks and Rec …",
+    "excerptTerm": "amend the budget"
+   },
+   {
+    "title": "BOC Work Session",
+    "date": "2026-09-14",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7542,plainText=false)",
+    "terms": [
+     "amend the budget"
+    ],
+    "excerpt": "… the amount of $22,500 from GaDOE and GSAN from Building Opportunities in Out of School Time (BOOST) Grant Program, amend the budget and authorize the Chairman to sign all related documents pending final legal review. (Chadwick Griffin) BUSINESS I …",
+    "excerptTerm": "amend the budget"
+   },
+   {
+    "title": "BOC Commission Meeting 08-18-26.",
+    "date": "2026-08-18",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7495,plainText=false)",
+    "terms": [
+     "amend the budget",
+     "decision-then-budget"
+    ],
+    "excerpt": "… Memorial Justice Assistance . Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. 13 Authorization to submit a …",
+    "excerptTerm": "amend the budget"
+   },
+   {
+    "title": "BOC Work Session",
+    "date": "2026-08-17",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7477,plainText=false)",
+    "terms": [
+     "amend the budget",
+     "decision-then-budget"
+    ]
+   }
+  ],
+  "budgetCitations": 7,
   "landUseCitations": 12,
   "alprCitations": 2,
   "dataCenterCitations": 2
@@ -589,21 +674,30 @@
    "textChars": 6814,
    "pdfSha256": "be969669d11dcbb6a239879d3c622139e727de9bd9392903f372fde79cf04603",
    "topics": {
+    "budget": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
-    "contract",
-    "local-taxes",
-    "millage-budget"
-   ],
-   "matchedTerms": [
     "budget",
     "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "budget presentation",
+    "budget public hearing",
+    "budget-then-decision",
+    "contract",
+    "decision-then-budget",
+    "proposed budget",
     "splost"
    ],
    "topicExcerpts": {
+    "budget": {
+     "term": "budget presentation",
+     "excerpt": "… l Project Management Day and recognizing all of the Project Managers in Douglas County Governement (Julia Janka) BUDGET PRESENTATION Work Session 2 November 2, 2026 8. 2027 Proposed Budget Prese …",
+     "context": "public-comment"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… authorize the Chairman to sign all related documents pending final legal review. (Joey McKelvey) 14. Approval of a contract with Green Heart Enterprises in the amount of $100,000.00 (Option 2 $87,290.50 + Contingency $12,709.50) for the Ch …",
@@ -613,15 +707,10 @@
      "term": "splost",
      "excerpt": "… n 2 $87,290.50 + Contingency $12,709.50) for the Chicago Avenue Maintenance Complex fence and gates to be funded by SPLOST 2022 and authorize the Chairman to sign all related documents pending final legal review. (Julia Janka) 15. App …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… l Project Management Day and recognizing all of the Project Managers in Douglas County Governement (Julia Janka) BUDGET PRESENTATION Work Session 2 November 2, 2026 8. 2027 Proposed …",
-     "context": "public-comment"
     }
    },
    "flags": [
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -639,22 +728,25 @@
    "pdfSha256": "92e2a7404e415d7a2d112a6a89db7824f2686c950d3d5e3ce3525d24e40a22db",
    "topics": {
     "annexation": 1,
+    "budget": 1,
     "contract": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "variance": 1
    },
    "tags": [
     "annexation",
+    "budget",
     "contract",
     "local-taxes",
-    "millage-budget",
     "variance"
    ],
    "matchedTerms": [
+    "amend the budget",
     "annexation",
-    "budget",
+    "budget-then-decision",
     "contract",
+    "decision-then-budget",
+    "operating budget",
     "splost",
     "variance"
    ],
@@ -662,6 +754,11 @@
     "annexation": {
      "term": "annexation",
      "excerpt": "… nts pending final legal review. 35. Motion to approve as discussed in Executive Session in regard to arbitration on annexation of property on Lee Road and authorize the Chairman to sign all related documents pending final legal review. 36. Mo …",
+     "context": "agenda-action"
+    },
+    "budget": {
+     "term": "amend the budget",
+     "excerpt": "… of $66,000 with no match, to implement the Bridge Court Program for Children In Need of Services (CHINS) youth, amend the budget and authorize the Chairman to sign all related documents pending final legal review. 16. Approval to accept a Grant …",
      "context": "agenda-action"
     },
     "contract": {
@@ -674,11 +771,6 @@
      "excerpt": "… ff's Department indoor shooting range (Building improvement) in the amount of $119,000 to be funded by the 2022 SPLOST fund and authorize the Chairman to sign all related documents pending final legal review. 23. Approval of the BIS D …",
      "context": "agenda-action"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… ecutive Session Minutes of October 5, 2026 and October 6, 2026 FINANCIAL REPORT 4. Acceptance of the monthly Financial/Budget Report for September 2026. () PROCLAMATIONS 5. Proclaiming October as World Blindness Awareness Month in Douglas Count …",
-     "context": "public-comment"
-    },
     "variance": {
      "term": "variance",
      "excerpt": "… SS 9. Approval of the 2027 schedule for BOC Work Sessions, Commission Meetings, Planning & Zoning Board Meetings and Variance Hearings. 10. Motion to confirm James Worthington as the Assistant County Administrator/Chief of operations and to …",
@@ -687,7 +779,7 @@
    },
    "flags": [
     "land-use",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -736,24 +828,32 @@
    "textChars": 9065,
    "pdfSha256": "f1d00ef498166da1a16293e19bcbd5729d517c8fcfb727b4582b7e5680c50c92",
    "topics": {
+    "budget": 1,
     "contract": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "variance": 1
    },
    "tags": [
+    "budget",
     "contract",
     "local-taxes",
-    "millage-budget",
     "variance"
    ],
    "matchedTerms": [
-    "budget",
+    "amend the budget",
+    "budget-then-decision",
     "contract",
+    "decision-then-budget",
+    "operating budget",
     "splost",
     "variance"
    ],
    "topicExcerpts": {
+    "budget": {
+     "term": "amend the budget",
+     "excerpt": "… t of $66,000 with no match, to implement the Bridge Court Program for Children In Need of Services (CHINS) youth, amend the budget and authorize the Chairman to sign all related documents pending final legal review. (Jamie Dapremont) 10. Approval …",
+     "context": "public-comment"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… hairman to sign all related documents pending final legal review. (Susan Shehata) BUSINESS ITEMS 14. Approval of a contract with Judicial Alternatives of Georgia, Inc. (JAG) for misdemeanor probation services for State Court for January 1, …",
@@ -764,11 +864,6 @@
      "excerpt": "… ff's Department indoor shooting range (Building improvement) in the amount of $119,000 to be funded by the 2022 SPLOST fund and authorize the Chairman to sign all related documents pending final legal review. (Tavarreus Pounds) Work …",
      "context": "public-comment"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… tive Session Minutes of October 5, 2026 and October 6, 2026 () FINANCIAL REPORT 4. Acceptance of the monthly Financial/Budget Report for September 2026. () PROCLAMATIONS 5. Proclaiming October as World Blindness Awareness Month in Douglas Count …",
-     "context": "public-comment"
-    },
     "variance": {
      "term": "variance",
      "excerpt": "… 28. Approval of the 2027 schedule for BOC Work Sessions, Commission Meetings, Planning & Zoning Board Meetings and Variance Hearings. (Sherri Mathis) APPROVAL OF EXPENSES COMMISSIONER COMMENTS EXECUTIVE SESSION RECONVENE AS NECESSARY ADJO …",
@@ -777,7 +872,7 @@
    },
    "flags": [
     "land-use",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -829,19 +924,16 @@
     "annexation": 1,
     "contract": 1,
     "development": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "annexation",
     "contract",
     "development",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "annexed",
-    "budget",
     "contract",
     "millage",
     "splost",
@@ -867,16 +959,10 @@
      "term": "millage",
      "excerpt": "… 6. 2. Work Session Minutes of September 14, 2026. 3. Executive Session Minutes of September 14, 2026. 4. Special Called Millage Rate Public Hearing Minutes of September 15, 2026 and September 24, 2026. PROCLAMATIONS 5. Proclaiming October 4 - …",
      "context": "public-comment"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… 6. 2. Work Session Minutes of September 14, 2026. 3. Executive Session Minutes of September 14, 2026. 4. Special Called Millage Rate Public Hearing Minutes of September 15, 2026 and September 24, 2026. PROCLAMATIONS 5. Proclaiming October 4 - …",
-     "context": "public-comment"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -896,19 +982,16 @@
     "annexation": 1,
     "contract": 1,
     "development": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "annexation",
     "contract",
     "development",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "annexed",
-    "budget",
     "contract",
     "millage",
     "splost",
@@ -934,16 +1017,10 @@
      "term": "millage",
      "excerpt": "… Work Session Minutes of September 14, 2026. () 3. Executive Session Minutes of September 14, 2026. () 4. Special Called Millage Rate Public Hearing Minutes of September 15, 2026 and September 24, 2026. () PROCLAMATIONS 5. Proclaiming October 4 …",
      "context": "public-comment"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… Work Session Minutes of September 14, 2026. () 3. Executive Session Minutes of September 14, 2026. () 4. Special Called Millage Rate Public Hearing Minutes of September 15, 2026 and September 24, 2026. () PROCLAMATIONS 5. Proclaiming October 4 …",
-     "context": "public-comment"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -960,12 +1037,10 @@
    "textChars": 512,
    "pdfSha256": "e569de258febffb9c6aef1cf2c2c653fbcbccdce8bb58bf3ea1db85737ca7724",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "millage"
@@ -975,15 +1050,9 @@
      "term": "millage",
      "excerpt": "… 10:00 AM -- CITIZENS HALL COMMISSION MEETING CALL TO ORDER PUBLIC HEARING 1. Millage Rate NEW BUSINESS 2. Resolution to adopt the Douglas County Board of Commissioner's 2026 Millage Rate and authorize …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… 10:00 AM -- CITIZENS HALL COMMISSION MEETING CALL TO ORDER PUBLIC HEARING 1. Millage Rate NEW BUSINESS 2. Resolution to adopt the Douglas County Board of Commissioner's 2026 Millage Rate and authorize …",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -1000,15 +1069,23 @@
    "textChars": 957,
    "pdfSha256": "7967e5d831bbb0d5e5cf28ec47eff58fd0dd4c4c1ab939455ddab0ed8687de8c",
    "topics": {
+    "special-land-use": 1,
     "variance": 1
    },
    "tags": [
+    "special-land-use",
     "variance"
    ],
    "matchedTerms": [
+    "special exception",
     "variance"
    ],
    "topicExcerpts": {
+    "special-land-use": {
+     "term": "special exception",
+     "excerpt": "… rom the July 20, 2026 Variance Meeting. AGENDA V2026-11 Andrew Wiseman/ Providential Signworks – a request for a special exception variance for the size and placement of a sign for Foamworks Auto Space at 369 West Fork Ct, Lithia Sprin …",
+     "context": "agenda-action"
+    },
     "variance": {
      "term": "variance",
      "excerpt": "DOUGLAS COUNTY ZONING VARIANCE HEARING AGENDA September 21, 2026 Call to Order - Planni …",
@@ -1032,12 +1109,10 @@
    "textChars": 282,
    "pdfSha256": "c3b5243d3cc7587eeaa901e6a263ec2f90b954d40dcb77213139cc52976d20f5",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "millage"
@@ -1047,15 +1122,9 @@
      "term": "millage",
      "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) RECESS",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) RECESS",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -1073,34 +1142,37 @@
    "pdfSha256": "a36eba8b1953ef56ad671ebc57d7d712e19297bd8712c38b51110a57a476f19b",
    "topics": {
     "appointment": 1,
+    "budget": 1,
     "comprehensive-plan": 1,
     "contract": 1,
     "data-center": 1,
     "development": 1,
     "local-taxes": 1,
-    "millage-budget": 1,
     "variance": 1
    },
    "tags": [
     "appointment",
+    "budget",
     "comprehensive-plan",
     "contract",
     "data-center",
     "development",
     "local-taxes",
-    "millage-budget",
     "variance"
    ],
    "matchedTerms": [
     "ad valorem",
+    "amend the budget",
+    "annual budget",
     "apartment",
     "appoint",
     "award of",
-    "budget",
+    "budget adoption",
+    "budget-then-decision",
     "comprehensive plan",
     "contract",
     "data center",
-    "fiscal year",
+    "decision-then-budget",
     "local option sales tax",
     "millage",
     "multi-family",
@@ -1118,6 +1190,11 @@
      "term": "appoint",
      "excerpt": "… arest emergency vet hospital or pet-friendly hotels. You can customize multiple pet profiles and set veterinary appointments. Interactive quizzes allow you to earn badges that you can share with your friends. Download from iTunes o …",
      "context": "unknown"
+    },
+    "budget": {
+     "term": "amend the budget",
+     "excerpt": "… the amount of $22,500 from GaDOE and GSAN from Building Opportunities in Out of School Time (BOOST) Grant Program, amend the budget and authorize the Chairman to sign all related documents pending final legal review. 11. Approval for Parks and Rec …",
+     "context": "agenda-action"
     },
     "comprehensive-plan": {
      "term": "comprehensive plan",
@@ -1144,11 +1221,6 @@
      "excerpt": "… Proclaiming September 2026 as National Hispanic Heritage Month in Douglas County. (Wendy Caudle) PUBLIC HEARING 8. Millage Rate (Commission Meeting/Tuesday) 9. Second Public Hearing on an amendment to the Douglas County Code of Ordinances …",
      "context": "agenda-action"
     },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… 31, 2026. 3. Executive Session Minutes of August 31, 2026. FINANCIAL REPORT • Acceptance of the monthly Financial/Budget Report for August 2026. (Dominic Ochei) PROCLAMATIONS Commission Meeting 2 …",
-     "context": "public-comment"
-    },
     "variance": {
      "term": "variance",
      "excerpt": "… $ 98,267 $ 25,248 $ 360,000 7.01% Zoning/Land Use/Variance Apps - (13,150) - 0.00% Sign Permit …",
@@ -1158,7 +1230,7 @@
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": [
@@ -1181,23 +1253,28 @@
    "textChars": 7898,
    "pdfSha256": "e184e27ee7277da299d65a04eea50d6a99289f0135133f9398ff57d100ba26de",
    "topics": {
+    "budget": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
+    "budget",
     "contract",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
-    "budget",
+    "amend the budget",
     "contract",
     "millage",
     "splost",
     "task order"
    ],
    "topicExcerpts": {
+    "budget": {
+     "term": "amend the budget",
+     "excerpt": "… the amount of $22,500 from GaDOE and GSAN from Building Opportunities in Out of School Time (BOOST) Grant Program, amend the budget and authorize the Chairman to sign all related documents pending final legal review. (Chadwick Griffin) BUSINESS I …",
+     "context": "agenda-action"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… ending final legal review. (Chadwick Griffin) BUSINESS ITEMS 12. Approval for Parks and Recreation to enter into a contract with the American Red Cross for lifeguard training services in the amount of $250 for new certification and $15 …",
@@ -1207,15 +1284,10 @@
      "term": "splost",
      "excerpt": "… , smathis@douglascountyga.gov or 770-920-7416. PRESENTATIONS • Mauldin & Jenkins 2025 Audit Presentation () • TSPLOST Update () • Citizen Recognition of David Anderson (Commission Meeting/Tuesday) (Chief Allen) • Presentati …",
      "context": "public-comment"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… , 2026. () 3. Executive Session Minutes of August 31, 2026. () FINANCIAL REPORT 4. Acceptance of the monthly Financial/Budget Report for August 2026. (Dominic Ochei) PROCLAMATIONS 5. Proclaiming September 14-18, 2026 as National Construction …",
-     "context": "public-comment"
     }
    },
    "flags": [
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -1266,18 +1338,15 @@
    "topics": {
     "alpr": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "alpr",
     "contract",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "axon enterprise",
-    "budget",
     "contract",
     "millage",
     "splost"
@@ -1297,15 +1366,9 @@
      "term": "millage",
      "excerpt": "… ugust 17, 2026. 3. Executive Session Minutes of August 17, 2026 and August 18, 2026. 4. Special Called Meeting Minutes (Millage Rate) of August 10, 2026 and August 18, 2026. FINANCIAL REPORT 5. Acceptance of the monthly Financial/Budget Repo …",
      "context": "public-comment"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… ugust 17, 2026. 3. Executive Session Minutes of August 17, 2026 and August 18, 2026. 4. Special Called Meeting Minutes (Millage Rate) of August 10, 2026 and August 18, 2026. FINANCIAL REPORT 5. Acceptance of the monthly Financial/Budget Repo …",
-     "context": "public-comment"
     }
    },
    "flags": [
-    "millage-budget",
     "alpr",
     "local-taxes"
    ],
@@ -1325,18 +1388,15 @@
    "topics": {
     "alpr": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "alpr",
     "contract",
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "axon enterprise",
-    "budget",
     "contract",
     "millage",
     "splost"
@@ -1356,15 +1416,9 @@
      "term": "millage",
      "excerpt": "… 17, 2026. () 3. Executive Session Minutes of August 17, 2026 and August 18, 2026. () 4. Special Called Meeting Minutes (Millage Rate) of August 10, 2026 and August 18, 2026. () FINANCIAL REPORT 5. Acceptance of the monthly Financial/Budget Rep …",
      "context": "public-comment"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… 17, 2026. () 3. Executive Session Minutes of August 17, 2026 and August 18, 2026. () 4. Special Called Meeting Minutes (Millage Rate) of August 10, 2026 and August 18, 2026. () FINANCIAL REPORT 5. Acceptance of the monthly Financial/Budget Rep …",
-     "context": "public-comment"
     }
    },
    "flags": [
-    "millage-budget",
     "alpr",
     "local-taxes"
    ],
@@ -1384,25 +1438,26 @@
    "topics": {
     "annexation": 1,
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
     "data-center": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "annexation",
     "appointment",
-    "contract",
-    "data-center",
-    "local-taxes",
-    "millage-budget"
-   ],
-   "matchedTerms": [
-    "annexation",
-    "appoint",
     "budget",
     "contract",
+    "data-center",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "amend the budget",
+    "annexation",
+    "appoint",
+    "contract",
     "data center",
+    "decision-then-budget",
     "millage",
     "splost"
    ],
@@ -1415,6 +1470,11 @@
     "appointment": {
      "term": "appoint",
      "excerpt": "… man to sign all related documents pending final legal review. 11 Motion to proceed as discussed in Executive Session appointing Tiffany Stewart- . Stanley as interim County Administrator as of September 9, 2026 and approve an amendment to he …",
+     "context": "agenda-action"
+    },
+    "budget": {
+     "term": "amend the budget",
+     "excerpt": "… Memorial Justice Assistance . Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. 13 Authorization to submit a …",
      "context": "agenda-action"
     },
     "contract": {
@@ -1431,17 +1491,12 @@
      "term": "millage",
      "excerpt": "… August 3, 2026. FINANCIAL REPORT 4. Approval of the Financial Report for the month of July 2026. () PUBLIC HEARING 5. Millage Rate (Dominic Ochei) NEW BUSINESS 6. Resolution to adopt the Douglas County Board of Education's 2026 Millage Rate. 7. …",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… August 3, 2026. FINANCIAL REPORT 4. Approval of the Financial Report for the month of July 2026. () PUBLIC HEARING 5. Millage Rate (Dominic Ochei) NEW BUSINESS 6. Resolution to adopt the Douglas County Board of Education's 2026 Millage Rate. 7. …",
-     "context": "agenda-action"
     }
    },
    "flags": [
     "land-use",
     "data-center",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": [
@@ -1464,12 +1519,10 @@
    "textChars": 280,
    "pdfSha256": "c5fab05b9876170fef9d71c86783acae356e33d74ee6693dbec38af437b8f174",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "millage"
@@ -1479,15 +1532,9 @@
      "term": "millage",
      "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) RECESS",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) RECESS",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -1524,22 +1571,23 @@
    "topics": {
     "annexation": 1,
     "appointment": 1,
+    "budget": 1,
     "contract": 1,
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
     "annexation",
     "appointment",
-    "contract",
-    "local-taxes",
-    "millage-budget"
-   ],
-   "matchedTerms": [
-    "annexation",
-    "appoint",
     "budget",
     "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "amend the budget",
+    "annexation",
+    "appoint",
+    "contract",
+    "decision-then-budget",
     "splost"
    ],
    "topicExcerpts": {
@@ -1553,6 +1601,11 @@
      "excerpt": "… by SPLOST 2022 and authorize the Chairman to sign all related documents pending final legal review. (Julia Janka) 24 Appointment of Leonora Thompson to the Animal Control Advisory Board and . authorize the Chairman to sign all related documents …",
      "context": "unknown"
     },
+    "budget": {
+     "term": "amend the budget",
+     "excerpt": "… emorial Justice Assistance Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. (Jamie Dapremont) 8. Authori …",
+     "context": "public-comment"
+    },
     "contract": {
      "term": "contract",
      "excerpt": "… orize the Chairman to sign all related documents pending final legal review. (Justin Ricks) 16 Approval of an annual contract with Front Line Mobile Health under Solicitation# 26- . 003 to provide 28 Hazmat team specific physicals and 220 NFPA 1 …",
@@ -1562,16 +1615,11 @@
      "term": "splost",
      "excerpt": "… 1 Backup . Facility Project, extending the contract through 8/31/26, with an increase of $21,014.00, to be funded by SPLOST 2022's Public Safety funds and authorizing the Chairman to sign all related documents pending final legal review. (J …",
      "context": "unknown"
-    },
-    "millage-budget": {
-     "term": "budget",
-     "excerpt": "… stice Assistance Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. (Jamie Dapremont) 8. Authori …",
-     "context": "public-comment"
     }
    },
    "flags": [
     "land-use",
-    "millage-budget",
+    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
@@ -1588,12 +1636,10 @@
    "textChars": 279,
    "pdfSha256": "5af608dd5c94cccaf1822fa83983653b433d1f8f91f5099165639b776b1d9174",
    "topics": {
-    "local-taxes": 1,
-    "millage-budget": 1
+    "local-taxes": 1
    },
    "tags": [
-    "local-taxes",
-    "millage-budget"
+    "local-taxes"
    ],
    "matchedTerms": [
     "millage"
@@ -1603,15 +1649,9 @@
      "term": "millage",
      "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) ADJOURN",
      "context": "agenda-action"
-    },
-    "millage-budget": {
-     "term": "millage",
-     "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) ADJOURN",
-     "context": "agenda-action"
     }
    },
    "flags": [
-    "millage-budget",
     "local-taxes"
    ],
    "dataCenterItems": []
