@@ -32,7 +32,7 @@ from lib.meeting_topics import (  # noqa: E402
     topic_excerpts,
 )
 from lib.enrich_runner import (  # noqa: E402
-    run_places, run_meetings, report, too_lossy, PlaceOutcome,
+    run_places, run_meetings, report, too_lossy, PlaceOutcome, select_places,
 )
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,8 +67,6 @@ def legistar_places(slug=None):
         cfg = (p.get('domains') or {}).get('meetings') or {}
         if cfg.get('platform') != 'legistar':
             continue
-        if slug and p['slug'] != slug:
-            continue
         client = cfg.get('client')
         if not client:
             # A legistar place with no `client` is mis-configured (or mid-onboarding);
@@ -77,9 +75,7 @@ def legistar_places(slug=None):
                   % p['slug'], file=sys.stderr)
             continue
         out.append((p, client))
-    if slug and not out:
-        sys.exit('%r is not a (visible) legistar place' % slug)
-    return out
+    return select_places(out, slug, 'legistar')
 
 
 def enrich_event(client, e, slug=None, text_cache=None):
@@ -247,7 +243,9 @@ def enrich_place(place, client, since, limit, text_cache=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--slug', help='one place (default: all Legistar places)')
+    ap.add_argument('--slug',
+                    help='one place, or several comma-separated '
+                         '(default: all Legistar places)')
     ap.add_argument('--limit', type=int, default=25, help='recent meetings to enrich')
     ap.add_argument('--months', type=int, default=8, help='look-back window')
     ap.add_argument('--text-cache', metavar='DIR',

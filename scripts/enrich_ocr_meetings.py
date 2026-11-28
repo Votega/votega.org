@@ -53,7 +53,7 @@ from lib.meeting_topics import (  # noqa: E402
 )
 from lib.enrich_runner import (  # noqa: E402
     run_places, run_meetings, report, too_lossy, text_regressed, PlaceOutcome,
-    index_prior, prior_record,
+    index_prior, prior_record, select_places,
 )
 from lib.gdrive import drive_download_url  # noqa: E402
 from lib.text_cache import open_cache  # noqa: E402
@@ -103,12 +103,8 @@ def ocr_places(slug=None):
         cfg = (p.get('domains') or {}).get('meetings') or {}
         if cfg.get('platform') not in OCR_PLATFORMS:
             continue
-        if slug and p['slug'] != slug:
-            continue
         out.append((p, cfg))
-    if slug and not out:
-        sys.exit('%r is not a (visible) PDF-platform place' % slug)
-    return out
+    return select_places(out, slug, 'PDF-platform')
 
 
 def load_meetings(slug):
@@ -395,7 +391,9 @@ def enrich_place(place, cfg, since, limit, reclassify=False, text_cache=None,
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--slug', help='one place (default: all PDF-platform places)')
+    ap.add_argument('--slug',
+                    help='one place, or several comma-separated '
+                         '(default: all PDF-platform places)')
     ap.add_argument('--months', type=int, default=12, help='look-back window')
     ap.add_argument('--limit', type=int, default=40, help='recent meetings per place')
     ap.add_argument('--reclassify', action='store_true',

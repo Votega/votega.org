@@ -13,9 +13,13 @@ on:
   workflow_dispatch:
     inputs:
       reclassify:
-        description: 'One-time backfill: re-fetch & re-tag ALL cached meetings (use after a taxonomy change, e.g. adding the alpr subject). Slower — re-downloads every agenda.'
+        description: 'One-time backfill: re-fetch & re-tag ALL cached meetings (use after a taxonomy change, e.g. adding the alpr subject). Slow — re-downloads every agenda, in batches that each commit their own places. Skips the scrape, validation and vote steps.'
         type: boolean
         default: false
+      places:
+        description: 'Reclassify only: comma-separated place slugs (blank = every place). Use to retry a batch or a few places.'
+        required: false
+        default: ''
       months:
         description: 'Look-back window in months for the OCR/Granicus enrichers (default 12; widen for a backfill to reach older meetings).'
         required: false
@@ -28,13 +32,67 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update:
-    runs-on: ubuntu-24.04  # pinned through the 2026 general — see RECURRING-TASKS.md
-    timeout-minutes: 120
+  # One batch for an ordinary run. A reclassify no longer fits in one job (it was
+  # cancelled at the 120-minute limit with nothing committed), so it is cut into
+  # batches of places - see scripts/plan_local_government_batches.py.
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      batches: ${{ steps.plan.outputs.batches }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.reclassify == true && github.ref || '' }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        if: inputs.reclassify == true
+        run: pip install -c requirements-ci.txt pyyaml
+
+      # Inputs go through the environment: free text must not be pasted into a script.
+      - name: Plan batches
+        id: plan
+        env:
+          RECLASSIFY: ${{ inputs.reclassify == true }}
+          PLACES: ${{ inputs.places }}
+          MONTHS: ${{ inputs.months || '12' }}
+        run: |
+          flag=""
+          if [ "$RECLASSIFY" = "true" ]; then flag="--reclassify"; fi
+          python scripts/plan_local_government_batches.py $flag \
+            --places "$PLACES" --months "$MONTHS" --limit 25
+
+  # One job per batch, one at a time (they share local-flags.json and the topic
+  # feeds), each committing and publishing its own places. fail-fast is off so a
+  # failed or timed-out batch never stops, or discards, the others. The workflow's
+  # concurrency group covers the whole matrix.
+  update:
+    needs: plan
+    name: update (${{ matrix.batch.label }})
+    runs-on: ubuntu-24.04  # pinned through the 2026 general — see RECURRING-TASKS.md
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        batch: ${{ fromJSON(needs.plan.outputs.batches) }}
+
+    steps:
+      # A reclassify batch starts from the branch tip, so it builds on the commits
+      # the earlier batches pushed rather than on the sha the run was dispatched at.
+      # Otherwise leave `ref` empty: naming the sha would detach HEAD and the commit
+      # step could not push.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.reclassify == true && github.ref || '' }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -58,7 +116,11 @@ jobs:
       - name: Install Playwright (Wix table + SharePoint places)
         run: python -m pip install -c requirements-ci.txt --quiet playwright
 
+      # Skipped on a reclassify, which re-tags the meetings already committed: the
+      # scrape, its validation and the vote read take about 45 minutes a job, and the
+      # scheduled run does them anyway.
       - name: Generate local-government meeting data
+        if: inputs.reclassify != true
         env:
           CHROME_CHANNEL: chrome
         run: python scripts/generate_place_meetings.py
@@ -71,6 +133,7 @@ jobs:
       # so notify-workflow-failure still opens an issue.
       - name: Validate output
         id: validate
+        if: inputs.reclassify != true
         continue-on-error: true
         run: |
           python scripts/validate_place_meetings.py \
@@ -122,21 +185,30 @@ jobs:
       # already restructured to avoid — so the status is carried to the job's end.
       - name: Enrich Legistar meetings (topics + data-center watch)
         id: enrich-legistar
+        if: inputs.reclassify != true || matrix.batch.legistar != ''
         continue-on-error: true
-        run: python scripts/enrich_legistar_meetings.py
+        run: |
+          python scripts/enrich_legistar_meetings.py \
+            ${{ matrix.batch.legistar && format('--slug {0}', matrix.batch.legistar) || '' }}
 
       # PDF places (Newton/Covington/Douglas/Cobb/Henry): poppler text-layer,
       # OCR fallback. Incremental — the committed sidecar is the cache, so only
       # meetings new since last week are downloaded and classified.
       - name: Enrich PDF-platform meetings (topics + data-center watch)
         id: enrich-ocr
+        if: inputs.reclassify != true || matrix.batch.ocr != ''
         continue-on-error: true
+        # Safety net for a slow reclassify batch: cut the step off while there is
+        # still time to commit the places it finished (each is written as it
+        # completes). 80 + 20 for Granicus leaves 20 of the job's 120 minutes.
+        timeout-minutes: ${{ inputs.reclassify == true && 80 || 120 }}
         env:
           CHROME_CHANNEL: chrome      # SharePoint places (LaFayette) read files through a browser session
         run: |
           python scripts/enrich_ocr_meetings.py \
             --months "${{ inputs.months || '12' }}" --limit 25 \
-            ${{ (inputs.reclassify == true || inputs.reclassify == 'true') && '--reclassify' || '' }}
+            ${{ matrix.batch.ocr && format('--slug {0}', matrix.batch.ocr) || '' }} \
+            ${{ inputs.reclassify == true && '--reclassify' || '' }}
 
       # Granicus ViewPublisher places (Barrow, Cherokee): the agenda link resolves
       # to HTML, so this is a text-strip + classify pass. Some instances (Spalding)
@@ -145,11 +217,14 @@ jobs:
       # good sidecar/flags with nothing.
       - name: Enrich Granicus meetings (topics + data-center watch)
         id: enrich-granicus
+        if: inputs.reclassify != true || matrix.batch.granicus != ''
         continue-on-error: true
+        timeout-minutes: ${{ inputs.reclassify == true && 20 || 120 }}
         run: |
           python scripts/enrich_granicus_meetings.py \
             --months "${{ inputs.months || '12' }}" --limit 25 \
-            ${{ (inputs.reclassify == true || inputs.reclassify == 'true') && '--reclassify' || '' }}
+            ${{ matrix.batch.granicus && format('--slug {0}', matrix.batch.granicus) || '' }} \
+            ${{ inputs.reclassify == true && '--reclassify' || '' }}
 
       # Per-topic mention feeds for the /local/topics/<topic>/ index pages.
       # Recorded motions and named votes (CivicClerk + Legistar + IQM2 places) ->
@@ -162,6 +237,7 @@ jobs:
       # below join these records to tagged meetings, so this step must run first.
       - name: Generate recorded votes (CivicClerk + Legistar + IQM2)
         id: votes
+        if: inputs.reclassify != true
         continue-on-error: true
         run: python scripts/generate_meeting_votes.py
 
