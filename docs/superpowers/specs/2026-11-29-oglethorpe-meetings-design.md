@@ -50,9 +50,13 @@ New adapter, platform `wixbuttons`, in `scripts/lib/wixbuttons.py`.
    ("Agenda" or "Minutes"); if it names neither, only the agenda link is kept.
 6. **Safety.** Fail the run if the page yields no month buttons or no dated meeting. A
    file that cannot be downloaded this run never removes a meeting published earlier.
-7. **Politeness.** Downloads are 2 seconds apart and stop for the run after 3 failures
-   in a row.
-8. **Tagging** reuses `enrich_ocr_meetings.py`.
+7. **Politeness.** Downloads are a minute apart; a refused one is retried once, two
+   minutes later; 3 failures in a row stop the run. (First built at 2 seconds apart:
+   the CI runs of 2026-11-29 got two files each and then `429`.)
+8. **Tagging** reuses `enrich_ocr_meetings.py`. The scrape leaves each document's full
+   text in `MEETING_TEXT_HANDOFF` (a runner temp folder, never committed), so the
+   enricher does not download it again. A file it still needs is fetched at the same
+   pace.
 
 Wiring: `places.yml` (`platform: wixbuttons`, `since: "2026-01-01"`), the generator,
 validator and enricher platform lists, and offline tests against a page snapshot and

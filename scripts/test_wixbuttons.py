@@ -11,10 +11,13 @@ The button says the month; only the PDF says the day. Pinned:
 Run: python scripts/test_wixbuttons.py
 """
 
+import hashlib
 import os
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import text_handoff  # noqa: E402
 from lib import wixbuttons as W  # noqa: E402
 
 failures = []
@@ -163,21 +166,30 @@ wrong[D + 'a-jan'] = TEXT[D + 'a-jan']
 check('most files disagreeing means the layout moved', fetch(texts=wrong), (None, None))
 
 print('Downloads')
-asked, pauses, answers = [], [], {}
+asked, pauses, answers, options, whole = [], [], {}, [], []
 
 
-def fake_fetch(url, **_):
+def fake_fetch(url, **kw):
     asked.append(url)
+    options.append((kw.get('retries'), kw.get('rate_limit_backoff')))
     return answers.get(url)
 
 
+def fake_extract(path):
+    whole.append(path)
+    return 'every page', 'pdftotext'
+
+
+os.environ.pop(text_handoff.ENV, None)
 W.fetch_bytes = fake_fetch
+W.extract_text = fake_extract
 W.pdftotext_pages = lambda path: ['A meeting was held on January 5, 2026. ' * 3, 'page two']
-page = W.pdf_reader(pause=2, sleep=pauses.append)
+page = W.pdf_reader(sleep=pauses.append)
 results = [page('u%d' % i) for i in range(6)]
 check('a refusing site stops being asked', asked, ['u0', 'u1', 'u2'])
 check('and every later file is unreadable', results, [None] * 6)
-check('requests are spaced out, first excepted', pauses, [2, 2])
+check('requests are a minute apart, first excepted', pauses, [60, 60])
+check('one retry, two minutes later', options[0], (2, 120))
 
 del asked[:]
 answers.update({'b': b'%PDF-', 'e': b'%PDF-'})
@@ -186,6 +198,16 @@ for u in 'abcdefg':
     page(u)
 check('a download that works resets the count', asked, list('abcdefg'))
 check('page 1 is what is returned', page('b').endswith('page two'), False)
+check('without a handoff folder the file is not read twice', whole, [])
+
+with tempfile.TemporaryDirectory() as tmp:
+    os.environ[text_handoff.ENV] = tmp
+    got = W.pdf_reader(pause=0, sleep=pauses.append)('b')
+    check('dating still sees page 1 only', got.endswith('page two'), False)
+    check('the whole text is handed to the tagger', text_handoff.load('b'),
+          {'text': 'every page', 'method': 'pdftotext',
+           'pdfSha256': hashlib.sha256(b'%PDF-').hexdigest()})
+    os.environ.pop(text_handoff.ENV)
 
 print('')
 if failures:
