@@ -49,6 +49,7 @@ from lib.revize import fetch_revize_meetings  # noqa: E402
 from lib.pdflinks import fetch_pdflinks_meetings  # noqa: E402
 from lib.wpmedia import fetch_wpmedia_meetings  # noqa: E402
 from lib.wixtable import fetch_wixtable_meetings  # noqa: E402
+from lib.wixbuttons import fetch_wixbuttons_meetings  # noqa: E402
 from lib.htmltable import fetch_htmltable_meetings  # noqa: E402
 from lib.sharepoint import fetch_sharepoint_meetings  # noqa: E402
 from lib.nimblecal import fetch_nimblecal_meetings  # noqa: E402
@@ -70,7 +71,8 @@ OUT_DIR = os.path.join(ROOT, 'assets', 'data')
 ADAPTER_PLATFORMS = {'civicplus', 'corecode', 'civicclerk', 'legistar', 'teammunicode',
                      'primegov', 'granicus', 'gwinnett', 'iqm2', 'municode', 'agendapub',
                      'agendaplus', 'revize', 'gdrive', 'wpdatatables', 'pdflinks', 'wpmedia',
-                     'wixtable', 'htmltable', 'sharepoint', 'nimblecal', 'packetarchive', 'drupalviews', 'cfmagenda'}
+                     'wixtable', 'htmltable', 'sharepoint', 'nimblecal', 'packetarchive', 'drupalviews', 'cfmagenda',
+                     'wixbuttons'}
 # Platforms/markers we RECOGNIZE but have no scraper for — recorded on the place for
 # provenance and skipped silently (the schedule / agendas_url still render, nothing
 # is scraped): `unknown` (platform not yet identified) plus real but adapter-less
@@ -162,6 +164,10 @@ def fetch_meetings(cfg, previous=None):
     if platform == 'wixtable':
         return fetch_wixtable_meetings(cfg['agendas_url'],
                                        body=cfg.get('body_label', 'Board of Commissioners'))
+    if platform == 'wixbuttons':
+        return fetch_wixbuttons_meetings(cfg['agendas_url'],
+                                         body=cfg.get('body_label', 'Board of Commissioners'),
+                                         since=cfg.get('since'), previous=previous)
     if platform == 'nimblecal':
         return fetch_nimblecal_meetings(
             cfg['calendar_url'], base_url=cfg.get('base_url'),
@@ -235,7 +241,7 @@ def source_url(cfg):
         return cfg['agendas_url']
     if platform == 'pdflinks':
         return cfg['agendas_url']
-    if platform == 'wixtable':
+    if platform in ('wixtable', 'wixbuttons'):
         return cfg['agendas_url']
     if platform in ('htmltable', 'cfmagenda'):
         return cfg['agendas_url']
