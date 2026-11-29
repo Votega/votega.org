@@ -135,8 +135,11 @@ print("fetch and publish:")
 check("a re-scrape keeps the issuer", F._carry_enrichment({"url": "u"}, {"url": "u", "issuedBy": {"name": "X"}}),
       {"url": "u", "issuedBy": {"name": "X"}})
 csv = P.orders_csv([dict(o, _year="2027") for o in doc["orders"]]).decode().splitlines()
-check("the CSV ends with issuedBy", csv[0].split(",")[-1], "issuedBy")
-check("an unconfirmed issuer is blank in the CSV", csv[2].endswith(","), True)
+check("the CSV keeps its first seven columns, then appends the archive links",
+      csv[0].split(","), ["year", "date", "number", "title", "category", "url", "issuedBy",
+                          "archiveUrl", "iaUrl"])
+import csv as _csv  # noqa: E402
+check("an unconfirmed issuer is blank in the CSV", next(_csv.reader([csv[2]]))[6], "")
 check("the schema describes issuedBy",
       "issuedBy" in P.schema()["properties"]["orders"]["items"]["properties"], True)
 

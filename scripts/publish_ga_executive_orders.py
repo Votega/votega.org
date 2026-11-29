@@ -53,11 +53,15 @@ def all_orders(years):
 def orders_csv(orders):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["year", "date", "number", "title", "category", "url", "issuedBy"])
+    # New columns are appended, never inserted (docs/conventions-publishing.md),
+    # so positional consumers of the original seven keep working.
+    w.writerow(["year", "date", "number", "title", "category", "url", "issuedBy",
+                "archiveUrl", "iaUrl"])
     for o in orders:
         w.writerow([o.get("_year") or (o.get("date") or "")[:4], o.get("date"),
                     o.get("number"), o.get("title"), o.get("category"), o.get("url"),
-                    (o.get("issuedBy") or {}).get("name") or ""])
+                    (o.get("issuedBy") or {}).get("name") or "",
+                    o.get("archiveUrl") or "", o.get("iaUrl") or ""])
     return buf.getvalue().encode()
 
 
