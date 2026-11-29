@@ -36,7 +36,7 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-24.04  # pinned through the 2026 general — see RECURRING-TASKS.md
-    timeout-minutes: 90
+    timeout-minutes: 180  # an archive sweep (~180 fresh Wayback saves plus uploads) runs past 90 min, and a timed-out run commits nothing
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
