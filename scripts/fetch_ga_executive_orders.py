@@ -34,7 +34,7 @@ _MAX_TITLE = 300   # titles longer than this are scraper noise, not real text
 # only ever produces the 5 base fields, so on a daily re-scrape it must carry
 # these across rather than clobber them — otherwise every re-scrape would wipe
 # the hash/size/archive data the enricher committed.
-_ENRICH_FIELDS = ('sha256', 'bytes', 'fetchedAt', 'archiveUrl')
+_ENRICH_FIELDS = ('sha256', 'bytes', 'fetchedAt', 'archiveUrl', 'iaUrl')
 
 
 def _carry_enrichment(new_entry, old_entry):

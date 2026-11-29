@@ -10,6 +10,9 @@ Layer 1 — per-order JSON fields, written back into
     bytes       size of the PDF in bytes
     fetchedAt   ISO-8601 (UTC) timestamp of the download
     archiveUrl  Wayback Machine snapshot URL (may be null if archiving failed)
+    iaUrl       VoteGA-owned copy of the PDF on archive.org (only with the
+                IA_ACCESS_KEY / IA_SECRET_KEY account keys; null if the upload
+                failed)
 
 Layer 2 — full text, written to assets/data/eo-text/{year}/{number}.txt:
     poppler's `pdftotext` first; if that yields too little text (a scanned or
@@ -42,6 +45,7 @@ import urllib.request
 from datetime import datetime, timezone
 from urllib.parse import quote
 
+from lib import internet_archive as ia
 from lib.http import fetch_bytes
 from fetch_ga_executive_orders import OUTPUT_DIR, parse_years
 
@@ -64,6 +68,70 @@ _MIN_TEXT_CHARS = 200
 _ARCHIVE_MODE = os.environ.get('EO_ENRICH_ARCHIVE', '1')
 _ARCHIVE_ENABLED = _ARCHIVE_MODE != '0'
 _ARCHIVE_RETRY_NULLS = _ARCHIVE_MODE == 'retry'
+
+# VoteGA's archive.org account keys (IA_ACCESS_KEY / IA_SECRET_KEY). With them,
+# Wayback captures go through authenticated Save Page Now 2 and each PDF is also
+# uploaded to an archive.org item the account owns (iaUrl). Without them (a dev
+# laptop, a fork) the enricher behaves exactly as before.
+_IA_CREDS = ia.credentials()
+
+# The account-owned mirror: one archive.org item per year, one PDF per order,
+# e.g. https://archive.org/details/votega-ga-executive-orders-2026.
+#     EO_ENRICH_MIRROR  '0' skip, '1' (default) upload orders never attempted,
+#                       'retry' also re-attempt orders whose iaUrl is null.
+#     EO_IA_MAX_UPLOADS cap per run, so the first runs backfill ~3,600 older
+#                       orders in slices instead of blowing the job's timeout.
+_MIRROR_MODE = os.environ.get('EO_ENRICH_MIRROR', '1')
+_MIRROR_ENABLED = bool(_IA_CREDS) and _MIRROR_MODE != '0'
+_MIRROR_RETRY_NULLS = _MIRROR_MODE == 'retry'
+_IA_ITEM_PREFIX = os.environ.get('EO_IA_ITEM_PREFIX', 'votega-ga-executive-orders')
+
+
+class _Mirror:
+    uploads_left = int(os.environ.get('EO_IA_MAX_UPLOADS') or 100)
+    consecutive_fails = 0
+    disabled = False
+
+
+def ia_identifier(year):
+    return f'{_IA_ITEM_PREFIX}-{year}'
+
+
+def ia_item_metadata(year):
+    return {
+        'mediatype': 'texts',
+        'collection': 'opensource',
+        'title': f'Georgia Governor Executive Orders, {year}',
+        'creator': 'Office of the Governor of Georgia',
+        'publisher': 'VoteGA (votega.org)',
+        'date': str(year),
+        'language': 'eng',
+        'subject': ['Georgia', 'executive orders', 'governor', 'public records'],
+        'description': (f'Copies of the executive orders the Governor of Georgia issued in {year}, '
+                        'downloaded from gov.georgia.gov by votega.org and stored here as a '
+                        'permanent backup. Each file is named by its order number. Hashes and '
+                        'source URLs: https://github.com/Votega/ga-executive-orders'),
+        'source': f'https://gov.georgia.gov/executive-action/executive-orders/{year}',
+    }
+
+
+def mirror_pdf(pdf, number, year):
+    """Upload one PDF to the year's archive.org item. Returns its URL or None."""
+    if _Mirror.disabled:
+        return None
+    _Mirror.uploads_left -= 1
+    url = ia.upload_file(ia_identifier(year), f'{number}.pdf', pdf, _IA_CREDS,
+                         item_metadata=ia_item_metadata(year))
+    if url:
+        _Mirror.consecutive_fails = 0
+    else:
+        _Mirror.consecutive_fails += 1
+        if _Mirror.consecutive_fails >= 5:
+            _Mirror.disabled = True
+            print('    internet archive: 5 failed uploads in a row — skipping the mirror '
+                  'for the rest of this run')
+    return url
+
 
 _PDF_HEADERS = {
     'User-Agent': 'votega.org/1.0 (executive-orders-enricher)',
@@ -177,8 +245,13 @@ def _do_save(url):
     /web/<ts>/<url> path) or a `Link` rel="memento" header, long before the
     availability API indexes it. Raises on HTTP/connection errors so the paced
     caller can distinguish a 429 (back off) from other failures.
+
+    With the VoteGA account keys this goes through authenticated SPN2 instead,
+    so the capture is made as the account.
     """
-    req = urllib.request.Request("https://web.archive.org/save/" + url,
+    if _IA_CREDS:
+        return ia.spn2_save(url, _IA_CREDS)
+    req =urllib.request.Request("https://web.archive.org/save/" + url,
                                  headers=_PDF_HEADERS)
     with urllib.request.urlopen(req, timeout=45) as resp:
         loc = resp.headers.get('Content-Location')
@@ -361,17 +434,36 @@ def enrich_order(order, year):
         needs_arch = order.get('archiveUrl') is None
     else:
         needs_arch = 'archiveUrl' not in order
-    if not (needs_hash or needs_text or needs_arch):
+    if not _MIRROR_ENABLED:
+        needs_mirror = False
+    elif _MIRROR_RETRY_NULLS:
+        needs_mirror = order.get('iaUrl') is None
+    else:
+        needs_mirror = 'iaUrl' not in order
+    if needs_mirror and _Mirror.uploads_left <= 0:
+        needs_mirror = False   # this run's slice is used up; a later run continues
+    if not (needs_hash or needs_text or needs_arch or needs_mirror):
         return False  # already enriched — idempotent skip
 
     changed = False
 
-    # Only the hash and text steps need the PDF bytes; archival needs just the URL.
-    if needs_hash or needs_text:
+    # The hash, text and mirror steps need the PDF bytes; archival needs just the URL.
+    if needs_hash or needs_text or needs_mirror:
         pdf = download_pdf(url)
         if pdf is None:
             print(f"    {number}: PDF download failed — skipping")
         else:
+            if needs_mirror:
+                # Mirror only the bytes the hash describes: a PDF that changed
+                # under a known hash is left for a human, not overwritten.
+                if 'sha256' in order and order['sha256'] != hashlib.sha256(pdf).hexdigest():
+                    print(f"    {number}: PDF no longer matches its recorded sha256 — not mirroring")
+                elif not _Mirror.disabled:
+                    # A null records a failed upload, like archiveUrl; a run whose
+                    # mirror tripped its breaker records nothing, so the next run
+                    # tries those orders again.
+                    order['iaUrl'] = mirror_pdf(pdf, number, year)
+                    changed = True
             if needs_hash:
                 order['sha256'] = hashlib.sha256(pdf).hexdigest()
                 order['bytes'] = len(pdf)

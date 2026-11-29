@@ -160,6 +160,7 @@ def schema():
                         "bytes": {"type": "integer", "description": "Size of the PDF in bytes."},
                         "fetchedAt": {"type": "string", "description": "UTC timestamp the PDF was downloaded (ISO-8601)."},
                         "archiveUrl": {"type": ["string", "null"], "description": "Wayback Machine snapshot of the PDF, if archived."},
+                        "iaUrl": {"type": ["string", "null"], "description": "VoteGA's own copy of the PDF on archive.org, if uploaded."},
                         "issuedBy": {
                             "type": ["object", "null"],
                             "description": "The Governor who issued the order. Worked out from the order's date "
