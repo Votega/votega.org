@@ -2398,9 +2398,12 @@ places:
     region: Northeast Georgia
     domains:
       meetings:
-        platform: wix
+        # Wix month buttons: the page layout gives year and type, each PDF gives the
+        # day (lib/wixbuttons.py). Most agendas are scans, so dating them needs OCR.
+        platform: wixbuttons
         base_url: "https://www.oglethorpecountyga.gov"
         agendas_url: "https://www.oglethorpecountyga.gov/minutes-agendas"
+        since: "2026-01-01"
         schedule:
           - body: Board of Commissioners
             when: "1st Monday of every month, 6:00pm; 2nd Monday of every month at 6:00pm (only when necessary)"

@@ -94,13 +94,13 @@ def mostly_empty_pages(pages):
     return empty > npages * MAX_EMPTY_PAGE_RATIO
 
 
-def ocr_pdf(pdf_path, workdir):
+def ocr_pdf(pdf_path, workdir, max_pages=_OCR_MAX_PAGES):
     """Rasterise with pdftoppm and OCR each page with Tesseract. '' if unavailable."""
     if not has_ocr():
         return ''
     try:
         prefix = os.path.join(workdir, 'page')
-        proc = _run(['pdftoppm', '-r', '300', '-png', '-l', str(_OCR_MAX_PAGES),
+        proc = _run(['pdftoppm', '-r', '300', '-png', '-l', str(max_pages),
                      pdf_path, prefix], _PDFTOPPM_TIMEOUT)
         if proc.returncode != 0:
             print('    pdftoppm exit %s' % proc.returncode)
