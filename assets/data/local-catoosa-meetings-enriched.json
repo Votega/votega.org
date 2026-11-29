@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-28T20:43:39Z",
+  "generatedAt": "2026-11-29T15:29:13Z",
   "source": "Catoosa County (granicus agenda HTML)",
   "place": "Catoosa County",
   "count": 25
@@ -11,18 +11,29 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-24",
+  "lastActivity": "2026-12-01",
   "topicTotals": {
+   "annexation": 1,
    "rezoning": 12,
    "variance": 4,
    "contract": 9,
    "development": 3,
-   "budget": 7,
+   "budget": 6,
    "local-taxes": 3,
    "appointment": 2
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Board of Commissioners",
+    "date": "2026-12-01",
+    "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=271",
+    "tags": [
+     "annexation"
+    ],
+    "excerpt": "… 1 9. Old Business 10. New Business 10.1 Proposed Approval of Deannexation Resolution for property of Neal and Cathy Brown from City of Ft. Oglethorpe - (Chad Young, County Attorney) …",
+    "excerptTerm": "annexation"
+   },
    {
     "title": "Planning Commission",
     "date": "2026-11-24",
@@ -157,7 +168,7 @@
     ]
    }
   ],
-  "landUseMeetings": 14,
+  "landUseMeetings": 15,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -249,22 +260,46 @@
     "terms": [
      "budget-then-decision"
     ]
-   },
-   {
-    "title": "Board of Commissioners",
-    "date": "2026-06-02",
-    "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&clip_id=209",
-    "terms": [
-     "budget-then-decision"
-    ]
    }
   ],
-  "budgetCitations": 7,
-  "landUseCitations": 14,
+  "budgetCitations": 6,
+  "landUseCitations": 15,
   "alprCitations": 0,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "271",
+   "date": "2026-12-01",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners",
+   "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=271",
+   "textSource": "agenda",
+   "textSourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=271",
+   "textMethod": "pdftotext",
+   "textChars": 2659,
+   "contentSha256": "d415c1423b6c2d9bf426c4865d8c4636c8bd8f57cd501a410f6fc546c0bdad7f",
+   "topics": {
+    "annexation": 1
+   },
+   "tags": [
+    "annexation"
+   ],
+   "matchedTerms": [
+    "annexation"
+   ],
+   "topicExcerpts": {
+    "annexation": {
+     "term": "annexation",
+     "excerpt": "… 1 9. Old Business 10. New Business 10.1 Proposed Approval of Deannexation Resolution for property of Neal and Cathy Brown from City of Ft. Oglethorpe - (Chad Young, County Attorney) …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "267",
    "date": "2026-11-24",
@@ -1136,38 +1171,6 @@
    },
    "flags": [
     "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "209",
-   "date": "2026-06-02",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners",
-   "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&clip_id=209",
-   "textSource": "agenda",
-   "textSourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&clip_id=209",
-   "textMethod": "pdftotext",
-   "textChars": 1192,
-   "contentSha256": "5e9c3dc419552b4fb8f357cc2644b4610d459151ada00d2a7cf9ff3675488d00",
-   "topics": {
-    "budget": 1
-   },
-   "tags": [
-    "budget"
-   ],
-   "matchedTerms": [
-    "budget-then-decision"
-   ],
-   "topicExcerpts": {
-    "budget": {
-     "term": "budget-then-decision",
-     "excerpt": "… Georgia to be held June 2, 2026, at 2:00 P.M. WORKSESSION 1. FY 2027 Budget Worksession #1 1.1 Colonnade - (Joy Burchfield, Director) 1.2 911 - Emergency Management - (Steve Quinn, Director) …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "budget"
    ],
    "dataCenterItems": []
   }

@@ -436,6 +436,29 @@
    "vendors": []
   },
   {
+   "body": "Board of Commissioners Meeting",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-12-01",
+   "docType": "agenda",
+   "excerpt": "… and Actions on Zoning Matters, Special Use Permits, Street Light Tax Districts, Etc 1) Variance #P26-0215 No More Tears, LLC; Reduce the minimum required dwelling floor area; 0.559 acres; 2051 …",
+   "excerptTerm": "variance",
+   "fips": "13219",
+   "placeId": "oconee",
+   "placeName": "Oconee County",
+   "placeType": "county",
+   "region": "Northeast Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4340,plainText=false)",
+   "tags": [
+    "variance"
+   ],
+   "terms": [
+    "variance"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "unknown",
@@ -667,6 +690,29 @@
    "region": "Metro Atlanta",
    "sourceType": "granicus",
    "sourceUrl": "https://cherokeega.granicus.com/AgendaViewer.php?view_id=1&event_id=1120",
+   "tags": [
+    "annexation"
+   ],
+   "terms": [
+    "annexation"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-01",
+   "docType": "agenda",
+   "excerpt": "… 1 9. Old Business 10. New Business 10.1 Proposed Approval of Deannexation Resolution for property of Neal and Cathy Brown from City of Ft. Oglethorpe - (Chad Young, County Attorney) …",
+   "excerptTerm": "annexation",
+   "fips": "13047",
+   "placeId": "catoosa",
+   "placeName": "Catoosa County",
+   "placeType": "county",
+   "region": "Northwest Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=271",
    "tags": [
     "annexation"
    ],
@@ -1366,6 +1412,9 @@
    "excerpt": "… 8) Request to change the Character Area Map from “Suburban” to “Urban” and change the Future Land Use Map from “Residential” to “Commercial” New Business: A. RZ-26-0343 : Stanton Porter, Highway 33 …",
    "excerptTerm": "future land use",
    "fips": "13157",
+   "followThrough": "no-results",
+   "meetingId": "951",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -1893,83 +1942,6 @@
     "variance"
    ],
    "terms": [
-    "variance"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "City Council",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-11-17",
-   "docType": "agenda",
-   "excerpt": "… VI. COUNCIL REQUESTS VII. AGENDA APPROVAL VIII. PUBLIC HEARINGS 1. REZ-2026-008 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Satisfy Administrative Plat Requirement …",
-   "excerptTerm": "rezon",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2683",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2329&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "absent": 1,
-       "result": "passed",
-       "resultClass": "adopted",
-       "resultText": "Adopted",
-       "yes": 4
-      }
-     ],
-     "name": "REZ-2026-008 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Satisfy Administrative Plat Requirements at 0 N Dogwood Avenue, SC140123.",
-     "outline": "VIII. 1.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "no": 2,
-       "result": "passed",
-       "resultClass": "adopted",
-       "resultText": "Adopted",
-       "tally": [
-        3,
-        2
-       ],
-       "yes": 3
-      }
-     ],
-     "name": "REZ-2026-009 - Request to Rezone from Residential Medium Density (RMD) to Office Institutional (OI) to Develop a Proposed Financial Service at 236 N Cherokee Road, SC140152.",
-     "outline": "VIII. 2.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "absent": 1,
-       "result": "passed",
-       "resultClass": "adopted",
-       "resultText": "Adopted",
-       "yes": 4
-      }
-     ],
-     "name": "VAR-2026-005 - Request for Variance from Section 8.5.2.A of the Unified Development Code (UDC) to Allow for Fencing Over 4 Ft in a Front Yard at 303 Boxwood Street, SC140029. Withdrawn by Applicant",
-     "outline": "VIII. 3.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2178&Inline=True",
-   "tags": [
-    "rezoning",
-    "variance"
-   ],
-   "terms": [
-    "rezon",
     "variance"
    ],
    "vendors": []
@@ -2544,6 +2516,36 @@
    "excerpt": "… 2C) Request to establish A-2 (Agricultural Rural Farm District) zoning for property deannexed from the City of Jefferson 4. MA-26-0202 : Michael & Cynthia Miller, 833 Harris Lord Cemetery Road, …",
    "excerptTerm": "annexed",
    "fips": "13157",
+   "followThrough": "recorded",
+   "meetingId": "943",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "motion": "Approve",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      }
+     ],
+     "name": "Creation of a Special Tax District for Street Lights for Canaan Subdivision",
+     "outline": "A.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Approve",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      }
+     ],
+     "name": "Creation of a Special Tax District for Street Lights for The Oaks at Storey Porter Subdivision",
+     "outline": "B.",
+     "reference": null
+    }
+   ],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -3660,16 +3662,16 @@
    "vendors": []
   },
   {
-   "body": "Zoning Committee",
+   "body": "Public Safety & Legal Administration Committee",
    "confidence": "high",
-   "context": "unknown",
+   "context": "agenda-action",
    "date": "2026-11-09",
    "docType": "agenda",
-   "excerpt": "… PROPERTY 24 26-O-1541 GLYNN DRIVE, SE ANNEXATION INTO THE CORPORATE LIMITS OF THE CITY …",
-   "excerptTerm": "annexation",
+   "excerpt": "… N ORDINANCE BY COUNCILMEMBER ANDREA L. BOONE TO AMEND CHAPTER 10, ARTICLE II, DIVISION 2, SUBDIVISION I, SECTION 10-48, ENTITLED APPLICATION, AND CHAPTER 30, ARTICLE II, SECTION 30-28, …",
+   "excerptTerm": "subdivision",
    "fips": null,
    "followThrough": "no-results",
-   "meetingId": "4278",
+   "meetingId": "4349",
    "minutesDraft": true,
    "minutesUrl": "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=4170&Inline=True",
    "outcomes": [],
@@ -3678,17 +3680,11 @@
    "placeType": "city",
    "region": "Metro Atlanta",
    "sourceType": "ocr",
-   "sourceUrl": "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=3960&Inline=True",
+   "sourceUrl": "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=3964&Inline=True",
    "tags": [
-    "annexation",
-    "development",
-    "rezoning"
+    "development"
    ],
    "terms": [
-    "annexation",
-    "mixed use",
-    "multifamily",
-    "rezon",
     "subdivision"
    ],
    "vendors": []
@@ -3767,6 +3763,9 @@
    "excerpt": "… na, 383 Elwyn Barrett Road, Jefferson; 2.02 acres (Map 050/Parcel 018H) Request for a special exception to allow for an accessory structure exceeding 1,000 square feet in a residential zoning district …",
    "excerptTerm": "special exception",
    "fips": "13157",
+   "followThrough": "no-results",
+   "meetingId": "907",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -4951,6 +4950,80 @@
    "vendors": []
   },
   {
+   "body": "Planning Commission",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-10-27",
+   "docType": "agenda",
+   "excerpt": "… The proposal is compatible in terms of matching the character of the area as indicated on the Future Land Use Map as it is identified as a Central Historic Character Area. 3. Are there other existing or chan …",
+   "excerptTerm": "future land use",
+   "fips": null,
+   "followThrough": "recorded",
+   "meetingId": "2712",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2326&Inline=True",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "next": "11/17/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      }
+     ],
+     "name": "REZ-2026-008 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Satisfy Administrative Plat Requirements at 0 N Dogwood Avenue, SC140123.",
+     "outline": "III. a.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "next": "11/17/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      }
+     ],
+     "name": "REZ-2026-009 - Request to Rezone from Residential Medium Density (RMD) to Office Institutional (OI) to Develop a Proposed Financial Service at 236 N Cherokee Road, SC140152.",
+     "outline": "III. b.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "next": "11/17/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      }
+     ],
+     "name": "VAR-2026-005 - Request for Variance from Section 8.5.2.A of the Unified Development Code (UDC) to Allow for Fencing Over 4 Ft in a Front Yard at 303 Boxwood Street, SC140029.",
+     "outline": "III. c.",
+     "reference": null
+    }
+   ],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2172&Inline=True",
+   "tags": [
+    "comprehensive-plan",
+    "development",
+    "rezoning",
+    "variance"
+   ],
+   "terms": [
+    "comprehensive plan",
+    "future land use",
+    "land use plan",
+    "mixed use",
+    "rezon",
+    "subdivision",
+    "variance"
+   ],
+   "vendors": []
+  },
+  {
    "body": "City Council",
    "confidence": "high",
    "context": "unknown",
@@ -5469,6 +5542,9 @@
    "excerpt": "… 2C) Request to establish A-2 (Agricultural Rural Farm District) zoning for property deannexed from the City of Jefferson C. MA-26-0202 : Michael & Cynthia Miller, 833 Harris Lord Cemetery Road, …",
    "excerptTerm": "annexed",
    "fips": "13157",
+   "followThrough": "no-results",
+   "meetingId": "894",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -5631,6 +5707,49 @@
    ],
    "terms": [
     "special exception"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "City Council",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-10-20",
+   "docType": "agenda",
+   "excerpt": "… I. COUNCIL REQUESTS VII. AGENDA APPROVAL VIII. PUBLIC HEARINGS 1. VAR-2026-004 - Request for Variance from Section 3.7.3.E.3A, D, E, F, and G of the Unified Development Code (UDC) to Allow for a Garden Cottag …",
+   "excerptTerm": "variance",
+   "fips": null,
+   "followThrough": "recorded",
+   "meetingId": "2681",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2325&Inline=True",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "absent": 1,
+       "result": "passed",
+       "resultClass": "adopted",
+       "resultText": "Adopted",
+       "yes": 4
+      }
+     ],
+     "name": "VAR-2026-004 - Request for Variance from Section 3.7.3.E.3A, D, E, F, and G of the Unified Development Code (UDC) to Allow for a Garden Cottage Type Accessory Dwelling Unit in an Existing Mobile Home at 141 Rose Lane, SC130033.",
+     "outline": "VIII. 1.",
+     "reference": null
+    }
+   ],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2173&Inline=True",
+   "tags": [
+    "variance"
+   ],
+   "terms": [
+    "variance"
    ],
    "vendors": []
   },
@@ -6217,6 +6336,9 @@
    "excerpt": "… oved the draft update to the Jackson County Capital Improvements Element (CIE) of the Comprehensive Plan after its review by the Jackson County Board of Commissioners at its August 17, 2026 meeting. The fina …",
    "excerptTerm": "comprehensive plan",
    "fips": "13157",
+   "followThrough": "not-in-minutes",
+   "meetingId": "942",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -6991,49 +7113,6 @@
     "mixed use",
     "rezon",
     "subdivision"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Historic Preservation Commission",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-10-13",
-   "docType": "agenda",
-   "excerpt": "… I. COUNCIL REQUESTS VII. AGENDA APPROVAL VIII. PUBLIC HEARINGS 1. VAR-2026-004 - Request for Variance from Section 3.7.3.E.3A, D, E, F, and G of the Unified Development Code (UDC) to Allow for a Garden Cottag …",
-   "excerptTerm": "variance",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2695",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2325&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "absent": 1,
-       "result": "passed",
-       "resultClass": "adopted",
-       "resultText": "Adopted",
-       "yes": 4
-      }
-     ],
-     "name": "VAR-2026-004 - Request for Variance from Section 3.7.3.E.3A, D, E, F, and G of the Unified Development Code (UDC) to Allow for a Garden Cottage Type Accessory Dwelling Unit in an Existing Mobile Home at 141 Rose Lane, SC130033.",
-     "outline": "VIII. 1.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2173&Inline=True",
-   "tags": [
-    "variance"
-   ],
-   "terms": [
-    "variance"
    ],
    "vendors": []
   },
@@ -8651,6 +8730,47 @@
    "vendors": []
   },
   {
+   "body": "City Council",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-10-01",
+   "docType": "agenda",
+   "excerpt": "… III. INVOCATION IV. AGENDA ITEMS 1. Planning Commission Review a. VAR-2026-004 - Request for Variance from Section 3.7.3.E.3A, D, E, F, and G of the Unified Development Code (UDC) to Allow for a Garden Cotta …",
+   "excerptTerm": "variance",
+   "fips": null,
+   "followThrough": "recorded",
+   "meetingId": "2680",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2322&Inline=True",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "next": "10/20/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      }
+     ],
+     "name": "VAR-2026-004 - Request for Variance from Section 3.7.3.E.3A, D, E, F, and G of the Unified Development Code (UDC) to Allow for a Garden Cottage Type Accessory Dwelling Unit in an Existing Mobile Home at 141 Rose Lane, SC130033.",
+     "outline": "IV. 2.a.",
+     "reference": null
+    }
+   ],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2170&Inline=True",
+   "tags": [
+    "variance"
+   ],
+   "terms": [
+    "variance"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Planning Commission",
    "confidence": "high",
    "context": "agenda-action",
@@ -8682,6 +8802,9 @@
    "excerpt": "… well, 127 Primrose Lane, Pendergrass; 3.75 acres (Map 090A/Parcel 003A) Request for a special exception for a metal accessory building over 500 square feet in a residential zoning district C. …",
    "excerptTerm": "special exception",
    "fips": "13157",
+   "followThrough": "no-results",
+   "meetingId": "906",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -9277,6 +9400,9 @@
    "excerpt": "… 02G) Request to change the Character Area Map from \"Suburban\" to \"Rural\" and keep the Future Land Use Map as \"Residential\" B. RZ-26-0325 : Ben Bussard, Old Athens Drive, Nicholson; 48.09 acres (Map …",
    "excerptTerm": "future land use",
    "fips": "13157",
+   "followThrough": "no-results",
+   "meetingId": "893",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -9401,6 +9527,51 @@
    ],
    "terms": [
     "conditional use",
+    "variance"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Planning Commission",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-09-22",
+   "docType": "agenda",
+   "excerpt": "… 1. Is the variance consistent with the intent of the Unified Development Code and Comprehensive Plan, and is the use injurious to the neighborhood or otherwise detrimental to the public health, safety …",
+   "excerptTerm": "comprehensive plan",
+   "fips": null,
+   "followThrough": "recorded",
+   "meetingId": "2711",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2319&Inline=True",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "next": "10/1/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      }
+     ],
+     "name": "VAR-2026-004 - Request for Variance from Section 3.7.3.E.3A, D, E, F, and G of the Unified Development Code (UDC) to Allow for a Garden Cottage Type Accessory Dwelling Unit in an Existing Mobile Home at 141 Rose Lane, SC130033.",
+     "outline": "III. a.",
+     "reference": null
+    }
+   ],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2163&Inline=True",
+   "tags": [
+    "comprehensive-plan",
+    "rezoning",
+    "variance"
+   ],
+   "terms": [
+    "comprehensive plan",
+    "rezon",
     "variance"
    ],
    "vendors": []
@@ -9827,6 +9998,36 @@
    "excerpt": "… rgia Indigent Defense Services Agreement J. Objection to the City of Jefferson Notice of Annexation and Rezoning Reference R-26-J11 Object to the August 6, 2026 City of Jefferson Notice …",
    "excerptTerm": "annexation",
    "fips": "13157",
+   "followThrough": "recorded",
+   "meetingId": "941",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "motion": "Approve",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 6
+      }
+     ],
+     "name": "Objection to the City of Jefferson Notice of Annexation and Rezoning Reference R-26-J11",
+     "outline": "J.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Approve",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 6
+      }
+     ],
+     "name": "Request to Dedicate Roads and Right-of-Way within Poplar Row Subdivision",
+     "outline": "L.",
+     "reference": null
+    }
+   ],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -10096,76 +10297,6 @@
     "variance"
    ],
    "terms": [
-    "variance"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "City Council",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-09-15",
-   "docType": "agenda",
-   "excerpt": "… COUNCIL REQUESTS VII. AGENDA APPROVAL VIII. PUBLIC HEARINGS 1. REZ-2026-007 - Request to Rezone from Residential-15 (R-15) to Office Institutional (OI) to Develop a Proposed Financial Service at 317 N …",
-   "excerptTerm": "rezon",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2679",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2317&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "result": "failed",
-       "resultClass": "failed",
-       "resultText": "Denied",
-       "yes": 5
-      }
-     ],
-     "name": "REZ-2026-007 - Request to Rezone from Residential-15 (R-15) to Office Institutional (OI) to Develop a Proposed Financial Service at 317 N. Cherokee Road, SC140192.",
-     "outline": "VIII. 1.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "result": "passed",
-       "resultClass": "adopted",
-       "resultText": "Adopted",
-       "yes": 5
-      }
-     ],
-     "name": "VAR-2026-002 - Request of Variance from Section 3.1.2.E.1.B of the Unified Development Code (UDC) to Allow for an Exemption on Constructing an 18-30 Inch Water Table for New Residential Construction at 1192 & 1202 Morrow Drive, NS07B109 & NS07B110.",
-     "outline": "VIII. 2.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "result": "passed",
-       "resultClass": "adopted",
-       "resultText": "Adopted",
-       "yes": 5
-      }
-     ],
-     "name": "VAR-2026-003 - Request for Variance from Section 10.1.5.F.4 of the Unified Development Code (UDC) to Allow for Illumination Signage in a Residential Zoning District at 455 S. Cherokee Road, SC090025.",
-     "outline": "VIII. 3.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2168&Inline=True",
-   "tags": [
-    "rezoning",
-    "variance"
-   ],
-   "terms": [
-    "rezon",
     "variance"
    ],
    "vendors": []
@@ -10800,35 +10931,6 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "unknown",
-   "date": "2026-09-10",
-   "docType": "agenda",
-   "excerpt": "… the September 10, 2026 Voting Meeting. 33 Consideration of amendments to the Hall County Forward 2045 Comprehensive Plan. Note: Tabled at the August 27, 2026 Voting Meeting until the September 10, 2026 Voting Meeting. Ot …",
-   "excerptTerm": "comprehensive plan",
-   "fips": "13139",
-   "placeId": "hall",
-   "placeName": "Hall County",
-   "placeType": "county",
-   "region": "Northeast Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-330-vm-20260910145301026253.pdf",
-   "tags": [
-    "comprehensive-plan",
-    "development",
-    "rezoning",
-    "variance"
-   ],
-   "terms": [
-    "comprehensive plan",
-    "rezon",
-    "subdivision",
-    "variance"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
    "context": "agenda-action",
    "date": "2026-09-10",
    "docType": "agenda",
@@ -11255,63 +11357,31 @@
    "vendors": []
   },
   {
-   "body": "City Council",
+   "body": "Planning Commission",
    "confidence": "high",
    "context": "unknown",
    "date": "2026-09-03",
    "docType": "agenda",
-   "excerpt": "… Road, SC090025. 2. Consideration to Accept Donation of Parking Lot on Cain Avenue from Connor Springs Subdivision 3. Discussion of Paving on Walton Court 4. Approval of Emergency Replacement of Raw Water Pumps at the Wa …",
-   "excerptTerm": "subdivision",
+   "excerpt": "… a 30025 Office: 770-464-2380 · Fax: 770-464-2113 The currently adopted Comprehensive Plan does not specifically list Office / Institutional (OI) as a compatible zoning designation within the Central Histo …",
+   "excerptTerm": "comprehensive plan",
    "fips": null,
    "followThrough": "recorded",
-   "meetingId": "2678",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2314&Inline=True",
+   "meetingId": "2738",
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2315&Inline=True",
    "outcomes": [
     {
      "motions": [
       {
-       "resultClass": "completed",
-       "resultText": "Completed"
-      }
-     ],
-     "name": "REZ-2026-007 - Request to Rezone from Residential - 15 (R-15) to Office Institutional (OI) for a Potential Financial Service Office. Parcel SC140192. 317 N Cherokee Road",
-     "outline": "IV. 3.a.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
+       "absent": 3,
        "next": "9/15/2026 6:30 PM",
-       "resultClass": "scheduled",
-       "resultText": "Scheduled for"
+       "result": "failed",
+       "resultClass": "failed",
+       "resultText": "Defeated",
+       "yes": 4
       }
      ],
-     "name": "VAR-2026-002 - Request of Variance from Section 3.1.2.E.1.B of the Unified Development Code (UDC) to Allow for an Exemption on Constructing an 18-30 Inch Water Table for New Residential Construction at 1192 & 1202 Morrow Drive, NS07B109 & NS07B110.",
-     "outline": "IV. 3.b.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "next": "9/15/2026 6:30 PM",
-       "resultClass": "scheduled",
-       "resultText": "Scheduled for"
-      }
-     ],
-     "name": "VAR-2026-003 - Request for Variance from Section 10.1.5.F.4 of the Unified Development Code (UDC) to Allow for Illumination Signage in a Residential Zoning District at 455 S. Cherokee Road, SC090025.",
-     "outline": "IV. 3.c.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "resultClass": "completed",
-       "resultText": "Completed"
-      }
-     ],
-     "name": "Consideration to Accept Donation of Parking Lot on Cain Avenue from Connor Springs Subdivision",
-     "outline": "IV. 4.",
+     "name": "REZ-2026-007 - Request to Rezone from Residential-15 (R-15) to Office Institutional (OI) to Develop a Proposed Financial Service at 317 N. Cherokee Road, SC140192.",
+     "outline": "II. 1.",
      "reference": null
     }
    ],
@@ -11320,15 +11390,18 @@
    "placeType": "city",
    "region": "Metro Atlanta",
    "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2166&Inline=True",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2164&Inline=True",
    "tags": [
+    "comprehensive-plan",
     "development",
     "rezoning",
     "variance"
    ],
    "terms": [
+    "comprehensive plan",
+    "future land use",
+    "mixed use",
     "rezon",
-    "subdivision",
     "variance"
    ],
    "vendors": []
@@ -12158,6 +12231,9 @@
    "excerpt": "… (Map 016/Parcel 011G) Request to keep the Character Area Map as \"Rural\" and change the Future Land Use Map from \"Residential\" to \"Commercial\" B. RZ-26-0317 : Jakob Sullins, 479 Bill Watkins Road, Hoschton; 12 …",
    "excerptTerm": "future land use",
    "fips": "13157",
+   "followThrough": "no-results",
+   "meetingId": "892",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -12262,81 +12338,6 @@
    ],
    "terms": [
     "special exception"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Planning Commission",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-08-25",
-   "docType": "agenda",
-   "excerpt": "… a 30025 Office: 770-464-2380 · Fax: 770-464-2113 The currently adopted Comprehensive Plan does not specifically list Office / Institutional (OI) as a compatible zoning designation within the Central Histo …",
-   "excerptTerm": "comprehensive plan",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2710",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2312&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "absent": 2,
-       "next": "9/3/2026 6:00 PM",
-       "resultClass": "tabled",
-       "resultText": "Tabled",
-       "yes": 5
-      }
-     ],
-     "name": "REZ-2026-007 - Request to Rezone from Residential-15 (R-15) to Office Institutional (OI) to Develop a Proposed Financial Service at 317 N. Cherokee Road, SC140192.",
-     "outline": "III. a.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "next": "9/3/2026 6:30 PM",
-       "resultClass": "scheduled",
-       "resultText": "Scheduled for"
-      }
-     ],
-     "name": "VAR-2026-002 - Request of Variance from Section 3.1.2.E.1.B of the Unified Development Code (UDC) to Allow for an Exemption on Constructing an 18-30 Inch Water Table for New Residential Construction at 1192 & 1202 Morrow Drive, NS07B109 & NS07B110.",
-     "outline": "III. b.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "next": "9/3/2026 6:30 PM",
-       "resultClass": "scheduled",
-       "resultText": "Scheduled for"
-      }
-     ],
-     "name": "VAR-2026-003 - Request for Variance from Section 10.1.5.F.4 of the Unified Development Code (UDC) to Allow for Illumination Signage in a Residential Zoning District at 455 S. Cherokee Road, SC090025.",
-     "outline": "III. c.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2153&Inline=True",
-   "tags": [
-    "comprehensive-plan",
-    "development",
-    "rezoning",
-    "variance"
-   ],
-   "terms": [
-    "comprehensive plan",
-    "future land use",
-    "mixed use",
-    "rezon",
-    "subdivision",
-    "variance"
    ],
    "vendors": []
   },
@@ -12998,6 +12999,51 @@
    "vendors": []
   },
   {
+   "body": "City Council",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-08-18",
+   "docType": "agenda",
+   "excerpt": "… 2. REZ-2026-006 - Request to Rezone from Agriculture (AG) to Residential-15 (R-15) as Part of a Proposed Subdivision Development at 0 Vine Circle; SC150155A00, SC150155B00, SC170075A00, & SC170075. 3. Text Amendme …",
+   "excerptTerm": "subdivision",
+   "fips": null,
+   "followThrough": "recorded",
+   "meetingId": "2677",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2310&Inline=True",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "result": "passed",
+       "resultClass": "adopted",
+       "resultText": "Adopted",
+       "textDisagrees": true,
+       "yes": 5
+      }
+     ],
+     "name": "REZ-2026-006 - Request to Rezone from Agriculture (AG) to Residential-15 (R-15) as Part of a Proposed Subdivision Development at 0 Vine Circle; SC150155A00, SC150155B00, SC170075A00, & SC170075.",
+     "outline": "VIII. 2.",
+     "reference": null
+    }
+   ],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2160&Inline=True",
+   "tags": [
+    "development",
+    "rezoning"
+   ],
+   "terms": [
+    "rezon",
+    "subdivision"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "agenda-action",
@@ -13390,6 +13436,9 @@
    "excerpt": "… 5/Parcel 014) Request to keep the Character Area Map as \"Agricultural\" and change the Future Land Use Map from \"Agricultural/Forestry\" to \"Intensive Agriculture\" 4. MA-26-0193 : Ben Bussard, 719 Old Athens D …",
    "excerptTerm": "future land use",
    "fips": "13157",
+   "followThrough": "not-in-minutes",
+   "meetingId": "940",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -13628,6 +13677,34 @@
    ],
    "terms": [
     "variance"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Historic Preservation Commission",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-08-11",
+   "docType": "agenda",
+   "excerpt": "… posed Use Single Family Residential Single Family Residential Single Family Residential Multi-Family Residential Multi-Family Residential Multi-Family Residential Office …",
+   "excerptTerm": "multi-family",
+   "fips": null,
+   "followThrough": "not-in-minutes",
+   "meetingId": "2693",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2311&Inline=True",
+   "outcomes": [],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2154&Inline=True",
+   "tags": [
+    "development"
+   ],
+   "terms": [
+    "multi-family"
    ],
    "vendors": []
   },
@@ -14188,6 +14265,49 @@
     "mixed use",
     "variance",
     "warehouse"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "City Council",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-08-06",
+   "docType": "agenda",
+   "excerpt": "… a. REZ-2026-006 - Request to Rezone from Agriculture (AG) to Residential-15 (R-15) as Part of a Proposed Subdivision Development at 0 Vine Circle; SC150155A00, SC150155B00, SC170075A00, & SC170075. b. Text Amend …",
+   "excerptTerm": "subdivision",
+   "fips": null,
+   "followThrough": "recorded",
+   "meetingId": "2676",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2307&Inline=True",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "next": "8/18/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      }
+     ],
+     "name": "REZ-2026-006 - Request to Rezone from Agriculture (AG) to Residential-15 (R-15) as Part of a Proposed Subdivision Development at 0 Vine Circle; SC150155A00, SC150155B00, SC170075A00, & SC170075.",
+     "outline": "IV. 2.a.",
+     "reference": null
+    }
+   ],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2159&Inline=True",
+   "tags": [
+    "development",
+    "rezoning"
+   ],
+   "terms": [
+    "rezon",
+    "subdivision"
    ],
    "vendors": []
   },
@@ -14978,6 +15098,36 @@
    "excerpt": "… To proclaim August 11, 2026 as Jackson County 811 Day. B. Objection to the City of Jefferson Annexation and Rezoning R-26-J10 Object to the June 26, 2026 City of Jefferson Notice of Annexation and Rezoning …",
    "excerptTerm": "annexation",
    "fips": "13157",
+   "followThrough": "recorded",
+   "meetingId": "927",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "motion": "Approve",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 6
+      }
+     ],
+     "name": "Objection to the City of Jefferson Annexation and Rezoning R-26-J10",
+     "outline": "B.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Approve",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 6
+      }
+     ],
+     "name": "Request for the Board to Consent to a Request for Deannexation",
+     "outline": "D.",
+     "reference": null
+    }
+   ],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -15043,6 +15193,66 @@
     "rezon",
     "variance",
     "warehouse"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Planning Commission",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-07-28",
+   "docType": "agenda",
+   "excerpt": "… t: _____________________________________ Proposed Overlay (if applicable): __________________________________ Current Future Land Use Character Area: ________________________________ Is the request consistent with the Future Land Use Character Area? …",
+   "excerptTerm": "future land use",
+   "fips": null,
+   "followThrough": "recorded",
+   "meetingId": "2709",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2306&Inline=True",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "next": "8/6/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      },
+      {
+       "next": "8/6/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      },
+      {
+       "next": "8/6/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      }
+     ],
+     "name": "REZ-2026-006 - Request to Rezone from Agriculture (AG) to Residential-15 (R-15) as Part of a Proposed Subdivision Development at 0 Vine Circle; SC150155A00, SC150155B00, SC170075A00, & SC170075.",
+     "outline": "III. a.",
+     "reference": null
+    }
+   ],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2151&Inline=True",
+   "tags": [
+    "comprehensive-plan",
+    "development",
+    "rezoning",
+    "variance"
+   ],
+   "terms": [
+    "comprehensive plan",
+    "future land use",
+    "land use plan",
+    "mixed use",
+    "rezon",
+    "subdivision",
+    "variance"
    ],
    "vendors": []
   },
@@ -15355,6 +15565,9 @@
    "excerpt": "… uly 23, 2026 Request to keep the Character Area Map as \"Agricultural\" and change the Future Land Use Map from \"Agricultural/Forestry\" to \"Intensive Agriculture\" E. MA-26-0193 : Ben Bussard, 719 Old Athens D …",
    "excerptTerm": "future land use",
    "fips": "13157",
+   "followThrough": "no-results",
+   "meetingId": "891",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -15577,63 +15790,6 @@
    "terms": [
     "special exception",
     "variance"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "City Council",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-07-21",
-   "docType": "agenda",
-   "excerpt": "… QUESTS VI. COUNCIL REQUESTS VII. AGENDA APPROVAL VIII. PUBLIC HEARINGS 1. REZ-2026-004 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Construct a Single-Family Detached Home a …",
-   "excerptTerm": "rezon",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2675",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2304&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "absent": 1,
-       "result": "passed",
-       "resultClass": "adopted",
-       "resultText": "Adopted",
-       "yes": 4
-      }
-     ],
-     "name": "REZ-2026-004 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Construct a Single-Family Detached Home at 0 N. Dogwood Ave, SC140097.",
-     "outline": "VIII. 1.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "absent": 1,
-       "result": "passed",
-       "resultClass": "adopted",
-       "resultText": "Adopted",
-       "yes": 4
-      }
-     ],
-     "name": "REZ-2026-005 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Construct a Single-Family Detached Home at 337 Jones Drive, SC150118.",
-     "outline": "VIII. 2.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2150&Inline=True",
-   "tags": [
-    "rezoning"
-   ],
-   "terms": [
-    "rezon"
    ],
    "vendors": []
   },
@@ -16119,6 +16275,9 @@
    "excerpt": "… Request to change the Character Area Map from \"Agricultural\" to \"Urban\" and change the Future Land Use Map from \"Agricultural/Forestry\" to \"Industrial\" B. New Business 1. RZ-26-0308 : William M …",
    "excerptTerm": "future land use",
    "fips": "13157",
+   "followThrough": "not-in-minutes",
+   "meetingId": "939",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -17548,6 +17707,9 @@
    "excerpt": "… h, Jr., 749 Bolton-Gordon Road, Commerce; 5.137 acres (Map 012/Parcel 015) Request to rezone from A-2 (Agricultural Rural Farm District) to AR (Agricultural Residential District) to subdivide in …",
    "excerptTerm": "rezon",
    "fips": "13157",
+   "followThrough": "no-results",
+   "meetingId": "890",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -17716,66 +17878,6 @@
    "terms": [
     "conditional use",
     "variance"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Planning Commission",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-06-23",
-   "docType": "agenda",
-   "excerpt": "… ABSENT: Member Parr, Member Mullins IV. PUBLIC HEARINGS a. ANX-2026-001 - Request for Annexation of Tax Parcel C1480001 +/- 123.36 Acres into the City of Social Circle, as Part of a Proposed Data Center De …",
-   "excerptTerm": "annexation",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2708",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2302&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "next": "7/21/2026 6:30 PM",
-       "resultClass": "scheduled",
-       "resultText": "Scheduled for"
-      }
-     ],
-     "name": "REZ-2026-004 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Construct a Single-Family Detached Home at 0 N. Dogwood Ave, SC140097.",
-     "outline": "III. a.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "next": "7/21/2026 6:30 PM",
-       "resultClass": "scheduled",
-       "resultText": "Scheduled for"
-      }
-     ],
-     "name": "REZ-2026-005 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Construct a Single-Family Detached Home at 337 Jones Drive, SC150118.",
-     "outline": "III. b.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2144&Inline=True",
-   "tags": [
-    "annexation",
-    "comprehensive-plan",
-    "development",
-    "rezoning"
-   ],
-   "terms": [
-    "annexation",
-    "comprehensive plan",
-    "future land use",
-    "rezon",
-    "warehouse"
    ],
    "vendors": []
   },
@@ -18618,6 +18720,9 @@
    "excerpt": "… Parcel 009E) Request to change the Character Area Map from \"Suburban\" to \"Urban\" and keep the Future Land Use Map as \"Commercial\" B. New Business 1. SU-26-0096 : Jakob Sullins, US Highway 441 / Roy Howington …",
    "excerptTerm": "future land use",
    "fips": "13157",
+   "followThrough": "not-in-minutes",
+   "meetingId": "938",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -18799,6 +18904,34 @@
     "subdivision",
     "variance",
     "warehouse"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Historic Preservation Commission",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-06-09",
+   "docType": "agenda",
+   "excerpt": "… ation. This grant is to go toward a consultation for a mural. RESULT: COMPLETED 2. Mixed-Use Development at Annie P. Henderson and N. Cherokee Road Community Development Director Ashley Davis stat …",
+   "excerptTerm": "mixed-use",
+   "fips": null,
+   "followThrough": "not-in-minutes",
+   "meetingId": "2691",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2300&Inline=True",
+   "outcomes": [],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2146&Inline=True",
+   "tags": [
+    "development"
+   ],
+   "terms": [
+    "mixed-use"
    ],
    "vendors": []
   },
@@ -19538,30 +19671,6 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "unknown",
-   "date": "2026-06-02",
-   "docType": "agenda",
-   "excerpt": "… f Community and Economic Development related to the development of any new construction single-family residential subdivisions or multi-family residential developments; to repeal conflicting resolutions; to provide for severability; …",
-   "excerptTerm": "subdivision",
-   "fips": "13063",
-   "placeId": "clayton",
-   "placeName": "Clayton County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://claytoncountyga.primegov.com/Public/CompiledDocument?meetingTemplateId=5359&compileOutputType=1",
-   "tags": [
-    "development"
-   ],
-   "terms": [
-    "multi-family",
-    "subdivision"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
    "context": "public-comment",
    "date": "2026-06-02",
    "docType": "agenda",
@@ -19770,6 +19879,9 @@
    "excerpt": "… B) Request to change the Character Area Map from \"Suburban\" to \"Rural\" and change the Future Land Use Map from \"Residential\" to \"Agricultural/Forestry\" Jackson County Pl …",
    "excerptTerm": "future land use",
    "fips": "13157",
+   "followThrough": "no-results",
+   "meetingId": "889",
+   "outcomes": [],
    "placeId": "jackson",
    "placeName": "Jackson County",
    "placeType": "county",
@@ -20091,43 +20203,6 @@
    ],
    "terms": [
     "variance"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "City Council",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-05-19",
-   "docType": "agenda",
-   "excerpt": "… $150 Administrative Variance $50 Annexation/De-Annexation $200 Minor Land Disturbance Permit …",
-   "excerptTerm": "annexation",
-   "fips": null,
-   "followThrough": "not-in-minutes",
-   "meetingId": "2671",
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2294&Inline=True",
-   "outcomes": [],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2138&Inline=True",
-   "tags": [
-    "annexation",
-    "comprehensive-plan",
-    "development",
-    "rezoning",
-    "variance"
-   ],
-   "terms": [
-    "annexation",
-    "comprehensive plan",
-    "future land use",
-    "rezon",
-    "subdivision",
-    "variance",
-    "warehouse"
    ],
    "vendors": []
   },
@@ -20592,46 +20667,6 @@
    "terms": [
     "subdivision",
     "variance"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Historic Preservation Commission",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-05-12",
-   "docType": "agenda",
-   "excerpt": "… for New Business Signage. V. NEW BUSINESS 1. Letter of Support for MSC Grant Application 2. Mixed-Use Development at Annie P. Henderson and N. Cherokee Road 3. Landmark Property in Historic District 4. Prese …",
-   "excerptTerm": "mixed-use",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2690",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2295&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "resultClass": "completed",
-       "resultText": "Completed"
-      }
-     ],
-     "name": "Mixed-Use Development at Annie P. Henderson and N. Cherokee Road",
-     "outline": "V. 2.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2140&Inline=True",
-   "tags": [
-    "development"
-   ],
-   "terms": [
-    "mixed-use"
    ],
    "vendors": []
   },
@@ -21632,6 +21667,72 @@
    "vendors": []
   },
   {
+   "body": "City Council",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-04-21",
+   "docType": "agenda",
+   "excerpt": "… I. COUNCIL REQUESTS VII. AGENDA APPROVAL VIII. PUBLIC HEARINGS 1. ANX-2026-001 - Request for Annexation of Tax Parcel C1480001 +/- 123.36 Acres into the City of Social Circle, as Part of a Proposed Data Center …",
+   "excerptTerm": "annexation",
+   "fips": null,
+   "followThrough": "recorded",
+   "meetingId": "2668",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2291&Inline=True",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "resultClass": "completed",
+       "resultText": "Completed"
+      }
+     ],
+     "name": "ANX-2026-001 - Request for Annexation of Tax Parcel C1480001 +/- 123.36 Acres into the City of Social Circle, as Part of a Proposed Data Center Development, Under Light Industrial (LI) Zoning. Application is Being Made Under the Provisions of the Official Code of Georgia Section 36-36-20 ET SEQ,…",
+     "outline": "VIII. 1.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "resultClass": "completed",
+       "resultText": "Completed"
+      }
+     ],
+     "name": "FLUM-2026-001 - Request for Future Land Use Map Amendment to Designate 1402 Roy Malcom Road, Also Known as Tax Parcel C1480001; as an Industrial Character Area on the City of Social Circle's Future Land Use Map.",
+     "outline": "VIII. 2.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "resultClass": "completed",
+       "resultText": "Completed"
+      }
+     ],
+     "name": "REZ-2026-003 - Request to Rezone from Rural Estate with Watershed Protection Overlay (A1 WP2), as Currently Zoned by Walton County, to Light Industrial (LI) to Allow for a Data Center at 1402 Roy Malcom Road; C1480001.",
+     "outline": "VIII. 3.",
+     "reference": null
+    }
+   ],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2132&Inline=True",
+   "tags": [
+    "annexation",
+    "comprehensive-plan",
+    "rezoning"
+   ],
+   "terms": [
+    "annexation",
+    "future land use",
+    "rezon"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "agenda-action",
@@ -22371,6 +22472,75 @@
    "vendors": []
   },
   {
+   "body": "Planning Commission",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-04-06",
+   "docType": "agenda",
+   "excerpt": "… Meeting Agenda I. CALL TO ORDER 1. Roll Call II. PUBLIC HEARINGS 1. ANX-2026-001 - Request for Annexation of Tax Parcel C1480001 +/- 123.36 Acres into the City of Social Circle, as Part of a Proposed Data Center Dev …",
+   "excerptTerm": "annexation",
+   "fips": null,
+   "followThrough": "recorded",
+   "meetingId": "2726",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2287&Inline=True",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "next": "4/21/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      }
+     ],
+     "name": "ANX-2026-001 - Request for Annexation of Tax Parcel C1480001 +/- 123.36 Acres into the City of Social Circle, as Part of a Proposed Data Center Development, Under Light Industrial (LI) Zoning. Application is Being Made Under the Provisions of the Official Code of Georgia Section 36-36-20 ET SEQ,…",
+     "outline": "II. 1.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "next": "4/21/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      }
+     ],
+     "name": "FLUM-2026-001 - Request for Future Land Use Map Amendment to Designate 1402 Roy Malcom Road, Also Known as Tax Parcel C1480001; as an Industrial Character Area on the City of Social Circle's Future Land Use Map.",
+     "outline": "II. 2.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "next": "4/21/2026 6:30 PM",
+       "resultClass": "scheduled",
+       "resultText": "Scheduled for"
+      }
+     ],
+     "name": "REZ-2026-003 - Request to Rezone from Rural Estate with Watershed Protection Overlay (A1 WP2), as Currently Zoned by Walton County, to Light Industrial (LI) to Allow for a Data Center at 1402 Roy Malcom Road; C1480001.",
+     "outline": "II. 3.",
+     "reference": null
+    }
+   ],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2133&Inline=True",
+   "tags": [
+    "annexation",
+    "comprehensive-plan",
+    "rezoning"
+   ],
+   "terms": [
+    "annexation",
+    "future land use",
+    "rezon"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "unknown",
@@ -22421,59 +22591,6 @@
     "rezoning"
    ],
    "terms": [
-    "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "City Council",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-04-02",
-   "docType": "agenda",
-   "excerpt": "… Proposed Data Center Development. 1402 Roy Malcom Road. 2. FLUM-2026-001. Request to Amend the Future Land Use Map to Designate Tax Parcel C1480001, 1402 Roy Malcom Road as an Industrial Character Area. 3. …",
-   "excerptTerm": "future land use",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2667",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2286&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "resultClass": "completed",
-       "resultText": "Completed"
-      }
-     ],
-     "name": "FLUM-2026-001. Request to Amend the Future Land Use Map to Designate Tax Parcel C1480001, 1402 Roy Malcom Road as an Industrial Character Area.",
-     "outline": "IV. 2.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "resultClass": "completed",
-       "resultText": "Completed"
-      }
-     ],
-     "name": "REZ-2026-003. Request to Rezone from Rural Estate with Watershed Protection Overlay (A1 WP2) as Currently Zoned by Walton County to Light Industrial (LI). Tax Parcel C1480001. 1402 Roy Malcom Road.",
-     "outline": "IV. 3.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2131&Inline=True",
-   "tags": [
-    "comprehensive-plan",
-    "rezoning"
-   ],
-   "terms": [
-    "future land use",
     "rezon"
    ],
    "vendors": []
@@ -22590,6 +22707,81 @@
     "rezon",
     "subdivision",
     "variance"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Planning Commission",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-03-24",
+   "docType": "agenda",
+   "excerpt": "… anning Commission Regular Meeting January 27, 2026 6:00 PM IV. PUBLIC HEARINGS a. ANX-2026-001 - Request for Annexation of Tax Parcel C1480001 +/- 123.36 Acres into the City of Social Circle, as Part of a Proposed Data Center Dev …",
+   "excerptTerm": "annexation",
+   "fips": null,
+   "followThrough": "recorded",
+   "meetingId": "2705",
+   "minutesDraft": true,
+   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2285&Inline=True",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "absent": 2,
+       "next": "4/6/2026 6:00 PM",
+       "resultClass": "tabled",
+       "resultText": "Tabled",
+       "yes": 5
+      }
+     ],
+     "name": "ANX-2026-001 - Request for Annexation of Tax Parcel C1480001 +/- 123.36 Acres into the City of Social Circle, as Part of a Proposed Data Center Development, Under Light Industrial (LI) Zoning. Application is Being Made Under the Provisions of the Official Code of Georgia Section 36-36-20 ET SEQ,…",
+     "outline": "IV. a.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "absent": 2,
+       "next": "4/6/2026 6:00 PM",
+       "resultClass": "tabled",
+       "resultText": "Tabled",
+       "yes": 5
+      }
+     ],
+     "name": "FLUM-2026-001 - Request for Future Land Use Map Amendment to Designate 1402 Roy Malcom Road, Also Known as Tax Parcel C1480001; as an Industrial Character Area on the City of Social Circle's Future Land Use Map.",
+     "outline": "IV. b.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "absent": 2,
+       "next": "4/6/2026 6:00 PM",
+       "resultClass": "tabled",
+       "resultText": "Tabled",
+       "yes": 5
+      }
+     ],
+     "name": "REZ-2026-003 - Request to Rezone from Rural Estate with Watershed Protection Overlay (A1 WP2), as Currently Zoned by Walton County, to Light Industrial (LI) to Allow for a Data Center at 1402 Roy Malcom Road; C1480001.",
+     "outline": "IV. c.",
+     "reference": null
+    }
+   ],
+   "placeId": "socialcircle",
+   "placeName": "City of Social Circle",
+   "placeType": "city",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2126&Inline=True",
+   "tags": [
+    "annexation",
+    "comprehensive-plan",
+    "rezoning"
+   ],
+   "terms": [
+    "annexation",
+    "future land use",
+    "rezon"
    ],
    "vendors": []
   },
@@ -23414,62 +23606,6 @@
    "vendors": []
   },
   {
-   "body": "City Council",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-02-17",
-   "docType": "agenda",
-   "excerpt": "… VI. COUNCIL REQUESTS VII. AGENDA APPROVAL VIII. PUBLIC HEARINGS 1. REZ-2026-001 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Satisfy Administrative Plat Requirement …",
-   "excerptTerm": "rezon",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2664",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2280&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "absent": 1,
-       "result": "passed",
-       "resultClass": "adopted",
-       "resultText": "Adopted",
-       "yes": 3
-      }
-     ],
-     "name": "REZ-2026-001 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Satisfy Administrative Plat Requirements at 191 & 165 Cannon Drive; SC080142 & SC080141.",
-     "outline": "VIII. 1.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "resultClass": "completed",
-       "resultText": "Completed"
-      }
-     ],
-     "name": "VAR-2026-001 - Request for Variance to Allow for Impervious Surface Ratio to Exceed 40 Percent at 3470 Social Circle Parkway, Building 100; SC230006. - Withdrawn by Applicant Due to Change of Ownership.",
-     "outline": "VIII. 2.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2124&Inline=True",
-   "tags": [
-    "rezoning",
-    "variance"
-   ],
-   "terms": [
-    "rezon",
-    "variance"
-   ],
-   "vendors": []
-  },
-  {
    "body": "Planning Commission Meeting",
    "confidence": "high",
    "context": "agenda-action",
@@ -23956,61 +24092,6 @@
    "vendors": []
   },
   {
-   "body": "Planning Commission",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-01-27",
-   "docType": "agenda",
-   "excerpt": "… anning Commission Regular Meeting December 18, 2025 6:00 PM IV. PUBLIC HEARINGS a. REZ-2026-001 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Satisfy Administrative Plat Requirements a …",
-   "excerptTerm": "rezon",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2616",
-   "minutesDraft": true,
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2276&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "next": "2/5/2026 6:30 PM",
-       "resultClass": "scheduled",
-       "resultText": "Scheduled for"
-      }
-     ],
-     "name": "REZ-2026-001 - Request to Rezone from Residential Medium Density (RMD) to Residential-15 (R-15) to Satisfy Administrative Plat Requirements at 191 & 165 Cannon Drive; SC080142 & SC080141.",
-     "outline": "IV. a.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "next": "2/5/2026 6:30 PM",
-       "resultClass": "scheduled",
-       "resultText": "Scheduled for"
-      }
-     ],
-     "name": "VAR-2026-001 - Request for Variance to Allow for Impervious Surface Ratio to Exceed 40 Percent at 3470 Social Circle Parkway, Building 100; SC230006.",
-     "outline": "IV. b.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2112&Inline=True",
-   "tags": [
-    "rezoning",
-    "variance"
-   ],
-   "terms": [
-    "rezon",
-    "variance"
-   ],
-   "vendors": []
-  },
-  {
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "agenda-action",
@@ -24119,64 +24200,6 @@
    "terms": [
     "mixed use",
     "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "City Council",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-01-20",
-   "docType": "agenda",
-   "excerpt": "… SC220001A00; Request to Rezone from Agricultural (AG) to Light Industrial (LI) to Allow for a Spec Warehouse. 2. SU-2025-010 - 862 Fairplay Dr, 870 Fairplay Dr, 890 Fairplay Dr, 895 Fairplay Dr, & 0 Fairpl …",
-   "excerptTerm": "warehouse",
-   "fips": null,
-   "followThrough": "recorded",
-   "meetingId": "2662",
-   "minutesUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=15&ID=2274&Inline=True",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "absent": 1,
-       "result": "failed",
-       "resultClass": "failed",
-       "resultText": "Denied",
-       "yes": 4
-      }
-     ],
-     "name": "REZ-2025-016 - 862 Fairplay Dr, 870 Fairplay Dr, 890 Fairplay Dr, 895 Fairplay Dr, & 0 Fairplay Dr, Also Known as Tax Parcels SC210008, SC210007, SC210004, SC220001, & SC220001A00; Request to Rezone from Agricultural (AG) to Light Industrial (LI) to Allow for a Spec Warehouse.",
-     "outline": "VIII. 1.",
-     "reference": null
-    },
-    {
-     "motions": [
-      {
-       "absent": 1,
-       "result": "failed",
-       "resultClass": "failed",
-       "resultText": "Denied",
-       "yes": 4
-      }
-     ],
-     "name": "SU-2025-010 - 862 Fairplay Dr, 870 Fairplay Dr, 890 Fairplay Dr, 895 Fairplay Dr, & 0 Fairplay Dr, Also Known as Tax Parcels SC210008, SC210007, SC210004, SC220001, & SC220001A00; Request to Allow for a Spec Warehouse Under Light Industrial (LI) Zoning.",
-     "outline": "VIII. 2.",
-     "reference": null
-    }
-   ],
-   "placeId": "socialcircle",
-   "placeName": "City of Social Circle",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://socialcirclecityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2119&Inline=True",
-   "tags": [
-    "development",
-    "rezoning"
-   ],
-   "terms": [
-    "rezon",
-    "warehouse"
    ],
    "vendors": []
   },
@@ -24669,29 +24692,6 @@
     "variance"
    ],
    "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2025-12-03",
-   "docType": "agenda",
-   "excerpt": "… Battles • Tourism Council/Convention & Visitors Bureau o Jane Drew o Cindy Williams • Zoning Appeals/Variance Board o Boyd Morris, Jr. ENGINEERING - MPO - ROADS • Emerson Streetscape Project Task Order (Tom Sills) • T …",
-   "excerptTerm": "variance",
-   "fips": "13015",
-   "placeId": "bartow",
-   "placeName": "Bartow County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://www.bartowcountyga.gov/AGENDA.PUBLIC_MEETING_12-3-2025.pdf",
-   "tags": [
-    "variance"
-   ],
-   "terms": [
-    "variance"
-   ],
-   "vendors": []
   }
  ],
  "metadata": {
@@ -24699,9 +24699,9 @@
   "consolidatedScanned": 4,
   "countiesScanned": 56,
   "emoji": "🏗️",
-  "generatedAt": "2026-11-29T13:27:37Z",
+  "generatedAt": "2026-11-29T15:43:47Z",
   "label": "Land use",
-  "mentionsWithOutcomes": 67,
+  "mentionsWithOutcomes": 69,
   "placesScanned": 70,
   "placesWithMentions": 66,
   "topic": "land-use",

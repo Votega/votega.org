@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-28T18:56:36Z",
+  "generatedAt": "2026-11-29T15:29:13Z",
   "source": "Oconee County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Oconee County",
   "count": 25
@@ -11,18 +11,26 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-24",
+  "lastActivity": "2026-12-01",
   "topicTotals": {
+   "appointment": 4,
    "budget": 16,
    "contract": 18,
-   "variance": 9,
+   "variance": 10,
    "rezoning": 11,
-   "appointment": 3,
-   "local-taxes": 4,
+   "local-taxes": 3,
    "development": 2
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Board of Commissioners Regular Meeting",
+    "date": "2026-12-01",
+    "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4340,plainText=false)",
+    "tags": [
+     "variance"
+    ]
+   },
    {
     "title": "Board of Commissioners Regular Meeting",
     "date": "2026-11-03",
@@ -156,7 +164,7 @@
     ]
    }
   ],
-  "landUseMeetings": 14,
+  "landUseMeetings": 15,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -191,21 +199,18 @@
     ],
     "excerpt": "… PUBLIC HEARING - 6:00 PM 1. Call to Order. 2. Public Hearing of the 2026 Tax Millage Levy. 3. Adjourn. BOARD OF COMMISSIONERS MEETING …",
     "excerptTerm": "millage"
-   },
-   {
-    "title": "Board of Commissioners Agenda Setting Meeting",
-    "date": "2026-01-27",
-    "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4084,plainText=false)",
-    "terms": [
-     "referendum",
-     "splost"
-    ],
-    "excerpt": "… Discuss and Consider the 2026 Elections Qualifying Fees 3) Discuss and Consider Final Approval of the SPLOST 2027 IGA 4) Discuss and Consider Resolution Referendum and Call for Election for SPLOST …",
-    "excerptTerm": "splost"
    }
   ],
-  "localTaxCitations": 4,
+  "localTaxCitations": 3,
   "budgetItems": [
+   {
+    "title": "Board of Commissioners Regular Meeting",
+    "date": "2026-12-01",
+    "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4340,plainText=false)",
+    "terms": [
+     "budget transfer"
+    ]
+   },
    {
     "title": "Board of Commissioners Agenda Setting Meeting",
     "date": "2026-11-24",
@@ -348,23 +353,71 @@
      "budget amendment",
      "budget-then-decision"
     ]
-   },
-   {
-    "title": "Board of Commissioners Agenda Setting Meeting",
-    "date": "2026-01-27",
-    "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4084,plainText=false)",
-    "terms": [
-     "budget amendment",
-     "budget-then-decision"
-    ]
    }
   ],
   "budgetCitations": 16,
-  "landUseCitations": 14,
+  "landUseCitations": 15,
   "alprCitations": 0,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "1809",
+   "date": "2026-12-01",
+   "body": "Board of Commissioners Meeting",
+   "title": "Board of Commissioners Regular Meeting",
+   "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4340,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4340,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 4456,
+   "pdfSha256": "52b0ed1911b8010a964e5d8be0c69441b7358f8e7064cbf750b72b8c018edb76",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "variance": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "variance"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "budget transfer",
+    "contract",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… area; 0.559 acres; 2051 Simonton Bridge Rd; Commercial. 7. Personnel Matters 1) Consider Appointment to the Oconee County Board of Elections and Registration 2) Consider Appointment to the Oconee …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "budget transfer",
+     "excerpt": "… Items 1) Approve a Change Order for the Rocky Branch Lift Station 2) Approve a Budget Transfer for HCM Shop Fencing 3) Approve the FY28 Budget Submittal Plan 4) Approve Propo …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… pmental Review and Building Inspection Services 5) Approve the Aging Services Contract for FY27 6) Approve Two Donations to the County — Central Schoolhouse Donation and …",
+     "context": "unknown"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… and Actions on Zoning Matters, Special Use Permits, Street Light Tax Districts, Etc 1) Variance #P26-0215 No More Tears, LLC; Reduce the minimum required dwelling floor area; 0.559 acres; 2051 …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1821",
    "date": "2026-11-24",
@@ -1438,57 +1491,6 @@
    "flags": [
     "land-use",
     "budget"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1811",
-   "date": "2026-01-27",
-   "body": "Board of Commissioners Meeting",
-   "title": "Board of Commissioners Agenda Setting Meeting",
-   "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4084,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4084,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 2055,
-   "pdfSha256": "4b9499065a419a6748202493dd62bd80fd560ac2b3be24da224c9ad8f5e5fa86",
-   "topics": {
-    "budget": 1,
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "budget",
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "budget amendment",
-    "budget-then-decision",
-    "contract",
-    "referendum",
-    "splost"
-   ],
-   "topicExcerpts": {
-    "budget": {
-     "term": "budget amendment",
-     "excerpt": "… 441 Sanitary Sewer Diversion Design Services 6. Budget 1) Discuss FY26 Mid-Year Budget Amendments 7. County-wide Matters 1) Discuss and Consider the FY26 VOCA Grant Award Allocation 2) …",
-     "context": "unknown"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… uss Changes to Oconee County 457(b) Plan to Allow Conversion from Pre-tax 457(b) to Roth 457 5. Contracts, Rights-of-Way, Awarding Bids, Purchases, Etc. 1) Discuss the Civic Center Re-Roof and Exterior Restor …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… Discuss and Consider the 2026 Elections Qualifying Fees 3) Discuss and Consider Final Approval of the SPLOST 2027 IGA 4) Discuss and Consider Resolution Referendum and Call for Election for SPLOST …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "budget",
-    "local-taxes"
    ],
    "dataCenterItems": []
   }
