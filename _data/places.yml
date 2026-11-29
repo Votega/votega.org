@@ -2165,7 +2165,7 @@ places:
     type: county
     fips: "13127"
     parentCounty: null
-    region:                         # optional hub grouping label
+    region: Coastal Georgia   # optional hub grouping label
     domains:
       meetings:
         # Glynn's site (a headless CMS from Interpersonal Frequency, "Powered by" in the footer: the
@@ -2189,7 +2189,7 @@ places:
     type: county
     fips: "13095"
     parentCounty: null
-    region:                         # optional hub grouping label
+    region: South Georgia   # optional hub grouping label
     domains:
       meetings:
         # Municode PublishPage portal (meetings.municode.com), same adapter as Paulding.
@@ -2212,7 +2212,7 @@ places:
     type: county
     fips: "13177"
     parentCounty: null
-    region:                         # optional hub grouping label
+    region: South Georgia   # optional hub grouping label
     domains:
       meetings:
         # nimbleCMS table (Meeting Date | Session Type | Agenda | Agenda Packet | Minutes) with
@@ -2231,7 +2231,7 @@ places:
     type: county
     fips: "13029"
     parentCounty: null
-    region:                         # optional hub grouping label
+    region: Coastal Georgia   # optional hub grouping label
     domains:
       meetings:
         # Granicus govAccess site: agendas and minutes are dated "showpublisheddocument" links
@@ -2253,7 +2253,7 @@ places:
     type: county
     fips: "13137"
     parentCounty: null
-    region:                         # optional hub grouping label
+    region: Northeast Georgia   # optional hub grouping label
     domains:
       meetings:
         # Agenda Center page of dated PDF links (lib.pdflinks; validated 47 meetings, agendas + minutes).
@@ -2270,7 +2270,7 @@ places:
     type: county
     fips: "13145"
     parentCounty: null
-    region:                         # optional hub grouping label
+    region: West Georgia   # optional hub grouping label
     domains:
       meetings:
         # Curated recurring schedule -> the "When they meet" note on /local/harris/.
@@ -2288,7 +2288,7 @@ places:
     type: county
     fips: "13233"
     parentCounty: null
-    region:                         # optional hub grouping label
+    region: Northwest Georgia   # optional hub grouping label
     domains:
       meetings:
         # Revize page of agenda/minutes PDFs dated in the file name as "November 03, 2026"
@@ -2315,7 +2315,7 @@ places:
     type: county
     fips: "13123"
     parentCounty: null
-    region:                         # optional hub grouping label
+    region: Northwest Georgia   # optional hub grouping label
     domains:
       meetings:
         # No scraper adapter fits: the county's Meeting Documents page links minutes that live on
@@ -2331,7 +2331,7 @@ places:
     type: county
     fips: "13291"
     parentCounty: null
-    region:                         # optional hub grouping label
+    region: Northeast Georgia   # optional hub grouping label
     domains:
       meetings:
         # CivicPlus Agenda Center (populated; validated 157 meetings across six bodies). Union has a sole
@@ -2352,7 +2352,7 @@ places:
     type: county
     fips: "13207"
     parentCounty: null
-    region:                         # optional hub grouping label
+    region: Middle Georgia   # optional hub grouping label
     domains:
       meetings:
         # Curated recurring schedule -> the "When they meet" note on /local/monroe/.
@@ -2408,3 +2408,24 @@ places:
           - body: Board of Commissioners
             when: "1st Monday of every month, 6:00pm; 2nd Monday of every month at 6:00pm (only when necessary)"
             location: "105 Union Point Road, Lexington, GA"
+
+  - slug: bulloch
+    name: Bulloch County
+    type: county
+    fips: "13031"
+    parentCounty: null
+    region: Coastal Georgia
+    domains:
+      meetings:
+        platform: civicclerk
+        subdomain: "bullochcoga"
+        topics_from: minutes
+        drop_empty_headings: true
+        agendas_url: "https://bullochcoga.portal.civicclerk.com/"
+        include_bodies:
+          - "Board of Commissioners"
+        schedule:
+          - body: Board of Commissioners
+            when: "1st and 3rd Tuesday of every month, 5:30pm and 8:30am"
+            location: "North Main Annex, 115 North Main Street"
+

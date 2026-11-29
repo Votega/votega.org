@@ -8424,3 +8424,134 @@ jurisdictions:
         next_election: 2030
         voting: true
         source: "https://results.sos.ga.gov/results/public/api/elections/oglethorpe-county-ga/11032026GeneralAndSpecialElection/data"
+  
+  - id: bulloch
+    name: Bulloch County
+    type: county
+    county: Bulloch
+    body: Board of Commissioners
+    partisan: true
+    term_years: 4
+    board_size: 7
+    government_form: commission-chair   # chair votes only to break ties (Code § 2-28)
+    official_url: "https://bullochcounty.net/commissioners/"
+    related_pages:
+    members:
+      - name: "David Bennett"
+        role: Chair
+        seat: "At-Large"
+        seat_id: at-large
+        party: Republican
+        email: "dbennett@bullochcounty.net"
+        phone: ""
+        last_elected: 2024
+        term_end: 2028
+        next_election: 2028
+        voting: false
+        tie_break_only: true
+        source: "https://results.sos.ga.gov/results/public/api/elections/bulloch-county-ga/2024NovGen/data"
+      - name: "Ray Mosley"
+        full_name: "Ray Edwin Mosley"
+        role: Commissioner
+        seat: "District 1, Seat A"
+        seat_id: district-1-seat-a
+        party: Democratic
+        email: "rmosley@bullochcounty.net"
+        phone: ""
+        last_elected: 2024
+        term_end: 2028
+        next_election: 2028
+        voting: true
+        source: "https://results.sos.ga.gov/results/public/api/elections/bulloch-county-ga/2024NovGen/data"
+      - name: "Anthony Simmons"
+        full_name: "Anthony D. Simmons"
+        role: Commissioner
+        seat: "District 1, Seat B"
+        seat_id: district-1-seat-b
+        party: Democratic
+        email: "asimmons@bullochcounty.net"
+        phone: ""
+        last_elected: 2026
+        term_end: 2030
+        next_election: 2030
+        voting: true
+        source: "https://results.sos.ga.gov/results/public/api/elections/bulloch-county-ga/11032026GeneralAndSpecialElection/data"
+      - name: "Ray Davis"
+        full_name: "Ray M. \"Rayford\" Davis"
+        role: Commissioner
+        seat: "District 2, Seat A"
+        seat_id: district-2-seat-a
+        party: Republican
+        email: "rdavis@bullochcounty.net"
+        phone: ""
+        last_elected: 2024
+        term_end: 2028
+        next_election: 2028
+        voting: true
+        source: "https://results.sos.ga.gov/results/public/api/elections/bulloch-county-ga/2024NovGen/data"
+      - name: "Toby Conner"
+        role: Commissioner
+        seat: "District 2, Seat B"
+        seat_id: district-2-seat-b
+        leaves_office: 2027-01-01
+        leave_reason: term-ended
+        party: Republican
+        email: "toby.conner@bullochcounty.net"
+        phone: ""
+        last_elected: 2022
+        term_end: 2026
+        next_election: 2026
+        voting: true
+        source: "https://bullochcounty.net/commissioners/"
+      - name: "Ted Redman"
+        role: Commissioner
+        seat: "District 2, Seat B"
+        seat_id: district-2-seat-b
+        takes_office: 2027-01-01           # general rule: Jan 1 after the election; verify against the local act
+        party: Republican
+        email: ""
+        phone: ""
+        last_elected: 2026
+        term_end: 2030
+        next_election: 2030
+        voting: true
+        source: "https://results.sos.ga.gov/results/public/api/elections/bulloch-county-ga/11032026GeneralAndSpecialElection/data"
+      - name: "Nick Newkirk"
+        role: Commissioner
+        seat: "District 2, Seat C"
+        seat_id: district-2-seat-c
+        party: Republican
+        email: "nnewkirk@bullochcounty.net"
+        phone: ""
+        last_elected: 2024
+        term_end: 2028
+        next_election: 2028
+        voting: true
+        source: "https://results.sos.ga.gov/results/public/api/elections/bulloch-county-ga/2024NovGen/data"
+      - name: "Timmy Rushing"
+        role: Commissioner
+        seat: "District 2, Seat D"
+        seat_id: district-2-seat-d
+        leaves_office: 2027-01-01
+        leave_reason: term-ended
+        party: Republican
+        email: ""
+        phone: ""
+        last_elected: 2022
+        term_end: 2026
+        next_election: 2026
+        voting: true
+        source: "https://bullochcounty.net/commissioners/"
+      - name: "Paul Roesel"
+        role: Commissioner
+        seat: "District 2, Seat D"
+        seat_id: district-2-seat-d
+        takes_office: 2027-01-01           # general rule: Jan 1 after the election; verify against the local act
+        party: Republican
+        email: ""
+        phone: ""
+        last_elected: 2026
+        term_end: 2030
+        next_election: 2030
+        voting: true
+        source: "https://results.sos.ga.gov/results/public/api/elections/bulloch-county-ga/11032026GeneralAndSpecialElection/data"
