@@ -42,6 +42,7 @@ from lib.atomic_io import write_json_atomic
 import generate_ga_campaign_finance as base
 
 OUTPUT_FILE = "assets/data/ga-campaign-finance-donors.json"
+FINANCE_FILE = "assets/data/ga-campaign-finance.json"
 DELAY = 0.5
 TOP_N = 10
 # Fraction of filers that may fail before we refuse to publish a thinner file than the
@@ -105,11 +106,33 @@ def load_previous():
     return load_previous_doc().get("filers") or {}
 
 
+def load_finance_filers():
+    """filerEntityId -> entry from ga-campaign-finance.json, or None if unreadable
+    (then the PeachFile row's own total is used, as before)."""
+    try:
+        with open(FINANCE_FILE, encoding="utf-8") as f:
+            filers = json.load(f).get("filers")
+    except (OSError, ValueError):
+        filers = None
+    if not filers:
+        print(f"Warning: {FINANCE_FILE} unreadable — using PeachFile row totals")
+        return None
+    return filers
+
+
 def main():
     full = "--full-refresh" in sys.argv
     cycle = base.target_cycle()
     prev = {} if full else load_previous()
     print(f"Target election cycle: {cycle} | previous entries: {len(prev)}")
+
+    # The finance file (built earlier in the same workflow) decides WHICH filers the
+    # pages show and the total each one carries. PeachFile returns one row per
+    # associated election, each with its own totalContributions, and the finance
+    # generator drops out-of-scope terminated rows; taking "the last row" here picked
+    # a different row for multi-election filers (special elections), so `raised`
+    # disagreed with totalRaised and a filer could be skipped as empty (issue #595).
+    finance = load_finance_filers()
 
     # One row per filer: the candidate list is where the guid lives.
     roster = {}
@@ -121,7 +144,14 @@ def main():
             fid, guid = r.get("filerEntityId"), r.get("guid")
             if fid is None or not guid:
                 continue
-            roster[str(fid)] = (guid, r.get("totalContributions"))
+            fid = str(fid)
+            if finance is not None:
+                if fid not in finance:
+                    continue    # the pages never read a filer the finance file lacks
+                raised = finance[fid].get("totalRaised")
+            else:
+                raised = r.get("totalContributions")
+            roster[fid] = (guid, raised)
         time.sleep(base.DELAY)
     if not roster:
         print("Error: no filers returned — leaving the committed file untouched")
