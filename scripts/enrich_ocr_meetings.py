@@ -39,6 +39,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -57,6 +58,10 @@ from lib.enrich_runner import (  # noqa: E402
 )
 from lib.gdrive import drive_download_url  # noqa: E402
 from lib.text_cache import open_cache  # noqa: E402
+from enrich_granicus_meetings import fetch_agenda_html, html_to_text  # noqa: E402
+
+_GRANICUS_VIEWER_RE = re.compile(
+    r'https?://[^/]+\.granicus\.com/(Agenda|Minutes)Viewer\.php\?', re.I)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, '_data', 'places.yml')
@@ -220,8 +225,13 @@ def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
 
         # A Google Drive view URL (Carrollton) is an HTML page, not the PDF — rewrite
         # it to the direct-download endpoint. Non-Drive URLs pass through unchanged.
+        # A Granicus viewer link (Floyd's `archive:` rows) redirects to an S3 host a
+        # plain fetch cannot verify, and may serve HTML — see enrich_granicus_meetings.
+        viewer = _GRANICUS_VIEWER_RE.match(url) is not None
         if private:
             pdf = session_fetch(url)
+        elif viewer:
+            pdf = fetch_agenda_html(url, breaker=breaker)
         else:
             pdf = fetch_bytes(drive_download_url(url), headers=_PDF_HEADERS,
                               retries=3, backoff=5, label=url, breaker=breaker)
@@ -229,12 +239,15 @@ def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
             print('    %s: PDF fetch failed (%s) — skipping' % (mid, kind))
             return cached  # keep prior derived data rather than dropping the meeting
 
-        with tempfile.TemporaryDirectory() as tmp:
-            pdf_path = os.path.join(tmp, 'meeting.pdf')
-            with open(pdf_path, 'wb') as f:
-                f.write(pdf)
-            text, method = extract_text(pdf_path)
-        pdf_sha = hashlib.sha256(pdf).hexdigest()
+        if viewer and pdf[:5] != b'%PDF-':
+            text, method, pdf_sha = html_to_text(pdf), 'html', None
+        else:
+            with tempfile.TemporaryDirectory() as tmp:
+                pdf_path = os.path.join(tmp, 'meeting.pdf')
+                with open(pdf_path, 'wb') as f:
+                    f.write(pdf)
+                text, method = extract_text(pdf_path)
+            pdf_sha = hashlib.sha256(pdf).hexdigest()
 
         # Store the RAW text (pre-trim) for later scoring / offline re-tagging, and
         # record whether production trims it so a scorer can reproduce this run.
@@ -267,9 +280,10 @@ def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
     # the previous one supported, not merely whether it is shorter.
     if text_regressed(mid, cached, len(text), method, tags):
         return cached
-    # Phase A per-mention excerpts: capture only from the poppler text layer, never
-    # OCR (OCR text is non-deterministic → noisy diffs, and garbled → misquotes).
-    excerpts = topic_excerpts(text, tags) if method == 'pdftotext' else {}
+    # Phase A per-mention excerpts: capture only from the poppler text layer or an
+    # HTML agenda, never OCR (OCR text is non-deterministic → noisy diffs, and
+    # garbled → misquotes).
+    excerpts = topic_excerpts(text, tags) if method in ('html', 'pdftotext') else {}
     topics = {tag: 1 for tag in tags}          # presence-per-meeting (one blob/meeting)
     date = meeting.get('date')
     title = (meeting.get('title') or meeting.get('body') or '').strip()

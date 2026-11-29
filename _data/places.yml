@@ -2054,16 +2054,25 @@ places:
     region: Northeast Georgia
     domains:
       meetings:
-        # CivicPlus Agenda Center. Keep the legislative + land-use bodies; drop Board of
-        # Elections & Registration, Keep Jackson County Beautiful and the SPLOST
-        # Citizen's Committee (administrative / advisory).
-        platform: civicplus
-        base_url: https://www.jacksoncountygov.com
-        agendas_url: "https://www.jacksoncountygov.com/AgendaCenter"
+        # CivicClerk portal (the county site's "Agendas & Minutes" link). Keep the
+        # legislative + land-use bodies; drop elections and advisory boards.
+        platform: civicclerk
+        subdomain: jacksoncoga
+        agendas_url: "https://jacksoncoga.portal.civicclerk.com/"
         body_map:
           - { match: "Planning Commission", label: "Planning Commission" }
           - { match: "Board of Adjustments", label: "Board of Adjustments" }
           - { match: "Board of Commissioners", label: "Board of Commissioners" }
+        # Older history: the CivicPlus Agenda Center, where these bodies stop in
+        # September 2022. Primary wins any same-day overlap (lib/archive_merge.py).
+        archive:
+          platform: civicplus
+          base_url: https://www.jacksoncountygov.com
+          agendas_url: "https://www.jacksoncountygov.com/AgendaCenter"
+          body_map:
+            - { match: "Planning Commission", label: "Planning Commission" }
+            - { match: "Board of Adjustments", label: "Board of Adjustments" }
+            - { match: "Board of Commissioners", label: "Board of Commissioners" }
         schedule:
           - body: Board of Commissioners
             when: "1st and 3rd Monday of every month, 6:00 p.m."
