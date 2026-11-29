@@ -34,8 +34,6 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 
-import yaml
-
 sys.path.insert(0, os.path.dirname(__file__))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -297,6 +295,7 @@ def main():
                          'failures" from "the validator never ran".')
     args = ap.parse_args()
 
+    import yaml  # lazy: the offline test job installs no packages (test_link_status.py)
     with open(REGISTRY, encoding='utf-8') as f:
         places = (yaml.safe_load(f) or {}).get('places', [])
     if args.slug:
