@@ -64,11 +64,14 @@ class FetchSummary(unittest.TestCase):
 class Main(unittest.TestCase):
     """The carry-forward and failure-floor rules, which decide what gets published."""
 
-    def run_main(self, roster, prev, fetch_results, prev_doc=None):
+    def run_main(self, roster, prev, fetch_results, prev_doc=None, finance="same", rows=None):
         written = {}
-        rows = [{"filerEntityId": fid, "guid": f"g{fid}", "totalContributions": raised,
-                 "electionCycleName": "2026 Georgia State Election"}
-                for fid, raised in roster.items()]
+        if rows is None:
+            rows = [{"filerEntityId": fid, "guid": f"g{fid}", "totalContributions": raised,
+                     "electionCycleName": "2026 Georgia State Election"}
+                    for fid, raised in roster.items()]
+        if finance == "same":   # the finance file agrees with the rows
+            finance = {fid: {"totalRaised": raised} for fid, raised in roster.items()}
         calls = []
 
         def fake_fetch(guid):
@@ -81,6 +84,7 @@ class Main(unittest.TestCase):
              mock.patch.object(g, "load_previous", lambda: prev), \
              mock.patch.object(g, "load_previous_doc",
                                lambda: prev_doc if prev_doc is not None else {"filers": prev}), \
+             mock.patch.object(g, "load_finance_filers", lambda: finance), \
              mock.patch.object(g, "fetch_summary", fake_fetch), \
              mock.patch.object(g, "write_json_atomic", lambda path, obj, **kw: written.update(obj)), \
              mock.patch.object(sys, "argv", ["x"]):
@@ -129,6 +133,42 @@ class Main(unittest.TestCase):
                     "filers": prev}
         out, _ = self.run_main({"1": 250.0}, prev, {"g1": {"largest": []}}, prev_doc=prev_doc)
         self.assertNotEqual(out["metadata"]["generatedAt"], "OLD")
+
+    def test_raised_comes_from_the_finance_file_not_the_last_row(self):
+        # Issue #595: PeachFile returns one row per associated election, each with its
+        # own total. "Last row wins" gave a special-election filer a different total
+        # than the finance file, so the donor panel described an earlier figure.
+        rows = [{"filerEntityId": "1", "guid": "g1", "totalContributions": 31111.0,
+                 "electionCycleName": "2026 Senate District 53 Special Election"},
+                {"filerEntityId": "1", "guid": "g1", "totalContributions": 4300.0,
+                 "electionCycleName": "2026 Georgia State Election"}]
+        prev = {"1": {"raised": 4300.0, "largest": ["old"]}}
+        out, calls = self.run_main({}, prev, {"g1": {"largest": []}},
+                                   finance={"1": {"totalRaised": 31111.0}}, rows=rows)
+        self.assertEqual(calls, ["g1"])
+        self.assertEqual(out["filers"]["1"]["raised"], 31111.0)
+
+    def test_last_row_zero_does_not_hide_a_filer_with_money(self):
+        rows = [{"filerEntityId": "1", "guid": "g1", "totalContributions": 159155.41,
+                 "electionCycleName": "2026 Georgia State Election"},
+                {"filerEntityId": "1", "guid": "g1", "totalContributions": 0,
+                 "electionCycleName": "2026 Senate District 7 Special Election"}]
+        out, calls = self.run_main({}, {}, {"g1": {"largest": []}},
+                                   finance={"1": {"totalRaised": 159155.41}}, rows=rows)
+        self.assertEqual(calls, ["g1"])
+        self.assertIn("1", out["filers"])
+
+    def test_filer_missing_from_finance_file_is_dropped(self):
+        prev = {"1": {"raised": 100.0}, "2": {"raised": 50.0}}
+        out, calls = self.run_main({"1": 100.0, "2": 50.0}, prev, {},
+                                   finance={"1": {"totalRaised": 100.0}})
+        self.assertEqual(calls, [])
+        self.assertEqual(set(out["filers"]), {"1"})
+
+    def test_unreadable_finance_file_falls_back_to_row_totals(self):
+        out, calls = self.run_main({"1": 250.0}, {"1": {"raised": 100.0}},
+                                   {"g1": {"largest": []}}, finance=None)
+        self.assertEqual(out["filers"]["1"]["raised"], 250.0)
 
     def test_mostly_failed_run_refuses_to_publish(self):
         roster = {str(i): 100.0 for i in range(1, 5)}
