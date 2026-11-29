@@ -121,6 +121,8 @@ share-description: "Executive orders issued by the Governor of Georgia, with dat
   }
   .order-num-sm { display: none; }
   .order-issuer { display: block; margin-top: 0.15rem; color: var(--color-text-secondary); font-size: 0.78rem; }
+  .order-unavailable { display: block; margin-top: 0.15rem; color: var(--color-warning); font-size: 0.78rem; }
+  .order-backup { display: inline-block; margin-top: 0.15rem; color: var(--color-text-muted); font-size: 0.75rem; }
   @media (max-width: 600px) {
     .order-num { display: none; }
     .order-num-sm { display: block; margin-top: 0.15rem; color: var(--color-text-muted); font-size: 0.75rem; font-family: var(--font-mono); }
@@ -254,6 +256,29 @@ share-description: "Executive orders issued by the Governor of Georgia, with dat
     return `<span class="order-issuer">${name ? `Issued by ${esc(name)}` : 'Issuing Governor not yet confirmed'}</span>`;
   }
 
+  // The archive fallback, then the "not retrievable" note. The enricher records
+  // sha256 once it has downloaded an order's PDF. An order
+  // without one is either brand new (enricher hasn't run yet) or one the state
+  // lists but doesn't serve (its download link 404s). Keep the link so the note
+  // disappears on its own once the PDF is fetched.
+  function pdfUnavailableLine(o) {
+    const backup = backupUrl(o);
+    if (!o.sha256) {
+      return `<span class="order-unavailable">PDF not yet retrievable from gov.georgia.gov — the link may not work.${
+        backup ? ` <a href="${esc(backup)}" target="_blank" rel="noopener">Archived copy ↗</a>` : ''}</span>`;
+    }
+    return backup
+      ? `<a class="order-backup" href="${esc(backup)}" target="_blank" rel="noopener">Archived copy ↗</a>`
+      : '';
+  }
+
+  // A fallback for when gov.georgia.gov moves or drops a PDF: VoteGA's own copy on
+  // archive.org first (iaUrl — it can't be taken down by the source), else the
+  // Wayback Machine capture (archiveUrl).
+  function backupUrl(o) {
+    return o.iaUrl || o.archiveUrl || '';
+  }
+
   function renderTable(orders) {
     const perRow = issuerNames(allOrders).length > 1;
     const tbody = document.getElementById('orderBody');
@@ -273,6 +298,7 @@ share-description: "Executive orders issued by the Governor of Georgia, with dat
           <a href="${o.url}" target="_blank" rel="noopener">${o.title} ↗</a>
           <span class="order-num-sm">${o.number}</span>
           ${perRow ? issuerLine(o) : ''}
+          ${pdfUnavailableLine(o)}
         </td>
         <td><span class="badge ${badgeClass(o.category)}">${o.category}</span></td>
       </tr>
