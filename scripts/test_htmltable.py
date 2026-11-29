@@ -177,6 +177,33 @@ dated, _ = H.parse_table(BH, BH_URL, since=datetime.date(2026, 11, 1))
 check([m['date'] for m in dated] == ['2026-11-03'],
       'an unquoted YAML date works too, with or without all_tables')
 
+print('label_column (meeting type from a column, e.g. Harris County)')
+HC_URL = 'https://hc.example/minutes_agendas/'
+def hc_table(heading, *rows):
+    body = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % r for r in rows)
+    return (heading + '<table><tr><th>Date</th><th>Description</th><th>Minutes</th><th>Video</th></tr>'
+            + body + '</table>')
+HC = (hc_table('<h3>2026 Approved BOC Minutes</h3>',
+               ('August 4, 2026', 'Regular Session', a('/u/mr260804.pdf'), ''),
+               ('August 4, 2026', 'Special Called Session', a('/u/mc260804.pdf'), ''),
+               ('June 2, 2026', '', a('/u/mr260602.pdf'), ''))
+      + hc_table('<h3>2025 Approved BOC Minutes</h3>',
+                 ('December 16, 2025', 'Regular  Session', a('/u/mr251216.pdf'), '')))
+plain, _ = H.parse_table(HC, HC_URL, all_tables=True)
+check(plain[0]['title'] == 'August 4, 2026 2026 Approved BOC Minutes',
+      'without label_column the heading still names the type (unchanged ids): %r' % plain[0]['title'])
+lab, _ = H.parse_table(HC, HC_URL, all_tables=True, label_column='Description')
+lb = {m['id']: m for m in lab}
+check(sorted(lb) == ['2025-12-16-regular-session', '2026-06-02-2026-approved-boc-minutes',
+                     '2026-08-04-regular-session', '2026-08-04-special-called-session'],
+      'type from the Description cell; an empty cell falls back to the heading: %r' % sorted(lb))
+check(lb.get('2026-08-04-special-called-session', {}).get('minutesUrl')
+      == 'https://hc.example/u/mc260804.pdf', 'same-day sessions keep their own minutes')
+check(lb.get('2025-12-16-regular-session', {}).get('title') == 'December 16, 2025 Regular Session',
+      'whitespace in the cell is collapsed')
+check(raises(lambda: H.parse_table(HC, HC_URL, all_tables=True, label_column='Kind'), 'label_column'),
+      'a label_column no table has -> refuse rather than silently ignore it')
+
 print('Failure modes')
 check(raises(lambda: H.parse_table('<html><body><p>nothing</p></body></html>', BASE),
              'no meetings table'), 'no table -> refuse')

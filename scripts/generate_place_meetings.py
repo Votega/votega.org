@@ -50,6 +50,7 @@ from lib.pdflinks import fetch_pdflinks_meetings  # noqa: E402
 from lib.wpmedia import fetch_wpmedia_meetings  # noqa: E402
 from lib.wixtable import fetch_wixtable_meetings  # noqa: E402
 from lib.wixbuttons import fetch_wixbuttons_meetings  # noqa: E402
+from lib.weblink import fetch_weblink_meetings  # noqa: E402
 from lib.htmltable import fetch_htmltable_meetings  # noqa: E402
 from lib.sharepoint import fetch_sharepoint_meetings  # noqa: E402
 from lib.nimblecal import fetch_nimblecal_meetings  # noqa: E402
@@ -72,7 +73,7 @@ ADAPTER_PLATFORMS = {'civicplus', 'corecode', 'civicclerk', 'legistar', 'teammun
                      'primegov', 'granicus', 'gwinnett', 'iqm2', 'municode', 'agendapub',
                      'agendaplus', 'revize', 'gdrive', 'wpdatatables', 'pdflinks', 'wpmedia',
                      'wixtable', 'htmltable', 'sharepoint', 'nimblecal', 'packetarchive', 'drupalviews', 'cfmagenda',
-                     'wixbuttons'}
+                     'wixbuttons', 'weblink'}
 # Platforms/markers we RECOGNIZE but have no scraper for — recorded on the place for
 # provenance and skipped silently (the schedule / agendas_url still render, nothing
 # is scraped): `unknown` (platform not yet identified) plus real but adapter-less
@@ -168,6 +169,11 @@ def fetch_meetings(cfg, previous=None):
         return fetch_wixbuttons_meetings(cfg['agendas_url'],
                                          body=cfg.get('body_label', 'Board of Commissioners'),
                                          since=cfg.get('since'), previous=previous)
+    if platform == 'weblink':
+        return fetch_weblink_meetings(cfg['base_url'], cfg['dbid'], cfg['log_name'],
+                                      cfg['folder_id'],
+                                      body=cfg.get('body_label', 'Board of Commissioners'),
+                                      since=cfg.get('since'))
     if platform == 'nimblecal':
         return fetch_nimblecal_meetings(
             cfg['calendar_url'], base_url=cfg.get('base_url'),
@@ -189,7 +195,8 @@ def fetch_meetings(cfg, previous=None):
         return fetch_htmltable_meetings(cfg['agendas_url'],
                                         body=cfg.get('body_label', 'Board of Commissioners'),
                                         all_tables=bool(cfg.get('all_tables')),
-                                        since=cfg.get('since'))
+                                        since=cfg.get('since'),
+                                        label_column=cfg.get('label_column'))
     if platform == 'sharepoint':
         return fetch_sharepoint_meetings(cfg['share_url'], cfg['agenda_folder'],
                                          cfg['minutes_folder'],
@@ -249,6 +256,10 @@ def source_url(cfg):
         return cfg['agendas_url']
     if platform == 'nimblecal':
         return cfg['calendar_url']
+    if platform == 'weblink':
+        # The public auto-login: the only WebLink URL a visitor can open (see lib.weblink).
+        from lib.weblink import login_url
+        return login_url(cfg['base_url'], cfg['dbid'], cfg['log_name'])
     if platform == 'sharepoint':
         return cfg.get('agendas_url') or cfg['share_url']
     if platform == 'wpmedia':

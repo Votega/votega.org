@@ -36,6 +36,15 @@ per meeting type per year, in tabs):
     no heading of its own inherits none. The body is unchanged.
   * `since` (YYYY-MM-DD) - drop meetings before this date.
 
+And one for a table whose meeting type sits in its own column (Harris: Date | Description |
+Minutes | Video, one table per year headed "2026 Approved BOC Minutes"):
+
+  * `label_column` - header text of the column that names each row's meeting type
+    ("Description"). Its cell becomes the title and id, so "Regular Session" and
+    "Special Called Session" on one date stay two meetings; an empty cell falls back to
+    the table heading (with `all_tables`). Opt-in, because switching an existing place
+    to it renames every meeting id. A label_column that no matched table has is an error.
+
 An href that begins with a quote (`href='"/uploads/x.pdf'`) is broken markup on the
 source page and is never published.
 
@@ -307,7 +316,7 @@ def _finish(meetings, report, since):
 
 
 def parse_table(html, base_url, body='Board of Commissioners', all_tables=False,
-                since=None):
+                since=None, label_column=None):
     """HTML -> (meetings, report). report: {'rows', 'skippedRows', 'documents'}, plus
     'olderRows' when `since` is set.
     Raises ValueError when the page cannot be trusted (see module docstring)."""
@@ -339,9 +348,16 @@ def parse_table(html, base_url, body='Board of Commissioners', all_tables=False,
             return None
         return links.pop()
 
+    if label_column:
+        want = label_column.strip().lower()
+        for table, cols in matched:
+            cols['label'] = _col(table['headers'], want)
+        if all(cols['label'] is None for _, cols in matched):
+            raise ValueError('label_column %r is not a header of the meetings table' % label_column)
+
     meetings, skipped, seen, rows = [], [], {}, 0
     for table, cols in matched:
-        label = _type_label(table['heading']) if all_tables else ''
+        heading_label = _type_label(table['heading']) if all_tables else ''
         rows += len(table['rows'])
         for cells in table['rows']:
             date = _row_date(cells[cols['date']]) if cols['date'] < len(cells) else None
@@ -351,13 +367,15 @@ def parse_table(html, base_url, body='Board of Commissioners', all_tables=False,
             urls = {'agendaUrl': link(cells, cols['agenda']),
                     'minutesUrl': link(cells, cols['minutes']),
                     'videoUrl': link(cells, cols['video'])}
-            _add_meeting(meetings, seen, body, date, label, urls)
+            li = cols.get('label')
+            cell_label = _clean(cells[li]['text']) if li is not None and li < len(cells) else ''
+            _add_meeting(meetings, seen, body, date, cell_label or heading_label, urls)
 
     return _finish(meetings, {'rows': rows, 'skippedRows': skipped}, since)
 
 
 def fetch_htmltable_meetings(agendas_url, body='Board of Commissioners', timeout=40,
-                             all_tables=False, since=None):
+                             all_tables=False, since=None, label_column=None):
     """Returns (meetings, bodies_seen), or (None, None) if the page cannot be read or
     cannot be trusted."""
     raw = fetch_bytes(agendas_url, timeout=timeout, label='htmltable')
@@ -365,7 +383,8 @@ def fetch_htmltable_meetings(agendas_url, body='Board of Commissioners', timeout
         return None, None
     try:
         meetings, report = parse_table(raw.decode('utf-8', 'replace'), agendas_url, body=body,
-                                       all_tables=all_tables, since=since)
+                                       all_tables=all_tables, since=since,
+                                       label_column=label_column)
     except ValueError as e:
         print('  htmltable: %s (%s)' % (e, agendas_url), file=sys.stderr)
         return None, None
