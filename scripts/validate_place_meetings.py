@@ -13,7 +13,7 @@ Checks per place file (assets/data/local-<slug>-meetings.json):
   - link liveness: a small sample of file URLs return HTTP 200 — skipped for a
     place flagged `bot_protected` in the registry, whose origin 403s every
     non-browser client (the sample would measure our own blocking, not the links).
-    If EVERY sampled link is unreachable (timeout / connection error / 5xx) it is
+    If EVERY sampled link is unreachable (timeout / connection error / 429 / 5xx) it is
     a warning, not a failure: the origin is down or blocking the runner.
   - coverage: warn (not fail) on a registry body absent from the file
 
@@ -64,11 +64,13 @@ def link_status(url, timeout=25, retries=2):
 
     Alive = a 2xx, or a 3xx whose Location is not an error page. Direct-file
     platforms (Legistar/CivicClerk PDFs) are unaffected: they return 200.
-    Retries on 5xx / network error per the repo's HTTP policy; 4xx is dead.
+    Retries on 429 / 5xx / network error per the repo's HTTP policy; any other 4xx
+    is dead.
 
-    Returns 'alive', 'dead' (the server answered and the link is gone: 4xx or
-    an error-page redirect), or 'unreachable' (every attempt timed out, failed
-    to connect, or got a 5xx — i.e. we never got a verdict on the link itself).
+    Returns 'alive', 'dead' (the server answered and the link is gone: a 4xx other
+    than 429, or an error-page redirect), or 'unreachable' (every attempt timed out,
+    failed to connect, was rate limited (429) or got a 5xx — i.e. we never got a
+    verdict on the link itself).
     """
     opener = urllib.request.build_opener(_NoRedirect)
     req = urllib.request.Request(url, headers={'User-Agent': 'votega.org/1.0'})
@@ -85,9 +87,12 @@ def link_status(url, timeout=25, retries=2):
                 return 'alive'
             if 300 <= code < 400:
                 return 'dead' if (loc and '/core/error/' in loc.lower()) else 'alive'
-            if code < 500:
-                return 'dead'  # 4xx: non-retryable, dead
-        if attempt < retries:  # None (network) or 5xx: retry
+            # 429 (Too Many Requests) is a verdict on the caller, not the link: Wix's
+            # file host 429s the runner after a scrape's own downloads, which once
+            # quarantined Oglethorpe's good links. Retry it like a 5xx.
+            if code < 500 and code != 429:
+                return 'dead'  # other 4xx: non-retryable, dead
+        if attempt < retries:  # None (network), 429 or 5xx: retry
             time.sleep(3)
     return 'unreachable'
 
