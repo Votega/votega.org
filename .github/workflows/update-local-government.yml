@@ -123,6 +123,9 @@ jobs:
         if: inputs.reclassify != true
         env:
           CHROME_CHANNEL: chrome
+          # Text the scrape reads, left for the PDF enricher below so a host that
+          # limits downloads (Oglethorpe) is not asked twice. Outside the checkout.
+          MEETING_TEXT_HANDOFF: ${{ runner.temp }}/meeting-text
         run: python scripts/generate_place_meetings.py
 
       # Validation does NOT abort the run. It used to: `exit 1` here skipped the
@@ -204,6 +207,7 @@ jobs:
         timeout-minutes: ${{ inputs.reclassify == true && 80 || 120 }}
         env:
           CHROME_CHANNEL: chrome      # SharePoint places (LaFayette) read files through a browser session
+          MEETING_TEXT_HANDOFF: ${{ runner.temp }}/meeting-text   # written by the scrape step
         run: |
           python scripts/enrich_ocr_meetings.py \
             --months "${{ inputs.months || '12' }}" --limit 25 \

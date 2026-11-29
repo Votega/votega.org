@@ -58,6 +58,8 @@ from lib.enrich_runner import (  # noqa: E402
 )
 from lib.gdrive import drive_download_url  # noqa: E402
 from lib.text_cache import open_cache  # noqa: E402
+from lib import text_handoff  # noqa: E402
+from lib.wixbuttons import pdf_downloader  # noqa: E402
 from enrich_granicus_meetings import fetch_agenda_html, html_to_text  # noqa: E402
 
 _GRANICUS_VIEWER_RE = re.compile(
@@ -154,7 +156,7 @@ def text_source(meeting, minutes_only=False):
 
 def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
                    slug=None, text_cache=None, from_text_cache=False, session_fetch=None,
-                   minutes_only=False, drop_empty=False, breaker=None):
+                   minutes_only=False, drop_empty=False, breaker=None, download=None):
     """Classify one meeting's PDF. Returns an enriched record, or None to skip.
 
     Reuses the cached record when the agenda/minutes URL is unchanged (no
@@ -186,6 +188,10 @@ def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
 
     `breaker` (lib.http.HostBreaker) stops a host that keeps timing out from being
     asked for every remaining document; the meeting then keeps its cached record.
+
+    `download(url) -> bytes | None` replaces the plain fetch for a host that needs its
+    own pacing (wixbuttons). Text the scrape handed over (lib.text_handoff) is used
+    before any request is made.
     """
     mid = meeting.get('id')
     url, kind = text_source(meeting, minutes_only)
@@ -224,31 +230,39 @@ def enrich_meeting(meeting, cache, reclassify=False, agenda_packet=False,
             print('    %s: no cached text — keeping prior tags (no fetch)' % mid)
             return cached
 
-        # A Google Drive view URL (Carrollton) is an HTML page, not the PDF — rewrite
-        # it to the direct-download endpoint. Non-Drive URLs pass through unchanged.
-        # A Granicus viewer link (Floyd's `archive:` rows) redirects to an S3 host a
-        # plain fetch cannot verify, and may serve HTML — see enrich_granicus_meetings.
-        viewer = _GRANICUS_VIEWER_RE.match(url) is not None
-        if private:
-            pdf = session_fetch(url)
-        elif viewer:
-            pdf = fetch_agenda_html(url, breaker=breaker)
+        # The scrape may have read this document moments ago and left its text.
+        handed = text_handoff.load(url)
+        if handed:
+            text, method, pdf_sha = handed['text'], handed['method'], handed['pdfSha256']
         else:
-            pdf = fetch_bytes(drive_download_url(url), headers=_PDF_HEADERS,
-                              retries=3, backoff=5, label=url, breaker=breaker)
-        if pdf is None:
-            print('    %s: PDF fetch failed (%s) — skipping' % (mid, kind))
-            return cached  # keep prior derived data rather than dropping the meeting
+            # A Google Drive view URL (Carrollton) is an HTML page, not the PDF —
+            # rewrite it to the direct-download endpoint. Non-Drive URLs pass through
+            # unchanged. A Granicus viewer link (Floyd's `archive:` rows) redirects to
+            # an S3 host a plain fetch cannot verify, and may serve HTML — see
+            # enrich_granicus_meetings.
+            viewer = _GRANICUS_VIEWER_RE.match(url) is not None
+            if private:
+                pdf = session_fetch(url)
+            elif viewer:
+                pdf = fetch_agenda_html(url, breaker=breaker)
+            elif download is not None:
+                pdf = download(url)
+            else:
+                pdf = fetch_bytes(drive_download_url(url), headers=_PDF_HEADERS,
+                                  retries=3, backoff=5, label=url, breaker=breaker)
+            if pdf is None:
+                print('    %s: PDF fetch failed (%s) — skipping' % (mid, kind))
+                return cached  # keep prior derived data rather than dropping the meeting
 
-        if viewer and pdf[:5] != b'%PDF-':
-            text, method, pdf_sha = html_to_text(pdf), 'html', None
-        else:
-            with tempfile.TemporaryDirectory() as tmp:
-                pdf_path = os.path.join(tmp, 'meeting.pdf')
-                with open(pdf_path, 'wb') as f:
-                    f.write(pdf)
-                text, method = extract_text(pdf_path)
-            pdf_sha = hashlib.sha256(pdf).hexdigest()
+            if viewer and pdf[:5] != b'%PDF-':
+                text, method, pdf_sha = html_to_text(pdf), 'html', None
+            else:
+                with tempfile.TemporaryDirectory() as tmp:
+                    pdf_path = os.path.join(tmp, 'meeting.pdf')
+                    with open(pdf_path, 'wb') as f:
+                        f.write(pdf)
+                    text, method = extract_text(pdf_path)
+                pdf_sha = hashlib.sha256(pdf).hexdigest()
 
         # Store the RAW text (pre-trim) for later scoring / offline re-tagging, and
         # record whether production trims it so a scorer can reproduce this run.
@@ -362,6 +376,8 @@ def enrich_place(place, cfg, since, limit, reclassify=False, text_cache=None,
     session = None if from_text_cache else _place_session(cfg)
     session_fetch = session.get if session is not None else None
     breaker = HostBreaker()  # per place: see lib.http
+    # Wix allows only a few quick downloads: use the scrape's paced downloader.
+    download = pdf_downloader() if cfg.get('platform') == 'wixbuttons' else None
     # Per-MEETING boundary: one malformed PDF (or a poppler/OCR surprise) costs
     # one meeting, not this place's whole window, and a meeting that raises keeps
     # its cached tags.
@@ -375,7 +391,7 @@ def enrich_place(place, cfg, since, limit, reclassify=False, text_cache=None,
                                      session_fetch=session_fetch,
                                      minutes_only=topics_from == 'minutes',
                                      drop_empty=bool(cfg.get('drop_empty_headings')),
-                                     breaker=breaker),
+                                     breaker=breaker, download=download),
             cache=cache)
     finally:
         if session is not None:

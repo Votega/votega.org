@@ -26,22 +26,27 @@ Import from a generator in scripts/:
 """
 
 import datetime
+import hashlib
 import os
 import re
 import sys
 import tempfile
 import time
 
+from lib import text_handoff
 from lib.http import fetch_bytes
-from lib.pdf_text import MIN_PAGE_CHARS, ocr_pdf, pdftotext_pages
+from lib.pdf_text import MIN_PAGE_CHARS, extract_text, ocr_pdf, pdftotext_pages
 
 VIEWPORT = {'width': 1280, 'height': 1000}
 # Fail the run when more than this share of the files read name another month: the
 # year headings and buttons are no longer being matched up correctly.
 MAX_MISMATCH_SHARE = 0.25
-# Downloads are spaced out, and stop for the run once the site refuses several in a
-# row (Wix answers 429 when it has had enough): the rest are retried next run.
-PAUSE_SECONDS = 2
+# Wix answers 429 after a couple of quick downloads, so they are a minute apart, a
+# refused one gets one retry two minutes later, and several refusals in a row stop the
+# run: the rest are read next run.
+PAUSE_SECONDS = 60
+RATE_LIMIT_WAIT = 120
+ATTEMPTS = 2
 MAX_FAILED_IN_A_ROW = 3
 
 _MONTHS = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august',
@@ -237,17 +242,22 @@ def snapshot_page(url, timeout=60, settle=3):
             browser.close()
 
 
-def pdf_reader(pause=PAUSE_SECONDS, sleep=time.sleep):
-    """A read_page(url) that downloads the PDF and returns page 1: text layer, else OCR."""
+def pdf_downloader(pause=PAUSE_SECONDS, sleep=time.sleep):
+    """A download(url) -> bytes | None for this site's files: spaced out, and silent
+    once the site has refused several in a row. The topic tagger uses it too."""
     state = {'asked': False, 'failed': 0}
 
-    def read_page(url):
+    def download(url):
         if state['failed'] >= MAX_FAILED_IN_A_ROW:
             return None
         if state['asked']:
             sleep(pause)
         state['asked'] = True
-        data = fetch_bytes(url, headers={'User-Agent': 'votega.org/1.0 (meeting scraper)'})
+        data = fetch_bytes(url, headers={'User-Agent': 'votega.org/1.0 (meeting scraper)'},
+                           retries=ATTEMPTS, rate_limit_backoff=RATE_LIMIT_WAIT)
+        # Flushed so the CI log's timestamps show how often the site let us ask.
+        print('  wixbuttons: %s %s' % ('refused' if data is None else 'downloaded',
+                                       url.rsplit('/', 1)[-1]), flush=True)
         if data is None:
             state['failed'] += 1
             if state['failed'] == MAX_FAILED_IN_A_ROW:
@@ -255,6 +265,32 @@ def pdf_reader(pause=PAUSE_SECONDS, sleep=time.sleep):
                       'for the next run' % MAX_FAILED_IN_A_ROW)
             return None
         state['failed'] = 0
+        return data
+
+    return download
+
+
+def _hand_over(url, data):
+    """Leave the WHOLE document's text for the tagger, so it is not downloaded again."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, 'meeting.pdf')
+        with open(path, 'wb') as f:
+            f.write(data)
+        text, method = extract_text(path)
+    text_handoff.save(url, text, method, hashlib.sha256(data).hexdigest())
+
+
+def pdf_reader(pause=PAUSE_SECONDS, sleep=time.sleep):
+    """A read_page(url) that downloads the PDF and returns page 1: text layer, else OCR."""
+    download = pdf_downloader(pause=pause, sleep=sleep)
+
+    def read_page(url):
+        data = download(url)
+        if data is None:
+            return None
+        if os.environ.get(text_handoff.ENV):
+            _hand_over(url, data)
+        # A folder of its own: OCR picks up every page image it finds beside the file.
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, 'meeting.pdf')
             with open(path, 'wb') as f:
