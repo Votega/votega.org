@@ -30,7 +30,7 @@
 #     meetings.platform  ADAPTER (scraped): civicplus | corecode | civicclerk |
 #                        legistar | teammunicode | primegov | granicus | gwinnett | iqm2 |
 #                        municode | agendapub | agendaplus | revize | wpdatatables | pdflinks | wpmedia |
-#                        wixtable | htmltable | sharepoint | nimblecal | packetarchive | drupalviews
+#                        wixtable | htmltable | sharepoint | nimblecal | packetarchive | drupalviews | weblink
 #                        NO-SCRAPER (recorded for provenance, skipped silently — the
 #                        schedule / agendas_url still render, nothing is scraped):
 #                          unknown  = platform not yet identified ("look into later")
@@ -2105,7 +2105,36 @@ places:
     fips: "13205"
     parentCounty: null
     region: South Georgia
-    hidden: true
+    domains:
+      meetings:
+        # Minutes come from MCCi's Laserfiche WebLink 9 repository (lib/weblink.py): one
+        # document per meeting, named "MM-DD-YYYY <type>", under Minutes > 2020's > <year>
+        # (folder 174701). Checked 2026-11-29: current to 09-28-2026. The repository has
+        # no anonymous access, only the public LogName auto-login, and a document URL
+        # opened without that session lands on a Sign In page (the PDF export is
+        # session-bound too), so every meeting's minutes link is the login URL itself.
+        # Agendas: the Board Meetings page still embeds a NovusAGENDA portal
+        # (mitchellcounty.novusagenda.com), but it is ABANDONED - its 284 meetings end at
+        # 06/24/2024, none with minutes - so it is neither scraped nor linked. The
+        # county's old WebLink link (mccinnovations.com/weblink/login.aspx) no longer
+        # reaches the Mitchell folder.
+        platform: weblink
+        base_url: https://weblink.mccinnovations.com/WebLink
+        dbid: 3
+        log_name: Mitchell County
+        folder_id: 174701
+        body_label: "Board of Commissioners"
+        agendas_url: "https://www.mitchellcountyga.net/board-meetings/"
+        minutes_url: "https://weblink.mccinnovations.com/WebLink/Login.aspx?dbid=3&LogName=Mitchell%20County"
+        video_url: "https://www.facebook.com/Mitchell-County-Board-of-Commissioners-104029471247935/videos/"
+        # From mitchellcountyga.net/commissioners and /board-meetings (checked 2026-11-29).
+        schedule:
+          - body: Board of Commissioners
+            when: "2nd Tuesday of every month, 5:00 p.m."
+            location: "Board of Commissioners Meeting Room, Mitchell County Governmental Complex, 5201 US Highway 19 South, Camilla"
+          - body: Board of Commissioners (Work Session)
+            when: "Last Monday of every month, 5:00 p.m."
+            location: "Board of Commissioners Meeting Room, Mitchell County Governmental Complex, 5201 US Highway 19 South, Camilla"
 
   - slug: toombs
     name: Toombs County
@@ -2131,6 +2160,13 @@ places:
           - { url: "https://toombscountyga.gov/commission-meetings-jan-dec-2025/", kind: minutes }
           - { url: "https://toombscountyga.gov/commission-meetings-jan-dec-2024/", kind: minutes }
         body_label: "Board of Commissioners"
+        # From the county's Board Listing (toombscountyga.gov/boards), which adds "please
+        # call to confirm meeting date and time"; a few meetings (Jan 2025, May 2026) were
+        # moved to a Thursday. The hearing room is from the 2026 minutes.
+        schedule:
+          - body: Board of Commissioners
+            when: "3rd Tuesday of every month, 5:30 p.m."
+            location: "Hearing Room 263, Toombs County Courthouse, 100 Courthouse Square, Lyons"
 
   # Added 2026-11-02 for the same reason as the seven above: the phase-1a millage
   # audit found Vidalia City Schools levying in MONTGOMERY as well as Toombs, so
@@ -2151,7 +2187,9 @@ places:
         # reports it as bot-blocked. Feed it from a real browser: save /meetings (and
         # /meetings/recent) with Ctrl+S, then
         #   python scripts/generate_place_meetings.py --slug montgomery --from-file "<page>.htm" [--from-file "<recent>.htm"]
-        # No recurring schedule is recorded: the site could not be read to confirm one.
+        # Schedule read 2026-11-29 from the meetings view in a real browser: the regular
+        # meeting falls on the 2nd Monday and the work session on the Thursday before it,
+        # both 5:30 p.m., through 2024-2026.
         platform: drupalviews
         bot_protected: true
         body_label: Board of Commissioners
@@ -2159,6 +2197,11 @@ places:
           board-commissioners: Board of Commissioners
         recent_url: "https://montcoga.gov/meetings/recent"
         agendas_url: "https://montcoga.gov/meetings"
+        schedule:
+          - body: Board of Commissioners
+            when: "2nd Monday of every month, 5:30 p.m."
+          - body: Board of Commissioners (Work Session)
+            when: "Thursday before the regular meeting, 5:30 p.m."
 
   - slug: glynn
     name: Glynn County
@@ -2273,15 +2316,20 @@ places:
     region: West Georgia   # optional hub grouping label
     domains:
       meetings:
-        # Curated recurring schedule -> the "When they meet" note on /local/harris/.
-        # Fill when: (and optional location:) per body. No scraper adapter needed
-        # for a schedule; add a platform (civicplus|corecode|civicclerk|legistar|teammunicode|primegov) later to
-        # auto-aggregate agendas/minutes (see the places.yml header).
-        agendas_url: ""            # direct agenda/minutes hub (optional; works with or without a scraper adapter)
+        # WordPress page with one Date | Description | Minutes | Video table per year;
+        # the current agenda packet and action agenda are loose links above the tables.
+        platform: htmltable
+        base_url: https://www.harriscountyga.gov
+        agendas_url: "https://www.harriscountyga.gov/minutes_agendas_fy22-23/"
+        all_tables: true
+        label_column: Description     # "Regular Session", "Called Work Session", ...
+        body_label: "Board of Commissioners"
+        # 2026 meetings on the page fall on the 1st and 3rd Tuesday; the courthouse room
+        # is from the county's agendas.
         schedule:
           - body: Board of Commissioners
-            when: ""                # e.g. "2nd Tuesday of every month, 9:00 a.m."
-            location: ""            # optional
+            when: "1st and 3rd Tuesday of every month, 6:30 p.m."
+            location: "Commission Chamber, Room 215, Harris County Courthouse, 102 N College St, Hamilton"
 
   - slug: polk
     name: Polk County
@@ -2320,7 +2368,11 @@ places:
       meetings:
         # No scraper adapter fits: the county's Meeting Documents page links minutes that live on
         # Municode MuniDocs. This entry only links the page and shows the schedule.
+        # MuniDocs has a JSON API (library.municode.com/api/munidocsToc, productId 31436),
+        # but it sits behind a Cloudflare challenge that refuses scripted requests (2026-11-29).
+        platform: custom
         agendas_url: "https://gilmercounty-ga.gov/meeting-documents/"
+        minutes_url: "https://library.municode.com/ga/gilmer_county/munidocs/munidocs?nodeId=minutes"
         schedule:
           - body: Board of Commissioners
             when: "2nd week of every month: work session Wednesday 9:00 a.m., regular meeting Thursday 6:00 p.m. (Tuesday/Thursday in December 2026)"
@@ -2355,16 +2407,24 @@ places:
     region: Middle Georgia   # optional hub grouping label
     domains:
       meetings:
-        # Curated recurring schedule -> the "When they meet" note on /local/monroe/.
-        # Fill when: (and optional location:) per body. No scraper adapter needed
-        # for a schedule; add a platform (civicplus|corecode|civicclerk|legistar|teammunicode|primegov) later to
-        # auto-aggregate agendas/minutes (see the places.yml header).
-        agendas_url: ""            # direct agenda/minutes hub (optional; works with or without a scraper adapter)
+        # WordPress; the agendas page lists files through the Document Library Pro plugin,
+        # which loads its rows by AJAX. Every agenda/minutes PDF is a public media item,
+        # so wpmedia reads them from /wp-json/wp/v2/media. Checked 2026-11-29: all 351
+        # agenda/minutes PDFs there are the commissioners' (Planning & Zoning keeps its
+        # files on its own page), so one catch-all rule labels them.
+        platform: wpmedia
+        base_url: https://www.monroecoga.org
+        media_bodies:
+          - match: 'agenda|minutes'
+            label: Board of Commissioners
+        agendas_url: "https://www.monroecoga.org/agendas-minutes/"
+        # From the agendas page: "First and Third Tuesday of every month. The first
+        # meeting is at 6:00 p.m. and the second meeting is at 9:00 a.m."
         schedule:
           - body: Board of Commissioners
-            when: ""                # e.g. "2nd Tuesday of every month, 9:00 a.m."
-            location: ""            # optional
-  
+            when: "1st Tuesday of every month, 6:00 p.m.; 3rd Tuesday of every month, 9:00 a.m."
+            location: "Conference Room, County Annex Building, 38 West Main Street, Forsyth"
+
   - slug: ben-hill
     name: Ben Hill County
     type: county
