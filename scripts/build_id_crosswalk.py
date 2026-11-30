@@ -876,6 +876,10 @@ def main():
                   f"for one person; needs a sameAs")
         for fid in record["ids"]["fecCandidateIds"]:
             filing_owner[f"fec:{fid}"] = vg
+            # Also a ledger key, so it outlives the FEC file's mapping: a member who leaves
+            # mid-term drops out of byBioguideId, and a candidacy filed under this id would
+            # otherwise mint a second vgId for them. Never overrides an existing assignment.
+            ledger.alias(f"fec:{fid}", vg)
 
         held = people.get(vg)
         if held is None:

@@ -7,13 +7,21 @@ what a page needs into assets/data/federal-congresses/<slug>/ (the live per-Cong
 are replaced or deleted at the turnover); the page builder then builds one page per frozen
 member who is no longer in the live roster.
 
+A member who leaves MID-TERM (death, resignation, expulsion) is dropped from
+current-members.json by the daily roster run, long before any freeze. That run calls
+`snapshot_departed()` first: the member's committed record and the files their page reads are
+copied to federal-congresses/<slug>/departed/<bioguideId>/ (same file names, so the page reads
+them through `frozenRoot`), and `load_frozen()` folds those snapshots into their Congress.
+
 The wording is fact and date only (D6): no "retired", "ousted" or "unseated", and no label
 names the winner of a contest the member lost. An approved departure label
 (assets/data/federal-departure-labels.json, keyed by bioguideId) is shown verbatim; with
 none, the page says only that the member served in the Congress.
 """
+import datetime
 import json
 import os
+import shutil
 
 from lib.congress_session import congress_years
 from lib.ga_legislator_pages import slugify  # the one slug rule (build_entity_pages mirrors it)
@@ -37,7 +45,15 @@ SPONSOR_INDEX = "federal-sponsorship-index.json"
 SPONSOR_DIR = "federal-sponsorship"
 CURATED = "curated-federal-bills.json"
 
+#: Mid-term departures: federal-congresses/<slug>/departed/<bioguideId>/ (see snapshot_departed).
+DEPARTED_DIR = "departed"
+#: The Congress-wide files a page reads, copied into a departed member's snapshot as they
+#: stood the day the departure was seen (EN_BLOC only when present).
+SHARED_FILES = (VOTES_INDEX, VOTES_KEYVOTES, UNITY, SPONSOR_INDEX, CURATED, EN_BLOC)
+
 OFFICE_END = "January 3, {}"  # a Congress's members' terms end at noon on 3 January
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
+           "September", "October", "November", "December")
 
 
 def member_name(m):
@@ -78,24 +94,118 @@ def congress_slug_years(slug):
     return first, second + 1
 
 
+def _read(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def departed_root(slug, bid):
+    """The data root, relative to federal-congresses/, of a mid-term departure's snapshot."""
+    return f"{slug}/{DEPARTED_DIR}/{bid}"
+
+
 def load_frozen(root=DEFAULT_ROOT):
-    """{slug: {"manifest": {...}, "members": {bioguideId: record}}} for every frozen
-    Congress under `root` (empty when there is none)."""
+    """{slug: {"manifest": {...}, "members": {bioguideId: record}, "roots": {bioguideId: path},
+    "departed": {bioguideId: snapshot manifest}}} for every frozen Congress under `root`
+    (empty when there is none).
+
+    A Congress's mid-term departures (federal-congresses/<slug>/departed/<bioguideId>/) are
+    folded in: their record joins `members`, `roots` says where their page reads its files,
+    and their URL joins the manifest's `urls`. A snapshot wins over the same member in a
+    whole-Congress freeze: it is the later record. A Congress with departures but no freeze
+    yet (the one sitting now) gets a manifest of its own carrying just those."""
     out = {}
     if not os.path.isdir(root):
         return out
     for slug in sorted(os.listdir(root)):
         mpath = os.path.join(root, slug, MANIFEST)
         rpath = os.path.join(root, slug, MEMBERS)
-        if not (os.path.isfile(mpath) and os.path.isfile(rpath)):
+        if os.path.isfile(mpath) and os.path.isfile(rpath):
+            members = _read(rpath).get("members") or []
+            out[slug] = {"manifest": _read(mpath),
+                         "members": {m["bioguideId"]: m for m in members if m.get("bioguideId")},
+                         "roots": {}, "departed": {}}
+        ddir = os.path.join(root, slug, DEPARTED_DIR)
+        if not os.path.isdir(ddir):
             continue
-        with open(mpath, encoding="utf-8") as f:
-            manifest = json.load(f)
-        with open(rpath, encoding="utf-8") as f:
-            members = json.load(f).get("members") or []
-        out[slug] = {"manifest": manifest,
-                     "members": {m["bioguideId"]: m for m in members if m.get("bioguideId")}}
+        for bid in sorted(os.listdir(ddir)):
+            smpath = os.path.join(ddir, bid, MANIFEST)
+            srpath = os.path.join(ddir, bid, MEMBERS)
+            if not (os.path.isfile(smpath) and os.path.isfile(srpath)):
+                continue
+            snap = _read(smpath)
+            recs = [m for m in (_read(srpath).get("members") or []) if m.get("bioguideId") == bid]
+            if not recs:
+                continue
+            entry = out.setdefault(slug, {
+                "manifest": {"slug": slug, "congress": snap.get("congress"), "kind": "departed-only",
+                             "frozenAt": snap.get("frozenAt"), "urls": {}},
+                "members": {}, "roots": {}, "departed": {}})
+            entry["manifest"] = dict(entry["manifest"],
+                                     urls=dict(entry["manifest"].get("urls") or {},
+                                               **(snap.get("urls") or {})))
+            entry["members"][bid] = recs[0]
+            entry["roots"][bid] = departed_root(slug, bid)
+            entry["departed"][bid] = snap
     return out
+
+
+def departed_ids(root, slug):
+    """bioguideIds with a mid-term snapshot under root/<slug>/departed/."""
+    ddir = os.path.join(root, slug, DEPARTED_DIR)
+    if not os.path.isdir(ddir):
+        return set()
+    return {b for b in os.listdir(ddir) if os.path.isfile(os.path.join(ddir, b, MANIFEST))}
+
+
+def snapshot_departed(record, slug, congress, data_dir, root=DEFAULT_ROOT, now=None):
+    """Copy what a mid-term departure's page needs to root/<slug>/departed/<bioguideId>/,
+    before the roster run drops them. Returns the snapshot's manifest, or None when one
+    already exists (a snapshot is taken once and never rewritten).
+
+    `record` is the member's COMMITTED roster record (committees, links and bio included);
+    `data_dir` holds the live files. The Congress-wide files are copied as they stand that
+    day, with the member's own vote and sponsorship slices. `detectedOn` is that day: the
+    roster only says the member is no longer serving, not when they left."""
+    bid = record["bioguideId"]
+    dest = os.path.join(root, slug, DEPARTED_DIR, bid)
+    if os.path.isfile(os.path.join(dest, MANIFEST)):
+        return None
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    tmp = dest + ".partial"
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    copied = []
+    for name in SHARED_FILES:
+        src = os.path.join(data_dir, name)
+        if os.path.isfile(src):
+            shutil.copyfile(src, os.path.join(tmp, name))
+            copied.append(name)
+    for sub in (VOTES_DIR, SPONSOR_DIR):
+        src = os.path.join(data_dir, sub, f"{bid}.json")
+        if os.path.isfile(src):
+            os.makedirs(os.path.join(tmp, sub), exist_ok=True)
+            shutil.copyfile(src, os.path.join(tmp, sub, f"{bid}.json"))
+            copied.append(f"{sub}/{bid}.json")
+    with open(os.path.join(tmp, MEMBERS), "w", encoding="utf-8") as f:
+        json.dump({"metadata": {"congress": congress, "departed": True,
+                                "generatedAt": record.get("dataUpdatedAt") or now.isoformat(),
+                                "source": "Congress.gov API", "snapshotAt": now.isoformat()},
+                   "members": [record]}, f, indent=2)
+    manifest = {
+        "congress": congress, "slug": slug, "kind": "departed", "frozenAt": now.isoformat(),
+        "detectedOn": now.date().isoformat(), "members": [bid],
+        "urls": {bid: federal_permalink(record)}, "files": sorted(copied),
+        "note": "Mid-term departure: the member's record and page files as they stood the day "
+                "the roster run first saw them no longer serving (scripts/lib/federal_pages.py).",
+    }
+    with open(os.path.join(tmp, MANIFEST), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+    if os.path.isdir(dest):  # a half-written snapshot from an interrupted run
+        shutil.rmtree(dest)
+    os.replace(tmp, dest)
+    return manifest
 
 
 def sitting_ids(live_members):
@@ -136,13 +246,53 @@ def load_labels(path=LABELS_PATH):
         return (json.load(f).get("labels")) or {}
 
 
-def departure_sentence(m, slug, label=None):
+def snapshot_departures(departed, committed, slug, congress, data_dir, root=DEFAULT_ROOT,
+                        now=None):
+    """Snapshot every GEORGIA member in `departed` (roster rows Congress.gov reports as no
+    longer serving) from their committed record in `committed` ({bioguideId: record}).
+    Returns [(bioguideId, "snapshot" | "already" | "not on the committed roster")].
+
+    Called inside a Congress only: at a turnover the whole-Congress freeze covers everyone."""
+    out = []
+    for m in departed:
+        if m.get("state") != "Georgia" or not m.get("bioguideId"):
+            continue
+        bid = m["bioguideId"]
+        rec = committed.get(bid)
+        if rec is None:  # never published, so there is no page to keep
+            out.append((bid, "not on the committed roster"))
+            continue
+        made = snapshot_departed(rec, slug, congress, data_dir, root, now)
+        out.append((bid, "snapshot" if made else "already"))
+    return out
+
+
+def long_date(iso):
+    d = datetime.date.fromisoformat(iso[:10])
+    return f"{_MONTHS[d.month - 1]} {d.day}, {d.year}"
+
+
+def left_office_text(slug, snapshot=None, label=None):
+    """When the member left office, as the page shows it. A whole-Congress member left at
+    the end of the term; a mid-term departure on the date an approved label gives
+    (`leftOffice`), else only "before" the day the roster run saw it: the roster does not
+    say when they left."""
+    if not snapshot:
+        return term_end_text(slug)
+    if label and label.get("leftOffice"):
+        return label["leftOffice"]
+    return f"before {long_date(snapshot['detectedOn'])}"
+
+
+def departure_sentence(m, slug, label=None, left=None):
     """Fact and date only. Without an approved label the sentence says only that the member
-    served in the Congress; the label, once approved, supplies the departure."""
+    served in the Congress (and, for a mid-term departure, that they left office and when,
+    as far as is known); the label, once approved, supplies the departure."""
     first, end = congress_slug_years(slug)
     where = ("the U.S. Senate" if is_senate(m)
              else f"the U.S. House, Georgia District {m.get('district')}")
-    s = f"Served in {where} in the {slug} Congress ({first}–{end})."
+    s = (f"Served in {where} in the {slug} Congress and left office {left}." if left
+         else f"Served in {where} in the {slug} Congress ({first}–{end}).")
     if label:
         s += f" {label.rstrip('.')}."
     return s
