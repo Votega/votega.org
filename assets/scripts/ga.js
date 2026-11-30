@@ -51,68 +51,6 @@ function partyAbbrev(party) {
   return party[0].toUpperCase();
 }
 
-// Canvas cannot take var(--token) as a fillStyle, so resolve the token to its computed color.
-function tokenColor(v) {
-  var m = /^var\((--[^)]+)\)$/.exec(v);
-  return m ? getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() : v;
-}
-
-function drawPartyChart(members) {
-  const canvas = document.getElementById('partyChart');
-  const legend = document.getElementById('chartLegend');
-  if (!canvas || !legend) return;
-
-  const represented = members.filter(m => m.status !== 'Vacant');
-  const d = represented.filter(m => partyAbbrev(m.party) === 'D').length;
-  const r = represented.filter(m => partyAbbrev(m.party) === 'R').length;
-  const o = represented.length - d - r;
-  const total = represented.length;
-
-  const ctx    = canvas.getContext('2d');
-  const cx     = canvas.width / 2;
-  const cy     = canvas.height / 2;
-  const radius = Math.min(cx, cy) - 4;
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  if (!total) { legend.innerHTML = ''; return; }
-
-  const segments = [
-    { count: d, color: 'var(--color-party-d)', label: 'Democrat' },
-    { count: r, color: 'var(--color-party-r)', label: 'Republican' },
-    { count: o, color: 'var(--color-text-muted)', label: 'Other' },
-  ].filter(s => s.count > 0);
-
-  let startAngle = -Math.PI / 2;
-  for (const seg of segments) {
-    const sweep = (seg.count / total) * 2 * Math.PI;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, radius, startAngle, startAngle + sweep);
-    ctx.closePath();
-    ctx.fillStyle = tokenColor(seg.color);
-    ctx.fill();
-    startAngle += sweep;
-  }
-
-  // Centre hole for donut effect
-  ctx.beginPath();
-  ctx.arc(cx, cy, radius * 0.52, 0, 2 * Math.PI);
-  ctx.fillStyle = tokenColor('var(--color-surface-raised)');
-  ctx.fill();
-
-  // Total count in centre
-  ctx.fillStyle = tokenColor('var(--color-text)');
-  ctx.font = `bold ${Math.round(radius * 0.38)}px system-ui, sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(total, cx, cy);
-
-  legend.innerHTML = segments.map(s =>
-    `<span><span class="legend-dot" style="background:${s.color}"></span>${s.label} ${Math.round(s.count / total * 100)}%</span>`
-  ).join('');
-}
-
 // The districts the active filter allows in this chamber, or null for no filter.
 function allowedDistricts(chamberKey, countyLookup, county) {
   if (locFilter) {
@@ -141,7 +79,7 @@ function renderMembers() {
 
   members.sort((a, b) => (a.district ?? 999) - (b.district ?? 999));
 
-  drawPartyChart(members);
+  VoteGA.partyDonut.render(members, 'partyChart', 'chartLegend');
 
   if (!members.length) {
     membersOut.innerHTML = `<p class="empty-note">No members found${county ? ` for ${county} County` : ''}.</p>`;

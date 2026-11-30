@@ -11,7 +11,7 @@ breadcrumb:
 
 <h1>Georgia Statewide Officials</h1>
 <p><div class="party-chart">
-  <canvas id="partyChart" width="110" height="110"></canvas>
+  <div id="partyChart"></div>
   <div class="chart-legend" id="chartLegend"></div>
   <div class="chart-note">Party breakdown of GA Executive Officials</div>
 </div>Statewide elected officials serving the State of Georgia. The Governor is the only State Executive Official that is term-limited to two consecutive four-year terms. The Lt. Governor, Secretary of State, Attorney General, and other constitutional officers do not have term limits.</p>
@@ -145,10 +145,13 @@ breadcrumb:
     gap: 0.4rem;
     margin: 0 0 0.75rem 1.25rem;
   }
-  .party-chart canvas { display: block; }
+  .party-chart .party-donut { display: block; }
   .chart-legend {
     display: flex;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 15rem;
+    gap: 0.2rem 0.75rem;
     font-size: 0.75rem;
     color: var(--color-text);
   }
@@ -194,71 +197,13 @@ breadcrumb:
 
 <p style="margin-top:1.5rem;font-size:0.8rem;color:var(--color-text-muted);" id="dataSource"></p>
 
+<script src="{{ '/assets/scripts/party-donut.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
   const DATA_URL = 'assets/data/ga-executive.json';
   // Facts about an office (e.g. the Lt. Governor presides over the Senate) live on its seat,
   // not on the person, so they carry over to the next holder. Optional: the cards render
   // without it.
   const SEATS_URL = 'assets/data/ga-executive-seats.json';
-
-  // Canvas cannot take var(--token) as a fillStyle, so resolve the token to its computed color.
-    function tokenColor(v) {
-      var m = /^var\((--[^)]+)\)$/.exec(v);
-      return m ? getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() : v;
-    }
-
-  function drawPartyChart(officials) {
-    const canvas = document.getElementById('partyChart');
-    const legend = document.getElementById('chartLegend');
-    if (!canvas || !legend) return;
-
-    const d = officials.filter(o => (o.party || '').toLowerCase().includes('democrat')).length;
-    const r = officials.filter(o => (o.party || '').toLowerCase().includes('republican')).length;
-    const ot = officials.length - d - r;
-    const total = officials.length;
-
-    const ctx    = canvas.getContext('2d');
-    const cx     = canvas.width / 2;
-    const cy     = canvas.height / 2;
-    const radius = Math.min(cx, cy) - 4;
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (!total) { legend.innerHTML = ''; return; }
-
-    const segments = [
-      { count: d,  color: 'var(--color-party-d)', label: 'Democrat' },
-      { count: r,  color: 'var(--color-party-r)', label: 'Republican' },
-      { count: ot, color: 'var(--color-text-muted)', label: 'Other' },
-    ].filter(s => s.count > 0);
-
-    let startAngle = -Math.PI / 2;
-    for (const seg of segments) {
-      const sweep = (seg.count / total) * 2 * Math.PI;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, radius, startAngle, startAngle + sweep);
-      ctx.closePath();
-      ctx.fillStyle = tokenColor(seg.color);
-      ctx.fill();
-      startAngle += sweep;
-    }
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius * 0.52, 0, 2 * Math.PI);
-    ctx.fillStyle = tokenColor('var(--color-surface-raised)');
-    ctx.fill();
-
-    ctx.fillStyle = tokenColor('var(--color-text)');
-    ctx.font = `bold ${Math.round(radius * 0.38)}px system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(total, cx, cy);
-
-    legend.innerHTML = segments.map(s =>
-      `<span><span class="legend-dot" style="background:${s.color}"></span>${s.label} ${Math.round(s.count / total * 100)}%</span>`
-    ).join('');
-  }
-
 
   function partyIconHtml(party) {
     if (!party) return '';
@@ -375,7 +320,7 @@ breadcrumb:
       const officials = data.officials || [];
       if (!officials.length) throw new Error('No officials found in data.');
 
-      drawPartyChart(officials);
+      VoteGA.partyDonut.render(officials, 'partyChart', 'chartLegend');
       grid.innerHTML = officials.map(o => renderCard(o, seats)).join('');
 
       const src = document.getElementById('dataSource');

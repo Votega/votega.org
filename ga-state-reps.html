@@ -81,10 +81,13 @@ share-description: "Directory of Georgia General Assembly members, State Senator
     gap: 0.4rem;
     flex-shrink: 0;
   }
-  .party-chart canvas { display: block; }
+  .party-chart .party-donut { display: block; }
   .chart-legend {
     display: flex;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 15rem;
+    gap: 0.2rem 0.75rem;
     font-size: 0.75rem;
     color: var(--color-text);
   }
@@ -175,7 +178,7 @@ share-description: "Directory of Georgia General Assembly members, State Senator
     </select>
   </div>
   <div class="party-chart">
-    <canvas id="partyChart" width="110" height="110"></canvas>
+    <div id="partyChart"></div>
     <div class="chart-legend" id="chartLegend"></div>
   </div>
 </div>
@@ -214,6 +217,7 @@ share-description: "Directory of Georgia General Assembly members, State Senator
 <script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/party-donut.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/scripts/ga.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 <script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
