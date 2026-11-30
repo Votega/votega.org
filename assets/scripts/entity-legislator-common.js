@@ -94,10 +94,13 @@
   }
 
   // Dem/Rep "Yea by party" bars from a roll call's partyTally.
-  //   opts.result  adds "· Passed" / "· Failed" to the caption. Only pass a
-  //                result the source data states. This never derives one: a GA
-  //                result needs 91 House / 29 Senate votes (more for some
-  //                measures), so yea > nay does not decide it.
+  //   opts.result  adds "· Passed" / "· Failed" to the caption ('Pass'/'Fail' in
+  //                any case; other wording is shown as given). This never derives
+  //                one from the bars: a GA result needs 91 House / 29 Senate votes
+  //                (more for some measures), so yea > nay does not decide it. The
+  //                GA page passes the result lib/ga_vote_rules.py stored, which
+  //                test_ga_vote_status_offline.py checks against the official
+  //                status history; the federal page passes the roll call's own.
   //   opts.spaced  puts each element on its own line (the GA page's markup).
   function buildTallyBar(partyTally, opts) {
     if (!partyTally) return '';
@@ -108,7 +111,9 @@
     if (dTotal + rTotal === 0) return '';
     const dPct = dTotal ? Math.round((dYea / dTotal) * 100) : 0;
     const rPct = rTotal ? Math.round((rYea / rTotal) * 100) : 0;
-    const caption = 'Yea votes by party' + (result ? ` · ${escHtml(result === 'Pass' ? 'Passed' : result === 'Fail' ? 'Failed' : result)}` : '');
+    const word = String(result || '').toLowerCase();
+    const label = word === 'pass' ? 'Passed' : word === 'fail' ? 'Failed' : result;
+    const caption = 'Yea votes by party' + (result ? ` · ${escHtml(label)}` : '');
     const inRow = spaced ? '\n          ' : '';
     const endRow = spaced ? '\n        ' : '';
     const row = (key, label, yea, total, pct) => '<div class="tally-row">'

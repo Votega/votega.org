@@ -99,6 +99,12 @@ test('buildTallyBar captions a passed-in result', () => {
   assert.match(leg.buildTallyBar(TALLY, { result: '<Tabled>' }), />Yea votes by party · &lt;Tabled&gt;</);
 });
 
+test('buildTallyBar reads the lower-case results in the GA files', () => {
+  assert.match(leg.buildTallyBar(TALLY, { result: 'pass', spaced: true }), />Yea votes by party · Passed</);
+  assert.match(leg.buildTallyBar(TALLY, { result: 'fail', spaced: true }), />Yea votes by party · Failed</);
+  assert.doesNotMatch(leg.buildTallyBar(TALLY, { result: '', spaced: true }), /·/);
+});
+
 test('buildTallyBar spaced option changes whitespace only', () => {
   const strip = s => s.replace(/>\s+</g, '><');
   assert.notStrictEqual(leg.buildTallyBar(TALLY, { spaced: true }), leg.buildTallyBar(TALLY));

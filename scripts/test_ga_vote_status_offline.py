@@ -5,8 +5,10 @@ already committed in ga-bills.json. Offline: no legis.ga.gov call.
 check_ga_vote_status.py does this against the live service, for close votes only, as a
 warning in the daily data runs. This runs the same matcher (check_ga_vote_status.check)
 over EVERY roll call, using each bill's `statusHistory` from ga-bills.json, and fails on
-a disagreement. Two sets are checked:
+a disagreement. Three sets are checked:
   * the published results in ga-member-votes.json (bad data committed in a PR);
+  * the Key Votes in curated-ga-bill-votes.json, whose result GA legislator pages show
+    as "Passed" / "Failed";
   * ga-bills.json's passage votes re-derived by the CURRENT lib/ga_vote_rules.py, so a
     rule change that flips a result the legislature recorded the other way fails its
     PR before any data is regenerated.
@@ -46,6 +48,7 @@ from lib.ga_vote_results import rederive_bill_passage_votes  # noqa: E402
 DATA = os.path.join(HERE, "..", "assets", "data")
 BILLS = os.path.join(DATA, "ga-bills.json")
 VOTES = os.path.join(DATA, "ga-member-votes.json")
+CURATED = os.path.join(DATA, "curated-ga-bill-votes.json")
 
 #: Status code -> description in legis.ga.gov's wording (docs/ga-soap-data-dictionary.md
 #: 2.4). Only codes that record a chamber's outcome are listed.
@@ -100,6 +103,21 @@ def rederived_bill_votes(bills_doc):
     return out
 
 
+def curated_votes(curated_doc):
+    """The Key Votes file's chamber votes, in the shape check() reads. Their `result`
+    is shown as "Passed"/"Failed" on GA legislator pages."""
+    out = {}
+    for b in curated_doc.get("bills") or []:
+        for chamber, v in (b.get("votes") or {}).items():
+            out["%s#%s" % (b.get("legislationId"), chamber)] = {
+                "bill": b.get("identifier"), "billUrl": b.get("billUrl"),
+                "session": b.get("session"),
+                "chamber": "lower" if chamber == "house" else "upper",
+                "date": v.get("date"), "motionText": v.get("motionText"),
+                "result": (v.get("result") or "").capitalize()}
+    return out
+
+
 def check_set(label, votes, records, failures):
     print("%s:" % label)
     report = chk.check(votes, records.get, check_all=True, log=lambda m: print("  " + m))
@@ -110,10 +128,18 @@ def check_set(label, votes, records, failures):
             "OFFICIAL_PASSED / OFFICIAL_LOST." % (label, len(report["disagree"])))
     # Guard against the check quietly matching nothing (a renamed field, a format change):
     # nearly every roll call has a same-day outcome in the record.
+    # A bill from a session ga-bills.json does not hold (a Key Vote from 2023-24) has no
+    # status history here: listed as not covered, and left out of the pairing guard.
+    missing = set(report["fetchFailed"])
+    if missing:
+        print("  not covered (no status history on file): %s" % ", ".join(sorted(
+            {"%s %s" % (v.get("session"), v.get("bill")) for v in votes.values()
+             if chk.legislation_id(v) in missing})))
+    covered = sum(1 for v in votes.values() if chk.legislation_id(v) not in missing)
     paired = report["agree"] + len(report["disagree"])
-    if paired < 0.9 * len(votes):
+    if paired < 0.9 * covered:
         failures.append("%s: only %d of %d roll calls matched an official outcome; the "
-                        "check is no longer pairing them" % (label, paired, len(votes)))
+                        "check is no longer pairing them" % (label, paired, covered))
     return report
 
 
@@ -132,6 +158,12 @@ def main():
     report = check_set("published results (ga-member-votes.json)", votes, records, failures)
     check_set("current rule (ga-bills.json re-derived)", rederived_bill_votes(bills_doc),
               records, failures)
+    if os.path.exists(CURATED):
+        with open(CURATED, encoding="utf-8") as fh:
+            curated = curated_votes(json.load(fh))
+        if curated:
+            check_set("Key Votes shown on GA pages (curated-ga-bill-votes.json)", curated,
+                      records, failures)
 
     # The check must catch a flipped result.
     agreeing = [vid for vid in votes
