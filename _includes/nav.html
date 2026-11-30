@@ -1,7 +1,8 @@
 <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom {% if page.nav-short %}top-nav-short-permanent{% else %}top-nav-regular{% endif %}">
 
   {%- if site.title-img -%}
-    <a class="navbar-brand navbar-brand-logo" href="{{ '/' | absolute_url }}"><img alt="{{ site.title }} Logo" src="{{ site.title-img | relative_url}}"/></a>
+    {%- comment -%} CSS shows one logo of the pair; the hidden one is not read aloud. {%- endcomment -%}
+    <a class="navbar-brand navbar-brand-logo" href="{{ '/' | absolute_url }}"><img {% if site.title-img-dark %}class="theme-light-only" {% endif %}alt="{{ site.title }} Logo" src="{{ site.title-img | relative_url}}"/>{% if site.title-img-dark %}<img class="theme-dark-only" alt="{{ site.title }} Logo" src="{{ site.title-img-dark | relative_url }}"/>{% endif %}</a>
   {%- elsif site.title -%}
     <a class="navbar-brand" href="{{ '/' | absolute_url }}">{{ site.title }}</a>
   {%- endif -%}
@@ -37,7 +38,8 @@
             <span id="nav-search-text">Search</span>
           </a>
         </li>
-      {%- endif -%}
+      {%- endif %}
+      {% include theme-control.html %}
     </ul>
   </div>
 

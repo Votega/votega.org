@@ -26,14 +26,13 @@ EXTENSIONS = (".html", ".css", ".js", ".md")
 # Not part of the themed site: local tools, docs, vendored code, brand reference
 # pages, generated data, and the separate MCP worker.
 SKIP_PREFIXES = ("assets/data/", "assets/img/", "assets/js/", "docs/", "mcp/", "scripts/", "tools/")
-# Vendored stylesheets (social-button and code-highlight colors) and the unloaded staticman.css.
-SKIP_FILES = {TOKENS, "assets/css/bootstrap-social.css", "assets/css/pygment_highlights.css",
+# The vendored social-button stylesheet and the unloaded staticman.css.
+SKIP_FILES = {TOKENS, "assets/css/bootstrap-social.css",
               "assets/css/staticman.css"}
 
 # Literal colors already present. Lower a number when you remove some; never raise it.
 BASELINE = {
     "_includes/google_analytics.html": 2,       # theme's deprecation banner
-    "_posts/2026-05-19-ga-primary-results.md": 2,  # inline button on a published post
     "assets/css/beautifuljekyll-minimal.css": 2,
 }
 
@@ -145,6 +144,49 @@ def self_test(failures):
         failures.append("self-test: fallback wrongly reported: %r" % tokens)
 
 
+def theme_checks(tokens_css, config_yml, failures):
+    """The dark theme: two identical blocks, no role forgotten, theme-color tags in step."""
+    css = strip_comments(tokens_css)
+    explicit = re.findall(r':root\[data-theme="dark"\]\s*\{([^{}]*)\}', css)
+    system = re.findall(r':root:not\(\[data-theme="light"\]\)\s*\{([^{}]*)\}', css)
+    if len(explicit) != 1 or len(system) != 1:
+        failures.append("%s: expected one explicit and one system dark block" % TOKENS)
+        return
+
+    def declarations(block):
+        return [" ".join(part.split()) for part in block.split(";") if part.strip()]
+
+    if declarations(explicit[0]) != declarations(system[0]):
+        failures.append("%s: the two dark blocks differ" % TOKENS)
+    if "color-scheme: dark" not in declarations(explicit[0]):
+        failures.append("%s: the dark block must set color-scheme: dark" % TOKENS)
+    for query in ("@media screen {", "@media screen and (prefers-color-scheme: dark) {"):
+        if query not in css:
+            failures.append("%s: dark blocks are screen only, so print stays light; missing %r" % (TOKENS, query))
+
+    # Every themed role is either overridden in dark or listed here as the same in every theme.
+    blocks = re.findall(r":root\s*\{([^{}]*)\}", css)
+    light = dict(re.findall(r"(--(?:color|chart|shadow|theme)-[\w-]+)\s*:\s*([^;]+)", blocks[1]))
+    dark = dict(re.findall(r"(--(?:color|chart|shadow|theme)-[\w-]+)\s*:\s*([^;]+)", explicit[0]))
+    constant = {"--color-on-scrim", "--color-scrim", "--color-scrim-caption", "--shadow-on-image",
+                "--color-tooltip", "--color-on-tooltip", "--color-tooltip-warning"}
+    for name in sorted(set(light) - set(dark) - constant):
+        failures.append("%s: %s has no dark value" % (TOKENS, name))
+    for name in sorted(set(dark) - set(light)):
+        failures.append("%s: %s is set in dark but has no light value" % (TOKENS, name))
+    for name in sorted(constant & set(dark)):
+        failures.append("%s: %s must be the same in every theme" % (TOKENS, name))
+
+    # <meta name="theme-color"> cannot read a token, so _config.yml repeats the navbar color.
+    palette = dict(re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", blocks[0]))
+    for key, roles in (("theme-col-light", light), ("theme-col-dark", dark)):
+        name = re.match(r"var\((--[\w-]+)\)", roles.get("--color-surface-chrome", ""))
+        want = palette.get(name.group(1), "") if name else ""
+        found = re.search(r'^%s:\s*"(#[0-9a-fA-F]{6})"' % key, config_yml, re.M)
+        if not want or not found or found.group(1).lower() != want.strip().lower():
+            failures.append("_config.yml: %s must equal --color-surface-chrome (%s)" % (key, want or "unreadable"))
+
+
 def main():
     failures = []
     self_test(failures)
@@ -154,6 +196,8 @@ def main():
     defined = set(DEFINITION.findall(strip_comments(tokens_css)))
     if len(palette) < 20 or "--color-text" not in defined:
         failures.append("%s: could not read the palette and role layers" % TOKENS)
+    else:
+        theme_checks(tokens_css, read("_config.yml"), failures)
 
     scanned = 0
     for path in tracked_files():

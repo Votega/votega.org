@@ -1,0 +1,22 @@
+{%- comment -%}
+  The navbar Auto / Light / Dark control, run by assets/scripts/theme.js. Hidden until the
+  script runs, since it does nothing without it. Auto is the default.
+{%- endcomment -%}
+<li class="nav-item dropdown theme-control" id="themeControl" hidden>
+  <button type="button" class="nav-link dropdown-toggle" id="themeToggle" data-toggle="dropdown"
+          aria-haspopup="true" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto">
+    <i class="theme-control-icon fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+    <span class="theme-control-text">Theme: Auto</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-right" role="menu" aria-label="Theme">
+    <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="true" data-theme-choice="auto">
+      <i class="fa-solid fa-check theme-check" aria-hidden="true"></i> Auto
+    </button>
+    <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false" data-theme-choice="light">
+      <i class="fa-solid fa-check theme-check" aria-hidden="true"></i> Light
+    </button>
+    <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false" data-theme-choice="dark">
+      <i class="fa-solid fa-check theme-check" aria-hidden="true"></i> Dark
+    </button>
+  </div>
+</li>

@@ -1,0 +1,13 @@
+{%- comment -%}
+  Applies a saved Light or Dark choice before any stylesheet paints, so a dark page never
+  flashes light. Auto saves nothing and sets no attribute. Same key as
+  assets/scripts/theme.js (tests/js/theme.test.js checks both).
+{%- endcomment -%}
+<script>
+  (function () {
+    try {
+      var theme = window.localStorage.getItem('votega-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>

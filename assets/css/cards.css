@@ -186,12 +186,12 @@ layout: null
   white-space: nowrap;
 }
 .next-election-btn:hover,
-.next-election-btn:focus { background: var(--color-accent-strong); color: var(--color-on-accent); text-decoration: none; }
+.next-election-btn:focus { background: var(--color-action-hover); color: var(--color-on-accent); text-decoration: none; }
 /* Secondary action, in pine against the clay primary so the two buttons read as
    two different destinations (pine clears 4.5:1 against the light label). */
 .next-election-btn--alt { background: var(--color-success); }
 .next-election-btn--alt:hover,
-.next-election-btn--alt:focus { background: color-mix(in srgb, var(--color-success) 80%, black); color: var(--color-on-accent); }
+.next-election-btn--alt:focus { background: color-mix(in srgb, var(--color-success) 80%, var(--color-text)); color: var(--color-on-accent); }
 .next-election-link { font-size: 0.82rem; color: var(--color-link); text-align: center; }
 
 /* --- Paired election cards (Next Election + Election Results) ---------------- */

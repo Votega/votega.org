@@ -191,7 +191,7 @@ body {{ font-family: "Public Sans", "Liberation Sans", Arial, sans-serif; backgr
 
 
 SHELL_HEAD = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">"""
 
 

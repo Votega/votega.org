@@ -59,6 +59,7 @@ votega.org/
 │   │   ├── congress.js                  # Federal lookup: reads current-members.json, filters by state/chamber
 │   │   ├── ga.js                        # GA lookup: county→district mapping, reads ga-members.json
 │   │   ├── freshness.js                 # "older than usual" rule for data stamps; reads window.VOTEGA_FRESHNESS (written by _includes/head.html from data_freshness.yml)
+│   │   ├── theme.js                     # Navbar Auto / Light / Dark control; _includes/theme-init.html applies the saved choice before first paint
 │   │   └── campaign-finance.js          # Shared FEC + PeachFile finance lookup/matching (used by race.html + candidate.html; single source of truth for the JS match logic — mirrors scripts/lib/ga_match.py, the Python side's single source, & tools/ga-finance-overrides-editor.html)
 │   ├── css/                             # tokens.css (brand tokens, loaded first), theme stylesheets (beautifuljekyll.css, bootstrap-social.css, etc.)
 │   ├── js/                              # Theme JS (beautifuljekyll.js, staticman.js)
