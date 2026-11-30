@@ -45,6 +45,13 @@ governor's ballot; their candidate rows resolve to the same filing as their
 officeholder record, so the candidacy attaches to the existing person instead of
 creating a second one.
 
+A newcomer to the General Assembly is the same person as the candidate who won their
+seat, and the roster says which: `electedCandidateId`, stamped by the biennium rollover
+(lib/ga_members_elect.py, matched on seat and surname). Their record takes the vgId the
+candidacy already published, never a second one, and the candidacy attaches to it with or
+without a filing. Where both keys already hold DIFFERENT vgIds nothing is merged: the
+record is flagged `ambiguous` for a `sameAs`.
+
 A person with two filings in one cycle (one per office sought — Georgia's 2026
 ballot has such a case) is merged by an explicit `sameAs` in
 id-crosswalk-overrides.json, never by guessing from names.
@@ -63,6 +70,7 @@ from lib.ga_match import CHAMBER_TO_PEACHFILE, find_filers, member_scope, toks
 from lib.atomic_io import write_json_atomic, atomic_write
 from lib.ga_identity import (is_ocd_id, ledger_keys, executive_keys, SLOTS as IDENTITY_SLOTS, ambiguities,
                              pin_patch, apply_slot_pins, KIND_LABELS, out_of_scope)
+from lib.ga_members_elect import _same_surname, proposed_name
 
 SCHEMA_VERSION = 2
 
@@ -75,6 +83,7 @@ RACES_FILE     = "assets/data/races.json"
 OVERRIDES_FILE = "assets/data/ga-campaign-finance-overrides.json"
 XWALK_OVERRIDES_FILE = "assets/data/id-crosswalk-overrides.json"
 SESSIONS_SNAPSHOT_FILE = "scripts/data/ga-members-by-session.json"   # fetch_ga_members_by_session.py
+LEGISLATOR_PAGES_FILE = "assets/data/ga-legislator-ledger.json"      # legisGaGovId -> roster id
 SOAP_CHAMBER = {"House": "House of Representatives", "Senate": "Senate"}
 SOAP_PARTY = {"Democrat": "Democratic"}
 
@@ -311,6 +320,32 @@ def offices_sought(candidacies):
         out.setdefault(c["memberId"], [])
         if scope not in out[c["memberId"]]:
             out[c["memberId"]].append(scope)
+    return out
+
+
+def link_elected(members, candidacies, finance, overrides, fec):
+    """member id -> {candidateId, kind, filingId, provenance} for each roster member whose
+    `electedCandidateId` names a candidacy here; marks that candidacy as the member's.
+
+    Never a name match: the id was stamped at the rollover. The surname is checked only
+    because races.json ids are positional, so a re-exported ballot cannot hand the link to
+    someone else. A candidacy that is gone (a later cycle) is simply not linked; the
+    ledger already holds the member's vgId.
+    """
+    out = {}
+    for m in members:
+        cid = m.get("electedCandidateId")
+        cand = candidacies.get(cid) if cid else None
+        if not cand or cand["memberId"] not in (None, m["id"]):
+            continue
+        if not _same_surname(proposed_name(cand["name"])[2], m.get("lastName"), m.get("name")):
+            print(f"::warning::{m.get('name')} ({m['id']}): electedCandidateId {cid} now names "
+                  f"{cand['name']!r}; not linked")
+            continue
+        kind, filing_id, prov = resolve_candidate_filing(cand, finance, overrides, fec)
+        cand["memberId"] = m["id"]
+        out[m["id"]] = {"candidateId": cid, "kind": kind, "filingId": filing_id,
+                        "provenance": prov}
     return out
 
 
@@ -591,6 +626,8 @@ def main():
 
     ledger      = Ledger(LEDGER_FILE)
     candidacies = collect_candidacies(races)
+    elected     = link_elected([m for m, official in officeholders_in if not official],
+                               candidacies, finance, overrides, fec)
     backrefs    = candidate_backrefs(candidacies)
     sought      = offices_sought(candidacies)
 
@@ -599,6 +636,8 @@ def main():
     filing_owner = {}    # "peachfile:x" / "fec:x" -> vgId
 
     # --- Officeholders -------------------------------------------------------
+    same_as = {k: v["sameAs"] for k, v in xwalk_overrides.items() if v.get("sameAs")}
+
     for m, exec_official in officeholders_in:
         # Primary key is legisGaGovId; the roster id is an opaque handle (the legacy ledger
         # key). `ocdPersonId` is a SLOT, only ever OCD-shaped or null. A statewide executive
@@ -608,12 +647,32 @@ def main():
                                   exec_official["id"])
         else:
             keys = ledger_keys(m.get("legisGaGovId"), m["id"])
-        vg = ledger.id_for_any(keys)
+        # A newcomer is looked up under their candidacy's filing too, AFTER their own keys,
+        # so the vgId the candidacy published becomes theirs.
+        link = None if exec_official else elected.get(m["id"])
+        own_key = natural = None
+        if link and link["filingId"]:
+            own_key = f"{link['kind']}:{link['filingId']}"
+            natural = same_as.get(own_key, own_key)
+        filing_keys = [k for k in (natural, own_key) if k and k in ledger.assign]
+        vg = ledger.id_for_any([k for k in keys if k in ledger.assign] + filing_keys + keys)
         if exec_official:                   # every key an executive answers to lands on one vgId
             for k in keys:
                 ledger.alias(k, vg)
+        conflict = None
+        if link:
+            ledger.alias(keys[0], vg)
+            if own_key and natural != own_key:          # an explicit sameAs on the filing
+                vg = ledger.merge(own_key, vg)
+            elif own_key:
+                other = ledger.alias(own_key, vg)
+                if other != vg:
+                    conflict = other
         filer, prov = resolve_member_filing(m, finance, overrides, xwalk_overrides,
                                             backrefs, sought)
+        # The filing the candidacy resolved to is theirs, unless a person reviewed the member's.
+        if link and link["kind"] == "peachfile" and prov.get("method") != "reviewed":
+            filer, prov = link["filingId"], link["provenance"]
         ids = blank_ids()
         ids["rosterId"] = exec_official.get("legacyRosterId") if exec_official else m["id"]
         ids["executiveId"] = exec_official["id"] if exec_official else None
@@ -630,6 +689,19 @@ def main():
             filing_owner[f"peachfile:{filer}"] = vg
 
         provenance = {"peachfileFilerEntityIds": prov}
+        if link:
+            provenance["votegaCandidateIds"] = {
+                "method": "authoritative", "confidence": "high",
+                "candidateId": link["candidateId"], "source": MEMBERS_FILE,
+                "note": "electedCandidateId, stamped at the biennium rollover from the "
+                        "certified winner of this seat"}
+        if conflict:
+            provenance["vgId"] = {
+                "method": "seat+surname", "confidence": "ambiguous", "candidates": [conflict],
+                "note": f"the filing {own_key} already carries {conflict}; join them with a "
+                        f"sameAs in {XWALK_OVERRIDES_FILE}"}
+            print(f"::warning::{m.get('name')}: {vg} and the candidacy's {conflict} are two "
+                  f"ids for one person; needs a sameAs on {own_key}")
         for slot in IDENTITY_SLOTS:
             if slot_prov.get(slot):
                 provenance[slot] = slot_prov[slot]
@@ -714,8 +786,7 @@ def main():
     # --- Candidates ----------------------------------------------------------
     # Officeholders first, above, so a candidacy whose filing already belongs to
     # one attaches to that person instead of creating a duplicate.
-    same_as = {k: v["sameAs"] for k, v in xwalk_overrides.items() if v.get("sameAs")}
-
+    departed = []        # candidacies of a member no longer on the roster (a rollover)
     for key, cand in sorted(candidacies.items()):
         if cand["memberId"]:                      # already an officeholder record
             owner = None
@@ -732,6 +803,8 @@ def main():
                 kind = "peachfile" if filer else ("fec" if fecid else None)
                 people[owner]["candidacies"].append(
                     candidacy_record(cand, kind, filer or fecid, prov))
+            else:
+                departed.append(cand)             # attached to their former record below
             continue
 
         kind, filing_id, prov = resolve_candidate_filing(cand, finance, overrides, fec)
@@ -801,13 +874,18 @@ def main():
     # minting a second one.
     on_roster = {m.get("legisGaGovId") for m, _ in officeholders_in
                  if m.get("legisGaGovId") is not None}
+    # A member who just left was keyed on their roster id (often an OCD id) while seated.
+    # The page ledger, append-only, still says which one was theirs.
+    pages = load(LEGISLATOR_PAGES_FILE, {}).get("people") or {}
     for gid, row, last_session in former_legislators(load(SESSIONS_SNAPSHOT_FILE, {}), on_roster):
         key = f"legis:{gid}"
+        roster_id = (pages.get(str(gid)) or {}).get("rosterId")
         target = same_as.get(key)
         if target:
             vg = ledger.merge(key, filing_owner.get(target) or ledger.id_for(target))
         else:
-            vg = ledger.id_for(key)
+            vg = ledger.id_for_any(ledger_keys(gid, roster_id))
+            ledger.alias(key, vg)
         person = people.get(vg)
         prov = {"method": "authoritative",
                 "source": "legis.ga.gov (General Assembly web services, Members/GetMembersBySession)"}
@@ -816,6 +894,7 @@ def main():
             full = " ".join(x for x in (first, row.get("last"), row.get("suffix")) if x)
             ids = blank_ids()
             ids["legisGaGovId"] = gid
+            ids["rosterId"] = roster_id
             people[vg] = {
                 "vgId": vg,
                 "name": {"full": full, "first": first, "last": row.get("last")},
@@ -830,6 +909,26 @@ def main():
         elif person["ids"].get("legisGaGovId") is None:
             person["ids"]["legisGaGovId"] = gid
             person["provenance"]["legisGaGovId"] = prov
+        if roster_id and not people[vg]["ids"].get("rosterId"):
+            people[vg]["ids"]["rosterId"] = roster_id
+
+    # A departed member's ballot rows still carry their roster id.
+    by_roster = {p["ids"]["rosterId"]: p for p in people.values() if p["ids"].get("rosterId")}
+    for cand in departed:
+        person = by_roster.get(cand["memberId"])
+        if person is None:
+            continue
+        kind, filing_id, prov = resolve_candidate_filing(cand, finance, overrides, fec)
+        own_key = f"{kind}:{filing_id}"
+        if filing_id and filing_owner.setdefault(own_key, person["vgId"]) != person["vgId"]:
+            kind = filing_id = None               # another record already carries it
+        if filing_id:
+            add_filing(person, kind, filing_id)
+            person["provenance"].setdefault(
+                "peachfileFilerEntityIds" if kind == "peachfile" else "fecCandidateIds", prov)
+        if cand["candidateId"] and cand["candidateId"] not in person["ids"]["votegaCandidateIds"]:
+            person["ids"]["votegaCandidateIds"].append(cand["candidateId"])
+        person["candidacies"].append(candidacy_record(cand, kind, filing_id, prov))
 
     records = sorted(people.values(), key=lambda r: r["vgId"])
     records += sorted(unkeyed, key=lambda r: (r["name"]["full"] or "", r["candidacies"][0]["raceId"]))

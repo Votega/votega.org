@@ -19,10 +19,26 @@ in the General Assembly. `build()` turns that into one row per seat:
                       and `nameApproved: false` holds one back from the rollover;
   * kind "pending":   no certified winner yet (a runoff).
 
+Each new row also has an `incoming` object: the profile data legis.ga.gov never supplies,
+added BY HAND and each value with the URL it was confirmed at:
+
+    "incoming": {
+      "birthDate": "1980-05-02",  "birthDateSource": "https://...",
+      (or "birthYear": 1980,      "birthYearSource": "https://...", never both)
+      "ballotpediaId": "Page_Title", "ballotpediaIdSource": "https://ballotpedia.org/Page_Title"
+    }
+
+All of it is optional; an unknown value is left out, never guessed. A rebuild keeps it,
+keyed by candidateId. Nothing legis.ga.gov supplies (portrait, contact, residence, press,
+website, committees, party, termStart) belongs here; `incoming_errors()` rejects it.
+
 At the rollover, generate_ga_members_soap.py --new-biennium calls `apply_staged_names()`
 (approved names onto the newcomers the listing returns, matched by seat and checked by
-last name) and `cohort_check()` (the listing's newcomers against the seats we expect to
-change hands). Both only report into the roster's `review`; neither blocks the run.
+last name), `apply_staged_profiles()` (the same match: stamps `electedCandidateId`, which
+keeps the member the same crosswalk person as their candidacy, and applies `incoming`
+without overwriting a value the source has) and `cohort_check()` (the listing's newcomers
+against the seats we expect to change hands). All only report into the roster's `review`;
+none blocks the run.
 
 The pages read it too: winners' candidate pages say when they take office, and
 /ga-state-reps lists the members-elect, both until the convening date
@@ -33,6 +49,7 @@ import json
 import os
 import re
 
+from lib.ga_identity import staged_provenance
 from lib.ga_legislator_pages import PERMALINK, base_slug
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -46,6 +63,11 @@ CHAMBERS = {
 PARTIES = {"Democrat": "Democratic", "Democratic": "Democratic", "Republican": "Republican"}
 _SUFFIX = re.compile(r"^(jr|sr|ii|iii|iv|v)\.?$", re.IGNORECASE)
 _INITIAL = re.compile(r"^[A-Za-z]\.?$")
+#: incoming value -> the key holding the URL it was confirmed at.
+INCOMING_FIELDS = {"birthDate": "birthDateSource", "birthYear": "birthYearSource",
+                   "ballotpediaId": "ballotpediaIdSource"}
+#: Georgia's constitutional minimum age to serve, a sanity check on researched dates.
+MIN_AGE = {"Senate": 25, "House of Representatives": 21}
 
 
 def proposed_name(ballot_name):
@@ -148,6 +170,11 @@ def build(races, members, crosswalk, year, previous=None, generated_at=None):
               if s.get("kind") == "new" and s.get("nameApproved")
               and s.get("name") != ballot_page_name(s.get("ballotName"))[0]}
 
+    # Hand-added profile data follows the candidate, whatever the row becomes.
+    incoming = {s.get("candidateId"): s["incoming"]
+                for s in ((previous or {}).get("seats") or [])
+                if s.get("candidateId") and s.get("incoming")}
+
     seats = []
     for race in races:
         chamber = CHAMBERS.get(race.get("chamber"))
@@ -191,6 +218,8 @@ def build(races, members, crosswalk, year, previous=None, generated_at=None):
                     name, first, last = ballot_page_name(winner.get("name"))
                 row.update({"kind": "new", "ballotName": winner.get("name"), "name": name,
                             "firstName": first, "lastName": last, "nameApproved": True})
+            if row["kind"] == "new" or cid in incoming:
+                row["incoming"] = incoming.get(cid, {})
             if row["kind"] != "returning":
                 row["expectedUrl"] = PERMALINK.format(
                     base_slug({"name": row["name"], "chamber": seat[0], "district": seat[1]}))
@@ -246,6 +275,144 @@ def _seat_rows(doc, tag):
     return {_seat(s["chamber"], s["district"]): s for s in doc.get("seats") or []}
 
 
+def incoming_errors(doc):
+    """Why any row's hand-added `incoming` data cannot be used, as readable lines."""
+    errors, pages = [], {}
+    takes_office = str(((doc or {}).get("metadata") or {}).get("takesOffice") or "")
+    for s in (doc or {}).get("seats") or []:
+        data = s.get("incoming")
+        if data is None:
+            continue
+        where = f"{s.get('chamber')} district {s.get('district')}"
+
+        def err(msg):
+            errors.append(f"{where}: {msg}")
+
+        if not isinstance(data, dict):
+            err("incoming must be an object")
+            continue
+        unknown = sorted(set(data) - set(INCOMING_FIELDS) - set(INCOMING_FIELDS.values()))
+        if unknown:
+            err(f"unknown incoming key(s) {unknown} (legis.ga.gov supplies everything else)")
+        for field, source in INCOMING_FIELDS.items():
+            if (field in data) != (source in data):
+                err(f"{field} and {source} go together")
+            elif source in data and not str(data[source]).startswith(("https://", "http://")):
+                err(f"{source} must be a URL")
+        if "birthDate" in data and "birthYear" in data:
+            err("give birthDate or birthYear, not both")
+        year = None
+        if "birthDate" in data:
+            text = str(data["birthDate"])
+            try:
+                if not re.match(r"^\d{4}-\d{2}-\d{2}$", text):
+                    raise ValueError
+                year = datetime.date.fromisoformat(text).year
+            except ValueError:
+                err(f"birthDate {data['birthDate']!r} is not a YYYY-MM-DD date")
+        elif "birthYear" in data:
+            if type(data["birthYear"]) is int:
+                year = data["birthYear"]
+            else:
+                err(f"birthYear {data['birthYear']!r} is not a whole number")
+        if year is not None and takes_office[:4].isdigit():
+            age = int(takes_office[:4]) - year
+            if not MIN_AGE.get(s.get("chamber"), 21) <= age <= 100:
+                err(f"born {year} would be {age} on taking office, outside what the seat allows")
+        title = data.get("ballotpediaId")
+        if "ballotpediaId" in data:
+            if not isinstance(title, str) or not title or re.search(r"[\s/]", title):
+                err(f"ballotpediaId {title!r} is not a bare Ballotpedia page title")
+            elif title in pages:
+                err(f"ballotpediaId {title!r} is also on {pages[title]}")
+            else:
+                pages[title] = where
+    return errors
+
+
+def _match_new(seats, m):
+    """(row, None) for the new-member row that is this newcomer, else (None, why not).
+
+    The one test of "this listing newcomer is that certified winner": same seat, row kind
+    "new", and the staged surname agrees with the legislature's name for them."""
+    row = seats.get(_seat(m.get("chamber"), m.get("district")))
+    if not row or row.get("kind") != "new":
+        return None, "no staged new member for this seat"
+    if not _same_surname(row.get("lastName"), m.get("lastName"), m.get("name") or ""):
+        return None, f"last name does not match the staged winner {row.get('ballotName')!r}"
+    return row, None
+
+
+def apply_staged_profiles(members, incoming_ids, doc, tag, sidecar=None):
+    """For each newcomer matched to a new-member seat: stamp `electedCandidateId` and apply
+    the seat's `incoming` data. Call after apply_staged_names(), before
+    apply_identity_slots(). Returns (applied, not_applied, slots) -- review lines, plus
+    {legisGaGovId: {slot: (value, provenance)}} for apply_identity_slots(staged=) -- or
+    None when there is no staged file for `tag`.
+
+    Nothing the source already has is overwritten: a birth date or year on the record
+    (an override), or a Ballotpedia id in the identity `sidecar`. A staged birth date that
+    contradicts legis.ga.gov's own month-and-day `birthdayMonthDay` is not applied."""
+    seats = _seat_rows(doc, tag)
+    if seats is None:
+        return None
+    sidecar_people = (sidecar or {}).get("people") or {}
+    applied, not_applied, slots = [], [], {}
+    for m in members:
+        gid = m.get("legisGaGovId")
+        if gid not in incoming_ids:
+            continue
+        who = f"{m.get('name')} ({m.get('chamber')} district {m.get('district')})"
+
+        def skip(why):
+            not_applied.append(f"{who}: {why}")
+
+        row, why = _match_new(seats, m)
+        if row is None or not row.get("candidateId"):
+            skip(f"not linked: {why or 'the staged row names no candidate'}")
+            continue
+        m.setdefault("electedCandidateId", row["candidateId"])
+        cid = m["electedCandidateId"]
+        data, got = row.get("incoming") or {}, []
+
+        date, year = data.get("birthDate"), data.get("birthYear")
+        have = m.get("birthDate") or m.get("birthYear")
+        if not (date or year):
+            if not have:
+                skip("no birth date staged")
+        elif have:
+            field = "birthDate" if m.get("birthDate") else "birthYear"
+            skip(f"already has {field} {have}")
+        elif date:
+            born = datetime.date.fromisoformat(date)
+            published = (m.get("birthdayMonthDay") or "").strip()
+            if published and published != f"{_MONTHS[born.month - 1]} {born.day}":
+                skip(f"staged birth date {date} disagrees with legis.ga.gov's birthday "
+                     f"{published!r}")
+            else:
+                m.update({"birthDate": date, "birthYear": born.year})
+                got.append("birthDate")
+        else:
+            m["birthYear"] = year
+            got.append("birthYear")
+
+        page = data.get("ballotpediaId")
+        theirs = (sidecar_people.get(str(gid)) or {}).get("ballotpediaId")
+        if theirs:
+            if page:
+                skip(f"the source already has ballotpediaId {theirs!r}")
+        elif page:
+            slots[gid] = {"ballotpediaId": (
+                page, staged_provenance(data.get("ballotpediaIdSource"), cid))}
+            got.append("ballotpediaId")
+        else:
+            skip("no Ballotpedia id staged")
+
+        applied.append(f"{who}: candidate {cid} linked"
+                       + (f"; applied {', '.join(got)}" if got else ""))
+    return applied, not_applied, slots
+
+
 def apply_staged_names(members, incoming_ids, doc, tag):
     """Rename each newcomer the new listing returns to the approved staged name for their
     seat. Returns (applied, not_applied) as review lines, or None when there is no staged
@@ -260,18 +427,15 @@ def apply_staged_names(members, incoming_ids, doc, tag):
         if m.get("legisGaGovId") not in incoming_ids:
             continue
         formal = m.get("name") or ""
-        row = seats.get(_seat(m.get("chamber"), m.get("district")))
         where = f"{m.get('chamber')} district {m.get('district')}"
-        if not row or row.get("kind") != "new":
-            not_applied.append(f"{formal} ({where}): no staged new member for this seat")
-            continue
-        if not row.get("nameApproved"):
-            not_applied.append(f"{formal} ({where}): staged name {row.get('name')!r} "
+        staged = seats.get(_seat(m.get("chamber"), m.get("district")))
+        if staged and staged.get("kind") == "new" and not staged.get("nameApproved"):
+            not_applied.append(f"{formal} ({where}): staged name {staged.get('name')!r} "
                                f"is not approved")
             continue
-        if not _same_surname(row.get("lastName"), m.get("lastName"), formal):
-            not_applied.append(f"{formal} ({where}): last name does not match the staged "
-                               f"winner {row.get('ballotName')!r}")
+        row, why = _match_new(seats, m)
+        if row is None:
+            not_applied.append(f"{formal} ({where}): {why}")
             continue
         m.update({"name": row["name"], "firstName": row.get("firstName") or m.get("firstName"),
                   "lastName": row.get("lastName") or m.get("lastName")})

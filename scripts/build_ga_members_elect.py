@@ -5,8 +5,9 @@ and who reads the file).
 
 Run by hand after results are certified, and again after a runoff. Offline: reads
 races.json, ga-members.json and id-crosswalk.json. A new member's page name is their
-ballot name; a name edited by hand in the file is kept across re-runs, everything else is
-rebuilt.
+ballot name; a name edited by hand in the file and each row's hand-added `incoming`
+profile data (birth date, Ballotpedia page, each with its source) are kept across re-runs,
+everything else is rebuilt. Malformed `incoming` data stops the run.
 
 Usage:
   python scripts/build_ga_members_elect.py [--year 2027] [--check]
@@ -52,6 +53,12 @@ def main(argv=None):
 
     previous = elect.load()
     doc = fresh(args.year, previous)
+    errors = elect.incoming_errors(doc)
+    if errors:
+        print("incoming profile data needs fixing; nothing written:")
+        for line in errors:
+            print(f"  {line}")
+        return 1
     if args.check:
         strip = lambda d: {**d, "metadata": {k: v for k, v in (d or {}).get("metadata", {}).items()  # noqa: E731
                                               if k != "generatedAt"}}
@@ -71,6 +78,10 @@ def main(argv=None):
     for s in new:
         held = "" if s["nameApproved"] else "  [held back: nameApproved is false]"
         print(f"  {s['chamber']} {s['district']}: {s['name']!r} -> {s['expectedUrl']}{held}")
+    for label, keys in (("birth date or year", ("birthDate", "birthYear")),
+                        ("Ballotpedia id", ("ballotpediaId",))):
+        have = sum(1 for s in new if any(k in s["incoming"] for k in keys))
+        print(f"{label} staged: {have} of {len(new)}")
     return 0
 
 

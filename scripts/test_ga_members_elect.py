@@ -124,6 +124,60 @@ check("a hand-edited name is kept on rebuild",
       ("Jo New", "/ga-legislators/jo-new-house-2/"))
 check("an unedited name follows the ballot", again[(H, 3)]["name"], "Kim Fresh")
 
+# --- incoming: the staged profile data a rebuild must never overwrite -------------------------
+check("every new row has an incoming object",
+      [s.get("incoming") for s in doc["seats"] if s["kind"] == "new"], [{}, {}, {}])
+check("other rows have none",
+      [s for s in doc["seats"] if s["kind"] != "new" and "incoming" in s], [])
+INC = {"birthDate": "1980-05-02", "birthDateSource": "https://ballotpedia.org/Jo_New",
+       "ballotpediaId": "Jo_New", "ballotpediaIdSource": "https://ballotpedia.org/Jo_New"}
+staged = {"seats": [dict(new, incoming=INC)]}
+rebuilt = {(s["chamber"], s["district"]): s
+           for s in E.build(RACES, MEMBERS, CROSSWALK, 2027, previous=staged)["seats"]}
+check("incoming survives a rebuild", rebuilt[(H, 2)].get("incoming"), INC)
+check("incoming follows the candidate, not the seat", rebuilt[(H, 3)].get("incoming"), {})
+linked = {"people": CROSSWALK["people"]
+          + [{"ids": {"legisGaGovId": 4, "votegaCandidateIds": ["c3"]}}]}
+flipped = {(s["chamber"], s["district"]): s
+           for s in E.build(RACES, MEMBERS, linked, 2027, previous=staged)["seats"]}
+check("incoming is kept when the row stops being new",
+      (flipped[(H, 2)]["kind"], flipped[(H, 2)].get("incoming")), ("moving", INC))
+
+
+def bad(incoming, chamber=H):
+    row = {"chamber": chamber, "district": 2, "kind": "new", "candidateId": "c3",
+           "incoming": incoming}
+    return E.incoming_errors({"metadata": {"takesOffice": "2027-01-11"}, "seats": [row]})
+
+
+SRC = "https://example.org/bio"
+check("a sourced birth date and Ballotpedia id pass", bad(INC), [])
+check("a sourced birth year passes", bad({"birthYear": 1980, "birthYearSource": SRC}), [])
+check("an empty object passes", bad({}), [])
+for label, inc, chamber in [
+    ("a birth date with no source", {"birthDate": "1980-05-02"}, H),
+    ("a birth year with no source", {"birthYear": 1980}, H),
+    ("a Ballotpedia id with no source", {"ballotpediaId": "Jo_New"}, H),
+    ("a source with no value", {"birthDateSource": SRC}, H),
+    ("a source that is not a URL", {"birthYear": 1980, "birthYearSource": "a flyer"}, H),
+    ("a non-ISO date", {"birthDate": "5/2/1980", "birthDateSource": SRC}, H),
+    ("an impossible date", {"birthDate": "1980-02-30", "birthDateSource": SRC}, H),
+    ("a year as text", {"birthYear": "1980", "birthYearSource": SRC}, H),
+    ("both a date and a year", {"birthDate": "1980-05-02", "birthDateSource": SRC,
+                                "birthYear": 1980, "birthYearSource": SRC}, H),
+    ("too young for the House (21)", {"birthDate": "2010-01-01", "birthDateSource": SRC}, H),
+    ("too young for the Senate (25)", {"birthYear": 2004, "birthYearSource": SRC}, S),
+    ("an implausibly old year", {"birthYear": 1890, "birthYearSource": SRC}, H),
+    ("a Ballotpedia URL instead of the page title",
+     {"ballotpediaId": SRC, "ballotpediaIdSource": SRC}, H),
+    ("a field legis.ga.gov supplies", {"phone": "404-555-0100"}, H),
+]:
+    check("rejected: " + label, len(bad(inc, chamber)) > 0, True)
+twice = {"metadata": {"takesOffice": "2027-01-11"}, "seats": [
+    {"chamber": H, "district": d, "kind": "new", "candidateId": "c%d" % d,
+     "incoming": {"ballotpediaId": "Same", "ballotpediaIdSource": SRC}} for d in (1, 2)]}
+check("one Ballotpedia page cannot be two people", len(E.incoming_errors(twice)) > 0, True)
+
 # --- dates and page views -----------------------------------------------------------------
 before, on = datetime.date(2027, 1, 10), datetime.date(2027, 1, 11)
 check("in effect before the convening date", E.in_effect(doc, before), True)
@@ -165,6 +219,11 @@ if committed is not None:
     check("committed: every new member has a name and URL",
           [s["district"] for s in cs if s["kind"] == "new"
            and not (s.get("name") and s.get("lastName") and s.get("expectedUrl"))], [])
+    check("committed: every new row has an incoming object",
+          [s["district"] for s in cs if s["kind"] == "new"
+           and not isinstance(s.get("incoming"), dict)], [])
+    check("committed: staged profile data is well formed and sourced",
+          E.incoming_errors(committed), [])
     check("committed: approved names are flagged booleans",
           {type(s.get("nameApproved")) for s in cs if s["kind"] == "new"} <= {bool}, True)
 

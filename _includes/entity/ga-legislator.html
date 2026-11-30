@@ -636,6 +636,17 @@
     return null;
   }
 
+  // The candidacy whose campaign-finance override applies to this page: the
+  // member's entry in the live seat race, else (a first-term member, whose race is
+  // certified and whose ballot rows carry no member id) the roster's
+  // electedCandidateId, but only while the finance file covers that cycle.
+  function financeCandidateId(seatRace, member, cycle) {
+    const live = findMemberCandidateId(seatRace, member.id);
+    if (live) return live;
+    const elected = member.electedCandidateId;
+    return elected && cycle && elected.includes(`-${cycle}-`) ? elected : null;
+  }
+
   // The phase whose ballot says who is STILL running: the race's active phase,
   // else the latest one present, and the previous phase when that ballot has not
   // been filled in yet. Reading every phase left "Running for ..." on the page of
@@ -850,7 +861,7 @@
     // rewrite their current-seat committee (e.g. a House member seeking a Senate
     // seat keeps their House committee on their House page).
     let status, f;
-    const candidateId = findMemberCandidateId(seatRace, member.id);
+    const candidateId = financeCandidateId(seatRace, member, data.metadata?.cycle);
     const override = candidateId ? data.candidateOverrides?.[candidateId] : null;
     if (override?.noFiling) {
       status = 'none'; f = null;

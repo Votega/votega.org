@@ -449,7 +449,109 @@ def members_elect_cases():
     try:
         check("no staged file: exits 0", env.run("--new-biennium"), 0)
         check("no staged file: no members-elect review keys",
-              "membersElectNamesApplied" in env.out()["review"], False)
+              [k for k in env.out()["review"] if k.startswith("membersElect")], [])
+    finally:
+        env.close()
+
+
+def members_elect_profile_cases():
+    print("--new-biennium applies staged profile data and links the candidacy")
+    src = "https://example.org/bio"
+
+    def seat(chamber, d, last, incoming, approved=True):
+        return {"chamber": chamber, "district": d, "kind": "new", "name": f"Jane {last}",
+                "firstName": "Jane", "lastName": last, "ballotName": f"Jane {last}",
+                "nameApproved": approved, "candidateId": f"c-{chamber[0]}{d}",
+                "incoming": incoming}
+
+    def full(date, title):
+        return {"birthDate": date, "birthDateSource": src,
+                "ballotpediaId": title, "ballotpediaIdSource": src}
+
+    H = "House of Representatives"
+    doc = {"metadata": {"biennium": NEW_TAG, "takesOffice": "2027-01-11"}, "seats": [
+        # detail_for() gives every member the legis.ga.gov birthday "July 12"
+        seat("Senate", 1, "Senate1", full("1980-07-12", "Jane_Senate1")),     # applied
+        seat("Senate", 2, "Senate2", full("1981-03-04", "Jane_Senate2")),     # birthday disagrees
+        seat("Senate", 3, "Zed", full("1982-07-12", "Pat_Zed")),              # surname mismatch
+        seat(H, 1, "House1", {"birthYear": 1975, "birthYearSource": src}, approved=False),
+        seat(H, 2, "House2", {}),                                             # nothing staged
+        seat(H, 3, "House3", full("1990-07-12", "Jane_House3")),              # source has values
+    ]}
+    house3 = 9000 + 2000 + 3
+    sidecar = {"people": {str(house3): {"ballotpediaId": "Source_Page", "provenance": {
+        "ballotpediaId": {"method": "authoritative", "source": "openstates/people (CC0 1.0)"}}}}}
+    overrides = tagged_overrides()
+    overrides["new house3"] = {"_session": NEW_TAG, "birthDate": "1991-07-12", "birthYear": 1991}
+    env = Env(overrides=overrides, elect=doc)
+    try:
+        with open(G.IDENTITY_SIDECAR, "w", encoding="utf-8") as f:
+            json.dump(sidecar, f)
+        check("exits 0", env.run("--new-biennium"), 0)
+        out = env.out()
+        by = {(m["chamber"], m["district"]): m for m in out["members"]}
+        s1, s2, s3 = by[("Senate", 1)], by[("Senate", 2)], by[("Senate", 3)]
+        h1, h2, h3 = by[(H, 1)], by[(H, 2)], by[(H, 3)]
+        check("birth date and year applied", (s1["birthDate"], s1["birthYear"]), ("1980-07-12", 1980))
+        check("the candidacy is linked", s1.get("electedCandidateId"), "c-S1")
+        check("Ballotpedia id lands in its slot as a reviewed value",
+              (s1["ballotpediaId"], s1["idProvenance"]["ballotpediaId"]["method"],
+               s1["idProvenance"]["ballotpediaId"].get("source")),
+              ("Jane_Senate1", "reviewed", "assets/data/ga-members-elect.json"))
+        check("the provenance records the source URL",
+              src in s1["idProvenance"]["ballotpediaId"].get("note", ""), True)
+        check("a birth date legis.ga.gov's birthday contradicts is not applied",
+              (s2["birthDate"], s2["ballotpediaId"], s2.get("electedCandidateId")),
+              (None, "Jane_Senate2", "c-S2"))
+        check("a surname mismatch gets nothing at all",
+              (s3["birthDate"], s3["ballotpediaId"], "electedCandidateId" in s3),
+              (None, None, False))
+        check("a year alone applies, even when the staged name is held back",
+              (h1["name"], h1["birthDate"], h1["birthYear"], h1.get("electedCandidateId")),
+              ("New House1", None, 1975, "c-H1"))
+        check("nothing staged still links the candidacy",
+              (h2["birthDate"], h2["ballotpediaId"], h2.get("electedCandidateId")),
+              (None, None, "c-H2"))
+        check("a value the source already has is never overwritten",
+              (h3["birthDate"], h3["ballotpediaId"]), ("1991-07-12", "Source_Page"))
+        check("a returning member is never linked",
+              [m for m in out["members"] if m.get("legisGaGovId") not in env.newcomers
+               and "electedCandidateId" in m], [])
+        r = out["review"]
+        applied = r.get("membersElectProfilesApplied", [])
+        skipped = r.get("membersElectProfilesNotApplied", [])
+        check("applied lines", sorted(x for x in applied if "district 1)" in x),
+              ["Jane Senate1 (Senate district 1): candidate c-S1 linked; applied birthDate, "
+               "ballotpediaId",
+               "New House1 (House of Representatives district 1): candidate c-H1 linked; applied "
+               "birthYear"])
+        check("every linked newcomer has one applied line", len(applied), 5)
+
+        def about(text):
+            return [x.split("): ", 1)[1] for x in skipped if text in x]
+
+        check("the contradiction is explained", about("(Senate district 2)"),
+              ["staged birth date 1981-03-04 disagrees with legis.ga.gov's birthday 'July 12'"])
+        check("the mismatch is explained", about("(Senate district 3)"),
+              ["not linked: last name does not match the staged winner 'Jane Zed'"])
+        check("gaps are listed", about("Representatives district 2)"),
+              ["no birth date staged", "no Ballotpedia id staged"])
+        check("source values are listed", about("Representatives district 3)"),
+              ["already has birthDate 1991-07-12",
+               "the source already has ballotpediaId 'Source_Page'"])
+        check("the roster passes tier 1",
+              V.tier1(out, overrides, {"metadata": {"session": OLD_TAG}}), [])
+
+        print("the next daily run carries what the rollover applied")
+        G.regular_session = lambda: (NEW_TAG, NEW_SID)
+        G.members_elect.load = lambda: None          # rebuilt for the next cycle, or gone
+        check("daily run exits 0", env.run(), 0)
+        a = {(m["chamber"], m["district"]): m for m in env.out()["members"]}
+        for key in (("Senate", 1), ("Senate", 2), (H, 1), (H, 2), (H, 3)):
+            check(f"unchanged and in the same key order: {key[0]} {key[1]}",
+                  list(a[key].items()), list(by[key].items()))
+        check("no key appears on unlinked members",
+              "electedCandidateId" in a[("Senate", 3)], False)
     finally:
         env.close()
 
@@ -548,6 +650,7 @@ refusal_cases()
 departure_gate_cases()
 rollover_cases()
 members_elect_cases()
+members_elect_profile_cases()
 validator_cases()
 
 if failures:

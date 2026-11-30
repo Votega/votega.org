@@ -218,6 +218,35 @@ def roster_cases():
           ["ga-senate-7-vacant"])
 
 
+def staged_cases():
+    print("a staged (human-confirmed) slot value: below the source, above null")
+    from lib.ga_identity import staged_provenance, staged_slots
+    prov = staged_provenance("https://example.org/p", "c-1")
+    check("staged provenance is reviewed and says where it was confirmed",
+          (prov["method"], prov["source"], "https://example.org/p" in prov["note"]),
+          ("reviewed", "assets/data/ga-members-elect.json", True))
+    staged = {201: {"ballotpediaId": ("Staged_Page", prov)}}
+    m = member(201, "legis-201")
+    apply_identity_slots([m], {}, staged=staged)
+    check("fills an unresolved slot", (m["ballotpediaId"], m["idProvenance"]["ballotpediaId"]),
+          ("Staged_Page", prov))
+    apply_identity_slots([m], {})
+    check("persists on the record with no staged map (the sidecar writer's path)",
+          m["ballotpediaId"], "Staged_Page")
+    check("is readable back for the producer to carry",
+          staged_slots(m), {"ballotpediaId": ("Staged_Page", prov)})
+    apply_identity_slots([m], {"people": {"201": {"ballotpediaId": None, "provenance": {
+        "ballotpediaId": {"method": "authoritative", "confidence": "no-match"}}}}})
+    check("beats the source's 'no record'", m["ballotpediaId"], "Staged_Page")
+    apply_identity_slots([m], {"people": {"201": {"ballotpediaId": "Source_Page"}}})
+    check("loses to a value the source has", m["ballotpediaId"], "Source_Page")
+    check("and is then no longer staged", staged_slots(m), {})
+    pinned = member(201, "legis-201")
+    apply_identity_slots([pinned], {}, {"legis-201": {"pinSlots": {"ballotpediaId": "Pinned"},
+                                                      "_note": "checked"}}, staged=staged)
+    check("a pin beats it", pinned["ballotpediaId"], "Pinned")
+
+
 def load_builder():
     path = os.environ.get("VOTEGA_TEST_BUILDER") or os.path.join(HERE, "build_id_crosswalk.py")
     saved = sys.argv
@@ -246,6 +275,7 @@ def build(mod, d, members, ledger_assign=None, sessions=None, xov=None):
     mod.OVERRIDES_FILE = w("ov.json", {})
     mod.XWALK_OVERRIDES_FILE = w("xov.json", xov or {})
     mod.SESSIONS_SNAPSHOT_FILE = w("sessions.json", sessions or {})   # former members, if any
+    mod.LEGISLATOR_PAGES_FILE = w("pages.json", {})
     mod.LEDGER_FILE = os.path.join(d, "ledger.json")
     if ledger_assign is not None:
         w("ledger.json", {"nextSeq": len(ledger_assign) + 1, "assign": ledger_assign})
@@ -425,7 +455,7 @@ def pin_cases():
     check("a pin matching nobody is an error", len(V.pin_errors([], ov)), 1)
 
 
-for fn in (resolver_cases, main_cases, roster_cases, cohort_cases, former_cases, validator_cases, pin_cases):
+for fn in (resolver_cases, main_cases, roster_cases, staged_cases, cohort_cases, former_cases, validator_cases, pin_cases):
     fn()
 
 print()
