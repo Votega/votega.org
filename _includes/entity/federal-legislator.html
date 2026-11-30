@@ -448,8 +448,13 @@
 <script src="{{ '/assets/scripts/departure-label.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/scripts/campaign-finance.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/scripts/entity-news.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/entity-legislator-common.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
   const DEBUG = false;
+
+  // Shared with the GA and candidate pages: assets/scripts/entity-legislator-common.js
+  const ENTITY_COMMON = VoteGA.entityLegislator;
+  const { escHtml, raceHref, candidateHref, pickLiveRace, getPartyIconHtml, buildTallyBar } = ENTITY_COMMON;
 
   // bioguideId -> clean "/us-congress/…" URL. Linking straight to these (below, in
   // the delegation sidebar) avoids the legacy member.html?bioguideId= shell, whose
@@ -559,7 +564,7 @@
       initTabs();
       loadCampaignFinance(member);
       loadKeyVotes(member);
-      loadEntityNews(member);
+      ENTITY_COMMON.loadEntityNews({ bioguideId: member.bioguideId });
       const landed = await chooseInitialTab(settleKeyVotesTab());
       if (landed) {
         const target = document.getElementById(window.location.hash.slice(1));
@@ -573,34 +578,6 @@
       statusLine.textContent = 'Details for this member are temporarily unavailable. Please try again shortly.';
       document.getElementById('memberDetails').innerHTML = `<p>Error loading details. <a href="${getBasePath()}federal-reps">Go back</a></p>`;
     }
-  }
-
-  // A seat can carry more than one race in the same cycle — GA-13 in 2026 has a
-  // special election for the remainder of the late incumbent's term AND the
-  // general for the next full term. Matching on chamber+district alone returned
-  // whichever came first in races.json, so the member who WON the special was
-  // told on his own profile that his seat was "up for election", pointing at a
-  // decided contest between two other people. Decided races are dropped, and of
-  // what remains the soonest election still ahead wins.
-  function pickLiveRace(matches) {
-    const live = matches.filter(r => r.status !== 'certified' && !r.winner);
-    if (!live.length) return null;
-    const today = new Date().toISOString().slice(0, 10);
-    const dateOf = r => {
-      const dates = Object.values(r.phases || {})
-        .map(p => p && p.electionDate)
-        .filter(d => d && d >= today)
-        .sort();
-      return dates[0] || null;
-    };
-    const upcoming = live
-      .map(r => ({ r, d: dateOf(r) }))
-      .filter(x => x.d)
-      .sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
-    if (upcoming.length) return upcoming[0].r;
-    // Nothing ahead on the calendar: fall back to the latest cycle on file so a
-    // between-cycles visit still points at the most recent contest for the seat.
-    return live.slice().sort((a, b) => (b.cycle || 0) - (a.cycle || 0))[0];
   }
 
   function findSeatRace(member, races) {
@@ -664,20 +641,6 @@
     }
     return null;
   }
-
-  // Race / candidate id -> clean entity URL, falling back to the legacy shell route.
-  function raceHref(id) {
-    const clean = RACE_URLS[id];
-    return clean ? getBasePath() + clean.replace(/^\//, '')
-                 : `${getBasePath()}race.html?id=${encodeURIComponent(id)}`;
-  }
-  function candidateHref(id) {
-    const clean = CANDIDATE_URLS[id];
-    return clean ? getBasePath() + clean.replace(/^\//, '')
-                 : `${getBasePath()}candidate.html?id=${encodeURIComponent(id)}`;
-  }
-
-  function escHtml(value) { return VoteGA.escapeHtml(value); }
 
   // The calendar date as written: slicing drops any time, so it cannot move the day.
   function fmtDate(iso) {
@@ -764,25 +727,6 @@
     if (ids.has(member.bioguideId)) el.hidden = false;
   }
 
-  // Reveal the "In the News" tab only if this member has tagged news items;
-  // otherwise remove the tab + panel entirely (no empty box). See entity-news.js.
-  async function loadEntityNews(member) {
-    const btn = document.querySelector('.tab-btn[data-tab="entityNews"]');
-    const panel = document.getElementById('entityNews');
-    if (!btn || !panel || !window.EntityNews || !member) return;
-    try {
-      const { vgId, name, items } = await EntityNews.load({ bioguideId: member.bioguideId });
-      if (!vgId || !items.length) { btn.remove(); panel.remove(); return; }
-      panel.innerHTML = EntityNews.renderCards(items, {
-        limit: 8, name: name, hubHref: EntityNews.hubHref(getBasePath(), vgId),
-      });
-      btn.hidden = false;
-    } catch (e) {
-      btn.remove(); panel.remove();
-      if (window.console) console.warn('entity-news:', e);
-    }
-  }
-
   function getMemberName(m) {
     const honorific = m.honorificName || '';
     const first = m.firstName || '';
@@ -819,38 +763,26 @@
 
     const basePath = getBasePath();
 
-    function renderGroup(members, label) {
-      if (!members.length) return '';
-      const items = members.map(m => {
-        const name = escHtml(getMemberName(m));
-        const isCurrent = m.bioguideId === currentMember.bioguideId;
-        const sub = escHtml(m.district != null ? `District ${m.district} · ${m.partyName || ''}` : (m.partyName || ''));
-        if (isCurrent) {
-          return `<span class="sidebar-member current">${name}<br><span class="sidebar-member-sub">${sub}</span></span>`;
-        }
-        const clean = US_CONGRESS_URLS[m.bioguideId];
-        const href = clean
+    const describe = m => {
+      const clean = US_CONGRESS_URLS[m.bioguideId];
+      return {
+        current: m.bioguideId === currentMember.bioguideId,
+        name: getMemberName(m),
+        sub: m.district != null ? `District ${m.district} · ${m.partyName || ''}` : (m.partyName || ''),
+        href: clean
           ? basePath + clean.replace(/^\//, '')
-          : `${basePath}member.html?bioguideId=${encodeURIComponent(m.bioguideId)}`;
-        return `<a class="sidebar-member" href="${href}">${name}<br><span class="sidebar-member-sub">${sub}</span></a>`;
-      }).join('');
-      return `<div class="sidebar-group-label">${escHtml(label)}</div>${items}`;
-    }
+          : `${basePath}member.html?bioguideId=${encodeURIComponent(m.bioguideId)}`,
+      };
+    };
 
     document.getElementById('sidebarTitle').textContent =
       FROZEN_CONGRESS ? `${state} Delegation, ${FROZEN_CONGRESS} Congress` : `${state} Delegation`;
     document.getElementById('sidebarContent').innerHTML =
-      renderGroup(senators, 'Senate') + renderGroup(reps, 'House');
+      ENTITY_COMMON.renderGroup(senators, 'Senate', describe) +
+      ENTITY_COMMON.renderGroup(reps, 'House', describe);
     document.getElementById('stateSidebar').style.display = 'block';
   }
 
-
-  // Key Votes is the default tab while it exists. It is removed (like In the News)
-  // when the curated list is empty - each Congress starts with none (D12/D15) - and
-  // Voting History is the default then.
-  function defaultTab() {
-    return document.querySelector('.tab-btn[data-tab="keyVotes"]') ? 'keyVotes' : 'votingHistory';
-  }
 
   // Set once the roster resolves, so the lazy tab loaders below have the member
   // without re-reading current-members.json.
@@ -882,7 +814,7 @@
     });
     window.addEventListener('popstate', () => {
       const wanted = window.location.hash.slice(1);
-      if (!(wanted && activateTab(wanted, false))) activateTab(defaultTab(), false);
+      if (!(wanted && activateTab(wanted, false))) activateTab(ENTITY_COMMON.defaultTab('keyVotes'), false);
     });
   }
 
@@ -895,7 +827,7 @@
     await curatedReady.catch(e => console.warn('Key Votes failed to render:', e));
     const wanted = window.location.hash.slice(1);
     const landed = wanted ? activateTab(wanted, false) : false;  // false for a removed Key Votes
-    if (!landed) activateTab(defaultTab(), false);
+    if (!landed) activateTab(ENTITY_COMMON.defaultTab('keyVotes'), false);
     return landed;
   }
 
@@ -1375,24 +1307,6 @@
     const latestTerm = (Array.isArray(termsArr) ? termsArr : [termsArr]).slice(-1)[0] || {};
     const chamberKey = (latestTerm.chamber || '').includes('House') ? 'House' : 'Senate';
 
-    // Dem/Rep "Yea by party" bars from a roll call's partyTally (added by
-    // generate_federal_votes_data.py). Same shape and markup as the GA page.
-    function buildTallyBar(partyTally, result) {
-      if (!partyTally) return '';
-      const d = partyTally['Democratic'] || {}, r = partyTally['Republican'] || {};
-      const dYea = d.yea || 0, dTotal = (d.yea || 0) + (d.nay || 0) + (d.other || 0);
-      const rYea = r.yea || 0, rTotal = (r.yea || 0) + (r.nay || 0) + (r.other || 0);
-      if (dTotal + rTotal === 0) return '';
-      const dPct = dTotal ? Math.round(dYea / dTotal * 100) : 0;
-      const rPct = rTotal ? Math.round(rYea / rTotal * 100) : 0;
-      const caption = 'Yea votes by party' + (result ? ` · ${escHtml(result === 'Pass' ? 'Passed' : result === 'Fail' ? 'Failed' : result)}` : '');
-      return `<div class="party-tally">
-        <div style="font-size:0.72rem;color:var(--color-text-secondary);margin-bottom:0.3rem;">${caption}</div>
-        <div class="tally-row"><span class="tally-label" style="color:var(--color-party-d-text);">Dem</span><div class="tally-bar-track"><div class="tally-bar-fill-d" style="width:${dPct}%"></div></div><span class="tally-count">${dYea}/${dTotal} &nbsp;${dPct}%</span></div>
-        <div class="tally-row"><span class="tally-label" style="color:var(--color-party-r-text);">Rep</span><div class="tally-bar-track"><div class="tally-bar-fill-r" style="width:${rPct}%"></div></div><span class="tally-count">${rYea}/${rTotal} &nbsp;${rPct}%</span></div>
-      </div>`;
-    }
-
     const VOTE_DISPLAY = {
       'Yea':        { label: 'Voted Yea',      cls: 'kv-badge-yea'   },
       'Aye':        { label: 'Voted Yea',      cls: 'kv-badge-yea'   },
@@ -1414,7 +1328,7 @@
 
       // Party breakdown: prefer the roll call's partyTally; fall back to the
       // overall Yea/Nay line when a tally isn't present yet (pre-regeneration).
-      let tallyHtml = buildTallyBar(voteMeta && voteMeta.partyTally, voteMeta && voteMeta.result);
+      let tallyHtml = buildTallyBar(voteMeta && voteMeta.partyTally, { result: voteMeta && voteMeta.result });
       if (!tallyHtml && voteMeta && (voteMeta.yea || voteMeta.nay)) {
         tallyHtml = `<span class="kv-tally"><strong>${voteMeta.yea}</strong> Yea · <strong>${voteMeta.nay}</strong> Nay · ${escHtml(voteMeta.result || '')}</span>`;
       }
@@ -1495,15 +1409,7 @@
 
   // The index is tiny and wanted in two places - here, and at render time to decide
   // whether the tab appears at all - so fetch it at most once per page.
-  let sponIndexPromise = null;
-  function loadSponsorshipIndex() {
-    if (!sponIndexPromise) {
-      sponIndexPromise = fetch(SPON_INDEX_URL)
-        .then(res => res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`)))
-        .catch(err => { console.warn('Could not load sponsorship index:', err); return null; });
-    }
-    return sponIndexPromise;
-  }
+  const loadSponsorshipIndex = ENTITY_COMMON.sponsorshipIndexLoader(SPON_INDEX_URL);
 
   // Whether to render the Sponsored Legislation tab at all. Answered from the
   // member's own inline `sponsorship` counts, which is why those two integers stay
@@ -1623,12 +1529,10 @@
     // library, so there is no sort here to disagree with it.
     let listSeq = 0;
     function listHtml(rows) {
-      const key = 'sponList' + (++listSeq);
-      const items = rows.map((r, i) => itemHtml(r, i >= SPON_INITIAL)).join('');
-      const more = rows.length > SPON_INITIAL
-        ? `<button type="button" class="spon-more" data-spon-more="${key}">Show all ${rows.length} bills</button>`
-        : '';
-      return `<ul class="bill-list" id="${key}">${items}</ul>${more}`;
+      return ENTITY_COMMON.listHtml(rows, {
+        key: 'sponList' + (++listSeq), initial: SPON_INITIAL, listClass: 'bill-list',
+        renderItem: itemHtml,
+      });
     }
 
     function groupHtml(label, note, rows) {
@@ -1936,19 +1840,6 @@
     }
   }
 
-  function getPartyIconHtml(party) {
-    if (!party) return '';
-    const p = party.toLowerCase();
-    const base = getBasePath();
-    if (p.includes('democrat')) {
-      return `<img width="22" alt="Donkey logo of the Democratic party." src="${base}assets/img/democratic-disc.svg" style="vertical-align:middle;">`;
-    }
-    if (p.includes('republican')) {
-      return `<img width="22" alt="Elephant logo of the Republican Party." src="${base}assets/img/republican-disc.svg" style="vertical-align:middle;">`;
-    }
-    return '';
-  }
-
   function displayMemberDetails(member, electionInfo, seatRace, lameDuck, termEnds) {
     const detailsDiv = document.getElementById('memberDetails');
 
@@ -2042,7 +1933,7 @@
       const race = electionInfo.race;
       const distLabel = race.district ? ` District ${race.district}` : '';
       const raceLabel = escHtml(`${race.chamber}${distLabel}`);
-      const raceUrl = raceHref(race.id);
+      const raceUrl = raceHref(race.id, RACE_URLS);
 
       if (electionInfo.type === 'reelection') {
         runningBadgeHtml = `
@@ -2052,7 +1943,7 @@
             <a href="${escHtml(raceUrl)}">View ${raceLabel} race →</a>
           </div>`;
       } else if (electionInfo.type === 'different-office') {
-        const candidateUrl = candidateHref(electionInfo.challenger.id);
+        const candidateUrl = candidateHref(electionInfo.challenger.id, CANDIDATE_URLS);
         runningBadgeHtml = `
           <div class="running-badge different-office">
             <strong>Running for a Different Office</strong>
@@ -2062,7 +1953,7 @@
       }
     } else if (seatRace) {
       const distLabel = seatRace.district ? ` District ${seatRace.district}` : '';
-      const raceUrl   = raceHref(seatRace.id);
+      const raceUrl   = raceHref(seatRace.id, RACE_URLS);
       // Where two races share the seat, the race carries a note explaining which
       // term each one is for. Without it the badge reads as the member's own
       // re-election fight when it may be a separate contest for a later term.
