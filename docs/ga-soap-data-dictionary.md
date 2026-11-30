@@ -118,11 +118,14 @@ Codes observed (H = House, S = Senate; most have both forms):
 | `HPA` / `SPA` | **Passed/Adopted** (± By Substitute, As Amended) |
 | `HRA` / `SRA` | Read and Adopted (resolutions, usually voice) |
 | `HTRL` | **House Third Reading Lost** |
+| `SLL` | **Senate Local Lost** (a local calendar vote lost) |
 | `S3RLT` | **Senate Lost** |
 | `HNOM` / `SNOM` | Notice to Reconsider (motion filed) |
 | `HRECO` / `SRECO` | Reconsidered |
 | `SRECP` | Senate Reconsidered Passed/Adopted |
 | `HRECL` | House Lost Reconsidered Bill/Resolution |
+| `HCAP` / `SAPPT` | Conference Committee Appointed |
+| `HCA` / `SCRA` | **Conference Committee Report Adopted** |
 | `HRECM` / `SR` | Withdrawn, Recommitted / Senate Recommitted |
 | `HPOST` | House Postponed |
 | `STAB` / `STT` | Senate Tabled / Taken from Table |
