@@ -88,8 +88,12 @@ def world(members, overrides=None, xov=None, races=None):
     }
 
 
-def build(mod, d, members, **kw):
-    for attr, (name, obj) in world(members, **kw).items():
+def build(mod, d, members, pages=None, sessions=None, **kw):
+    files = world(members, **kw)
+    files["LEGISLATOR_PAGES_FILE"] = ("pages.json", {"people": pages or {}})
+    if sessions is not None:
+        files["SESSIONS_SNAPSHOT_FILE"] = ("sessions.json", sessions)
+    for attr, (name, obj) in files.items():
         p = os.path.join(d, name)
         with open(p, "w") as f:
             json.dump(obj, f)
@@ -207,10 +211,52 @@ def conflict_cases():
               "vgId" in holders(joined, cid(1))[0]["provenance"], False)
 
 
+def departed_cases():
+    print("the rollover also drops members: their vgId and candidacies must survive it")
+    mod = load_builder()
+    old = "ocd-person/00000000-0000-4000-8000-000000000050"
+    leaving = {"id": old, "legisGaGovId": 50, "name": "Dee Parting", "lastName": "Parting",
+               "chamber": H, "district": 50}
+    apply_identity_slots([leaving], {})
+    # running for another office, so the ballot row carries their member id
+    race = {"id": "ga-ltgov-2026", "level": "state-executive", "chamber": "Lieutenant Governor",
+            "district": None, "cycle": 2026, "phases": {"primary": {"ballots": {"all": [
+                {"id": "ltgov-dee", "name": "Dee Parting", "existingMemberId": old}]}}}}
+    sessions = {"metadata": {"sessions": [{"id": 1033, "description": "2025-2026 Regular Session",
+                                           "library": "20252026"}]},
+                "sessions": {"1033": [{"id": 50, "first": "Dee", "last": "Parting",
+                                       "chamber": "House", "district": 50}]}}
+    pages = {"50": {"rosterId": old}}
+    with tempfile.TemporaryDirectory() as d:
+        before, _ = build(mod, d, [leaving], races=[race], sessions=sessions)
+        vg = holders(before, "ltgov-dee")[0]["vgId"]
+        after, led = build(mod, d, [], pages=pages, races=[race], sessions=sessions)
+        got = holders(after, "ltgov-dee")
+        check("a departed member keeps their vgId", [p["vgId"] for p in got], [vg])
+        p = got[0]
+        check("and is one former record, still joined on the roster id",
+              (p["role"]["status"], p["ids"]["rosterId"], p["ids"]["legisGaGovId"]),
+              ("former", old, 50))
+        check("the candidacy stays on it", [c["candidateId"] for c in p["candidacies"]],
+              ["ltgov-dee"])
+        check("the legislator key is added to the ledger", led["assign"].get("legis:50"), vg)
+        check("no second vgId was minted",
+              sorted(set(led["assign"].values())), [vg])
+        check("their page is still found for a redirect",
+              officeholder_target("ltgov-dee", after["people"],
+                                  {"ga-legislator": {old: "/ga-legislators/dee/"}}),
+              "/ga-legislators/dee/")
+        check("the validator agrees on ledger identity",
+              V.ledger_identity_errors(after["people"], led["assign"]), [])
+        _, led2 = build(mod, d, [], pages=pages, races=[race], sessions=sessions)
+        check("a rebuild mints nothing", led2["assign"], led["assign"])
+
+
 if __name__ == "__main__":
     link_cases()
     guard_cases()
     conflict_cases()
+    departed_cases()
     if failures:
         print("\nFAILED: %d check(s)" % len(failures))
         sys.exit(1)

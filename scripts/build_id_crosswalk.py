@@ -83,6 +83,7 @@ RACES_FILE     = "assets/data/races.json"
 OVERRIDES_FILE = "assets/data/ga-campaign-finance-overrides.json"
 XWALK_OVERRIDES_FILE = "assets/data/id-crosswalk-overrides.json"
 SESSIONS_SNAPSHOT_FILE = "scripts/data/ga-members-by-session.json"   # fetch_ga_members_by_session.py
+LEGISLATOR_PAGES_FILE = "assets/data/ga-legislator-ledger.json"      # legisGaGovId -> roster id
 SOAP_CHAMBER = {"House": "House of Representatives", "Senate": "Senate"}
 SOAP_PARTY = {"Democrat": "Democratic"}
 
@@ -785,6 +786,7 @@ def main():
     # --- Candidates ----------------------------------------------------------
     # Officeholders first, above, so a candidacy whose filing already belongs to
     # one attaches to that person instead of creating a duplicate.
+    departed = []        # candidacies of a member no longer on the roster (a rollover)
     for key, cand in sorted(candidacies.items()):
         if cand["memberId"]:                      # already an officeholder record
             owner = None
@@ -801,6 +803,8 @@ def main():
                 kind = "peachfile" if filer else ("fec" if fecid else None)
                 people[owner]["candidacies"].append(
                     candidacy_record(cand, kind, filer or fecid, prov))
+            else:
+                departed.append(cand)             # attached to their former record below
             continue
 
         kind, filing_id, prov = resolve_candidate_filing(cand, finance, overrides, fec)
@@ -870,13 +874,18 @@ def main():
     # minting a second one.
     on_roster = {m.get("legisGaGovId") for m, _ in officeholders_in
                  if m.get("legisGaGovId") is not None}
+    # A member who just left was keyed on their roster id (often an OCD id) while seated.
+    # The page ledger, append-only, still says which one was theirs.
+    pages = load(LEGISLATOR_PAGES_FILE, {}).get("people") or {}
     for gid, row, last_session in former_legislators(load(SESSIONS_SNAPSHOT_FILE, {}), on_roster):
         key = f"legis:{gid}"
+        roster_id = (pages.get(str(gid)) or {}).get("rosterId")
         target = same_as.get(key)
         if target:
             vg = ledger.merge(key, filing_owner.get(target) or ledger.id_for(target))
         else:
-            vg = ledger.id_for(key)
+            vg = ledger.id_for_any(ledger_keys(gid, roster_id))
+            ledger.alias(key, vg)
         person = people.get(vg)
         prov = {"method": "authoritative",
                 "source": "legis.ga.gov (General Assembly web services, Members/GetMembersBySession)"}
@@ -885,6 +894,7 @@ def main():
             full = " ".join(x for x in (first, row.get("last"), row.get("suffix")) if x)
             ids = blank_ids()
             ids["legisGaGovId"] = gid
+            ids["rosterId"] = roster_id
             people[vg] = {
                 "vgId": vg,
                 "name": {"full": full, "first": first, "last": row.get("last")},
@@ -899,6 +909,26 @@ def main():
         elif person["ids"].get("legisGaGovId") is None:
             person["ids"]["legisGaGovId"] = gid
             person["provenance"]["legisGaGovId"] = prov
+        if roster_id and not people[vg]["ids"].get("rosterId"):
+            people[vg]["ids"]["rosterId"] = roster_id
+
+    # A departed member's ballot rows still carry their roster id.
+    by_roster = {p["ids"]["rosterId"]: p for p in people.values() if p["ids"].get("rosterId")}
+    for cand in departed:
+        person = by_roster.get(cand["memberId"])
+        if person is None:
+            continue
+        kind, filing_id, prov = resolve_candidate_filing(cand, finance, overrides, fec)
+        own_key = f"{kind}:{filing_id}"
+        if filing_id and filing_owner.setdefault(own_key, person["vgId"]) != person["vgId"]:
+            kind = filing_id = None               # another record already carries it
+        if filing_id:
+            add_filing(person, kind, filing_id)
+            person["provenance"].setdefault(
+                "peachfileFilerEntityIds" if kind == "peachfile" else "fecCandidateIds", prov)
+        if cand["candidateId"] and cand["candidateId"] not in person["ids"]["votegaCandidateIds"]:
+            person["ids"]["votegaCandidateIds"].append(cand["candidateId"])
+        person["candidacies"].append(candidacy_record(cand, kind, filing_id, prov))
 
     records = sorted(people.values(), key=lambda r: r["vgId"])
     records += sorted(unkeyed, key=lambda r: (r["name"]["full"] or "", r["candidacies"][0]["raceId"]))
