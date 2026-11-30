@@ -252,11 +252,59 @@ def departed_cases():
         check("a rebuild mints nothing", led2["assign"], led["assign"])
 
 
+def departed_filing_cases():
+    print("a departed member whose candidacy is joined only by their filing")
+    mod = load_builder()
+    old = "ocd-person/00000000-0000-4000-8000-000000000060"
+    leaving = {"id": old, "legisGaGovId": 60, "name": "Fay Filer", "lastName": "Filer",
+               "chamber": H, "district": 60}
+    apply_identity_slots([leaving], {})
+    # no existingMemberId: the reviewed filing is the only join while they are seated
+    race = {"id": "ga-governor-2026", "level": "state-executive", "chamber": "Governor",
+            "district": None, "cycle": 2026, "phases": {"primary": {"ballots": {"all": [
+                {"id": "gov-fay", "name": "Fay Q. Filer"}]}}}}
+    sessions = {"metadata": {"sessions": [{"id": 1033, "description": "2025-2026 Regular Session",
+                                           "library": "20252026"}]},
+                "sessions": {"1033": [{"id": 60, "first": "Fay", "last": "Filer",
+                                       "chamber": "House", "district": 60}]}}
+    pages = {"60": {"rosterId": old}}
+    kw = {"races": [race], "sessions": sessions,
+          "overrides": {"gov-fay": {"filerEntityId": "950"}},
+          "xov": {old: {"peachfileFilerEntityId": "950"},
+                  "peachfile:950": {"sameAs": old, "_note": "checked"}}}
+    with tempfile.TemporaryDirectory() as d:
+        # an earlier build left the filing on a second vgId
+        with open(os.path.join(d, "ledger.json"), "w") as f:
+            json.dump({"nextSeq": 3, "assign": {old: "vg-ga-p-000001",
+                                                "peachfile:950": "vg-ga-p-000002"}}, f)
+        before, _ = build(mod, d, [leaving], **kw)
+        check("seated: the candidacy is on the member's vgId",
+              [p["vgId"] for p in holders(before, "gov-fay")], ["vg-ga-p-000001"])
+        after, led = build(mod, d, [], pages=pages, **kw)
+        got = holders(after, "gov-fay")
+        check("departed: it stays on that vgId", [p["vgId"] for p in got], ["vg-ga-p-000001"])
+        check("the stale second id forwards to it",
+              led.get("merged"), {"vg-ga-p-000002": "vg-ga-p-000001"})
+        p = got[0]
+        check("and the record is a former legislator, not a bare candidate",
+              ((p["role"] or {}).get("status"), (p["role"] or {}).get("lastSession"),
+               p["ids"]["rosterId"], p["ids"]["legisGaGovId"]),
+              ("former", "2025-2026 Regular Session", old, 60))
+        check("with the filing and candidacy",
+              (p["ids"]["peachfileFilerEntityIds"], [c["candidateId"] for c in p["candidacies"]]),
+              (["950"], ["gov-fay"]))
+        check("the validator agrees on ledger identity",
+              V.ledger_identity_errors(after["people"],
+                                       {k: V.resolve(led["merged"], v)
+                                        for k, v in led["assign"].items()}), [])
+
+
 if __name__ == "__main__":
     link_cases()
     guard_cases()
     conflict_cases()
     departed_cases()
+    departed_filing_cases()
     if failures:
         print("\nFAILED: %d check(s)" % len(failures))
         sys.exit(1)

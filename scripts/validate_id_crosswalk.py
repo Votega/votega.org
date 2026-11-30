@@ -371,9 +371,61 @@ def ambiguity_sections(people):
     return sections
 
 
-def tier2(new_meta, old_meta, ambiguous=(), people=None):
-    """Coverage movement and open review queues. Returns [(heading, [lines])]."""
+#: Ids that follow a person. Candidate ids are positional, so a move can also be a
+#: re-exported ballot -- one more reason this is reported rather than gated.
+FOLLOWED_IDS = ("rosterId", "executiveId", "legisGaGovId", "bioguideId",
+                "peachfileFilerEntityIds", "fecCandidateIds", "votegaCandidateIds")
+
+
+def moved_id_lines(old_people, people, merged):
+    """Published identity that changed vgId with no forward, as report lines.
+
+    Two shapes, both invisible to the ledger check (no assignment changes): an id the
+    committed file published on one vgId is now on another, and an officeholder's vgId is on
+    no record at all. A candidate who simply leaves the ballot is expected, and not listed.
+    """
+    def values(p):
+        ids = p.get("ids") or {}
+        for field in FOLLOWED_IDS:
+            value = ids.get(field)
+            for v in value if isinstance(value, list) else [value]:
+                if v is not None:
+                    yield field, v
+
+    owner = {key: p for p in people for key in values(p)}
+    live = {p.get("vgId") for p in people}
+    lines = []
+    for old in old_people:
+        was = old.get("vgId")
+        if not was:
+            continue
+        now_vg = resolve(merged, was)
+        moved = {}
+        for field, v in values(old):
+            new = owner.get((field, v))
+            if new is not None and new.get("vgId") != now_vg:
+                moved.setdefault((new.get("vgId"), (new.get("name") or {}).get("full")),
+                                 []).append(f"{field} {v}")
+        for (vg, name), what in moved.items():
+            to = f"`{vg}`" if vg else "no vgId"
+            lines.append(f"- {name}: `{was}` -> {to} ({', '.join(what)})")
+        if not moved and now_vg not in live and old.get("role"):
+            lines.append(f"- {(old.get('name') or {}).get('full')}: `{was}` is on no record "
+                         f"and has no forward")
+    return lines
+
+
+def tier2(new_meta, old_meta, ambiguous=(), people=None, old_people=None, merged=None):
+    """Identity movement, coverage movement and open review queues. [(heading, [lines])]."""
     sections = []
+    moves = moved_id_lines(old_people or [], people or [], merged or {})
+    if moves:
+        sections.append((f"Published ids that moved to another vgId ({len(moves)})", moves + [
+            "", "A vgId published once should keep naming the same person. Where both ids are "
+            "one person, join them with a sameAs in id-crosswalk-overrides.json (read its "
+            "_why_sameAs_exists first: the direction is permanent). A move can also be "
+            "right: a corrected filing match, or a re-exported ballot (candidate ids are "
+            "positional)."]))
     ncov = (new_meta or {}).get("coverage") or {}
     ocov = ((old_meta or {}).get("coverage") or {}) if old_meta else {}
     moved = []
@@ -607,7 +659,8 @@ def main():
             print(w)
     if not errors:
         old_doc = git_show(CROSSWALK_FILE)
-        report = render(tier2(meta, (old_doc or {}).get("metadata"), amb, people))
+        report = render(tier2(meta, (old_doc or {}).get("metadata"), amb, people,
+                              old_people=(old_doc or {}).get("people"), merged=merged))
         if args.report_out:
             with open(args.report_out, "w", encoding="utf-8") as f:
                 f.write(report)

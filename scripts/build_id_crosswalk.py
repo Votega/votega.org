@@ -837,9 +837,9 @@ def main():
         # A merged key must resolve to the same vgId however it was reached. Only an
         # explicit sameAs may retire an already-assigned vgId (Ledger.merge). Without one,
         # alias() records the key if it is new and otherwise leaves the ledger alone --
-        # and its return value is deliberately IGNORED: a few filings already carry a
-        # stale second vgId from an earlier build (McLaurin's peachfile:100828 ->
-        # 000329), and the owner found above must win, exactly as before.
+        # and its return value is deliberately IGNORED: a filing can carry a stale
+        # second vgId from an earlier build (Payton's peachfile:105191 -> 000482),
+        # and the owner found above must win, exactly as before.
         if natural != own_key:
             vg = ledger.merge(own_key, vg)
         else:
@@ -890,27 +890,25 @@ def main():
         prov = {"method": "authoritative",
                 "source": "legis.ga.gov (General Assembly web services, Members/GetMembersBySession)"}
         if person is None:
+            ids = blank_ids()
+            person = people[vg] = {"vgId": vg, "name": None, "role": None,
+                                   "ids": ids, "candidacies": [], "provenance": {}}
+        # A record with no role is new, or one a sameAs-joined candidacy opened above:
+        # either way this person is a former legislator.
+        if person["role"] is None:
             first = row.get("nickname") or row.get("first")
             full = " ".join(x for x in (first, row.get("last"), row.get("suffix")) if x)
-            ids = blank_ids()
-            ids["legisGaGovId"] = gid
-            ids["rosterId"] = roster_id
-            people[vg] = {
-                "vgId": vg,
-                "name": {"full": full, "first": first, "last": row.get("last")},
-                "role": {"level": "state", "office": "legislator",
-                         "chamber": SOAP_CHAMBER.get(row.get("chamber"), row.get("chamber")),
-                         "district": row.get("district"),
-                         "party": SOAP_PARTY.get(row.get("party"), row.get("party")),
-                         "status": "former", "lastSession": last_session},
-                "ids": ids, "candidacies": [],
-                "provenance": {"legisGaGovId": prov},
-            }
-        elif person["ids"].get("legisGaGovId") is None:
+            person["name"] = {"full": full, "first": first, "last": row.get("last")}
+            person["role"] = {"level": "state", "office": "legislator",
+                              "chamber": SOAP_CHAMBER.get(row.get("chamber"), row.get("chamber")),
+                              "district": row.get("district"),
+                              "party": SOAP_PARTY.get(row.get("party"), row.get("party")),
+                              "status": "former", "lastSession": last_session}
+        if person["ids"].get("legisGaGovId") is None:
             person["ids"]["legisGaGovId"] = gid
             person["provenance"]["legisGaGovId"] = prov
-        if roster_id and not people[vg]["ids"].get("rosterId"):
-            people[vg]["ids"]["rosterId"] = roster_id
+        if roster_id and not person["ids"].get("rosterId"):
+            person["ids"]["rosterId"] = roster_id
 
     # A departed member's ballot rows still carry their roster id.
     by_roster = {p["ids"]["rosterId"]: p for p in people.values() if p["ids"].get("rosterId")}

@@ -2,10 +2,15 @@
  "metadata": {
   "schemaVersion": 2,
   "schemaStability": "Stable field names and meanings. Additive since version 2: rosterId, executiveId (statewide executives, from ga-executive.json), ballotpediaId, and metadata.mergedVgIds (a retired vgId forwards to the surviving one; follow it); ocdPersonId is now ONLY an OCD person id or null (it used to carry the roster id, which can be legis-<id>). Changed in version 2: peachfileFilerEntityId and fecCandidateId became the lists peachfileFilerEntityIds / fecCandidateIds, because a person who files for two offices in one cycle has one filing per office; and a candidacies[] array was added. Records may carry vgId: null — see provenance.vgId for why.",
-  "generatedAt": "2026-11-30T15:16:12+00:00",
-  "count": 784,
+  "generatedAt": "2026-11-30T15:42:33+00:00",
+  "count": 782,
   "mergedVgIds": {
-   "vg-ga-p-000376": "vg-ga-p-000222"
+   "vg-ga-p-000299": "vg-ga-p-000062",
+   "vg-ga-p-000329": "vg-ga-p-000115",
+   "vg-ga-p-000376": "vg-ga-p-000222",
+   "vg-ga-p-000619": "vg-ga-p-000223",
+   "vg-ga-p-000657": "vg-ga-p-000192",
+   "vg-ga-p-000672": "vg-ga-p-000236"
   },
   "scope": "Georgia officeholders and 2026 ballot candidates: state legislators, statewide executives, the Georgia federal delegation, and every candidate on a race in races.json; plus former state legislators who served in a session in seat-history scope (role.status \"former\", keyed legis:<legisGaGovId>).",
   "sources": [
@@ -28,12 +33,12 @@
    "unresolved": "no lookup has populated this identifier yet; a null here is NOT a claim that none exists"
   },
   "coverage": {
-   "people": 784,
-   "officeholders": 302,
-   "candidateOnly": 482,
-   "withVgId": 704,
+   "people": 782,
+   "officeholders": 303,
+   "candidateOnly": 479,
+   "withVgId": 702,
    "unkeyed": 80,
-   "withAnyFiling": 651,
+   "withAnyFiling": 649,
    "candidacies": 718,
    "ambiguous": []
   }
@@ -15365,11 +15370,38 @@
     "openSecretsId": null,
     "fecCandidateIds": [],
     "peachfileFilerEntityIds": [
-     "103585"
+     "103585",
+     "104837"
     ],
-    "votegaCandidateIds": []
+    "votegaCandidateIds": [
+     "ga-senate-44-2026-d-2"
+    ]
    },
-   "candidacies": [],
+   "candidacies": [
+    {
+     "raceId": "ga-senate-44-2026",
+     "candidateId": "ga-senate-44-2026-d-2",
+     "cycle": 2026,
+     "level": "state",
+     "office": "Georgia State Senate",
+     "district": 44,
+     "party": "Democrat",
+     "phases": [
+      "primary",
+      "general"
+     ],
+     "isIncumbent": false,
+     "withdrawn": false,
+     "disqualified": false,
+     "peachfileFilerEntityId": "104837",
+     "fecCandidateId": null,
+     "filingProvenance": {
+      "method": "seat+surname",
+      "confidence": "high",
+      "source": "scripts/lib/ga_match.py"
+     }
+    }
+   ],
    "provenance": {
     "peachfileFilerEntityIds": {
      "method": "seat+surname",
@@ -17895,11 +17927,38 @@
     "openSecretsId": null,
     "fecCandidateIds": [],
     "peachfileFilerEntityIds": [
-     "101120"
+     "101120",
+     "105324"
     ],
-    "votegaCandidateIds": []
+    "votegaCandidateIds": [
+     "ga-senate-15-2026-d-3"
+    ]
    },
-   "candidacies": [],
+   "candidacies": [
+    {
+     "raceId": "ga-senate-15-2026",
+     "candidateId": "ga-senate-15-2026-d-3",
+     "cycle": 2026,
+     "level": "state",
+     "office": "Georgia State Senate",
+     "district": 15,
+     "party": "Democrat",
+     "phases": [
+      "primary",
+      "general"
+     ],
+     "isIncumbent": false,
+     "withdrawn": false,
+     "disqualified": false,
+     "peachfileFilerEntityId": "105324",
+     "fecCandidateId": null,
+     "filingProvenance": {
+      "method": "seat+surname",
+      "confidence": "high",
+      "source": "scripts/lib/ga_match.py"
+     }
+    }
+   ],
    "provenance": {
     "peachfileFilerEntityIds": {
      "method": "seat+surname",
@@ -27467,10 +27526,18 @@
    "vgId": "vg-ga-p-000395",
    "name": {
     "full": "Farooq Mughal",
-    "first": null,
-    "last": null
+    "first": "Farooq",
+    "last": "Mughal"
    },
-   "role": null,
+   "role": {
+    "level": "state",
+    "office": "legislator",
+    "chamber": "House of Representatives",
+    "district": 105,
+    "party": "Democratic",
+    "status": "former",
+    "lastSession": "2023-2024 Regular Session"
+   },
    "ids": {
     "rosterId": null,
     "executiveId": null,
@@ -39825,64 +39892,6 @@
    }
   },
   {
-   "vgId": "vg-ga-p-000619",
-   "name": {
-    "full": "Tremaine \"Teddy\" Reese",
-    "first": null,
-    "last": null
-   },
-   "role": null,
-   "ids": {
-    "rosterId": null,
-    "executiveId": null,
-    "ocdPersonId": null,
-    "legisGaGovId": null,
-    "ballotpediaId": null,
-    "bioguideId": null,
-    "govtrackId": null,
-    "openSecretsId": null,
-    "fecCandidateIds": [],
-    "peachfileFilerEntityIds": [
-     "105324"
-    ],
-    "votegaCandidateIds": [
-     "ga-senate-15-2026-d-3"
-    ]
-   },
-   "candidacies": [
-    {
-     "raceId": "ga-senate-15-2026",
-     "candidateId": "ga-senate-15-2026-d-3",
-     "cycle": 2026,
-     "level": "state",
-     "office": "Georgia State Senate",
-     "district": 15,
-     "party": "Democrat",
-     "phases": [
-      "primary",
-      "general"
-     ],
-     "isIncumbent": false,
-     "withdrawn": false,
-     "disqualified": false,
-     "peachfileFilerEntityId": "105324",
-     "fecCandidateId": null,
-     "filingProvenance": {
-      "method": "seat+surname",
-      "confidence": "high",
-      "source": "scripts/lib/ga_match.py"
-     }
-    }
-   ],
-   "provenance": {
-    "peachfileFilerEntityIds": {
-     "method": "seat+surname",
-     "confidence": "high",
-     "source": "scripts/lib/ga_match.py"
-    }
-   }
-  },
-  {
    "vgId": "vg-ga-p-000620",
    "name": {
     "full": "Chuck Hand",
@@ -42006,64 +42015,6 @@
      "withdrawn": false,
      "disqualified": false,
      "peachfileFilerEntityId": "103763",
-     "fecCandidateId": null,
-     "filingProvenance": {
-      "method": "seat+surname",
-      "confidence": "high",
-      "source": "scripts/lib/ga_match.py"
-     }
-    }
-   ],
-   "provenance": {
-    "peachfileFilerEntityIds": {
-     "method": "seat+surname",
-     "confidence": "high",
-     "source": "scripts/lib/ga_match.py"
-    }
-   }
-  },
-  {
-   "vgId": "vg-ga-p-000657",
-   "name": {
-    "full": "Saira Draper",
-    "first": null,
-    "last": null
-   },
-   "role": null,
-   "ids": {
-    "rosterId": null,
-    "executiveId": null,
-    "ocdPersonId": null,
-    "legisGaGovId": null,
-    "ballotpediaId": null,
-    "bioguideId": null,
-    "govtrackId": null,
-    "openSecretsId": null,
-    "fecCandidateIds": [],
-    "peachfileFilerEntityIds": [
-     "104837"
-    ],
-    "votegaCandidateIds": [
-     "ga-senate-44-2026-d-2"
-    ]
-   },
-   "candidacies": [
-    {
-     "raceId": "ga-senate-44-2026",
-     "candidateId": "ga-senate-44-2026-d-2",
-     "cycle": 2026,
-     "level": "state",
-     "office": "Georgia State Senate",
-     "district": 44,
-     "party": "Democrat",
-     "phases": [
-      "primary",
-      "general"
-     ],
-     "isIncumbent": false,
-     "withdrawn": false,
-     "disqualified": false,
-     "peachfileFilerEntityId": "104837",
      "fecCandidateId": null,
      "filingProvenance": {
       "method": "seat+surname",
