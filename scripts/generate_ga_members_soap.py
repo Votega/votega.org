@@ -645,10 +645,12 @@ def main(argv=None):
             # frozen archive and in the votes of the biennium they served.
             "departingCohort": [line(m) + (f" [{m['status']}]" if m.get("status") else "")
                                 for m in departing],
-            # A brand-new member is published under the FORMAL legis.ga.gov name, and
-            # build_entity_pages.py slugs the entity URL on it. Settle each name (override
-            # `name`/`firstName`/`lastName` by legisGaGovId) BEFORE the first entity
-            # build; changing one afterwards moves a live URL.
+            # A brand-new member is published under the FORMAL legis.ga.gov name (unless
+            # ga-members-elect.json staged one for the seat, above), and build_entity_pages.py
+            # slugs the entity URL on it. Settle each name BEFORE the first entity build;
+            # changing one afterwards moves a live URL. An override in ga-members-overrides.json
+            # is keyed by the published name or an OCD id: apply_member_overrides does NOT
+            # match a legisGaGovId key.
             "newMemberNameReview": [
                 f"{m['name']!r} -> /ga-legislators/{slugify_member(m)}/ "
                 f"(legisGaGovId {m['legisGaGovId']})" for m in incoming],

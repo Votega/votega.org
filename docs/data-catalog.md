@@ -61,7 +61,7 @@ Field detail: `docs/data-schemas.md` (§ `current-members.json`, federal sponsor
 | `federal-en-bloc-nominees.json` | Senate en bloc nomination votes | `generate_federal_votes_data.py` | `update-federal-votes` | `votega-nominations.js` | ga-federal-legislators |
 | `curated-federal-bills.json` | hand (key federal votes) | hand | — | `build_federal_votes_slices.py` | — |
 | `federal-party-unity.json` | derived from federal votes (`lib/party_unity.py`) | `generate_federal_party_unity.py` | `update-federal-votes` | `federal-legislator.html`, MCP | ga-federal-legislators |
-| `federal-congresses/` | frozen copies at each Congress's end | `freeze_federal_congress.py`, `freeze_congress_committees.py` | once per Congress (`freeze-federal-delegation`) | `federal-legislator.html` | ga-federal-legislators |
+| `federal-congresses/` | frozen copies at each Congress's end; `<slug>/departed/<bioguideId>/` for a member who left mid-term | `freeze_federal_congress.py`, `freeze_congress_committees.py`; `generate_current_members_data.py` (mid-term departures) | once per Congress (`freeze-federal-delegation`) | `federal-legislator.html` | ga-federal-legislators |
 | `federal-departure-labels.json` | hand (rollover decision D12) | hand | — | `federal-legislator.html` | — |
 | `ga-congress-trades.json` | kadoa-org/congress-trading-monitor (House and Senate disclosures) | `generate_ga_congress_trades.py` | `update-ga-congress-trades`: Sundays | `ga-congress-trades.html`, `federal-legislator.html` | — |
 | `presidential-executive-orders.json` | Federal Register API (plus whitehouse.gov for recent orders) | `generate_presidential_executive_orders.py` | `update-presidential-executive-orders`: twice daily | `federal-executive.html` | — |

@@ -1245,10 +1245,11 @@ def build_federal_legislators(records, urls, prior, new_state):
     return count
 
 
-def _former_federal_banner(m, slug, label, holder):
+def _former_federal_banner(m, slug, label, holder, left=None):
     """The "Former member" banner: fact and date only (D6), then the approved label, whose
-    certified-results links are how each departure is sourced, then the seat's holder."""
-    sentence = html.escape(fedp.departure_sentence(m, slug))
+    certified-results links are how each departure is sourced, then the seat's holder.
+    `left` is set for a mid-term departure (when they left office, as far as is known)."""
+    sentence = html.escape(fedp.departure_sentence(m, slug, left=left))
     if label:
         sentence += " " + html.escape(label["label"].rstrip(".")) + "."
         links = [f'<a href="{html.escape(r["url"], quote=True)}">{html.escape(r["title"])}</a>'
@@ -1296,6 +1297,11 @@ def _build_former_federal(former, frozen, data, urls, seen, prior, new_state):
         chamber = "U.S. Senate" if sen else "U.S. House of Representatives"
         years = "–".join(str(y) for y in fedp.congress_slug_years(slug))
         label = labels.get(bid)
+        # A mid-term departure reads its own snapshot (federal-congresses/<slug>/departed/<id>/)
+        # and says when it left office; everyone else left at the end of the term.
+        snapshot = (frozen[slug].get("departed") or {}).get(bid)
+        data_root = (frozen[slug].get("roots") or {}).get(bid)
+        left = fedp.left_office_text(slug, snapshot, label)
         _dir_add("congress", f"Former Members from Georgia ({slug} Congress)", 2,
                  (district if isinstance(district, int) else 0, name),
                  (f"{name} — District {district}" if district and not sen else name), permalink)
@@ -1308,12 +1314,13 @@ def _build_former_federal(former, frozen, data, urls, seen, prior, new_state):
             "jobTitle": fedp.job_title(m), "url": SITE_URL + permalink,
             "affiliation": party or None,
         })
-        banner = _former_federal_banner(m, slug, label, holders.get(district) if not sen else None)
+        banner = _former_federal_banner(m, slug, label, holders.get(district) if not sen else None,
+                                        left if snapshot else None)
         entity = {"type": "us-congress", "id": bid, "name": name, "title": fedp.job_title(m),
                   "chamber": chamber, "district": district, "party": party,
-                  "former": {"congress": slug, "leftOffice": fedp.term_end_text(slug),
+                  "former": {"congress": slug, "leftOffice": left,
                              "label": label["label"] if label else None}}
-        manifest = frozen[slug]["manifest"]
+        manifest = snapshot or frozen[slug]["manifest"]
         data_date = _date_only(manifest.get("frozenAt"))
         lastmod = resolve_lastmod(permalink, {"e": entity, "t": share_title, "d": desc, "b": banner},
                                   data_date, prior, new_state)
@@ -1321,7 +1328,9 @@ def _build_former_federal(former, frozen, data, urls, seen, prior, new_state):
               "share-title": yaml_quote(share_title), "share-description": yaml_quote(desc),
               "permalink": permalink, "last_modified_at": lastmod, "entity": entity}
         bc = breadcrumbs(fm, [("Home", "/"), ("U.S. Congress", "/federal-reps"), (name, None)])
-        ve = {"id": bid, "frozen": slug, "former": {"leftOffice": fedp.term_end_text(slug)}}
+        ve = {"id": bid, "frozen": slug, "former": {"leftOffice": left}}
+        if data_root:  # the page's files live in the snapshot, not the whole-Congress freeze
+            ve["frozenRoot"] = data_root
         body = (f'<script>window.VOTEGA_ENTITY = {json.dumps(ve)};</script>\n'
                 f"{ld}\n{bc}\n{banner}"
                 f"{{% include entity/federal-legislator.html %}}")

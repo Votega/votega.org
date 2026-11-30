@@ -16,6 +16,7 @@ from lib.http import fetch_bytes, fetch_json
 from lib.atomic_io import write_json_atomic
 from lib.congress_session import congress_ordinal, current_congress
 from lib import federal_turnover as turnover
+from lib import federal_pages
 from lib.federal_sponsorship import (
     as_recent_sponsored, carriable, fetch_member_legislation, load_previous,
     most_recent, write_sponsorship_artifacts,
@@ -490,6 +491,22 @@ def main():
         print(f"  {why}")
         if not ok:
             sys.exit(1)
+        # A Georgia member leaving MID-TERM would take their page and vgId with them: no
+        # freeze holds them yet, and the votes and sponsorship runs drop their files next.
+        # Copy what their page needs first (lib/federal_pages.snapshot_departed); at a
+        # turnover the outgoing Congress's freeze already covers everyone.
+        if run_kind != turnover.TURNOVER:
+            try:
+                kept = federal_pages.snapshot_departures(
+                    departed, PREVIOUS['members'], congress_ordinal(CURRENT_CONGRESS),
+                    CURRENT_CONGRESS, data_dir,
+                    os.path.join(data_dir, os.path.basename(federal_pages.FROZEN_ROOT)))
+            except OSError as e:
+                print(f"Error: could not snapshot a departing Georgia member ({e}). Not committing: "
+                      f"dropping them now would lose their page.")
+                sys.exit(1)
+            for bid, what in kept:
+                print(f"  Georgia departure {bid}: {what}")
         enriched_members = [m for m in enriched_members if m.get('currentMember') is not False]
 
     rollover = None

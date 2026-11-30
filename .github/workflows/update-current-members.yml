@@ -106,9 +106,12 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # federal-congresses/: a mid-term departure's snapshot, written by this run
+          # (lib/federal_pages.snapshot_departed); otherwise unchanged.
           git add -f assets/data/current-members.json \
                      assets/data/federal-sponsorship-index.json \
-                     assets/data/federal-sponsorship
+                     assets/data/federal-sponsorship \
+                     assets/data/federal-congresses
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

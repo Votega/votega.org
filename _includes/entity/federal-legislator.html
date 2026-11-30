@@ -478,10 +478,14 @@
   // the live files describe the CURRENT Congress and no longer carry the member. Every
   // data URL below goes through dataUrl(), never a literal 'assets/data/…' path, so a
   // frozen page cannot silently mix in the next Congress's data.
+  // A member who left mid-term reads a snapshot of their own instead,
+  // federal-congresses/<congress>/departed/<bioguideId>/ (`frozenRoot`); FROZEN_CONGRESS
+  // still names the Congress in the page's labels.
   const FROZEN_CONGRESS = (window.VOTEGA_ENTITY && window.VOTEGA_ENTITY.frozen) || null;
+  const FROZEN_ROOT = (FROZEN_CONGRESS && window.VOTEGA_ENTITY.frozenRoot) || FROZEN_CONGRESS;
   const FORMER = (FROZEN_CONGRESS && window.VOTEGA_ENTITY.former) || null;
   function dataUrl(name) {
-    return getBasePath() + 'assets/data/' + (FROZEN_CONGRESS ? 'federal-congresses/' + FROZEN_CONGRESS + '/' : '') + name;
+    return getBasePath() + 'assets/data/' + (FROZEN_ROOT ? 'federal-congresses/' + FROZEN_ROOT + '/' : '') + name;
   }
 
   if (!bioguideId) {
@@ -516,8 +520,10 @@
           source:  (data.metadata || {}).source || 'Congress.gov API',
           // A frozen record is not stale by age, so it opts out of the "older than usual" rule.
           dataset: FROZEN_CONGRESS ? undefined : 'current-members',
+          // A mid-term snapshot is on this site only until its Congress is frozen there.
           repo:    { url: 'https://github.com/Votega/ga-federal-legislators' +
-                          (FROZEN_CONGRESS ? '/tree/main/sessions/' + FROZEN_CONGRESS : '') },
+                          (FROZEN_CONGRESS && FROZEN_ROOT === FROZEN_CONGRESS
+                            ? '/tree/main/sessions/' + FROZEN_CONGRESS : '') },
         });
       }
       const allMembers = data.members || [];

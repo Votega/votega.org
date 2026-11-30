@@ -34,7 +34,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib.atomic_io import write_json_atomic  # noqa: E402
 from lib.federal_pages import (CURATED, EN_BLOC, FROZEN_ROOT, MANIFEST, MEMBERS,  # noqa: E402
                                SPONSOR_DIR, SPONSOR_INDEX, UNITY, VOTES_DIR, VOTES_INDEX,
-                               VOTES_KEYVOTES, congress_slug_years, federal_permalink)
+                               VOTES_KEYVOTES, congress_slug_years, departed_ids,
+                               federal_permalink)
 from publish_federal_delegation import SLUG_RE, assert_same_congress  # noqa: E402  (one implementation)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -139,8 +140,11 @@ def freeze(slug, data_dir, out_root, *, kind="provisional", overwrite=False, now
         if existing.get("kind") == "final" and not overwrite:
             raise FreezeError(f"{slug} already has a FINAL freeze; re-run with --overwrite to replace it deliberately")
         # A URL, once frozen, is a promise: replacing the freeze may not drop or move one.
+        # A member who left mid-term is off the live roster, so off this freeze, but their
+        # snapshot (federal-congresses/<slug>/departed/<id>/) still keeps their URL.
         old, new = existing.get("urls") or {}, p["urls"]
-        broken = sorted(b for b in old if new.get(b) != old[b])
+        kept = departed_ids(out_root, slug)
+        broken = sorted(b for b in old if new.get(b) != old[b] and b not in kept)
         if broken and not overwrite:
             raise FreezeError(f"the new freeze would drop or change the page URL of {broken}; "
                               f"pass --overwrite only if that is intended")
