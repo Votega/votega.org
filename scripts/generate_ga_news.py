@@ -177,6 +177,21 @@ def name_parts(person):
     return surname_key, givens
 
 
+def latest_cycle(people):
+    """The newest election cycle any candidacy in the crosswalk belongs to, or None."""
+    cycles = [c.get("cycle") for p in people for c in (p.get("candidacies") or [])
+              if isinstance(c.get("cycle"), int)]
+    return max(cycles) if cycles else None
+
+
+def active_candidacy(person, cycle):
+    """True when `person` is on the ballot in `cycle`: a candidacy in it that was not
+    withdrawn or disqualified."""
+    return cycle is not None and any(
+        c.get("cycle") == cycle and not c.get("withdrawn") and not c.get("disqualified")
+        for c in (person.get("candidacies") or []))
+
+
 def build_entity_index(people):
     """surname_key -> [ {vgId, name, givens, officeholder} ] for linkable people.
 
@@ -189,13 +204,17 @@ def build_entity_index(people):
     """
     by_surname = {}
     indexed = 0
+    cycle = latest_cycle(people)
     for p in people:
         if not (p.get("role") or p.get("vgId")):
             continue
         # Former legislators (minted for seat history) are not news matches: adding them
         # would also change which surnames are unique ("Collins" stops pinning Rep. Mike
-        # Collins once a former Rep. J Collins is indexed).
-        if (p.get("role") or {}).get("status") == "former":
+        # Collins once a former Rep. J Collins is indexed). Unless they are on the ballot
+        # again: a former member running in the latest cycle (2026 HD 105's Farooq Mughal,
+        # now a member-elect) is matched like any other candidate, as he was before his
+        # record took the former role.
+        if (p.get("role") or {}).get("status") == "former" and not active_candidacy(p, cycle):
             continue
         surname_key, givens = name_parts(p)
         if not surname_key:
