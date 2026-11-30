@@ -18,6 +18,7 @@ PATCHED = (
     "LASTMOD_STATE_PATH", "ENTITIES_DIR", "ENTITY_URLS_PATH", "SERVED_ENTITY_URLS_PATH",
     "FEATURED_RACES_PATH", "SHARE_MANIFEST_PATH", "CATEGORY_BUILDERS",
     "build_directory_pages", "load", "plan_candidate_permalinks", "featured_races",
+    "FORMER_LEGISLATORS_PATH", "FORMER_FEDERAL_PATH", "MEMBERS_ELECT_PATH",
 )
 
 
@@ -34,6 +35,11 @@ def run_main(prior, builders, directory=lambda p, n: 0):
         b.ENTITY_URLS_PATH = os.path.join(tmp, "u1.json")
         b.SERVED_ENTITY_URLS_PATH = os.path.join(tmp, "u2.json")
         b.FEATURED_RACES_PATH = os.path.join(tmp, "f.json")
+        # The _data build artifacts too: main() writes them, and the real ones belong to
+        # the last real build (this test used to blank them).
+        b.FORMER_LEGISLATORS_PATH = os.path.join(tmp, "former.json")
+        b.FORMER_FEDERAL_PATH = os.path.join(tmp, "former-federal.json")
+        b.MEMBERS_ELECT_PATH = os.path.join(tmp, "members-elect.json")
         b.SHARE_MANIFEST_PATH = os.path.join(tmp, "share", "m.json")
         b.CATEGORY_BUILDERS = builders
         b.build_directory_pages = directory

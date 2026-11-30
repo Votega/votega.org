@@ -8,7 +8,7 @@
     {%- assign e = page.entity -%}
     {%- if e.retired == "lost" %}<p class="retired-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><strong>Election decided.</strong> {{ e.name | escape }} did not win this race. This page is kept so existing links still work.{% if e.race %} <a href="{{ e.race.url | relative_url }}">See the race</a>.{% endif %}</p>
     {%- elsif e.retired %}<p class="retired-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><strong>No longer on the ballot.</strong> {{ e.name | escape }} is not on the current ballot for this race. This page is kept so existing links still work.{% if e.race %} <a href="{{ e.race.url | relative_url }}">See who is running</a>.{% endif %}</p>
-    {%- elsif e.won %}<p class="retired-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><strong>Won this election.</strong> {{ e.name | escape }} won this race; the results are certified.{% if e.race %} <a href="{{ e.race.url | relative_url }}">See the race</a>.{% endif %}</p>{% endif %}
+    {%- elsif e.won %}<p class="retired-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><strong>Won this election.</strong> {{ e.name | escape }} won this race; the results are certified.{% if e.takesOffice %} Takes office {{ e.takesOffice.dateLabel }} as {{ e.takesOffice.office }}.{% endif %}{% if e.race %} <a href="{{ e.race.url | relative_url }}">See the race</a>.{% endif %}</p>{% endif %}
     <h1 style="margin:0 0 .5rem;">{{ e.name | escape }}</h1>
     {%- if e.about %}{% for para in e.about %}<p>{{ para | escape }}</p>{% endfor %}{% endif %}
     {%- if e.race %}<p>Race page: <a href="{{ e.race.url | relative_url }}">{{ e.race.name | escape }}</a></p>{% endif %}
@@ -626,6 +626,10 @@
     const retiredReason = _ent.retired || null;
     const isRetired = !!retiredReason;
     const isWon = !!_ent.won;
+    // A new member, until the convening date (build_entity_pages.py stops setting it then;
+    // the date check also covers a page built before that day and served after it).
+    const took = _ent.takesOffice && new Date().toISOString().slice(0, 10) < _ent.takesOffice.date
+      ? ` Takes office ${escHtmlGa(_ent.takesOffice.dateLabel)} as ${escHtmlGa(_ent.takesOffice.office)}.` : '';
     const noteBody = retiredReason === 'lost'
       ? `<strong>Election decided.</strong> ${escHtmlGa(candidate.name)} did not win this race. This page is kept so existing links still work.
          <a href="${escHtmlGa(raceUrl)}">See the race</a>.`
@@ -633,7 +637,7 @@
         ? `<strong>No longer on the ballot.</strong> ${escHtmlGa(candidate.name)} is not on the current ballot for this race. This page is kept so existing links still work.
            <a href="${escHtmlGa(raceUrl)}">See who is running</a>.`
         : isWon
-          ? `<strong>Won this election.</strong> ${escHtmlGa(candidate.name)} won this race; the results are certified.
+          ? `<strong>Won this election.</strong> ${escHtmlGa(candidate.name)} won this race; the results are certified.${took}
              <a href="${escHtmlGa(raceUrl)}">See the race</a>.`
           : '';
     const retiredHtml = noteBody

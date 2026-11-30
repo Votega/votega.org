@@ -42,6 +42,7 @@ from datetime import datetime, timezone
 from lib.atomic_io import write_json_atomic
 from lib.ga_identity import apply_identity_slots, load_pin_overrides
 from lib import ga_ledger as LEDGER
+from lib import ga_members_elect as members_elect
 from lib.ga_legislator_pages import assign_votega_urls, base_slug
 from lib.ga_leadership import committee_index, normalize_title
 from lib.ga_roster import (EXECUTIVE_CHAMBER, apply_member_overrides, biennium_slug, convening_date,
@@ -511,6 +512,24 @@ def main(argv=None):
     patched, injected = apply_member_overrides(members, OVERRIDES_FILE, session=tag)
     print(f"\n  overrides: patched {patched}, injected {injected}")
 
+    # Members-elect (lib/ga_members_elect.py): at a rollover, give each newcomer the name
+    # approved for their seat before anything is slugged on it, and compare the listing's
+    # newcomers with the seats the election changed. Both report into `review` only.
+    staged, cohort = None, None
+    if rollover:
+        newcomer_ids = {m.get("legisGaGovId") for m in members
+                        if m.get("legisGaGovId") in in_listing
+                        and m["legisGaGovId"] not in by_legis_id}
+        elect_doc = members_elect.load()
+        staged = members_elect.apply_staged_names(members, newcomer_ids, elect_doc, tag)
+        cohort = members_elect.cohort_check(members, newcomer_ids, elect_doc, tag)
+        if staged is None:
+            print(f"  members-elect: no assets/data/ga-members-elect.json for {tag}; "
+                  f"newcomers keep their legis.ga.gov names (review them before the build)")
+        else:
+            print(f"  members-elect: {len(staged[0])} staged name(s) applied, "
+                  f"{len(staged[1])} not applied, {len(cohort)} cohort difference(s)")
+
     members.sort(key=lambda m: (m.get("chamber") or "", m.get("name") or ""))
 
     # Identity slots (ocdPersonId / ballotpediaId + provenance). ADDITIVE and
@@ -623,6 +642,12 @@ def main(argv=None):
                 for m in preserved],
             "overridesOutOfScope": skipped,
         })
+        if staged is not None:
+            output["review"].update({
+                "membersElectNamesApplied": staged[0],
+                "membersElectNamesNotApplied": staged[1],
+                "membersElectCohortDifferences": cohort,
+            })
     LEDGER.save_ledger(ledger, ledger_path)
     write_json_atomic(output_file, output, indent=2)
 
