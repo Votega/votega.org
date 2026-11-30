@@ -41,6 +41,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib.federal_pages import FROZEN_ROOT, load_frozen  # noqa: E402
 from lib.ga_identity import (SLOTS, is_ocd_id, ledger_keys, executive_keys, ambiguities, pin_patch,  # noqa: E402
                              REMEDIES, KIND_LABELS, PINS_FIELD)
 
@@ -176,6 +177,13 @@ def unaccounted_inputs(people, members, federal, cand_ids):
             errors.append(f"{len(missing)} {label} have no record in the crosswalk, "
                           f"e.g. {', '.join(missing[:3])} -- a partial build")
     return errors
+
+
+def known_bio_ids(federal, frozen):
+    """Every bioguide id the crosswalk may reference: the live roster's, and those of former
+    members in a frozen delegation (they leave current-members.json at the turnover)."""
+    return ({m["bioguideId"] for m in federal}
+            | {bio for f in frozen.values() for bio in f["members"]})
 
 
 def known_ocd_ids(members, executives):
@@ -485,7 +493,7 @@ def main():
     races   = load(RACES_FILE)
 
     ocd_ids  = known_ocd_ids(members, load(EXECUTIVE_FILE)["officials"])
-    bio_ids  = {m["bioguideId"] for m in federal}
+    bio_ids  = known_bio_ids(federal, load_frozen(os.path.join(REPO_ROOT, FROZEN_ROOT)))
     filer_ids = set(filers)
     fec_ids  = set(fec.get("candidates", {}))
     cand_ids = set()

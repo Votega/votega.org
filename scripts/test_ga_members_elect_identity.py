@@ -99,6 +99,7 @@ def build(mod, d, members, pages=None, sessions=None, **kw):
             json.dump(obj, f)
         setattr(mod, attr, p)
     mod.LEDGER_FILE = os.path.join(d, "ledger.json")
+    mod.FROZEN_FEDERAL_ROOT = os.path.join(d, "frozen")
     mod.OUTPUT_FILE = os.path.join(d, "out.json")
     mod.main()
     with open(mod.OUTPUT_FILE) as f:

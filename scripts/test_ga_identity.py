@@ -275,6 +275,7 @@ def build(mod, d, members, ledger_assign=None, sessions=None, xov=None):
     mod.OVERRIDES_FILE = w("ov.json", {})
     mod.XWALK_OVERRIDES_FILE = w("xov.json", xov or {})
     mod.SESSIONS_SNAPSHOT_FILE = w("sessions.json", sessions or {})   # former members, if any
+    mod.FROZEN_FEDERAL_ROOT = os.path.join(d, "frozen")               # none frozen
     mod.LEGISLATOR_PAGES_FILE = w("pages.json", {})
     mod.LEDGER_FILE = os.path.join(d, "ledger.json")
     if ledger_assign is not None:
