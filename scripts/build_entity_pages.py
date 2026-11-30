@@ -34,6 +34,7 @@ from lib.ga_former import (load_frozen, former_records, bienniums_for, departure
                            departure_note, departure_source_html, job_title,
                            service_years)
 from lib.ga_sessions import session_slug
+from lib import ga_members_elect as members_elect
 from lib import federal_pages as fedp
 from lib.candidate_standing import (LIVE, OFF_BALLOT, LOST, WON, overall, standing, officeholder_target,
                                     active_candidates, all_candidate_ids, all_member_ids)
@@ -829,6 +830,11 @@ _DIRECTORY = []
 # /ga-state-reps (the human path to these pages; the directory is the crawl path).
 _FORMER = []
 FORMER_LEGISLATORS_PATH = os.path.join(ROOT, "_data", "former_legislators.json")
+# The incoming General Assembly (assets/data/ga-members-elect.json), read once; written as
+# _data/members_elect.json for the Members-elect list on /ga-state-reps, and used for the
+# "takes office" line on new members' candidate pages. Both stop on the convening date.
+_MEMBERS_ELECT = members_elect.load()
+MEMBERS_ELECT_PATH = os.path.join(ROOT, "_data", "members_elect.json")
 # The federal counterpart (D12), for the server-rendered list on /federal-reps.
 _FORMER_FEDERAL = []
 FORMER_FEDERAL_PATH = os.path.join(ROOT, "_data", "former_congress.json")
@@ -1577,6 +1583,11 @@ def build_candidates(records, urls, prior, new_state):
             entity["retired"] = state
         elif state == WON:
             entity["won"] = True
+            # A new member's only page until the roster lists them: say when they take
+            # office (lib/ga_members_elect.py; gone on the convening date).
+            took = members_elect.candidate_takes_office(_MEMBERS_ELECT, cid)
+            if took:
+                entity["takesOffice"] = took
         lastmod = resolve_lastmod(permalink, {"e": entity, "t": share_title, "d": page_desc},
                                   data_date, prior, new_state)
         fm = {
@@ -1599,6 +1610,8 @@ def build_candidates(records, urls, prior, new_state):
         bc = breadcrumbs(fm, crumbs)
         flags = (f', "retired": {json.dumps(state)}' if retired
                  else ', "won": true' if state == WON else "")
+        if entity.get("takesOffice"):
+            flags += f', "takesOffice": {json.dumps(entity["takesOffice"])}'
         body = (f'<script>window.VOTEGA_ENTITY = {{"id": {json.dumps(cid)}{flags}}};</script>\n'
                 f"{ld}\n{bc}\n"
                 f"{{% include entity/candidate.html %}}")
@@ -2046,6 +2059,8 @@ def main():
     write_json_atomic(FORMER_LEGISLATORS_PATH, former_legislators(_FORMER),
                       separators=(",", ":"))
     write_json_atomic(FORMER_FEDERAL_PATH, former_federal(_FORMER_FEDERAL), separators=(",", ":"))
+    write_json_atomic(MEMBERS_ELECT_PATH, members_elect.page_view(_MEMBERS_ELECT, urls),
+                      separators=(",", ":"))
     if not degraded:
         write_json_atomic(LASTMOD_STATE_PATH, new_state, separators=(",", ":"))
     os.makedirs(os.path.dirname(SHARE_MANIFEST_PATH), exist_ok=True)

@@ -10,6 +10,9 @@ share-description: "Directory of Georgia General Assembly members, State Senator
 <p>Georgia's annual legislative session is 40 days at the beginning of the year. During that time, our State Senators and Representatives gather inside the Capitol in Atlanta to discuss bills and vote to create new laws. Together they make up the Georgia General Assembly, which is the legislative branch of our state government.</p>
 
 <p>The General Assembly is made up of two chambers: the Senate and the House of Representatives. There are 56 State Senators and 180 State Representatives, each representing a district of voters across Georgia. Georgia House and Senate members serve two-year terms, with all seats up for election every two years.</p>
+{%- if site.data.members_elect.groups and site.data.members_elect.groups.size > 0 %}
+<p class="former-jump">The new General Assembly takes office {{ site.data.members_elect.takesOfficeLabel }}. See the <a href="#members-elect">members-elect</a> for the {{ site.data.members_elect.changing }} seats that change hands.</p>
+{%- endif %}
 {%- if site.data.former_legislators.groups and site.data.former_legislators.groups.size > 0 %}
 <p class="former-jump">Looking for someone who has left the General Assembly? See <a href="#former">former legislators</a>.</p>
 {%- endif %}
@@ -187,6 +190,30 @@ share-description: "Directory of Georgia General Assembly members, State Senator
 <div id="membersOutput"></div>
 
 <p id="dataStamp" class="data-stamp"></p>
+
+{%- comment -%}
+  Members-elect: the seats the general election changed, until the new General Assembly
+  takes office. _data/members_elect.json is a build artifact of scripts/build_entity_pages.py
+  (from assets/data/ga-members-elect.json, lib/ga_members_elect.page_view); it is empty from
+  the convening date on, and absent when that script has not run, and then the section is
+  omitted. Server-rendered so the links exist in the raw HTML.
+{%- endcomment -%}
+{%- assign elect = site.data.members_elect -%}
+{%- if elect.groups and elect.groups.size > 0 %}
+<section class="former-legislators" id="members-elect" aria-labelledby="electHeading">
+  <h2 id="electHeading">Members-elect</h2>
+  <p class="former-intro">The new General Assembly takes office {{ elect.takesOfficeLabel }}. These {{ elect.changing }} seats change hands; every other member was re-elected. Until then, the list above shows the members serving now.</p>
+  {%- for group in elect.groups %}
+  <h3>{% if group.chamber == "Senate" %}Senate{% else %}House of Representatives{% endif %}</h3>
+  <ul class="former-list">
+    {%- for r in group.rows %}
+    <li>{% if r.url %}<a href="{{ r.url | relative_url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if r.party != "" %} ({{ r.party }}){% endif %}
+      <span class="former-meta">District {{ r.district }} · {{ r.note }}</span></li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</section>
+{%- endif %}
 
 {%- comment -%}
   Former members: the human path to their pages (the footer directory is the crawl path).

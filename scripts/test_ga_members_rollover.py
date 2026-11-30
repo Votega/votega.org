@@ -107,7 +107,7 @@ class Env:
     """One temp dir with a committed roster, an overrides file and a patched producer."""
 
     def __init__(self, session=(NEW_TAG, NEW_SID), overrides=None, archived=True,
-                 listing=None, first_term_ids=(), special_ids=(), labels=True):
+                 listing=None, first_term_ids=(), special_ids=(), labels=True, elect=None):
         self.d = tempfile.TemporaryDirectory()
         self.committed = committed_roster()
         self.members_path = os.path.join(self.d.name, "ga-members.json")
@@ -126,6 +126,9 @@ class Env:
             "get_members_by_session", "get_member", "get_committees_by_session",
             "load_pin_overrides", "fetch_archived_roster")}
         G.MEMBERS_FILE, G.OVERRIDES_FILE = self.members_path, self.overrides_path
+        # Never the repo's real assets/data/ga-members-elect.json (it is for 2027_28 too).
+        self._elect_load = G.members_elect.load
+        G.members_elect.load = lambda: elect
         # The approved departure labels: True = one for everybody leaving, False = no file, a
         # callable = a doctored copy.
         G.DEPARTURE_LABELS_FILE = os.path.join(self.d.name, "labels.json")
@@ -172,6 +175,7 @@ class Env:
     def close(self):
         for k, v in self.saved.items():
             setattr(G, k, v)
+        G.members_elect.load = self._elect_load
         self.d.cleanup()
 
 
@@ -398,6 +402,58 @@ def departure_gate_cases():
         env.close()
 
 
+def members_elect_cases():
+    print("--new-biennium applies approved members-elect names and checks the cohort")
+    def seat(chamber, d, name, last, approved=True, kind="new"):
+        return {"chamber": chamber, "district": d, "kind": kind, "name": name,
+                "firstName": name.split()[0], "lastName": last, "ballotName": name,
+                "nameApproved": approved, "candidateId": f"c-{chamber[0]}{d}"}
+    doc = {"metadata": {"biennium": NEW_TAG, "takesOffice": "2027-01-11"}, "seats": [
+        seat("Senate", 1, "Jane Senate1", "Senate1"),                       # applied
+        seat("Senate", 2, "Jo Senate2", "Senate2", approved=False),         # awaiting approval
+        seat("Senate", 3, "Pat Zed", "Zed"),                      # wrong person: not applied
+        seat("House of Representatives", 31, "Lee House31", "House31"),  # nobody new comes
+    ]}
+    env = Env(overrides=tagged_overrides(), elect=doc)
+    try:
+        check("exits 0", env.run("--new-biennium"), 0)
+        out = env.out()
+        by_seat = {(m["chamber"], m["district"]): m for m in out["members"]}
+        s1 = by_seat[("Senate", 1)]
+        check("approved staged name applied", (s1["name"], s1["firstName"], s1["lastName"]),
+              ("Jane Senate1", "Jane", "Senate1"))
+        check("the URL is slugged on the staged name",
+              s1["votegaUrl"].endswith("/ga-legislators/jane-senate1-senate-1/"), True)
+        check("an unapproved name is left alone", by_seat[("Senate", 2)]["name"], "New Senate2")
+        check("a last-name mismatch is left alone", by_seat[("Senate", 3)]["name"], "New Senate3")
+        r = out["review"]
+        check("applied is reported", r["membersElectNamesApplied"],
+              ["New Senate1 -> Jane Senate1 (Senate district 1)"])
+        check("every other newcomer is reported as not applied",
+              len(r["membersElectNamesNotApplied"]), 32)
+        check("not-approved and mismatch reasons are given",
+              [x for x in r["membersElectNamesNotApplied"] if "Senate2 " in x or "Senate3 " in x],
+              ["New Senate2 (Senate district 2): staged name 'Jo Senate2' is not approved",
+               "New Senate3 (Senate district 3): last name does not match the staged winner 'Pat Zed'"])
+        check("cohort: expected new seat with no newcomer, and newcomers nobody expected",
+              [x for x in r["membersElectCohortDifferences"] if "district 31" in x
+               or "district 1:" in x],
+              ["House of Representatives district 31: expected new member 'Lee House31', "
+               "the listing has none",
+               "House of Representatives district 1: newcomer 'New House1' where no new member "
+               "was expected"])
+    finally:
+        env.close()
+
+    env = Env(overrides=tagged_overrides())
+    try:
+        check("no staged file: exits 0", env.run("--new-biennium"), 0)
+        check("no staged file: no members-elect review keys",
+              "membersElectNamesApplied" in env.out()["review"], False)
+    finally:
+        env.close()
+
+
 def rollover_cases():
     print("--new-biennium builds the new class and drops the outgoing one")
     env = Env(overrides=tagged_overrides())
@@ -491,6 +547,7 @@ plain_run_cases()
 refusal_cases()
 departure_gate_cases()
 rollover_cases()
+members_elect_cases()
 validator_cases()
 
 if failures:
