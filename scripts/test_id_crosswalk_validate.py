@@ -82,6 +82,40 @@ def tier2_cases():
           "No material change" in V.render([]), True)
 
 
+def moved_id_cases():
+    print("a published vgId that disappears, or whose ids move, is reported")
+
+    def rec(vg, role=None, name="N", **ids):
+        return {"vgId": vg, "name": {"full": name}, "role": role, "ids": ids, "provenance": {}}
+
+    old = [rec("vg1", role={"level": "state"}, legisGaGovId=7),
+           rec("vg2", name="Cand", peachfileFilerEntityIds=["9"], votegaCandidateIds=["c9"])]
+    absorbed = [rec("vg1", role={"level": "state"}, name="Rep", legisGaGovId=7,
+                    peachfileFilerEntityIds=["9"], votegaCandidateIds=["c9"])]
+    check("a candidate absorbed by another record with no forward",
+          V.moved_id_lines(old, absorbed, {}),
+          ["- Rep: `vg2` -> `vg1` (peachfileFilerEntityIds 9, votegaCandidateIds c9)"])
+    check("the same move with a forward is not reported",
+          V.moved_id_lines(old, absorbed, {"vg2": "vg1"}), [])
+    split = [rec("vg1", legisGaGovId=7),
+             rec("vg3", name="Other", votegaCandidateIds=["c9"])]
+    check("ids moving while the old vgId stays are reported",
+          V.moved_id_lines([rec("vg1", legisGaGovId=7, votegaCandidateIds=["c9"])], split, {}),
+          ["- Other: `vg1` -> `vg3` (votegaCandidateIds c9)"])
+    unkeyed = [old[0], rec(None, name="Cand", votegaCandidateIds=["c9"])]
+    check("an id falling onto a record with no vgId is reported",
+          V.moved_id_lines(old, unkeyed, {}),
+          ["- Cand: `vg2` -> no vgId (votegaCandidateIds c9)"])
+    check("an officeholder gone with no forward is reported",
+          V.moved_id_lines(old, [old[1]], {}),
+          ["- N: `vg1` is on no record and has no forward"])
+    check("a candidate dropping off with the ballot is expected",
+          V.moved_id_lines(old, [old[0]], {}), [])
+    heads = [h for h, _ in V.tier2(cov(), cov(), people=absorbed, old_people=old)]
+    check("and it reaches the report", heads, ["Published ids that moved to another vgId (1)"])
+    check("no committed people -> no section", V.tier2(cov(), cov(), people=absorbed), [])
+
+
 def ledger_merge_cases():
     """Ledger.merge: two already-assigned vgIds for one person, joined by a forward."""
     print("ledger merge (retire an assigned vgId, forward it to the survivor)")
@@ -194,6 +228,7 @@ def main():
     tier2_cases()
     ledger_merge_cases()
     merge_validation_cases()
+    moved_id_cases()
     if failures:
         print(f"\n{len(failures)} failure(s): {failures}")
         return 1
