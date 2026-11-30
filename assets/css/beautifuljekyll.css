@@ -2,7 +2,7 @@
 layout: null
 ---
 
-@import url("pygment_highlights.css");
+@import url("pygment_highlights.css?v={{ site.time | date: '%s' }}");
 
 :root {
   /* config file CSS variables */
@@ -755,7 +755,7 @@ nav.top-nav-short-permanent ~ header > .intro-header.big-img {
 .intro-header.big-img .page-heading,
 .intro-header.big-img .post-heading {
   padding: 6.25rem 0;
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
   text-shadow: var(--shadow-on-image);
 }
 .intro-header .page-heading h1 {
@@ -786,14 +786,14 @@ nav.top-nav-short-permanent ~ header > .intro-header.big-img {
   box-shadow: var(--shadow-on-image);
 }
 .intro-header.big-img .post-heading .post-meta {
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
 }
 .intro-header.big-img .img-desc {
   background: var(--color-scrim-caption);
   position: absolute;
   padding: 0.3125rem 0.625rem;
   font-size: 0.6875rem;
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
   font-family: var(--header-font);
   right: 0;
   bottom: 0;
@@ -915,7 +915,7 @@ table tr td :last-child {
 
 code {
   padding: 0.125rem 0.25rem;
-  color: var(--color-accent-strong);
+  color: var(--color-accent-text);
   background-color: var(--color-surface-chrome);
   border-radius: 0.25rem;
 }
@@ -1141,17 +1141,17 @@ pre {
   list-style: none;
   padding-left: unset;
   margin-top: 1.5rem;
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
   font-size: 1.5rem;
   max-height: calc(100vh - 6.5rem);
   overflow-y: auto;
 }
 #search-results-container a {
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
   text-decoration: none;
 }
 #search-results-container a:hover {
-  color: var(--color-on-accent);
+  color: var(--color-on-scrim);
   text-decoration: underline;
 }
 
@@ -1230,4 +1230,116 @@ pre {
   max-width: 560px;
   height: auto;
   margin: 0 auto;
+}
+
+/* --- Theme: logos and the Auto / Light / Dark control --- */
+
+/* One of each light/dark pair shows; tokens.css says which. */
+.theme-light-only { display: var(--theme-light-only); }
+.theme-dark-only { display: var(--theme-dark-only); }
+
+.navbar-custom .theme-control > .nav-link {
+  background: none;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.navbar-custom .theme-control .dropdown-menu .dropdown-item {
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: inherit;
+}
+.theme-control .theme-check { visibility: hidden; margin-right: 0.35rem; }
+.theme-control [aria-checked="true"] .theme-check { visibility: visible; }
+.navbar-custom .theme-control .dropdown-menu .dropdown-item[aria-checked="true"] { font-weight: 700; }
+
+/* On the wide navbar the button is only an icon (its aria-label and title name the
+   setting), with no caret: any wider and the menu labels wrap further. */
+@media (min-width: 1200px) {
+  .theme-control .theme-control-text { display: none; }
+  .navbar-custom .theme-control > .nav-link { padding-left: 0.25rem; padding-right: 0; }
+  .navbar-custom .theme-control > .nav-link::after { content: none; }
+  .navbar-custom .navbar-nav #nav-search-link { padding-right: 0.25rem; }
+}
+
+/* --- Bootstrap 4 (CDN) on the role tokens --- */
+
+/* Bootstrap hard-codes light-page colors. beautifuljekyll.js picks navbar-light or
+   navbar-dark once at load, so the navbar rules here cover whichever class is on. */
+.navbar-custom .navbar-nav .show > .nav-link,
+.navbar-custom .navbar-nav .active > .nav-link,
+.navbar-custom .navbar-nav .nav-link.show {
+  color: var(--navbar-text-col);
+}
+.navbar-custom .navbar-toggler {
+  color: var(--navbar-text-col);
+  border-color: var(--color-wash-pressed);
+}
+.navbar-custom .navbar-toggler .navbar-toggler-icon {
+  background-image: none;
+  background-color: var(--color-text-secondary);
+  -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center / 100% no-repeat;
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center / 100% no-repeat;
+}
+.dropdown-menu {
+  color: var(--color-text);
+  background-color: var(--color-surface-chrome);
+  border-color: var(--color-border);
+}
+.navbar-custom .navbar-nav .dropdown-menu .dropdown-item:active {
+  background-color: var(--color-wash-pressed);
+  color: var(--navbar-text-col);
+}
+
+pre { color: var(--text-col); }
+hr { border-top-color: var(--color-border); }
+caption,
+.blockquote-footer { color: var(--color-text-muted); }
+.text-muted { color: var(--color-text-muted) !important; }
+mark {
+  color: var(--color-text);
+  background-color: var(--color-warning-tint);
+}
+.close,
+.close:hover {
+  color: var(--color-text);
+  text-shadow: none;
+}
+
+.btn-primary,
+.btn-primary:disabled {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:not(:disabled):not(.disabled):active {
+  color: var(--color-on-accent);
+  background-color: var(--color-action-hover);
+  border-color: var(--color-action-hover);
+}
+.btn-primary:focus,
+.btn-primary:not(:disabled):not(.disabled):active:focus {
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+.pagination .page-item .page-link { border-color: var(--color-border); }
+
+.form-control,
+.form-control:focus {
+  color: var(--color-text);
+  background-color: var(--color-surface-raised);
+  border-color: var(--color-border);
+}
+.form-control::placeholder { color: var(--color-text-muted); }
+
+/* Plain fields: without this a dark browser paints its own gray. :where() keeps the
+   specificity at zero, so any page or component rule still wins. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="file"], [type="image"], [type="color"]), select, textarea) {
+  color: var(--color-text);
+  background-color: var(--color-surface-raised);
 }

@@ -2,6 +2,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
+  {%- comment -%} The theme-color tags and the saved theme come before every stylesheet.
+      assets/scripts/theme.js re-points the tags after an explicit Light or Dark. {%- endcomment -%}
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ site.theme-col-light }}" data-theme-color="light" data-color="{{ site.theme-col-light }}">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ site.theme-col-dark }}" data-theme-color="dark" data-color="{{ site.theme-col-dark }}">
+  {% include theme-init.html %}
+
   {%- comment -%} Warm up the TLS/DNS handshake to the font and CDN origins before the
   render-blocking stylesheets request from them, trimming first-paint latency. {%- endcomment -%}
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,10 +67,6 @@
     (stops on-site search surfacing it). Remove all three when the page goes live.
   {%- endcomment -%}
   <meta name="robots" content="noindex, follow">
-  {% endif %}
-
-  {% if site.mobile-theme-col %}
-  <meta name="theme-color" content="{{ site.mobile-theme-col }}">
   {% endif %}
 
   {% if site.keywords %}
@@ -235,5 +237,7 @@
        surfaces need it; it costs one small cached script and fetches the map
        itself only when a page actually calls load(). -->
   <script src="{{ '/assets/scripts/entity-urls.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <!-- The navbar's Auto / Light / Dark control. -->
+  <script defer src="{{ '/assets/scripts/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 </head>

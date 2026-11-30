@@ -258,8 +258,8 @@ share-description: "Current partisan balance of the Georgia General Assembly. Se
   /* ── Tooltip ──────────────────────────────────────────────────────────── */
   #seatTooltip {
     position: fixed;
-    background: color-mix(in srgb, var(--color-text) 92%, transparent);
-    color: var(--color-on-accent);
+    background: var(--color-tooltip);
+    color: var(--color-on-tooltip);
     padding: 6px 10px;
     border-radius: 6px;
     font-size: 0.78rem;
@@ -272,8 +272,8 @@ share-description: "Current partisan balance of the Georgia General Assembly. Se
     box-shadow: var(--shadow-popover);
   }
   /* Warning amber is too dark on the tooltip's ink ground. */
-  #seatTooltip .tt-unopposed { color: var(--color-warning-line); }
-  #seatTooltip .legend-ring { border-color: var(--color-warning-line); }
+  #seatTooltip .tt-unopposed { color: var(--color-tooltip-warning); }
+  #seatTooltip .legend-ring { border-color: var(--color-tooltip-warning); }
 
   /* ── Legend ───────────────────────────────────────────────────────────── */
   .chart-legend {
@@ -504,6 +504,8 @@ const HOUSE_ROWS = [
 ];
 
 const COLOR = { D: 'var(--color-party-d-text)', R: 'var(--color-party-r-text)', I: 'var(--color-party-i-text)', V: 'var(--color-party-vacant-text)' };
+// Seats and legend dots are marks; COLOR is for text (see tokens.css).
+const MARK = { D: 'var(--color-party-d)', R: 'var(--color-party-r)', I: 'var(--color-party-i)', V: 'var(--color-party-vacant)' };
 const BG    = { D: 'var(--color-party-d-tint)', R: 'var(--color-party-r-tint)', I: 'var(--color-party-i-tint)', V: 'var(--color-party-vacant-tint)' };
 
 // ── Data loading ───────────────────────────────────────────────────────────
@@ -558,9 +560,9 @@ function legendHtml(d, r, v, uCount, i = 0, chamber = 'senate', s = 0) {
     : '<span class="legend-star">★</span>';
   // Marks mirror the seat shapes so the non-colour cue is decodable.
   return `
-    <span><span class="dot" style="background:${COLOR.D}"></span>Democrat (${d})</span>
-    <span><span class="dot dot-square" style="background:${COLOR.R}"></span>Republican (${r})</span>
-    ${i ? `<span><span class="dot" style="background:${COLOR.I};border-radius:2px;transform:rotate(45deg)"></span>Independent (${i})</span>` : ''}
+    <span><span class="dot" style="background:${MARK.D}"></span>Democrat (${d})</span>
+    <span><span class="dot dot-square" style="background:${MARK.R}"></span>Republican (${r})</span>
+    ${i ? `<span><span class="dot" style="background:${MARK.I};border-radius:2px;transform:rotate(45deg)"></span>Independent (${i})</span>` : ''}
     ${v ? `<span><span class="dot dot-hollow" style="border-color:${COLOR.V}"></span>Vacant (${v})</span>` : ''}
     ${s ? `<span><span class="dot dot-suspended" style="border-color:${COLOR.V}"></span>Suspended, not counted (${s})</span>` : ''}
     ${uCount ? `<span>${unopposedMark}No major-party opponent (${uCount})</span>` : ''}
@@ -599,11 +601,11 @@ function renderCard(el, title, dCount, rCount, vCount, majority, iCount = 0, sus
       <div class="bar-s" style="width:${(sCount/total*100).toFixed(1)}%"></div>
     </div>
     <div class="seat-bar-legend">
-      <span><span class="dot" style="background:${COLOR.D}"></span>D ${dCount}</span>
-      ${iCount ? `<span><span class="dot" style="background:${COLOR.I}"></span>I ${iCount}</span>` : ''}
-      ${vCount ? `<span><span class="dot" style="background:${COLOR.V}"></span>Vacant ${vCount}</span>` : ''}
+      <span><span class="dot" style="background:${MARK.D}"></span>D ${dCount}</span>
+      ${iCount ? `<span><span class="dot" style="background:${MARK.I}"></span>I ${iCount}</span>` : ''}
+      ${vCount ? `<span><span class="dot" style="background:${MARK.V}"></span>Vacant ${vCount}</span>` : ''}
       ${sCount ? `<span><span class="dot dot-suspended" style="border-color:${COLOR.V}"></span>Suspended ${sCount}</span>` : ''}
-      <span>R ${rCount}<span class="dot" style="background:${COLOR.R};margin:0 0 0 3px"></span></span>
+      <span>R ${rCount}<span class="dot" style="background:${MARK.R};margin:0 0 0 3px"></span></span>
     </div>
     <div class="chamber-stats" style="margin-top:1rem">
       <div class="stat-block">
@@ -751,7 +753,7 @@ function renderHouse(members) {
       if (suspended) {
         // Hollow with a dashed party-colour outline: distinct from a vacancy (solid grey ring).
         circle.setAttribute('fill', 'var(--color-surface-raised)');
-        circle.setAttribute('stroke', COLOR[party]);
+        circle.setAttribute('stroke', MARK[party]);
         circle.setAttribute('stroke-width', '1.5');
         circle.setAttribute('stroke-dasharray', '2 1.5');
         circle.setAttribute('opacity', '1');
@@ -815,7 +817,7 @@ function renderHouse(members) {
 // weight so the hemicycle still reads as a seating chart.
 function seatShape(party, x, y, size) {
   const common = {
-    fill: COLOR[party], opacity: '0.85', stroke: 'var(--color-border-subtle)', 'stroke-width': '0.5',
+    fill: MARK[party], opacity: '0.85', stroke: 'var(--color-border-subtle)', 'stroke-width': '0.5',
     style: 'cursor:pointer',
   };
   if (party === 'R') {

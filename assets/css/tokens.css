@@ -4,7 +4,7 @@
   and docs/brand-migration-plan.md are background.
 
   Two layers. Components use ONLY the role tokens (layer 2): no raw hex, no palette
-  tokens. A later dark theme redefines the role tokens in one block and touches no page.
+  tokens. The dark theme (end of file) redefines role tokens only.
 */
 
 /* Layer 1: palette. Raw values, no meaning attached. */
@@ -55,6 +55,143 @@
   --gray-vacant: #9ca3af;
   --gray-vacant-tint: #f3f4f6;
   --gray-vacant-text: #374151;
+
+  /* Code syntax, light. */
+  --syn-comment: #999988;
+  --syn-meta: #999999;
+  --syn-type: #445588;
+  --syn-number: #009999;
+  --syn-string: #dd1144;
+  --syn-name: #008080;
+  --syn-builtin: #0086b3;
+  --syn-entity: #800080;
+  --syn-title: #990000;
+  --syn-tag: #000080;
+  --syn-dim: #555555;
+  --syn-output: #888888;
+  --syn-subheading: #aaaaaa;
+  --syn-whitespace: #bbbbbb;
+  --syn-regex: #009926;
+  --syn-symbol: #990073;
+  --syn-error: #aa0000;
+  --syn-error-text: #a61717;
+  --syn-error-bg: #e3d2d2;
+  --syn-diff-text: #000000;
+  --syn-deleted-bg: #ffdddd;
+  --syn-deleted-strong: #ffaaaa;
+  --syn-inserted-bg: #ddffdd;
+  --syn-inserted-strong: #aaffaa;
+
+  /* Dark theme values, from the design system's dark block (syntax colors are site only). */
+  --night-surface: #1c1714;
+  --night-surface-raised: #26201b;
+  --night-surface-tint: #33281f;
+  --night-surface-chrome: #221b16;
+  --night-border-chrome: #3a2f27;
+  --night-surface-sunken: #181310;
+  --night-border: #4a3b30;
+  --night-border-subtle: #3a2f27;
+  --night-text: #f2e9df;
+  --night-text-secondary: #d6c8b9;
+  --night-text-muted: #a99c8e;
+  --night-on-accent: #1c1714;
+  --night-on-party: #1c1714;
+  --night-link: #eda06f;
+  --night-link-hover: #f5bd96;
+  --night-accent: #e0874f;
+  --night-accent-strong: #e0874f;
+  --night-accent-text: #e5a983;
+  --night-action-hover: #eba173;
+  --night-success: #7cbfa9;
+  --night-success-tint: #1f3029;
+  --night-success-line: #35564b;
+  --night-warning: #e3bd57;
+  --night-warning-tint: #352b12;
+  --night-warning-line: #6b5520;
+  --night-neutral-tint: #2a2d31;
+  --night-neutral-line: #474c53;
+  --night-neutral-text: #c9ced6;
+  --night-danger: #f28b8b;
+  --night-danger-tint: #3a1c1c;
+  --night-danger-line: #6b2c2c;
+  --night-outcome-yes: #7db4c3;
+  --night-outcome-yes-tint: #1d3238;
+  --night-outcome-yes-line: #2f5560;
+  --night-outcome-yes-fill: #4292a8;
+  --night-outcome-no: #c9a491;
+  --night-outcome-no-tint: #3c2619;
+  --night-outcome-no-line: #5e3d2a;
+  --night-outcome-no-fill: #b17c60;
+  --night-chart-pine: #7cbfa9;
+  --night-chart-sage: #a5d3b4;
+  --night-chart-clay: #e0874f;
+  --night-chart-gold: #d9a83f;
+  --night-chart-teal: #4fb0c9;
+  --night-chart-slate: #c4cbd6;
+  --night-chart-peach: #e6a97e;
+  --night-chart-gray: #8f949c;
+  --night-phase-primary: #7db4c3;
+  --night-phase-primary-tint: #1d3238;
+  --night-phase-general: #7cbfa9;
+  --night-phase-general-tint: #1f3029;
+  --night-phase-runoff: #e5a983;
+  --night-phase-runoff-tint: #3c2619;
+  --night-watch-alpr: #e5a983;
+  --night-watch-alpr-tint: #3c2619;
+  --night-watch-alpr-line: #5e3d2a;
+  --night-watch-landuse: #7db4c3;
+  --night-watch-landuse-tint: #1d3238;
+  --night-watch-landuse-line: #2f5560;
+  --night-watch-taxes: #d1d5db;
+  --night-watch-taxes-tint: #2a2d31;
+  --night-watch-taxes-line: #474c53;
+  --night-watch-budget: #d6c8b9;
+  --night-watch-budget-tint: #221b16;
+  --night-watch-budget-line: #4a3b30;
+  --night-party-d: #7878ff;
+  --night-party-d-tint: #29244d;
+  --night-party-d-text: #a2a2ff;
+  --night-party-r: #ed5157;
+  --night-party-r-tint: #511f1d;
+  --night-party-r-text: #f48f93;
+  --night-party-i: #bf64c8;
+  --night-party-i-tint: #411f3c;
+  --night-party-i-text: #d497da;
+  --night-party-vacant: #8a827b;
+  --night-party-vacant-tint: #2e2926;
+  --night-party-vacant-text: #d4ccc5;
+  --night-syntax-comment: #a99c8e;
+  --night-syntax-meta: #a99c8e;
+  --night-syntax-type: #a9bce8;
+  --night-syntax-number: #66c7c7;
+  --night-syntax-string: #f29c98;
+  --night-syntax-name: #66c7c7;
+  --night-syntax-builtin: #6cbbe0;
+  --night-syntax-entity: #d49cd4;
+  --night-syntax-title: #f0937c;
+  --night-syntax-tag: #9fb6f0;
+  --night-syntax-dim: #c8bcae;
+  --night-syntax-output: #a99c8e;
+  --night-syntax-subheading: #a99c8e;
+  --night-syntax-whitespace: #5a4d42;
+  --night-syntax-regex: #82c98d;
+  --night-syntax-symbol: #e295c9;
+  --night-syntax-error: #f28b8b;
+  --night-syntax-error-text: #f28b8b;
+  --night-syntax-error-bg: #3a1c1c;
+  --night-syntax-diff-text: #f2e9df;
+  --night-syntax-deleted-bg: #43201f;
+  --night-syntax-deleted-strong: #6b2c2c;
+  --night-syntax-inserted-bg: #1e3524;
+  --night-syntax-inserted-strong: #2c5234;
+  --night-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --night-shadow-raised: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --night-shadow-popover: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --night-shadow-focus-glow: 0 0.15rem 1rem rgba(224, 135, 79, 0.35);
+  --night-wash-hover: rgba(242, 233, 223, 0.1);
+  --night-wash-pressed: rgba(242, 233, 223, 0.18);
+  --night-wash-faint: rgba(242, 233, 223, 0.04);
+  --night-wash-fainter: rgba(242, 233, 223, 0.025);
 }
 
 /* Layer 2: role tokens. What a color is for. */
@@ -73,12 +210,19 @@
   --color-text: var(--ink-900);
   --color-text-secondary: var(--ink-700);
   --color-text-muted: var(--gray-500);
+  /* Text on a fill, picked by what it sits on. on-accent: an accent, action or status fill.
+     on-scrim: the search overlay or a cover image and its caption (white in every theme).
+     on-party: a solid party fill. */
   --color-on-accent: var(--white);
+  --color-on-scrim: var(--white);
+  --color-on-party: var(--white);
 
   --color-link: var(--clay-600);
   --color-link-hover: var(--clay-700);
   --color-accent: var(--clay-500);
-  --color-accent-strong: var(--clay-700);
+  --color-accent-strong: var(--clay-700);  /* primary fill */
+  --color-accent-text: var(--clay-700);    /* clay-colored text: inline code, active filters */
+  --color-action-hover: var(--clay-700);   /* hover on an accent button */
 
   /* Status: always paired with an icon and a label. */
   --color-success: var(--pine-600);
@@ -101,9 +245,11 @@
   --color-outcome-yes: var(--teal-700);
   --color-outcome-yes-tint: var(--teal-50);
   --color-outcome-yes-line: var(--teal-200);
+  --color-outcome-yes-fill: var(--color-outcome-yes);  /* bars and segments */
   --color-outcome-no: var(--clay-700);
   --color-outcome-no-tint: var(--clay-50);
   --color-outcome-no-line: var(--clay-300);
+  --color-outcome-no-fill: var(--color-outcome-no);
 
   /* Categorical chart series (funding sources and the like). Deliberately avoids the
      three party hues so a series is never read as a party. Always label the series. */
@@ -153,6 +299,32 @@
   --color-party-vacant-tint: var(--gray-vacant-tint);
   --color-party-vacant-text: var(--gray-vacant-text);
 
+  /* Code syntax highlighting (pygment_highlights.css). */
+  --color-syntax-comment: var(--syn-comment);
+  --color-syntax-meta: var(--syn-meta);
+  --color-syntax-type: var(--syn-type);
+  --color-syntax-number: var(--syn-number);
+  --color-syntax-string: var(--syn-string);
+  --color-syntax-name: var(--syn-name);
+  --color-syntax-builtin: var(--syn-builtin);
+  --color-syntax-entity: var(--syn-entity);
+  --color-syntax-title: var(--syn-title);
+  --color-syntax-tag: var(--syn-tag);
+  --color-syntax-dim: var(--syn-dim);
+  --color-syntax-output: var(--syn-output);
+  --color-syntax-subheading: var(--syn-subheading);
+  --color-syntax-whitespace: var(--syn-whitespace);
+  --color-syntax-regex: var(--syn-regex);
+  --color-syntax-symbol: var(--syn-symbol);
+  --color-syntax-error: var(--syn-error);
+  --color-syntax-error-text: var(--syn-error-text);
+  --color-syntax-error-bg: var(--syn-error-bg);
+  --color-syntax-diff-text: var(--syn-diff-text);
+  --color-syntax-deleted-bg: var(--syn-deleted-bg);
+  --color-syntax-deleted-strong: var(--syn-deleted-strong);
+  --color-syntax-inserted-bg: var(--syn-inserted-bg);
+  --color-syntax-inserted-strong: var(--syn-inserted-strong);
+
   /* Elevation. card: hover lift; raised: an enlarged chart mark; popover: tooltips;
      focus-glow: the halo on the search field over its dark overlay. */
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -174,7 +346,302 @@
   --color-scrim-caption: rgba(30, 30, 30, 0.6);
   --shadow-on-image: 1px 1px 3px #000;
 
+  /* Tooltips: an ink ground in every theme, so their text and amber stay fixed too. */
+  --color-tooltip: color-mix(in srgb, var(--ink-900) 92%, transparent);
+  --color-on-tooltip: var(--white);
+  --color-tooltip-warning: var(--amber-300);
+
+  /* Which of a light/dark pair of elements shows (display values; the logos). */
+  --theme-light-only: inline;
+  --theme-dark-only: none;
+
   /* Type */
   --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+}
+
+/* Dark theme. Role tokens only: scrims, on-scrim, tooltips and --shadow-on-image stay as
+   above. The same block appears twice (scripts/test_color_tokens.py keeps them equal),
+   for an explicit Dark choice and for Auto on a dark system. Both are screen only, so
+   printed pages and PDFs are always light. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Surfaces and borders */
+    --color-surface: var(--night-surface);
+    --color-surface-raised: var(--night-surface-raised);
+    --color-surface-tint: var(--night-surface-tint);
+    --color-surface-chrome: var(--night-surface-chrome);
+    --color-border-chrome: var(--night-border-chrome);
+    --color-surface-sunken: var(--night-surface-sunken);
+    --color-border: var(--night-border);
+    --color-border-subtle: var(--night-border-subtle);
+
+    /* Text and actions */
+    --color-text: var(--night-text);
+    --color-text-secondary: var(--night-text-secondary);
+    --color-text-muted: var(--night-text-muted);
+    --color-on-accent: var(--night-on-accent);
+    --color-on-party: var(--night-on-party);
+    --color-link: var(--night-link);
+    --color-link-hover: var(--night-link-hover);
+    --color-accent: var(--night-accent);
+    --color-accent-strong: var(--night-accent-strong);
+    --color-accent-text: var(--night-accent-text);
+    --color-action-hover: var(--night-action-hover);
+
+    /* Status */
+    --color-success: var(--night-success);
+    --color-success-tint: var(--night-success-tint);
+    --color-success-line: var(--night-success-line);
+    --color-warning: var(--night-warning);
+    --color-warning-tint: var(--night-warning-tint);
+    --color-warning-line: var(--night-warning-line);
+    --color-neutral-tint: var(--night-neutral-tint);
+    --color-neutral-line: var(--night-neutral-line);
+    --color-neutral-text: var(--night-neutral-text);
+    --color-danger: var(--night-danger);
+    --color-danger-tint: var(--night-danger-tint);
+    --color-danger-line: var(--night-danger-line);
+
+    /* Outcomes: text values at 7:1, -fill at 4.5:1 for bars and segments */
+    --color-outcome-yes: var(--night-outcome-yes);
+    --color-outcome-yes-tint: var(--night-outcome-yes-tint);
+    --color-outcome-yes-line: var(--night-outcome-yes-line);
+    --color-outcome-yes-fill: var(--night-outcome-yes-fill);
+    --color-outcome-no: var(--night-outcome-no);
+    --color-outcome-no-tint: var(--night-outcome-no-tint);
+    --color-outcome-no-line: var(--night-outcome-no-line);
+    --color-outcome-no-fill: var(--night-outcome-no-fill);
+
+    /* Chart series */
+    --chart-pine: var(--night-chart-pine);
+    --chart-sage: var(--night-chart-sage);
+    --chart-clay: var(--night-chart-clay);
+    --chart-gold: var(--night-chart-gold);
+    --chart-teal: var(--night-chart-teal);
+    --chart-slate: var(--night-chart-slate);
+    --chart-peach: var(--night-chart-peach);
+    --chart-gray: var(--night-chart-gray);
+
+    /* Election phases */
+    --color-phase-primary: var(--night-phase-primary);
+    --color-phase-primary-tint: var(--night-phase-primary-tint);
+    --color-phase-general: var(--night-phase-general);
+    --color-phase-general-tint: var(--night-phase-general-tint);
+    --color-phase-runoff: var(--night-phase-runoff);
+    --color-phase-runoff-tint: var(--night-phase-runoff-tint);
+
+    /* Topic-watch flags */
+    --color-watch-alpr: var(--night-watch-alpr);
+    --color-watch-alpr-tint: var(--night-watch-alpr-tint);
+    --color-watch-alpr-line: var(--night-watch-alpr-line);
+    --color-watch-landuse: var(--night-watch-landuse);
+    --color-watch-landuse-tint: var(--night-watch-landuse-tint);
+    --color-watch-landuse-line: var(--night-watch-landuse-line);
+    --color-watch-taxes: var(--night-watch-taxes);
+    --color-watch-taxes-tint: var(--night-watch-taxes-tint);
+    --color-watch-taxes-line: var(--night-watch-taxes-line);
+    --color-watch-budget: var(--night-watch-budget);
+    --color-watch-budget-tint: var(--night-watch-budget-tint);
+    --color-watch-budget-line: var(--night-watch-budget-line);
+
+    /* Party: lifted disc colors. The plain token is the mark (4.5:1), -text is 7:1 */
+    --color-party-d: var(--night-party-d);
+    --color-party-d-tint: var(--night-party-d-tint);
+    --color-party-d-text: var(--night-party-d-text);
+    --color-party-r: var(--night-party-r);
+    --color-party-r-tint: var(--night-party-r-tint);
+    --color-party-r-text: var(--night-party-r-text);
+    --color-party-i: var(--night-party-i);
+    --color-party-i-tint: var(--night-party-i-tint);
+    --color-party-i-text: var(--night-party-i-text);
+    --color-party-vacant: var(--night-party-vacant);
+    --color-party-vacant-tint: var(--night-party-vacant-tint);
+    --color-party-vacant-text: var(--night-party-vacant-text);
+
+    /* Code syntax (site only, not in the design system) */
+    --color-syntax-comment: var(--night-syntax-comment);
+    --color-syntax-meta: var(--night-syntax-meta);
+    --color-syntax-type: var(--night-syntax-type);
+    --color-syntax-number: var(--night-syntax-number);
+    --color-syntax-string: var(--night-syntax-string);
+    --color-syntax-name: var(--night-syntax-name);
+    --color-syntax-builtin: var(--night-syntax-builtin);
+    --color-syntax-entity: var(--night-syntax-entity);
+    --color-syntax-title: var(--night-syntax-title);
+    --color-syntax-tag: var(--night-syntax-tag);
+    --color-syntax-dim: var(--night-syntax-dim);
+    --color-syntax-output: var(--night-syntax-output);
+    --color-syntax-subheading: var(--night-syntax-subheading);
+    --color-syntax-whitespace: var(--night-syntax-whitespace);
+    --color-syntax-regex: var(--night-syntax-regex);
+    --color-syntax-symbol: var(--night-syntax-symbol);
+    --color-syntax-error: var(--night-syntax-error);
+    --color-syntax-error-text: var(--night-syntax-error-text);
+    --color-syntax-error-bg: var(--night-syntax-error-bg);
+    --color-syntax-diff-text: var(--night-syntax-diff-text);
+    --color-syntax-deleted-bg: var(--night-syntax-deleted-bg);
+    --color-syntax-deleted-strong: var(--night-syntax-deleted-strong);
+    --color-syntax-inserted-bg: var(--night-syntax-inserted-bg);
+    --color-syntax-inserted-strong: var(--night-syntax-inserted-strong);
+
+    /* Elevation */
+    --shadow-card: var(--night-shadow-card);
+    --shadow-raised: var(--night-shadow-raised);
+    --shadow-popover: var(--night-shadow-popover);
+    --shadow-focus-glow: var(--night-shadow-focus-glow);
+
+    /* Washes */
+    --color-wash-hover: var(--night-wash-hover);
+    --color-wash-pressed: var(--night-wash-pressed);
+    --color-wash-faint: var(--night-wash-faint);
+    --color-wash-fainter: var(--night-wash-fainter);
+
+    /* Logos */
+    --theme-light-only: none;
+    --theme-dark-only: inline;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* Surfaces and borders */
+    --color-surface: var(--night-surface);
+    --color-surface-raised: var(--night-surface-raised);
+    --color-surface-tint: var(--night-surface-tint);
+    --color-surface-chrome: var(--night-surface-chrome);
+    --color-border-chrome: var(--night-border-chrome);
+    --color-surface-sunken: var(--night-surface-sunken);
+    --color-border: var(--night-border);
+    --color-border-subtle: var(--night-border-subtle);
+
+    /* Text and actions */
+    --color-text: var(--night-text);
+    --color-text-secondary: var(--night-text-secondary);
+    --color-text-muted: var(--night-text-muted);
+    --color-on-accent: var(--night-on-accent);
+    --color-on-party: var(--night-on-party);
+    --color-link: var(--night-link);
+    --color-link-hover: var(--night-link-hover);
+    --color-accent: var(--night-accent);
+    --color-accent-strong: var(--night-accent-strong);
+    --color-accent-text: var(--night-accent-text);
+    --color-action-hover: var(--night-action-hover);
+
+    /* Status */
+    --color-success: var(--night-success);
+    --color-success-tint: var(--night-success-tint);
+    --color-success-line: var(--night-success-line);
+    --color-warning: var(--night-warning);
+    --color-warning-tint: var(--night-warning-tint);
+    --color-warning-line: var(--night-warning-line);
+    --color-neutral-tint: var(--night-neutral-tint);
+    --color-neutral-line: var(--night-neutral-line);
+    --color-neutral-text: var(--night-neutral-text);
+    --color-danger: var(--night-danger);
+    --color-danger-tint: var(--night-danger-tint);
+    --color-danger-line: var(--night-danger-line);
+
+    /* Outcomes: text values at 7:1, -fill at 4.5:1 for bars and segments */
+    --color-outcome-yes: var(--night-outcome-yes);
+    --color-outcome-yes-tint: var(--night-outcome-yes-tint);
+    --color-outcome-yes-line: var(--night-outcome-yes-line);
+    --color-outcome-yes-fill: var(--night-outcome-yes-fill);
+    --color-outcome-no: var(--night-outcome-no);
+    --color-outcome-no-tint: var(--night-outcome-no-tint);
+    --color-outcome-no-line: var(--night-outcome-no-line);
+    --color-outcome-no-fill: var(--night-outcome-no-fill);
+
+    /* Chart series */
+    --chart-pine: var(--night-chart-pine);
+    --chart-sage: var(--night-chart-sage);
+    --chart-clay: var(--night-chart-clay);
+    --chart-gold: var(--night-chart-gold);
+    --chart-teal: var(--night-chart-teal);
+    --chart-slate: var(--night-chart-slate);
+    --chart-peach: var(--night-chart-peach);
+    --chart-gray: var(--night-chart-gray);
+
+    /* Election phases */
+    --color-phase-primary: var(--night-phase-primary);
+    --color-phase-primary-tint: var(--night-phase-primary-tint);
+    --color-phase-general: var(--night-phase-general);
+    --color-phase-general-tint: var(--night-phase-general-tint);
+    --color-phase-runoff: var(--night-phase-runoff);
+    --color-phase-runoff-tint: var(--night-phase-runoff-tint);
+
+    /* Topic-watch flags */
+    --color-watch-alpr: var(--night-watch-alpr);
+    --color-watch-alpr-tint: var(--night-watch-alpr-tint);
+    --color-watch-alpr-line: var(--night-watch-alpr-line);
+    --color-watch-landuse: var(--night-watch-landuse);
+    --color-watch-landuse-tint: var(--night-watch-landuse-tint);
+    --color-watch-landuse-line: var(--night-watch-landuse-line);
+    --color-watch-taxes: var(--night-watch-taxes);
+    --color-watch-taxes-tint: var(--night-watch-taxes-tint);
+    --color-watch-taxes-line: var(--night-watch-taxes-line);
+    --color-watch-budget: var(--night-watch-budget);
+    --color-watch-budget-tint: var(--night-watch-budget-tint);
+    --color-watch-budget-line: var(--night-watch-budget-line);
+
+    /* Party: lifted disc colors. The plain token is the mark (4.5:1), -text is 7:1 */
+    --color-party-d: var(--night-party-d);
+    --color-party-d-tint: var(--night-party-d-tint);
+    --color-party-d-text: var(--night-party-d-text);
+    --color-party-r: var(--night-party-r);
+    --color-party-r-tint: var(--night-party-r-tint);
+    --color-party-r-text: var(--night-party-r-text);
+    --color-party-i: var(--night-party-i);
+    --color-party-i-tint: var(--night-party-i-tint);
+    --color-party-i-text: var(--night-party-i-text);
+    --color-party-vacant: var(--night-party-vacant);
+    --color-party-vacant-tint: var(--night-party-vacant-tint);
+    --color-party-vacant-text: var(--night-party-vacant-text);
+
+    /* Code syntax (site only, not in the design system) */
+    --color-syntax-comment: var(--night-syntax-comment);
+    --color-syntax-meta: var(--night-syntax-meta);
+    --color-syntax-type: var(--night-syntax-type);
+    --color-syntax-number: var(--night-syntax-number);
+    --color-syntax-string: var(--night-syntax-string);
+    --color-syntax-name: var(--night-syntax-name);
+    --color-syntax-builtin: var(--night-syntax-builtin);
+    --color-syntax-entity: var(--night-syntax-entity);
+    --color-syntax-title: var(--night-syntax-title);
+    --color-syntax-tag: var(--night-syntax-tag);
+    --color-syntax-dim: var(--night-syntax-dim);
+    --color-syntax-output: var(--night-syntax-output);
+    --color-syntax-subheading: var(--night-syntax-subheading);
+    --color-syntax-whitespace: var(--night-syntax-whitespace);
+    --color-syntax-regex: var(--night-syntax-regex);
+    --color-syntax-symbol: var(--night-syntax-symbol);
+    --color-syntax-error: var(--night-syntax-error);
+    --color-syntax-error-text: var(--night-syntax-error-text);
+    --color-syntax-error-bg: var(--night-syntax-error-bg);
+    --color-syntax-diff-text: var(--night-syntax-diff-text);
+    --color-syntax-deleted-bg: var(--night-syntax-deleted-bg);
+    --color-syntax-deleted-strong: var(--night-syntax-deleted-strong);
+    --color-syntax-inserted-bg: var(--night-syntax-inserted-bg);
+    --color-syntax-inserted-strong: var(--night-syntax-inserted-strong);
+
+    /* Elevation */
+    --shadow-card: var(--night-shadow-card);
+    --shadow-raised: var(--night-shadow-raised);
+    --shadow-popover: var(--night-shadow-popover);
+    --shadow-focus-glow: var(--night-shadow-focus-glow);
+
+    /* Washes */
+    --color-wash-hover: var(--night-wash-hover);
+    --color-wash-pressed: var(--night-wash-pressed);
+    --color-wash-faint: var(--night-wash-faint);
+    --color-wash-fainter: var(--night-wash-fainter);
+
+    /* Logos */
+    --theme-light-only: none;
+    --theme-dark-only: inline;
+  }
 }

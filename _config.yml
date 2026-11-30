@@ -78,6 +78,8 @@ og-image: "/assets/img/og-default.png"
 # If you want to have an image logo in the top-left corner instead of having the title of the website,
 # then specify the following parameter
 title-img: /assets/img/brand/logo/svg/votega-horizontal-notagline.svg
+# The same logo for the dark theme.
+title-img-dark: /assets/img/brand/logo/svg/votega-horizontal-notagline-reversed.svg
 
 
 #####################################
@@ -215,8 +217,10 @@ footer-hover-col: "var(--color-link-hover)"
 #footer-img: "/assets/img/bgimage.png"
 #page-img: "/assets/img/bgimage.png"
 
-# Suggest a colour for mobile browsers to use as the browser's theme. This is only supported by a few mobile browsers.
-#mobile-theme-col: "#0085A1"
+# Browser theme colour (<meta name="theme-color">) for each theme. A meta tag cannot read a CSS
+# token, so these repeat --color-surface-chrome; scripts/test_color_tokens.py keeps them equal.
+theme-col-light: "#f4ebe0"
+theme-col-dark: "#221b16"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
 #site-css:

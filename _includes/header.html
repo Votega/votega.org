@@ -28,9 +28,13 @@
               the tagline; the no-tagline mark below ~360px where the tagline would be unreadable.
               The h1 keeps the page heading in the outline and the alt text names the tagline. {%- endcomment -%}
           <h1 class="hero-logo">
-            <picture>
+            <picture class="theme-light-only">
               <source media="(max-width: 359px)" srcset="{{ '/assets/img/brand/logo/svg/votega-horizontal-notagline.svg' | relative_url }}">
               <img src="{{ '/assets/img/brand/logo/svg/votega-horizontal.svg' | relative_url }}" alt="{{ page.title | strip_html }}: {{ page.subtitle | strip_html }}" width="636" height="178">
+            </picture>
+            <picture class="theme-dark-only">
+              <source media="(max-width: 359px)" srcset="{{ '/assets/img/brand/logo/svg/votega-horizontal-notagline-reversed.svg' | relative_url }}">
+              <img src="{{ '/assets/img/brand/logo/svg/votega-horizontal-reversed.svg' | relative_url }}" alt="{{ page.title | strip_html }}: {{ page.subtitle | strip_html }}" width="636" height="178">
             </picture>
           </h1>
           {%- else -%}
