@@ -52,6 +52,11 @@ candidacy already published, never a second one, and the candidacy attaches to i
 without a filing. Where both keys already hold DIFFERENT vgIds nothing is merged: the
 record is flagged `ambiguous` for a `sameAs`.
 
+A newcomer to Congress is the same person as the candidate who won their seat, and
+races.json says which (`winner`, matched on seat and surname): their bioguide takes the vgId
+already published, before the FEC mapping reaches us. A member who left Congress is read from
+the frozen delegation (assets/data/federal-congresses/) and keeps a `former` record.
+
 A person with two filings in one cycle (one per office sought — Georgia's 2026
 ballot has such a case) is merged by an explicit `sameAs` in
 id-crosswalk-overrides.json, never by guessing from names.
@@ -71,6 +76,7 @@ from lib.atomic_io import write_json_atomic, atomic_write
 from lib.ga_identity import (is_ocd_id, ledger_keys, executive_keys, SLOTS as IDENTITY_SLOTS, ambiguities,
                              pin_patch, apply_slot_pins, KIND_LABELS, out_of_scope)
 from lib.ga_members_elect import _same_surname, proposed_name
+from lib.federal_pages import FROZEN_ROOT, chamber_of, former_records, load_frozen
 
 SCHEMA_VERSION = 2
 
@@ -86,6 +92,9 @@ SESSIONS_SNAPSHOT_FILE = "scripts/data/ga-members-by-session.json"   # fetch_ga_
 LEGISLATOR_PAGES_FILE = "assets/data/ga-legislator-ledger.json"      # legisGaGovId -> roster id
 SOAP_CHAMBER = {"House": "House of Representatives", "Senate": "Senate"}
 SOAP_PARTY = {"Democrat": "Democratic"}
+FROZEN_FEDERAL_ROOT = FROZEN_ROOT   # departed members of Congress (freeze_federal_congress.py)
+RACE_CHAMBERS = {"U.S. House": "House of Representatives", "U.S. Senate": "Senate"}
+LEGISLATORS = "unitedstates/congress-legislators (public domain)"
 
 
 def former_legislators(snapshot, on_roster):
@@ -349,6 +358,33 @@ def link_elected(members, candidacies, finance, overrides, fec):
     return out
 
 
+def link_winners(federal, races, candidacies, finance, overrides, fec):
+    """bioguide -> [{memberId, kind, filingId, provenance}] for each Georgia member of
+    Congress whose seat races.json says they won. Matched on the seat AND the surname, never
+    on a name alone. A filed candidacy follows its filing; an unfiled one is marked theirs."""
+    won = {}
+    for race in races.get("races", []):
+        cand = candidacies.get((race.get("winner") or {}).get("candidateId"))
+        if race.get("level") != "federal" or not cand:
+            continue
+        chamber = RACE_CHAMBERS.get(race.get("chamber"))
+        seat = (chamber, race.get("district") if chamber != "Senate" else None)
+        won.setdefault(seat, []).append(cand)
+    out = {}
+    for m in federal:
+        chamber = chamber_of(m)
+        for cand in won.get((chamber, m.get("district") if chamber != "Senate" else None), []):
+            if not _same_surname(proposed_name(cand["name"])[2], m.get("lastName"), m.get("name")):
+                continue
+            kind, filing_id, prov = resolve_candidate_filing(cand, finance, overrides, fec)
+            out.setdefault(m["bioguideId"], []).append(
+                {"memberId": cand["memberId"], "kind": kind, "filingId": filing_id,
+                 "provenance": prov})
+            if not filing_id:
+                cand["memberId"] = cand["memberId"] or m["bioguideId"]
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Filing resolution
 # ---------------------------------------------------------------------------
@@ -559,6 +595,50 @@ def add_filing(person, kind, filing_id):
         person["ids"][key].append(filing_id)
 
 
+def federal_record(m, vg, fec_ids, backrefs, xwalk_overrides):
+    """The crosswalk record for one Congress.gov member row, live or frozen."""
+    terms = (m.get("terms") or {}).get("item") or []
+    ext = external_ids(m)
+    ids = blank_ids()
+    ids["bioguideId"] = m["bioguideId"]
+    ids["govtrackId"] = ext["govtrackId"]
+    ids["openSecretsId"] = ext["openSecretsId"]
+    ids["votegaCandidateIds"] = list(backrefs.get(m["bioguideId"], []))
+    ids["fecCandidateIds"] = sorted(fec_ids)
+
+    provenance = {"bioguideId": {"method": "authoritative", "source": "Congress.gov"}}
+    try:
+        pins, pin_note = pin_patch(xwalk_overrides, m["bioguideId"])
+    except ValueError as e:
+        raise SystemExit(f"Error: bad pinSlots override: {e}")
+    apply_slot_pins(ids, provenance, pins, pin_note)
+    if fec_ids:
+        provenance["fecCandidateIds"] = {"method": "authoritative", "source": LEGISLATORS}
+    for k in ("govtrackId", "openSecretsId"):
+        if ids[k] is not None:
+            provenance[k] = {"method": "authoritative", "source": LEGISLATORS}
+
+    return {
+        "vgId": vg,
+        "name": {"full": m.get("name"), "first": m.get("firstName"), "last": m.get("lastName")},
+        "role": {"level": "federal", "office": "legislator",
+                 "chamber": terms[-1].get("chamber") if terms else None,
+                 "district": m.get("district"), "party": m.get("partyName"), "status": None},
+        "ids": ids, "candidacies": [], "provenance": provenance,
+    }
+
+
+def add_ids(person, record):
+    """Add `record`'s identifiers and their provenance to a record already open for the same
+    person. A value already there is never blanked."""
+    for field, value in record["ids"].items():
+        if isinstance(value, list):
+            person["ids"][field] += [v for v in value if v not in person["ids"][field]]
+        elif value is not None:
+            person["ids"][field] = value
+    person["provenance"].update(record["provenance"])
+
+
 # ---------------------------------------------------------------------------
 
 def executive_member(official, roster_exec):
@@ -628,6 +708,8 @@ def main():
     candidacies = collect_candidacies(races)
     elected     = link_elected([m for m, official in officeholders_in if not official],
                                candidacies, finance, overrides, fec)
+    georgians   = [x for x in federal if x.get("state") == "Georgia"]
+    winners     = link_winners(georgians, races, candidacies, finance, overrides, fec)
     backrefs    = candidate_backrefs(candidacies)
     sought      = offices_sought(candidacies)
 
@@ -637,6 +719,11 @@ def main():
 
     # --- Officeholders -------------------------------------------------------
     same_as = {k: v["sameAs"] for k, v in xwalk_overrides.items() if v.get("sameAs")}
+    # Two ids both already assigned are joined first, whichever path reaches the person
+    # below: a candidacy that names its member never passes through the filing's own key.
+    for key, target in sorted(same_as.items()):
+        if key in ledger.assign and target in ledger.assign:
+            ledger.merge(key, ledger.assign[target])
 
     for m, exec_official in officeholders_in:
         # Primary key is legisGaGovId; the roster id is an opaque handle (the legacy ledger
@@ -737,51 +824,67 @@ def main():
             "ids": ids, "candidacies": [], "provenance": provenance,
         }
 
-    for m in [x for x in federal if x.get("state") == "Georgia"]:
-        vg = ledger.id_for(m["bioguideId"])
-        terms = (m.get("terms") or {}).get("item") or []
+    seated = {p["ids"][k]: vg for vg, p in people.items()
+              for k in ("rosterId", "ocdPersonId") if p["ids"].get(k)}
+
+    def published_vg(key):
+        """The vgId already assigned to a ledger key (following a sameAs), else None."""
+        key = same_as.get(key, key)
+        return ledger.canonical(ledger.assign[key]) if key in ledger.assign else None
+
+    for m in georgians:
+        bio = m["bioguideId"]
         # Every FEC filing this person holds, not just the one byBioguideId publishes.
         # A House member running for Senate has two live candidate ids in the cycle, and
         # recording only one both understates `fecCandidateIds` (documented as a list) and
         # leaves the other id unowned — so a candidate record that resolved to the *other*
         # id would miss the merge in filing_owner and mint a second vgId for one person.
-        fec_ids = fec.get("byBioguideIdAll", {}).get(m["bioguideId"])
+        fec_ids = fec.get("byBioguideIdAll", {}).get(bio)
         if not fec_ids:
-            one = fec.get("byBioguideId", {}).get(m["bioguideId"])
+            one = fec.get("byBioguideId", {}).get(bio)
             fec_ids = [one] if one else []
-        ext = external_ids(m)
+        # A newcomer may already be published: as the candidate who won this seat (the FEC
+        # mapping for a new member arrives later), or as a state legislator.
+        won = winners.get(bio, [])
+        known = []
+        for w in won:
+            if w["memberId"] and w["memberId"] != bio:
+                known.append(seated.get(w["memberId"]) or published_vg(w["memberId"]))
+            if w["filingId"]:
+                known.append(published_vg(f"{w['kind']}:{w['filingId']}"))
+        known += [published_vg(f"fec:{f}") for f in fec_ids]
+        known = [v for v in known if v]
+        if bio in same_as:
+            vg = ledger.merge(bio, ledger.id_for(same_as[bio]))
+        elif bio not in ledger.assign and known:
+            vg = ledger.alias(bio, known[0])
+        else:
+            vg = ledger.id_for(bio)
+        others = sorted(set(known) - {vg})
 
-        ids = blank_ids()
-        ids["bioguideId"] = m["bioguideId"]
-        ids["govtrackId"] = ext["govtrackId"]
-        ids["openSecretsId"] = ext["openSecretsId"]
-        ids["votegaCandidateIds"] = backrefs.get(m["bioguideId"], [])
-        if fec_ids:
-            ids["fecCandidateIds"] = sorted(fec_ids)
-            for fid in fec_ids:
-                filing_owner[f"fec:{fid}"] = vg
+        added = [w for w in won if w["kind"] == "fec" and w["filingId"] not in fec_ids]
+        record = federal_record(m, vg, set(fec_ids) | {w["filingId"] for w in added},
+                                backrefs, xwalk_overrides)
+        if added and not fec_ids:
+            record["provenance"]["fecCandidateIds"] = added[0]["provenance"]
+        if others:
+            record["provenance"]["vgId"] = {
+                "method": "seat+surname", "confidence": "ambiguous", "candidates": others,
+                "note": f"{bio} is {vg}, but a candidacy or filing of theirs already carries "
+                        f"{', '.join(others)}; join them with a sameAs in {XWALK_OVERRIDES_FILE}"}
+            print(f"::warning::{m.get('name')}: {vg} and {', '.join(others)} are separate ids "
+                  f"for one person; needs a sameAs")
+        for fid in record["ids"]["fecCandidateIds"]:
+            filing_owner[f"fec:{fid}"] = vg
 
-        provenance = {"bioguideId": {"method": "authoritative", "source": "Congress.gov"}}
-        try:
-            pins, pin_note = pin_patch(xwalk_overrides, m["bioguideId"])
-        except ValueError as e:
-            raise SystemExit(f"Error: bad pinSlots override: {e}")
-        apply_slot_pins(ids, provenance, pins, pin_note)
-        us = "unitedstates/congress-legislators (public domain)"
-        if fec_ids:
-            provenance["fecCandidateIds"] = {"method": "authoritative", "source": us}
-        for k in ("govtrackId", "openSecretsId"):
-            if ids[k] is not None:
-                provenance[k] = {"method": "authoritative", "source": us}
-
-        people[vg] = {
-            "vgId": vg,
-            "name": {"full": m.get("name"), "first": m.get("firstName"), "last": m.get("lastName")},
-            "role": {"level": "federal", "office": "legislator",
-                     "chamber": terms[-1].get("chamber") if terms else None,
-                     "district": m.get("district"), "party": m.get("partyName"), "status": None},
-            "ids": ids, "candidacies": [], "provenance": provenance,
-        }
+        held = people.get(vg)
+        if held is None:
+            people[vg] = record
+        else:
+            # One person on both rosters: in Congress from 3 January, still on the state
+            # roster until the General Assembly rolls over. The federal office is current.
+            add_ids(held, record)
+            held["role"] = record["role"]
 
     # --- Candidates ----------------------------------------------------------
     # Officeholders first, above, so a candidacy whose filing already belongs to
@@ -910,10 +1013,30 @@ def main():
         if roster_id and not person["ids"].get("rosterId"):
             person["ids"]["rosterId"] = roster_id
 
-    # A departed member's ballot rows still carry their roster id.
-    by_roster = {p["ids"]["rosterId"]: p for p in people.values() if p["ids"].get("rosterId")}
+    # --- Former members of Congress -----------------------------------------
+    # current-members.json drops them on 3 January; the frozen delegation still has them.
+    for m, congress in former_records(federal, load_frozen(FROZEN_FEDERAL_ROOT)):
+        bio = m["bioguideId"]
+        vg = (ledger.merge(bio, ledger.id_for(same_as[bio])) if bio in same_as
+              else ledger.id_for(bio))
+        record = federal_record(m, vg, fec.get("byBioguideIdAll", {}).get(bio) or [],
+                                backrefs, xwalk_overrides)
+        record["role"].update(status="former", lastCongress=congress)
+        for fid in record["ids"]["fecCandidateIds"]:
+            filing_owner.setdefault(f"fec:{fid}", vg)
+        person = people.get(vg)
+        if person is None:
+            people[vg] = record
+            continue
+        if person["role"] is None:      # opened by a sameAs-joined candidacy above
+            person["name"], person["role"] = record["name"], record["role"]
+        add_ids(person, record)
+
+    # A departed member's ballot rows still carry their roster id or bioguide id.
+    by_member = {p["ids"][k]: p for p in people.values()
+                 for k in ("rosterId", "bioguideId") if p["ids"].get(k)}
     for cand in departed:
-        person = by_roster.get(cand["memberId"])
+        person = by_member.get(cand["memberId"])
         if person is None:
             continue
         kind, filing_id, prov = resolve_candidate_filing(cand, finance, overrides, fec)

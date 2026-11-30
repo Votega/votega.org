@@ -185,9 +185,9 @@ FILING_REMEDY = (f"pin `peachfileFilerEntityId` (or `peachfileNoFiling`) in {PIN
 REMEDIES = {
     "ballotpediaId": PIN_REMEDY, "ocdPersonId": PIN_REMEDY,
     "peachfileFilerEntityIds": FILING_REMEDY, "fecCandidateIds": FILING_REMEDY,
-    "vgId": (f"if both are one person, add `\"sameAs\": \"legis:<legisGaGovId>\"` plus a `_note` "
-             f"under the filing's `peachfile:<id>` key in {PINS_SOURCE} (permanent: it retires "
-             f"the candidate's vgId)"),
+    "vgId": (f"if both are one person, add `\"sameAs\": \"legis:<legisGaGovId>\"` (or their "
+             f"bioguide id) plus a `_note` under the filing's `peachfile:<id>` or `fec:<id>` key "
+             f"in {PINS_SOURCE} (permanent: it retires the candidate's vgId)"),
 }
 KIND_LABELS = {
     "ballotpediaId": "Ballotpedia page", "ocdPersonId": "Open States person id",
