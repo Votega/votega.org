@@ -1375,7 +1375,7 @@
         ${summaryHtml}
         <div class="bill-footer">
           ${voteBadge}
-          ${buildTallyBar(voteData?.partyTally, { spaced: true })}
+          ${buildTallyBar(voteData?.partyTally, { spaced: true, result: voteData?.result })}
         </div>
       </div>`;
     }).join('');
