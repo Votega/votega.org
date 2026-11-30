@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-30T01:28:54Z",
+  "generatedAt": "2026-11-30T22:11:38Z",
   "source": "Forsyth County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Forsyth County",
   "count": 25
@@ -12,21 +12,34 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-24",
+  "lastActivity": "2026-12-03",
   "topicTotals": {
    "budget": 21,
    "contract": 25,
-   "rezoning": 18,
-   "development": 12,
-   "local-taxes": 16,
-   "special-land-use": 8,
-   "variance": 12,
+   "development": 13,
+   "rezoning": 19,
+   "special-land-use": 9,
+   "variance": 13,
+   "local-taxes": 15,
    "appointment": 8,
    "alpr": 2,
    "comprehensive-plan": 6
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Board of Commissioners Regular Meeting",
+    "date": "2026-12-03",
+    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5444,plainText=false)",
+    "tags": [
+     "development",
+     "rezoning",
+     "special-land-use",
+     "variance"
+    ],
+    "excerpt": "… poned from the November 5, 2026 Agenda) (7) Public Hearing and possible vote regarding the County-Initiated Conditional Use Permit to build a dance studio on property zoned Commercial Business District (CBD) with a …",
+    "excerptTerm": "conditional use"
+   },
    {
     "title": "Board of Commissioners Work Session",
     "date": "2026-11-24",
@@ -219,21 +232,9 @@
     "tags": [
      "special-land-use"
     ]
-   },
-   {
-    "title": "Board of Commissioners Regular Meeting",
-    "date": "2026-06-18",
-    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5174,plainText=false)",
-    "tags": [
-     "rezoning",
-     "special-land-use",
-     "variance"
-    ],
-    "excerpt": "… y Development (5) Public Hearing and possible vote regarding the County-Initiated request to rezone from Single Family Residential District (RES3) to Single Family Residential District (RE …",
-    "excerptTerm": "rezon"
    }
   ],
-  "landUseMeetings": 21,
+  "landUseMeetings": 22,
   "alprItems": [
    {
     "title": "Board of Commissioners Regular Meeting",
@@ -375,18 +376,20 @@
     "terms": [
      "lhost"
     ]
-   },
-   {
-    "title": "Board of Commissioners Work Session",
-    "date": "2026-05-26",
-    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5130,plainText=false)",
-    "terms": [
-     "splost"
-    ]
    }
   ],
-  "localTaxCitations": 16,
+  "localTaxCitations": 15,
   "budgetItems": [
+   {
+    "title": "Board of Commissioners Regular Meeting",
+    "date": "2026-12-03",
+    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5444,plainText=false)",
+    "terms": [
+     "budget resolution"
+    ],
+    "excerpt": "… and authorization for the Grants Manager to sign appropriate documents with approval of associated Budget Resolution - Director, Department of Senior Services Regular Meeting / Public Hearings Agenda …",
+    "excerptTerm": "budget resolution"
+   },
    {
     "title": "Board of Commissioners Work Session",
     "date": "2026-11-24",
@@ -585,24 +588,90 @@
     ],
     "excerpt": "… Reports V. Items for Consideration and Discussion (1) Board consideration and approval of a Budget Resolution for the replacement of a total loss for Unit #372 - Chief of Staff of Business Operations, Sheriff's Offi …",
     "excerptTerm": "budget resolution"
-   },
-   {
-    "title": "Board of Commissioners Regular Meeting",
-    "date": "2026-06-04",
-    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5141,plainText=false)",
-    "terms": [
-     "budget resolution"
-    ],
-    "excerpt": "… e Emergency Management Agency/911 Department, with approval of the associated Budget Resolution – Director, Department of Emergency Management Agency (B) Board authorization f …",
-    "excerptTerm": "budget resolution"
    }
   ],
   "budgetCitations": 21,
-  "landUseCitations": 21,
+  "landUseCitations": 22,
   "alprCitations": 2,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "463",
+   "date": "2026-12-03",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Regular Meeting",
+   "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5444,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5444,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 21786,
+   "pdfSha256": "9bfaeb751e11f9463c3a1b716337854dda356f7c31017ef442ec484e8f3777f2",
+   "topics": {
+    "budget": 1,
+    "contract": 1,
+    "development": 1,
+    "rezoning": 1,
+    "special-land-use": 1,
+    "variance": 1
+   },
+   "tags": [
+    "budget",
+    "contract",
+    "development",
+    "rezoning",
+    "special-land-use",
+    "variance"
+   ],
+   "matchedTerms": [
+    "award of",
+    "budget resolution",
+    "conditional use",
+    "contract",
+    "rezon",
+    "subdivision",
+    "task order",
+    "variance",
+    "warehouse"
+   ],
+   "topicExcerpts": {
+    "budget": {
+     "term": "budget resolution",
+     "excerpt": "… and authorization for the Grants Manager to sign appropriate documents with approval of associated Budget Resolution - Director, Department of Senior Services Regular Meeting / Public Hearings Agenda …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "task order",
+     "excerpt": "… vices Agreement – Director, Department of Capital Projects (H) Board approval of Task Order No. 01 for Design and Bid phase services to Hazen and Sawyer, Inc. in the amount not to exceed $74 …",
+     "context": "unknown"
+    },
+    "development": {
+     "term": "subdivision",
+     "excerpt": "… 25MPH on Nap Ridge, Petty Circle, Blue Roan Court and all other property and property rights as shown on Subdivision Plat for Silverwood Phase 2, recorded in Plat Book 230, Pages 193-208, Forsyth County Georgia Records - D …",
+     "context": "unknown"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… - Director, Department of Communications (B) Board approval of a Board generated rezoning to RES2 for ZA4163, Tipton Development LLC. In accordance with UDC 8-5.5(I), if an application …",
+     "context": "unknown"
+    },
+    "special-land-use": {
+     "term": "conditional use",
+     "excerpt": "… poned from the November 5, 2026 Agenda) (7) Public Hearing and possible vote regarding the County-Initiated Conditional Use Permit to build a dance studio on property zoned Commercial Business District (CBD) with a …",
+     "context": "agenda-action"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… ic Hearing and possible vote regarding an Alternate Design for Red Oak Sanitation, LLC with the following variance to: 1. Increase the maximum number of parking spaces from 104 to 150 (UDC 17-2.7) - Parcel 009-075 - AD26 …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "441",
    "date": "2026-11-24",
@@ -2253,56 +2322,6 @@
     "local-taxes": {
      "term": "lhost",
      "excerpt": "… County's local delegation to the General Assembly asking for local law to conduct a LHOST - County Manager (Item first discussed at the May 12, 2026 Work Session Meeting) …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "budget",
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "429",
-   "date": "2026-05-26",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners Work Session",
-   "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5130,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5130,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 8429,
-   "pdfSha256": "c9c8800343a2199731ef8bdc7ecbeabb94833582a3c097d69b9ecb38f1a8b21e",
-   "topics": {
-    "budget": 1,
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "budget",
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "budget resolution",
-    "contract",
-    "splost",
-    "task order"
-   ],
-   "topicExcerpts": {
-    "budget": {
-     "term": "budget resolution",
-     "excerpt": "… sitions for the Emergency Management Agency/911 Department, with approval of the associated Budget Resolution – Director, Department of Emergency Management Agency (2) Board consideration and authorization for the For …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… application documents - Chief of Staff, Sheriff's Office (3) Board consideration and approval to engage in a contract in the amount of $393,218.00 with Tyler Technologies to migrate the Enterprise Assessment & …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… roval to award RFP 26-45-1514 to E.R. Snell Contractor Inc. for Progressive Design Build Services for the SPLOST IX Bundle 1 Project, with a Preliminary Stage Cost of $2,309,800.00 and a Design-Builder's Fee …",
      "context": "unknown"
     }
    },

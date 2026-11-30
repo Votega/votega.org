@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-30T01:29:35Z",
+  "generatedAt": "2026-11-30T22:11:42Z",
   "source": "Walker County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Walker County",
-  "count": 21
+  "count": 22
  },
  "summary": {
   "flags": [
@@ -12,13 +12,14 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-05",
+  "lastActivity": "2026-12-03",
   "topicTotals": {
-   "variance": 7,
-   "contract": 10,
+   "appointment": 5,
+   "comprehensive-plan": 1,
+   "contract": 11,
+   "local-taxes": 9,
+   "variance": 8,
    "data-center": 3,
-   "local-taxes": 8,
-   "appointment": 4,
    "budget": 11,
    "rezoning": 8
   },
@@ -32,6 +33,17 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-12-03",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5295,plainText=false)",
+    "tags": [
+     "comprehensive-plan",
+     "variance"
+    ],
+    "excerpt": "… -Way Encroachment Ordinance. 14.2. Resolution R-079-26 To Adopt the 20277-2031 Walker County Joint Comprehensive Plan. 14.3. Resolution R-080-26 To Allow for the temporary sale of cigars. 14.4. Resolution R-081-26 to Approve the Is …",
+    "excerptTerm": "comprehensive plan"
+   },
    {
     "title": "Board of Commissioners Meeting",
     "date": "2026-11-05",
@@ -102,10 +114,21 @@
     ]
    }
   ],
-  "landUseMeetings": 11,
+  "landUseMeetings": 12,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-12-03",
+    "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5295,plainText=false)",
+    "terms": [
+     "ad valorem",
+     "splost"
+    ],
+    "excerpt": "… 6. Resolution R-083-26 To Authorize the Walker County Tax Commissioner to Waive the Preparation and Mailing of Ad Valorem Tax Bills in Amounts Less Than $1.00. 14.7. Resolution R-o84-26 to Authorize the Walker County Tax Commissi …",
+    "excerptTerm": "ad valorem"
+   },
    {
     "title": "Board of Commissioners Meeting",
     "date": "2026-10-01",
@@ -180,7 +203,7 @@
     "excerptTerm": "hotel-motel tax"
    }
   ],
-  "localTaxCitations": 8,
+  "localTaxCitations": 9,
   "budgetItems": [
    {
     "title": "Board of Commissioners Meeting",
@@ -288,11 +311,78 @@
    }
   ],
   "budgetCitations": 11,
-  "landUseCitations": 8,
+  "landUseCitations": 9,
   "alprCitations": 0,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "2199",
+   "date": "2026-12-03",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Meeting",
+   "sourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5295,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://walkercoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5295,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 7175,
+   "pdfSha256": "5f78c6b49b84241bd227c1a8c4acbd3c10fbcbee175ecf186110dfa9758e293b",
+   "topics": {
+    "appointment": 1,
+    "comprehensive-plan": 1,
+    "contract": 1,
+    "local-taxes": 1,
+    "variance": 1
+   },
+   "tags": [
+    "appointment",
+    "comprehensive-plan",
+    "contract",
+    "local-taxes",
+    "variance"
+   ],
+   "matchedTerms": [
+    "ad valorem",
+    "appoint",
+    "comprehensive plan",
+    "purchase order",
+    "reappoint",
+    "splost",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "reappoint",
+     "excerpt": "… stored to the place it would have otherwise been considered on the regular agenda. 13.1. Resolution R-072-26 To Reappoint Harold Hughes and Chad Bomar to the Walker County Alcoholic Beverage Commission and Designate Harold …",
+     "context": "agenda-action"
+    },
+    "comprehensive-plan": {
+     "term": "comprehensive plan",
+     "excerpt": "… -Way Encroachment Ordinance. 14.2. Resolution R-079-26 To Adopt the 20277-2031 Walker County Joint Comprehensive Plan. 14.3. Resolution R-080-26 To Allow for the temporary sale of cigars. 14.4. Resolution R-081-26 to Approve the Is …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "purchase order",
+     "excerpt": "… e the Walker County Tax Commissioner to Approve Tax Refunds Resulting from Obvious Clerical Errors. 14.11. Purchase Order Request: to Approve Chase Reline, Inc., in the Amount of $45,250.00, for Culvert Relining on Cora Ann Road. ( …",
+     "context": "unknown"
+    },
+    "local-taxes": {
+     "term": "ad valorem",
+     "excerpt": "… 6. Resolution R-083-26 To Authorize the Walker County Tax Commissioner to Waive the Preparation and Mailing of Ad Valorem Tax Bills in Amounts Less Than $1.00. 14.7. Resolution R-o84-26 to Authorize the Walker County Tax Commissi …",
+     "context": "agenda-action"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… presentation by all speakers for each side shall not exceed 12 minutes per side. 9.1. Kevin Wallace: Requests a variance for more than six on a private drive for property located at 307 Bruce Drive, LaFayette, GA. 30728. Tax map a …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "3214",
    "date": "2026-11-05",

@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-30T01:28:54Z",
+  "generatedAt": "2026-11-30T22:11:39Z",
   "source": "Douglas County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Douglas County",
   "count": 25
@@ -15,15 +15,15 @@
   ],
   "lastActivity": "2026-12-01",
   "topicTotals": {
-   "rezoning": 4,
+   "rezoning": 5,
+   "annexation": 6,
+   "budget": 8,
+   "contract": 14,
    "appointment": 5,
-   "contract": 13,
-   "local-taxes": 17,
+   "local-taxes": 16,
    "development": 5,
    "variance": 6,
    "comprehensive-plan": 2,
-   "budget": 7,
-   "annexation": 5,
    "special-land-use": 1,
    "data-center": 2,
    "alpr": 2
@@ -50,6 +50,15 @@
     ],
     "excerpt": "… ned by Kimberly Frank. Commission District #4. Z2026- Brownstone Equities, LLC – a request for a rezoning from R-LD 95/S2026-96 (residential low density) to C-G (general commercial) and a Special Use Perm …",
     "excerptTerm": "rezon"
+   },
+   {
+    "title": "BOC Commission Meeting",
+    "date": "2026-11-30",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7705,plainText=false)",
+    "tags": [
+     "annexation",
+     "rezoning"
+    ]
    },
    {
     "title": "Planning Zoning Variance",
@@ -161,7 +170,7 @@
     ]
    }
   ],
-  "landUseMeetings": 14,
+  "landUseMeetings": 15,
   "alprItems": [
    {
     "title": "BOC Commission Meeting",
@@ -341,20 +350,19 @@
     "terms": [
      "splost"
     ]
-   },
-   {
-    "title": "Special Called Meeting  Public Hearing Millage Rate",
-    "date": "2026-08-10",
-    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7466,plainText=false)",
-    "terms": [
-     "millage"
-    ],
-    "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) ADJOURN",
-    "excerptTerm": "millage"
    }
   ],
-  "localTaxCitations": 17,
+  "localTaxCitations": 16,
   "budgetItems": [
+   {
+    "title": "BOC Commission Meeting",
+    "date": "2026-11-30",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7705,plainText=false)",
+    "terms": [
+     "amend the budget",
+     "decision-then-budget"
+    ]
+   },
    {
     "title": "BOC Combined Work Session and Commission Meeting 11-02-26",
     "date": "2026-11-02",
@@ -436,8 +444,8 @@
     ]
    }
   ],
-  "budgetCitations": 7,
-  "landUseCitations": 12,
+  "budgetCitations": 8,
+  "landUseCitations": 13,
   "alprCitations": 2,
   "dataCenterCitations": 2
  },
@@ -471,6 +479,64 @@
    },
    "flags": [
     "land-use"
+   ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "1260",
+   "date": "2026-11-30",
+   "body": "Board of Commissioners",
+   "title": "BOC Commission Meeting",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7705,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7705,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 7006,
+   "pdfSha256": "06c61eec9300484643106f674d81ae3ca4f84709a4995a0a188a76b8a039819c",
+   "topics": {
+    "annexation": 1,
+    "budget": 1,
+    "contract": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "annexation",
+    "budget",
+    "contract",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "amend the budget",
+    "annexation",
+    "contract",
+    "decision-then-budget",
+    "rezon"
+   ],
+   "topicExcerpts": {
+    "annexation": {
+     "term": "annexation",
+     "excerpt": "… and authorize the Chairman to sign all related documents pending final legal review. (Teresa Gordy) 11. Request for annexation and rezoning from the city of Austell for property located on Old Alabama Road (parcel ID 02551820004). The parcel …",
+     "context": "public-comment"
+    },
+    "budget": {
+     "term": "amend the budget",
+     "excerpt": "… 2 November 30, 2026 Aging Services Senior Center Modernization & Innovation grants, amend the budget and authorize the Chairman to sign all related documents pending final legal review. (Porsche Volante) BUSINESS …",
+     "context": "public-comment"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… a grant amendment for the Opioid Crisis Abatement Trust Grant (GOCAT-000180) to modify the project scope to include contractor services with no change to the budget and authorize the Chairman to sign all related documents, pending final e …",
+     "context": "public-comment"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… he Chairman to sign all related documents pending final legal review. (Teresa Gordy) 11. Request for annexation and rezoning from the city of Austell for property located on Old Alabama Road (parcel ID 02551820004). The parcel is 26.243 …",
+     "context": "public-comment"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -1620,38 +1686,6 @@
    "flags": [
     "land-use",
     "budget",
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1310",
-   "date": "2026-08-10",
-   "body": "Board of Commissioners",
-   "title": "Special Called Meeting  Public Hearing Millage Rate",
-   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7466,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7466,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 279,
-   "pdfSha256": "5af608dd5c94cccaf1822fa83983653b433d1f8f91f5099165639b776b1d9174",
-   "topics": {
-    "local-taxes": 1
-   },
-   "tags": [
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "millage"
-   ],
-   "topicExcerpts": {
-    "local-taxes": {
-     "term": "millage",
-     "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) ADJOURN",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
     "local-taxes"
    ],
    "dataCenterItems": []
