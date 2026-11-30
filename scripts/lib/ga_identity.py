@@ -27,6 +27,12 @@ meanings of "no value" are kept apart:
     method "unresolved"                             no lookup has run for this slot yet
     method "out-of-scope"                           the slot does not apply to this record
 
+One more source of a value: a STAGED one, confirmed by a person before the member existed
+in the roster (assets/data/ga-members-elect.json `incoming`, applied at a biennium
+rollover). It is "reviewed", ranks below a value the source publishes and above null, and
+lives on the roster record itself, so later runs carry it after the staging file has moved
+on to the next cycle.
+
 Stdlib only.
 """
 
@@ -112,11 +118,30 @@ def out_of_scope():
                                       "(statewide executive or vacant placeholder)")
 
 
-def resolve_slots(member, entry):
+#: Provenance `source` of a staged value; it is how a carried one is recognised.
+STAGED_SOURCE = "assets/data/ga-members-elect.json"
+
+
+def staged_provenance(source_url, candidate_id):
+    return _prov("reviewed", STAGED_SOURCE, "high",
+                 note=f"staged for candidate {candidate_id} before they took office; "
+                      f"confirmed at {source_url}")
+
+
+def staged_slots(record):
+    """{slot: (value, provenance)} for the staged values a roster record already holds."""
+    prov = (record or {}).get("idProvenance") or {}
+    return {slot: (record[slot], prov[slot]) for slot in SLOTS
+            if record and record.get(slot)
+            and (prov.get(slot) or {}).get("source") == STAGED_SOURCE}
+
+
+def resolve_slots(member, entry, staged=None):
     """(values, provenance) for one roster member, from the resolver's sidecar entry.
 
-    Precedence for ocdPersonId: the resolver's answer (resolved on legisGaGovId) beats
-    the value carried in the roster `id`, which beats null. The carried value is a real
+    Precedence: the resolver's answer (resolved on legisGaGovId), then (ocdPersonId) the
+    value carried in the roster `id`, then a staged value (`staged`, default the one
+    already on the record), then null. The carried value is a real
     Open States id the roster was keyed on before the migration — it is copied, never
     derived, and only when it is OCD-shaped.
     """
@@ -127,6 +152,8 @@ def resolve_slots(member, entry):
     entry = entry or {}
     eprov = entry.get("provenance") or {}
     values, prov = {}, {}
+    if staged is None:
+        staged = staged_slots(member)
 
     for slot in SLOTS:
         value = entry.get(slot)
@@ -138,6 +165,9 @@ def resolve_slots(member, entry):
         if slot == "ocdPersonId" and is_ocd_id(member.get("id")):
             values[slot] = member["id"]
             prov[slot] = _prov("authoritative", CARRIED_SOURCE, "high")
+            continue
+        if slot in staged:
+            values[slot], prov[slot] = staged[slot]
             continue
         values[slot] = None
         prov[slot] = eprov.get(slot) or unresolved(slot)
@@ -155,10 +185,14 @@ FILING_REMEDY = (f"pin `peachfileFilerEntityId` (or `peachfileNoFiling`) in {PIN
 REMEDIES = {
     "ballotpediaId": PIN_REMEDY, "ocdPersonId": PIN_REMEDY,
     "peachfileFilerEntityIds": FILING_REMEDY, "fecCandidateIds": FILING_REMEDY,
+    "vgId": (f"if both are one person, add `\"sameAs\": \"legis:<legisGaGovId>\"` plus a `_note` "
+             f"under the filing's `peachfile:<id>` key in {PINS_SOURCE} (permanent: it retires "
+             f"the candidate's vgId)"),
 }
 KIND_LABELS = {
     "ballotpediaId": "Ballotpedia page", "ocdPersonId": "Open States person id",
     "peachfileFilerEntityIds": "PeachFile filing", "fecCandidateIds": "FEC filing",
+    "vgId": "legislator/candidate vgId",
 }
 
 
@@ -222,18 +256,21 @@ def apply_slot_pins(values, prov, pins, note):
     return list(pins or {})
 
 
-def apply_identity_slots(members, sidecar, overrides=None):
+def apply_identity_slots(members, sidecar, overrides=None, staged=None):
     """Add the nullable slots + provenance to every member, in place. Returns the count.
 
     Purely additive: it writes `ocdPersonId`, `ballotpediaId` and
-    `idProvenance`, and never reads-then-writes `id`. Pure function of (members, sidecar),
-    so a quiet run is byte-identical.
+    `idProvenance`, and never reads-then-writes `id`. Pure function of (members, sidecar,
+    staged), so a quiet run is byte-identical.
+
+    `staged` is {legisGaGovId: {slot: (value, provenance)}} for a producer that builds
+    records afresh; a record not in it keeps whatever staged value it already holds.
     """
     people = (sidecar or {}).get("people") or {}
     for m in members:
         legis_id = m.get("legisGaGovId")
         entry = people.get(str(int(legis_id))) if legis_id is not None else None
-        values, prov = resolve_slots(m, entry)
+        values, prov = resolve_slots(m, entry, (staged or {}).get(legis_id))
         pins, note = pin_patch(overrides, m.get("id"), values.get("ocdPersonId"))
         apply_slot_pins(values, prov, pins, note)
         m.update(values)

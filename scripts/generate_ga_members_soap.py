@@ -40,7 +40,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 from lib.atomic_io import write_json_atomic
-from lib.ga_identity import apply_identity_slots, load_pin_overrides
+from lib.ga_identity import apply_identity_slots, load_pin_overrides, staged_slots
 from lib import ga_ledger as LEDGER
 from lib import ga_members_elect as members_elect
 from lib.ga_legislator_pages import assign_votega_urls, base_slug
@@ -224,7 +224,7 @@ def build_record(listing, detail, legis_session, committees, prior, rollover=Fal
     if rollover and not term_start:
         term_start = first_term_start(term_session, svc.get("description"))
 
-    return {
+    record = {
         # Carried from the committed roster (spec §4): SOAP has no OCD id. A member the
         # roster does not know gets a deterministic synthetic key, assigned once.
         "id":               carried.get("id") or f"legis-{legis_id}",
@@ -280,6 +280,12 @@ def build_record(listing, detail, legis_session, committees, prior, rollover=Fal
         "_badgeNote":       badge_note,
         "_soapName":        soap_name if soap_name != name else None,
     }
+    # The races.json candidacy this member was elected as, stamped once at a rollover (or
+    # by an override) and carried: build_id_crosswalk.py keeps the two one person on it.
+    # Present only where set, so other records are unchanged.
+    if carried.get("electedCandidateId"):
+        record["electedCandidateId"] = carried["electedCandidateId"]
+    return record
 
 
 def slugify_member(m):
@@ -515,13 +521,20 @@ def main(argv=None):
     # Members-elect (lib/ga_members_elect.py): at a rollover, give each newcomer the name
     # approved for their seat before anything is slugged on it, and compare the listing's
     # newcomers with the seats the election changed. Both report into `review` only.
-    staged, cohort = None, None
+    staged, cohort, profiles = None, None, None
+    sidecar = _load_json(IDENTITY_SIDECAR)
+    # Staged identity values a previous rollover applied live on the committed records.
+    staged_ids = {gid: staged_slots(m) for gid, m in by_legis_id.items() if staged_slots(m)}
     if rollover:
         newcomer_ids = {m.get("legisGaGovId") for m in members
                         if m.get("legisGaGovId") in in_listing
                         and m["legisGaGovId"] not in by_legis_id}
         elect_doc = members_elect.load()
         staged = members_elect.apply_staged_names(members, newcomer_ids, elect_doc, tag)
+        profiles = members_elect.apply_staged_profiles(members, newcomer_ids, elect_doc, tag,
+                                                       sidecar)
+        if profiles is not None:
+            staged_ids.update(profiles[2])
         cohort = members_elect.cohort_check(members, newcomer_ids, elect_doc, tag)
         if staged is None:
             print(f"  members-elect: no assets/data/ga-members-elect.json for {tag}; "
@@ -529,13 +542,15 @@ def main(argv=None):
         else:
             print(f"  members-elect: {len(staged[0])} staged name(s) applied, "
                   f"{len(staged[1])} not applied, {len(cohort)} cohort difference(s)")
+            print(f"  members-elect: {len(profiles[0])} newcomer(s) linked to their candidacy, "
+                  f"{len(profiles[1])} profile item(s) not applied (see review)")
 
     members.sort(key=lambda m: (m.get("chamber") or "", m.get("name") or ""))
 
     # Identity slots (ocdPersonId / ballotpediaId + provenance). ADDITIVE and
     # nullable: legisGaGovId is the primary key, `id` stays an opaque handle and is never
     # touched here. The values come from generate_openstates_crosswalk.py's sidecar.
-    apply_identity_slots(members, _load_json(IDENTITY_SIDECAR), load_pin_overrides())
+    apply_identity_slots(members, sidecar, load_pin_overrides(), staged=staged_ids)
 
     # votegaUrl: the member's VoteGA page, or None. Derived from the FINAL name/chamber/
     # district (after overrides), so a rename moves it in the same run.
@@ -647,6 +662,9 @@ def main(argv=None):
                 "membersElectNamesApplied": staged[0],
                 "membersElectNamesNotApplied": staged[1],
                 "membersElectCohortDifferences": cohort,
+                # Candidate link + staged birth date / Ballotpedia id, per newcomer.
+                "membersElectProfilesApplied": profiles[0],
+                "membersElectProfilesNotApplied": profiles[1],
             })
     LEDGER.save_ledger(ledger, ledger_path)
     write_json_atomic(output_file, output, indent=2)

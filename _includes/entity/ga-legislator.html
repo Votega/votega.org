@@ -618,10 +618,12 @@
   }
 
   // This member's own candidate entry within one race (their current seat),
-  // matched by OCD id. Returns the races.json candidate id or null — the key the
-  // campaign-finance override map uses.
-  function findMemberCandidateId(race, memberId) {
+  // matched by member id, else by the roster's electedCandidateId (a first-term
+  // member's ballot rows carry no member id). Returns the races.json candidate id
+  // or null — the key the campaign-finance override map uses.
+  function findMemberCandidateId(race, member) {
     if (!race) return null;
+    let elected = null;
     for (const phaseName of ['primary', 'general']) {
       const phase = race.phases?.[phaseName];
       if (!phase) continue;
@@ -629,11 +631,14 @@
         ? Object.values(phase.ballots).flat()
         : (phase.candidates || []);
       const m = cands.find(
-        c => c.existingMemberId === memberId && c.existingMemberSource === 'state'
+        c => c.existingMemberId === member.id && c.existingMemberSource === 'state'
       );
       if (m && m.id) return m.id;
+      if (member.electedCandidateId && cands.some(c => c.id === member.electedCandidateId)) {
+        elected = member.electedCandidateId;
+      }
     }
-    return null;
+    return elected;
   }
 
   // The phase whose ballot says who is STILL running: the race's active phase,
@@ -850,7 +855,7 @@
     // rewrite their current-seat committee (e.g. a House member seeking a Senate
     // seat keeps their House committee on their House page).
     let status, f;
-    const candidateId = findMemberCandidateId(seatRace, member.id);
+    const candidateId = findMemberCandidateId(seatRace, member);
     const override = candidateId ? data.candidateOverrides?.[candidateId] : null;
     if (override?.noFiling) {
       status = 'none'; f = null;

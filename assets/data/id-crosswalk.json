@@ -2,7 +2,7 @@
  "metadata": {
   "schemaVersion": 2,
   "schemaStability": "Stable field names and meanings. Additive since version 2: rosterId, executiveId (statewide executives, from ga-executive.json), ballotpediaId, and metadata.mergedVgIds (a retired vgId forwards to the surviving one; follow it); ocdPersonId is now ONLY an OCD person id or null (it used to carry the roster id, which can be legis-<id>). Changed in version 2: peachfileFilerEntityId and fecCandidateId became the lists peachfileFilerEntityIds / fecCandidateIds, because a person who files for two offices in one cycle has one filing per office; and a candidacies[] array was added. Records may carry vgId: null — see provenance.vgId for why.",
-  "generatedAt": "2026-11-22T17:05:18+00:00",
+  "generatedAt": "2026-11-30T15:16:12+00:00",
   "count": 784,
   "mergedVgIds": {
    "vg-ga-p-000376": "vg-ga-p-000222"
@@ -31,9 +31,9 @@
    "people": 784,
    "officeholders": 302,
    "candidateOnly": 482,
-   "withVgId": 702,
-   "unkeyed": 82,
-   "withAnyFiling": 649,
+   "withVgId": 704,
+   "unkeyed": 80,
+   "withAnyFiling": 651,
    "candidacies": 718,
    "ambiguous": []
   }
@@ -45396,6 +45396,126 @@
    }
   },
   {
+   "vgId": "vg-ga-p-000729",
+   "name": {
+    "full": "Timoria McQueen Saba",
+    "first": null,
+    "last": null
+   },
+   "role": null,
+   "ids": {
+    "rosterId": null,
+    "executiveId": null,
+    "ocdPersonId": null,
+    "legisGaGovId": null,
+    "ballotpediaId": null,
+    "bioguideId": null,
+    "govtrackId": null,
+    "openSecretsId": null,
+    "fecCandidateIds": [],
+    "peachfileFilerEntityIds": [
+     "100531"
+    ],
+    "votegaCandidateIds": [
+     "ga-house-68-2026-d-6"
+    ]
+   },
+   "candidacies": [
+    {
+     "raceId": "ga-house-68-2026",
+     "candidateId": "ga-house-68-2026-d-6",
+     "cycle": 2026,
+     "level": "state",
+     "office": "Georgia House of Representatives",
+     "district": 68,
+     "party": "Democrat",
+     "phases": [
+      "primary",
+      "general"
+     ],
+     "isIncumbent": false,
+     "withdrawn": false,
+     "disqualified": false,
+     "peachfileFilerEntityId": "100531",
+     "fecCandidateId": null,
+     "filingProvenance": {
+      "method": "reviewed",
+      "confidence": "high",
+      "source": "assets/data/ga-campaign-finance-overrides.json",
+      "key": "ga-house-68-2026-d-6"
+     }
+    }
+   ],
+   "provenance": {
+    "peachfileFilerEntityIds": {
+     "method": "reviewed",
+     "confidence": "high",
+     "source": "assets/data/ga-campaign-finance-overrides.json",
+     "key": "ga-house-68-2026-d-6"
+    }
+   }
+  },
+  {
+   "vgId": "vg-ga-p-000730",
+   "name": {
+    "full": "Jyot Singh",
+    "first": null,
+    "last": null
+   },
+   "role": null,
+   "ids": {
+    "rosterId": null,
+    "executiveId": null,
+    "ocdPersonId": null,
+    "legisGaGovId": null,
+    "ballotpediaId": null,
+    "bioguideId": null,
+    "govtrackId": null,
+    "openSecretsId": null,
+    "fecCandidateIds": [],
+    "peachfileFilerEntityIds": [
+     "104081"
+    ],
+    "votegaCandidateIds": [
+     "ga-house-97-2026-d-2"
+    ]
+   },
+   "candidacies": [
+    {
+     "raceId": "ga-house-97-2026",
+     "candidateId": "ga-house-97-2026-d-2",
+     "cycle": 2026,
+     "level": "state",
+     "office": "Georgia House of Representatives",
+     "district": 97,
+     "party": "Democrat",
+     "phases": [
+      "primary",
+      "general"
+     ],
+     "isIncumbent": false,
+     "withdrawn": false,
+     "disqualified": false,
+     "peachfileFilerEntityId": "104081",
+     "fecCandidateId": null,
+     "filingProvenance": {
+      "method": "reviewed",
+      "confidence": "high",
+      "source": "assets/data/ga-campaign-finance-overrides.json",
+      "key": "ga-house-97-2026-d-2"
+     }
+    }
+   ],
+   "provenance": {
+    "peachfileFilerEntityIds": {
+     "method": "reviewed",
+     "confidence": "high",
+     "source": "assets/data/ga-campaign-finance-overrides.json",
+     "key": "ga-house-97-2026-d-2"
+    }
+   }
+  },
+  {
    "vgId": null,
    "name": {
     "full": "Alisha Adams Johnson",
@@ -47503,62 +47623,6 @@
   {
    "vgId": null,
    "name": {
-    "full": "Jyot Singh",
-    "first": null,
-    "last": null
-   },
-   "role": null,
-   "ids": {
-    "rosterId": null,
-    "executiveId": null,
-    "ocdPersonId": null,
-    "legisGaGovId": null,
-    "ballotpediaId": null,
-    "bioguideId": null,
-    "govtrackId": null,
-    "openSecretsId": null,
-    "fecCandidateIds": [],
-    "peachfileFilerEntityIds": [],
-    "votegaCandidateIds": [
-     "ga-house-97-2026-d-2"
-    ]
-   },
-   "candidacies": [
-    {
-     "raceId": "ga-house-97-2026",
-     "candidateId": "ga-house-97-2026-d-2",
-     "cycle": 2026,
-     "level": "state",
-     "office": "Georgia House of Representatives",
-     "district": 97,
-     "party": "Democrat",
-     "phases": [
-      "primary",
-      "general"
-     ],
-     "isIncumbent": false,
-     "withdrawn": false,
-     "disqualified": false,
-     "peachfileFilerEntityId": null,
-     "fecCandidateId": null,
-     "filingProvenance": {
-      "method": "reviewed",
-      "confidence": "confirmed-none",
-      "source": "assets/data/ga-campaign-finance-overrides.json",
-      "key": "ga-house-97-2026-d-2"
-     }
-    }
-   ],
-   "provenance": {
-    "vgId": {
-     "method": "unkeyed",
-     "note": "no campaign filing to key on, and races.json candidate ids are positional row indices — see this script's header"
-    }
-   }
-  },
-  {
-   "vgId": null,
-   "name": {
     "full": "Kelvin D. King",
     "first": null,
     "last": null
@@ -49452,62 +49516,6 @@
       "confidence": "confirmed-none",
       "source": "assets/data/ga-campaign-finance-overrides.json",
       "key": "ga-house-173-2026-d-2"
-     }
-    }
-   ],
-   "provenance": {
-    "vgId": {
-     "method": "unkeyed",
-     "note": "no campaign filing to key on, and races.json candidate ids are positional row indices — see this script's header"
-    }
-   }
-  },
-  {
-   "vgId": null,
-   "name": {
-    "full": "Timoria McQueen Saba",
-    "first": null,
-    "last": null
-   },
-   "role": null,
-   "ids": {
-    "rosterId": null,
-    "executiveId": null,
-    "ocdPersonId": null,
-    "legisGaGovId": null,
-    "ballotpediaId": null,
-    "bioguideId": null,
-    "govtrackId": null,
-    "openSecretsId": null,
-    "fecCandidateIds": [],
-    "peachfileFilerEntityIds": [],
-    "votegaCandidateIds": [
-     "ga-house-68-2026-d-6"
-    ]
-   },
-   "candidacies": [
-    {
-     "raceId": "ga-house-68-2026",
-     "candidateId": "ga-house-68-2026-d-6",
-     "cycle": 2026,
-     "level": "state",
-     "office": "Georgia House of Representatives",
-     "district": 68,
-     "party": "Democrat",
-     "phases": [
-      "primary",
-      "general"
-     ],
-     "isIncumbent": false,
-     "withdrawn": false,
-     "disqualified": false,
-     "peachfileFilerEntityId": null,
-     "fecCandidateId": null,
-     "filingProvenance": {
-      "method": "reviewed",
-      "confidence": "confirmed-none",
-      "source": "assets/data/ga-campaign-finance-overrides.json",
-      "key": "ga-house-68-2026-d-6"
      }
     }
    ],
