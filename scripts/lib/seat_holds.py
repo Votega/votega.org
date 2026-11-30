@@ -277,6 +277,9 @@ def overrides_errors(overrides, corrections=()):
             errs.append(f"{who}: endedBy must be one of {', '.join(ENDED_BY)}")
         if not (o.get("_note") or "").strip():
             errs.append(f"{who}: needs a _note recording how it was confirmed")
+        if o.get("_suggested"):
+            errs.append(f"{who}: still marked _suggested (propose_hold_end_reasons.py draft): "
+                        "confirm it against the source, then delete the mark")
         srcs = o.get("_sources") or []
         if not srcs or not all(isinstance(u, str) and u.startswith(("https://", "http://")) for u in srcs):
             errs.append(f"{who}: needs _sources with at least one URL")
