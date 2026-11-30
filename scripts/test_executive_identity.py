@@ -219,5 +219,29 @@ check("a governor is still a bare-surname match", "kemp" in sole, True)
 check("a PSC commissioner is not", "shaw" in sole, False)
 check("a record with no title (older crosswalk) keeps the old rule", "record" in sole, True)
 
+# --- news: a former legislator is skipped unless back on the latest ballot ---------------
+def legislator(vgid, first, last, status=None, candidacies=()):
+    return {"vgId": vgid, "name": {"full": f"{first} {last}", "first": first, "last": last},
+            "role": {"level": "state", "office": "legislator", "status": status},
+            "candidacies": list(candidacies)}
+
+
+by_surname, _, _ = N.build_entity_index([
+    legislator("vg-10", "Farooq", "Mughal", "former",
+               [{"cycle": 2026, "candidateId": "ga-house-105-2026-d-1"}]),
+    legislator("vg-11", "Gone", "Before", "former", [{"cycle": 2024, "candidateId": "x"}]),
+    legislator("vg-12", "Pulled", "Out", "former",
+               [{"cycle": 2026, "candidateId": "y", "withdrawn": True}]),
+    legislator("vg-13", "Sitting", "Member", None, [{"cycle": 2026, "candidateId": "z"}]),
+])
+check("a former member on the latest ballot is matched (member-elect Mughal)",
+      "mughal" in by_surname, True)
+check("a former member who last ran in an earlier cycle is not", "before" in by_surname, False)
+check("a former member who withdrew is not", "out" in by_surname, False)
+check("a sitting member is matched as before", "member" in by_surname, True)
+check("latest cycle is read from the candidacies",
+      N.latest_cycle([legislator("a", "A", "B", None, [{"cycle": 2024}, {"cycle": 2026}])]), 2026)
+check("no candidacies: no latest cycle", N.latest_cycle([legislator("a", "A", "B")]), None)
+
 print("\nFAILED: " + ", ".join(failures) if failures else "\nAll checks passed.")
 sys.exit(1 if failures else 0)
