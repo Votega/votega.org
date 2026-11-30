@@ -37,6 +37,15 @@ for ballot, want in [
 ]:
     check("proposed_name(%r)" % ballot, E.proposed_name(ballot), want)
 
+# --- ballot_page_name: the page name is the ballot name ----------------------------------
+for ballot, want in [
+    ("Chris Dockery", ("Chris Dockery", "Chris", "Dockery")),
+    ('Gary "Ward" Black Jr.', ('Gary "Ward" Black Jr.', "Gary", "Black")),
+    ("Eric W. Lee, Sr.", ("Eric W. Lee, Sr.", "Eric", "Lee")),
+    ("Elsie  Cason Napier ", ("Elsie Cason Napier", "Elsie", "Cason Napier")),
+]:
+    check("ballot_page_name(%r)" % ballot, E.ballot_page_name(ballot), want)
+
 # --- build: classification ----------------------------------------------------------------
 H, S = "House of Representatives", "Senate"
 
@@ -93,25 +102,27 @@ check("moving succeeds the outgoing member", seats[(S, 5)]["succeeds"]["name"], 
 check("moving via a unique name match is marked",
       (seats[(S, 9)]["kind"], seats[(S, 9)].get("matchedBy")), ("moving", "name"))
 new = seats[(H, 2)]
-check("new member, proposed name, not yet approved",
-      (new["kind"], new["name"], new["ballotName"], new["nameApproved"]),
-      ("new", "Jojo New", 'Jo "Jojo" New', False))
-check("new member's URL", new["expectedUrl"], "/ga-legislators/jojo-new-house-2/")
+check("new member is named as on the ballot, approved",
+      (new["kind"], new["name"], new["lastName"], new["nameApproved"]),
+      ("new", 'Jo "Jojo" New', "New", True))
+check("new member's URL", new["expectedUrl"], "/ga-legislators/jo-jojo-new-house-2/")
 check("party normalized", new["party"], "Democratic")
 check("new member succeeds whoever holds the seat", new["succeeds"]["name"], "Bo Mover")
 check("pending runoff", (seats[(H, 4)]["kind"], seats[(H, 4)]["runoffDate"]), ("pending", "2026-12-01"))
 check("a departed member is not the seat's holder", "succeeds" in seats[(H, 7)], False)
 check("counts", doc["metadata"]["counts"],
       {"returning": 1, "moving": 2, "new": 3, "pending": 1})
-check("names awaiting approval", doc["metadata"]["namesAwaitingApproval"], 3)
+check("no names await approval", doc["metadata"]["namesAwaitingApproval"], 0)
 
-# Approval survives a rebuild; an unapproved edit does not.
-prev = {"seats": [dict(new, name="Jo New", firstName="Jo", lastName="New", nameApproved=True)]}
+# A hand-edited name survives a rebuild; an unedited one follows the ballot.
+prev = {"seats": [dict(new, name="Jo New", firstName="Jo", lastName="New"),
+                  dict(seats[(H, 3)])]}
 again = {(s["chamber"], s["district"]): s for s in E.build(RACES, MEMBERS, CROSSWALK, 2027,
                                                           previous=prev)["seats"]}
-check("an approved name is kept on rebuild",
-      (again[(H, 2)]["name"], again[(H, 2)]["nameApproved"], again[(H, 2)]["expectedUrl"]),
-      ("Jo New", True, "/ga-legislators/jo-new-house-2/"))
+check("a hand-edited name is kept on rebuild",
+      (again[(H, 2)]["name"], again[(H, 2)]["expectedUrl"]),
+      ("Jo New", "/ga-legislators/jo-new-house-2/"))
+check("an unedited name follows the ballot", again[(H, 3)]["name"], "Kim Fresh")
 
 # --- dates and page views -----------------------------------------------------------------
 before, on = datetime.date(2027, 1, 10), datetime.date(2027, 1, 11)

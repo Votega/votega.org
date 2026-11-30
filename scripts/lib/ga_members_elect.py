@@ -11,11 +11,12 @@ in the General Assembly. `build()` turns that into one row per seat:
                       district); their page keeps its history and its old URL redirects
                       (lib/ga_ledger.py), only the address changes;
   * kind "new":       someone not in the General Assembly. `name` is the name their
-                      page will be published under, proposed in the roster's house style
-                      ("First Last": nickname as first name, no middle initial, no
-                      suffix) and applied at the rollover ONLY once `nameApproved` is
-                      true. The URL is slugged on it and never changes afterwards
-                      (RECURRING-TASKS.md §3 step 5, newMemberNameReview);
+                      page will be published under: their name exactly as on the ballot
+                      (owner decision 2026-11-30), so `nameApproved` is true. The URL is
+                      slugged on it and never changes afterwards (RECURRING-TASKS.md §3
+                      step 5, newMemberNameReview). To use another name, edit
+                      name/firstName/lastName by hand; a rebuild keeps an edited name,
+                      and `nameApproved: false` holds one back from the rollover;
   * kind "pending":   no certified winner yet (a runoff).
 
 At the rollover, generate_ga_members_soap.py --new-biennium calls `apply_staged_names()`
@@ -66,6 +67,17 @@ def proposed_name(ballot_name):
     last = " ".join(rest) if rest else ""
     name = " ".join(x for x in (first, last) if x)
     return name, first, last
+
+
+def ballot_page_name(ballot_name):
+    """(name, first, last) for a new member's page: the name exactly as on the ballot
+    (spaces tidied), with first and last names split out for the roster's firstName /
+    lastName. The last name leaves out a suffix and a nickname, so the rollover's surname
+    check compares like with like: 'Gary "Ward" Black Jr.' -> last name 'Black'."""
+    name = " ".join((ballot_name or "").split())
+    words = name.split()
+    first = words[0] if words else ""
+    return name, first, proposed_name(ballot_name)[2]
 
 
 def _norm(text):
@@ -130,8 +142,11 @@ def build(races, members, crosswalk, year, previous=None, generated_at=None):
     by_gid = {m["legisGaGovId"]: m for m in sitting}
     by_seat = {_seat(m.get("chamber"), m.get("district")): m for m in sitting}
     gid_of = _person_by_candidate(crosswalk)
-    approved = {s.get("candidateId"): s for s in ((previous or {}).get("seats") or [])
-                if s.get("kind") == "new" and s.get("nameApproved")}
+    # A name edited by hand (it no longer equals the ballot name it was built from) is kept
+    # across rebuilds; every other new member's name follows the ballot.
+    edited = {s.get("candidateId"): s for s in ((previous or {}).get("seats") or [])
+              if s.get("kind") == "new" and s.get("nameApproved")
+              and s.get("name") != ballot_page_name(s.get("ballotName"))[0]}
 
     seats = []
     for race in races:
@@ -169,14 +184,13 @@ def build(races, members, crosswalk, year, previous=None, generated_at=None):
                                          "district": member.get("district"),
                                          "url": member.get("votegaUrl")}})
             else:
-                kept = approved.get(cid)
+                kept = edited.get(cid)
                 if kept:
                     name, first, last = kept["name"], kept.get("firstName"), kept.get("lastName")
                 else:
-                    name, first, last = proposed_name(winner.get("name"))
+                    name, first, last = ballot_page_name(winner.get("name"))
                 row.update({"kind": "new", "ballotName": winner.get("name"), "name": name,
-                            "firstName": first, "lastName": last,
-                            "nameApproved": bool(kept)})
+                            "firstName": first, "lastName": last, "nameApproved": True})
             if row["kind"] != "returning":
                 row["expectedUrl"] = PERMALINK.format(
                     base_slug({"name": row["name"], "chamber": seat[0], "district": seat[1]}))

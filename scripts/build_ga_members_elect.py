@@ -4,8 +4,9 @@ from the certified general election (see lib/ga_members_elect.py for what each r
 and who reads the file).
 
 Run by hand after results are certified, and again after a runoff. Offline: reads
-races.json, ga-members.json and id-crosswalk.json. Approved names (`nameApproved: true`,
-set by hand in the file) are kept across re-runs; everything else is rebuilt.
+races.json, ga-members.json and id-crosswalk.json. A new member's page name is their
+ballot name; a name edited by hand in the file is kept across re-runs, everything else is
+rebuilt.
 
 Usage:
   python scripts/build_ga_members_elect.py [--year 2027] [--check]
@@ -65,13 +66,11 @@ def main(argv=None):
     meta = doc["metadata"]
     print(f"Wrote {meta['seats']} seats for {meta['biennium']} "
           f"(takes office {meta['takesOffice']}): {meta['counts']}")
-    waiting = [s for s in doc["seats"] if s["kind"] == "new" and not s["nameApproved"]]
-    if waiting:
-        print(f"\n{len(waiting)} new member name(s) await approval. Set nameApproved: true "
-              f"(editing name/firstName/lastName first if needed):")
-        for s in waiting:
-            print(f"  {s['chamber']} {s['district']}: {s['ballotName']!r} -> {s['name']!r} "
-                  f"-> {s['expectedUrl']}")
+    new = [s for s in doc["seats"] if s["kind"] == "new"]
+    print(f"\n{len(new)} new member page(s), named as on the ballot:")
+    for s in new:
+        held = "" if s["nameApproved"] else "  [held back: nameApproved is false]"
+        print(f"  {s['chamber']} {s['district']}: {s['name']!r} -> {s['expectedUrl']}{held}")
     return 0
 
 
