@@ -10,6 +10,8 @@ tags: [elections, results, 2026 general election, General Assembly, data]
 {%- assign proj = site.data.projected_majority_2026 -%}
 {%- assign house = proj.chambers["House of Representatives"] -%}
 {%- assign senate = proj.chambers["Senate"] -%}
+{%- assign closest = proj.narrow | first -%}
+{%- assign senate_narrow = proj.narrow | where: "chamber", "Senate" -%}
 Based on the certified results of the **November 3, 2026** general election, the 2027 Georgia General Assembly would look like this. Each seat below is filled by the leader in that district's race, or by the unopposed candidate. A seat outlined in black **flipped** from the party that holds it on the current roster.
 
 <div class="projected-note" style="padding:.7rem 1rem;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface-tint);font-size:.9rem;margin:1rem 0;">
@@ -26,8 +28,6 @@ Based on the certified results of the **November 3, 2026** general election, the
 | House | {{ house.currentRepublican }} R, {{ house.currentDemocratic }} D (one Democratic seat suspended) | **{{ house.democratic }} D, {{ house.republican }} R** | {{ house.majority }} |
 | Senate | {{ senate.currentRepublican }} R, {{ senate.currentDemocratic }} D | **{{ senate.democratic }} D, {{ senate.republican }} R** | {{ senate.majority }} |
 
-{%- assign closest = proj.narrow | first -%}
-{%- assign senate_narrow = proj.narrow | where: "chamber", "Senate" -%}
 - **House:** {{ house.flipsToDemocratic }} seats change from Republican to Democratic and {{ house.flipsToRepublican }} from Democratic to Republican, a net gain of {{ house.netDemocraticGain }} for Democrats.
   {%- if house.democraticMargin > 0 %} That would put Democrats {{ house.democraticMargin }} seat{% if house.democraticMargin != 1 %}s{% endif %} above the {{ house.majority }}-seat majority line{% if house.democraticMargin == 1 %} — so a single district moving in the canvass would take the chamber to a {{ house.majority | minus: 1 }}&ndash;{{ house.majority | minus: 1 }} tie{% endif %}.
   {%- elsif house.democraticMargin == 0 %} That would leave Democrats exactly on the {{ house.majority }}-seat majority line.
