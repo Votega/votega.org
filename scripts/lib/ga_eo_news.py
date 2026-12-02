@@ -1,6 +1,6 @@
 """Turn committed Georgia executive orders into news-hub items.
 
-The EO pipeline (update-ga-executive-orders.yml -> generate_ga_executive_orders.py
+The EO pipeline (update-ga-executive-orders.yml -> fetch_ga_executive_orders.py
 -> enrich_ga_executive_orders.py) already fetches, hashes, archives and text-extracts
 every order the Governor signs. This module reads those committed artifacts:
 

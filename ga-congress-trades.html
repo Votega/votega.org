@@ -155,6 +155,15 @@ breadcrumb:
     font-weight: 600;
     color: var(--color-link);
   }
+  .trade-note {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+  .filing-link {
+    margin-left: 0.35rem;
+    color: var(--color-link);
+  }
   .late-badge {
     display: inline-block;
     background: var(--color-surface-raised);
@@ -303,8 +312,26 @@ breadcrumb:
   <div class="disclaimer" id="disclaimer" style="display:none;"></div>
 </div>
 
+<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
   const DATA_URL  = 'assets/data/ga-congress-trades.json';
+  const escHtml = VoteGA.escapeHtml;
+
+  // The filer's own note on a trade. About half are paperwork ("Filing Status: New",
+  // "Subholding Of: ..."); the rest say what the dollar band and ticker hide: share
+  // counts and prices, or that the asset is a fund, a bond or a merged-away company.
+  const NOTE_NOISE = /^\s*(Filing Status|Subholding Of|Location)\s*:/i;
+  function tradeNote(comment) {
+    return (comment || '').split(/\r?\n/)
+      .filter(line => !NOTE_NOISE.test(line))
+      .map(line => line.replace(/^\s*Description\s*:\s*/i, '').trim())
+      .filter(Boolean).join(' · ');
+  }
+
+  // Only the House Clerk's own disclosure PDFs are linked.
+  function filingUrl(url) {
+    return /^https:\/\/disclosures-clerk\.house\.gov\//.test(url || '') ? url : '';
+  }
   const PAGE_SIZE = 50;
   const RECENT_COUNT = 20;
 
@@ -641,6 +668,13 @@ breadcrumb:
         ? ` <span class="owner-badge">${ownerMap[t.owner]}</span>`
         : '';
 
+      const note = tradeNote(t.comment);
+      const noteHtml = note ? `<div class="trade-note">${escHtml(note)}</div>` : '';
+      const doc = filingUrl(t.doc_url);
+      const docHtml = doc
+        ? ` <a class="filing-link" href="${escHtml(doc)}" target="_blank" rel="noopener" title="Source filing (House Clerk PDF)" aria-label="Source filing for this trade (PDF, opens in a new tab)"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></a>`
+        : '';
+
       const partyClass = t.party === 'D' ? 'badge-d' : 'badge-r';
       const memberHtml = `<span class="${partyClass}" style="margin-right:0.3rem;">${t.party}</span>${t.member}${ownerHtml}`;
 
@@ -648,10 +682,10 @@ breadcrumb:
         <td>${fmt(t.transaction_date)}</td>
         <td>${memberHtml}</td>
         <td>${tickerHtml}</td>
-        <td style="font-size:0.8rem;color:var(--color-text);max-width:200px;" title="${t.asset_name || ''}">${renderAssetName(t.asset_name, t.ticker)}</td>
+        <td style="font-size:0.8rem;color:var(--color-text);max-width:200px;" title="${t.asset_name || ''}">${renderAssetName(t.asset_name, t.ticker)}${noteHtml}</td>
         <td class="${typeClass}">${typeLabel}</td>
         <td>${t.amount_range_label || '—'}</td>
-        <td>${daysHtml}</td>`;
+        <td>${daysHtml}${docHtml}</td>`;
 
       tbody.appendChild(row);
     }

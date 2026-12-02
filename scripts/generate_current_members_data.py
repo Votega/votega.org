@@ -171,15 +171,34 @@ def get_sponsorship(bioguideId, name):
     return recent, summary
 
 
+def keep_stamps(members, committed_members):
+    """Carry each unchanged member's committed dataUpdatedAt forward, in place."""
+    old = {m.get('bioguideId'): m for m in committed_members}
+    kept = 0
+    for m in members:
+        prev = old.get(m.get('bioguideId'))
+        if not prev or not prev.get('dataUpdatedAt'):
+            continue
+        same = ({k: v for k, v in m.items() if k != 'dataUpdatedAt'} ==
+                {k: v for k, v in prev.items() if k != 'dataUpdatedAt'})
+        if same:
+            m['dataUpdatedAt'] = prev['dataUpdatedAt']
+            kept += 1
+    print(f"dataUpdatedAt kept for {kept} unchanged members")
+    return kept
+
+
 def get_committee_memberships():
     """Fetch committee memberships from unitedstates/congress-legislators.
-    Returns a dict keyed by bioguideId -> list of full committee names."""
+    Returns a dict keyed by bioguideId -> list of full committee names, or None when
+    either YAML file could not be fetched (an outage, as distinct from a Congress
+    whose committees are not assigned yet, which returns a sparse dict)."""
 
     # Build committee code -> name lookup (full committees only, not subcommittees)
     committees_data = fetch_yaml(f"{LEGISLATORS_BASE}/committees-current.yaml")
     if not committees_data:
-        print("Warning: Could not fetch committees data, skipping committee enrichment")
-        return {}
+        print("Warning: Could not fetch committees data")
+        return None
 
     committees_lookup = {}
     for committee in committees_data:
@@ -192,8 +211,8 @@ def get_committee_memberships():
     # Fetch membership: { committee_code: [ {bioguide, name, ...}, ... ] }
     membership_data = fetch_yaml(f"{LEGISLATORS_BASE}/committee-membership-current.yaml")
     if not membership_data:
-        print("Warning: Could not fetch committee membership data, skipping committee enrichment")
-        return {}
+        print("Warning: Could not fetch committee membership data")
+        return None
 
     # Invert to bioguide -> [committee names]
     lookup = {}
@@ -527,6 +546,19 @@ def main():
 
     print("Fetching committee memberships...")
     committee_lookup = get_committee_memberships()
+    committees_carried = False
+    if committee_lookup is None:
+        # A failed fetch used to blank `committees` for every member. Keep each
+        # member's committed list instead, but only inside the same Congress: a new
+        # Congress's assignments are not the old ones, so there it stays empty.
+        committees_carried = True
+        prior = {}
+        if prev_congress == CURRENT_CONGRESS:
+            prior = {m.get('bioguideId'): m.get('committees') or []
+                     for m in (committed_doc or {}).get('members') or []}
+        print(f"Committee fetch failed: keeping the committed lists for "
+              f"{sum(1 for v in prior.values() if v)} members")
+        committee_lookup = prior
     for member in enriched_members:
         member['committees'] = committee_lookup.get(member.get('bioguideId', ''), [])
     committees_count = sum(1 for m in enriched_members if m.get('committees'))
@@ -554,6 +586,11 @@ def main():
             member['socialLinks'] = e['socialLinks']
     print(f"Members enriched with profile data: {profile_matched}/{len(enriched_members)}")
 
+    # dataUpdatedAt is when a member's record last changed. Stamping every member
+    # with the run time rewrote ~540 lines of this file every day even when nothing
+    # else moved, so a record identical to its committed copy keeps the old stamp.
+    keep_stamps(enriched_members, (committed_doc or {}).get('members') or [])
+
     # Create output structure
     generated_at = datetime.now(timezone.utc).isoformat()
     output_data = {
@@ -563,7 +600,8 @@ def main():
             'count': len(enriched_members),
             'apiVersion': 'v3',
             'congress': CURRENT_CONGRESS,
-            'enrichmentFailures': enrichment_failures
+            'enrichmentFailures': enrichment_failures,
+            'committeesCarriedForward': committees_carried
         },
         'members': enriched_members
     }

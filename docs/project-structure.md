@@ -79,7 +79,7 @@ votega.org/
 │   ├── generate_ga_bills_soap.py (legis.ga.gov SOAP → ga-bills.json; canonical since 2026-10, OS producer retired to scripts/archive/generate_ga_bills_data.py; subjects via ga-bills-subjects-base.json overlay) / enrich_bills_with_party_votes.py / generate_curated_ga_bills.py (curated key votes; reads the committed SOAP artifacts, SOAP-fetches only a session they do not cover — no Open States, no API key, canonical since 2026-10)
 │   ├── generate_federal_votes_data.py / generate_fec_data.py / generate_ga_congress_trades.py
 │   ├── lib/senate_nominations.py (documentType, nomineeCount and en bloc lists → federal-en-bloc-nominees.json) / backfill_federal_nomination_fields.py (one-time fill of held 119th rows; needs a computer senate.gov answers)
-│   ├── generate_ga_executive_orders.py / generate_scotus_decisions.py / generate_presidential_laws.py / generate_vp_tie_votes.py
+│   ├── fetch_ga_executive_orders.py / generate_scotus_decisions.py / generate_presidential_laws.py / generate_vp_tie_votes.py
 │   ├── build_legislative_races.py / build_results_json.py (CSV → _data/election_results/*.json, shared by all results pages)
 │   ├── generate_search_corpus.py (entity JSONs → assets/data/search-entities.json for site search)
 │   ├── apply_overrides.py / validate_ga_overrides.py / import_legiscan_csv.py / fix_general_fallbacks.py

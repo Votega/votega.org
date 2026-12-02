@@ -85,7 +85,8 @@ GA_IDS = [f"GS{i}" for i in (1, 2)] + [f"GH{d}" for d in range(1, 15)]
 FINAL = {"kind": "final", "congress": 119, "slug": "119th"}
 
 
-def run_generator(raw, committed, congress, fetch, env=None, flagged=None, today=None):
+def run_generator(raw, committed, congress, fetch, env=None, flagged=None, today=None,
+                  committees=dict):
     """Run main() against a temp dir. Returns (exit_code, output_text, written_doc|None)."""
     with tempfile.TemporaryDirectory() as d:
         out = os.path.join(d, "current-members.json")
@@ -98,7 +99,7 @@ def run_generator(raw, committed, congress, fetch, env=None, flagged=None, today
         G.OUTPUT_FILE, G.CURRENT_CONGRESS = out, congress
         G.get_current_members = lambda: [dict(m) for m in raw]
         G.enrich_member_data = lambda bid, m: (m, True)
-        G.get_committee_memberships = lambda: {}
+        G.get_committee_memberships = committees
         G.build_profile_enrichment = lambda: {}
         G.write_sponsorship_artifacts = lambda *a, **k: None
         G.SPONSORSHIP.clear()
@@ -246,6 +247,39 @@ try:
 except ValueError:
     check("v: GA-15 is rejected", True, True)
 check("v: tier1 itself is untouched by the new rules", V.tier1(old, None, {}) != [], True)
+
+# --- (w) a failed committee fetch keeps the committed lists ---------------------------
+print("(w) committee fetch failure")
+with_comm = doc([dict(m, committees=["Committee on Armed Services"]) if m["bioguideId"] == "GH1"
+                 else m for m in roster(2025)], 119)
+code, text, w = run_generator(roster(2025), with_comm, 119, freeze_fetch(),
+                              committees=lambda: None)
+gh1 = next((m for m in (w or {}).get("members", []) if m["bioguideId"] == "GH1"), {})
+check("w: exits 0", code, 0)
+check("w: GH1 keeps its committed committees", gh1.get("committees"),
+      ["Committee on Armed Services"])
+check("w: flagged in metadata", (w or {}).get("metadata", {}).get("committeesCarriedForward"), True)
+code, text, w = run_generator(roster(2025), with_comm, 119, freeze_fetch(),
+                              committees=lambda: {"GH1": ["Committee on the Budget"]})
+gh1 = next((m for m in (w or {}).get("members", []) if m["bioguideId"] == "GH1"), {})
+check("w: a good fetch replaces them", gh1.get("committees"), ["Committee on the Budget"])
+check("w: and is not flagged", (w or {}).get("metadata", {}).get("committeesCarriedForward"), False)
+code, text, w = run_generator(roster(2027, departed_flags=0), with_comm, 120,
+                              freeze_fetch(FINAL, GA_IDS), committees=lambda: None)
+gh1 = next((m for m in (w or {}).get("members", []) if m["bioguideId"] == "GH1"), {})
+check("w: a new Congress does not inherit the old lists", gh1.get("committees"), [])
+
+# --- (x) dataUpdatedAt only moves when a member's record changes ----------------------
+print("(x) dataUpdatedAt")
+old_ms = [{"bioguideId": "A", "name": "A", "dataUpdatedAt": "OLD"},
+          {"bioguideId": "B", "name": "B", "dataUpdatedAt": "OLD"}]
+new_ms = [{"bioguideId": "A", "name": "A", "dataUpdatedAt": "NEW"},
+          {"bioguideId": "B", "name": "B2", "dataUpdatedAt": "NEW"},
+          {"bioguideId": "C", "name": "C", "dataUpdatedAt": "NEW"}]
+G.keep_stamps(new_ms, old_ms)
+check("x: unchanged member keeps its stamp", new_ms[0]["dataUpdatedAt"], "OLD")
+check("x: changed member gets the new stamp", new_ms[1]["dataUpdatedAt"], "NEW")
+check("x: new member gets the new stamp", new_ms[2]["dataUpdatedAt"], "NEW")
 
 print()
 if failures:
