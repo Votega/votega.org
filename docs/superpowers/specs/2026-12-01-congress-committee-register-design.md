@@ -6,7 +6,8 @@ document supersedes it where they differ; differences are called out.
 
 ## Intent
 
-A curated register of ~12 high-impact congressional committees (not limited to Georgia's
+A curated register of 9 high-impact congressional committees, to start (expandable to all
+committees in 2027 if there is demand) (not limited to Georgia's
 delegation): who sits on each and in what role, subcommittee rosters, and the committee's hearings
 and markups (schedule, witnesses, documents, video, related bills). Georgia members are highlighted
 where they serve.
@@ -94,11 +95,19 @@ limited to: one builder registered in `build_entity_pages.py`, the member-page s
 }
 ```
 
-Initial slugs: `house-appropriations` (HSAP), `house-ways-and-means` (HSWM), `house-energy-commerce`
-(HSIF), `house-judiciary` (HSJU), `house-rules` (HSRU), `house-oversight` (HSGO),
-`senate-appropriations` (SSAP), `senate-finance` (SSFI), `senate-judiciary` (SSJU),
-`senate-armed-services` (SSAS), `senate-foreign-relations` (SSFR), `senate-help` (SSHR).
-All 12 codes verified against upstream data and Congress.gov on 2026-12-01.
+Initial list (maintainer's choice, 2026-12-01: the committees with the most direct effect on
+voters, plus House Agriculture for Georgia — SNAP, the farm bill, and a Georgia chair in the 119th):
+`house-appropriations` (HSAP), `house-ways-and-means` (HSWM), `house-energy-commerce` (HSIF),
+`house-judiciary` (HSJU), `house-agriculture` (HSAG), `senate-appropriations` (SSAP),
+`senate-finance` (SSFI), `senate-judiciary` (SSJU), `senate-help` (SSHR).
+Dropped from the 11-24 spec's 12: House Rules, House Oversight, Senate Armed Services, Senate
+Foreign Relations. All nine thomas IDs are present upstream; the eight from the original list were
+verified on Congress.gov on 2026-12-01, and `hsag00` is checked on the first live run (Task 11).
+
+**Rosters for every committee (11-25 decision).** The register shows pages for the curated list
+only. Rosters for every committee are already kept: `freeze_congress_committees.py` saves all of
+them (49 committees, 181 subcommittees for the 119th) per Congress, and the member pages list every
+assignment. Expanding the register is adding lines to the curated file.
 
 Rules:
 - An entry is **never removed**. A committee that disappears gets `"status": "retired"` and
@@ -184,12 +193,12 @@ Rules:
 - Incremental: each run lists updates since the last run's `updatedAt` and fetches detail only for
   new or changed event IDs. The first run backfills; the generator must be resumable across runs if
   a backfill is cut short.
-- Backfill scope (my call): the current Congress, plus the 119th as archive history, so the
-  register does not launch with only a few weeks of meetings. One-time cost ~2,800 calls.
+- Backfill scope (maintainer's call, 2026-12-01): the scheduled run covers the current Congress
+  only. The 119th is used as live test data on the branch; its meetings are backfilled as archive
+  history in a separate dispatched run after launch (workflow input `congress`), not at launch.
 - **Budget (my call).** `CONGRESS_API_KEY` is shared with other workflows (5,000 req/hr). A run
   spends at most 2,000 calls, then stops cleanly and records where it got to; the next run (or a
-  re-dispatch) resumes. The launch backfill therefore takes about two dispatched runs; the checklist
-  says so.
+  re-dispatch) resumes. A full Congress backfill (~2,800 calls) therefore takes about two runs.
 - **Append-only (my call).** A meeting file, once written, is never deleted: a meeting that later
   disappears from Congress.gov keeps its page, marked `"sourceRemoved": true`. Volume for 12
   committees is roughly 1,000 meetings per Congress (a third of ~2,800), a few KB each — small next
@@ -217,7 +226,7 @@ reading `committees.json` / `meetings-index.json` (a new source for that script;
 `search-entities.json`). Server-rendered summary plus client JS for the detail, as the other entity
 types do. Template in `_includes/entity/committee.html` and `_includes/entity/committee-meeting.html`.
 
-- **Register** — 12 cards: chamber, current name, chair / ranking member, next meeting, meetings this
+- **Register** — one card per curated committee: chamber, current name, chair / ranking member, next meeting, meetings this
   Congress. Georgia members shown on the card.
 - **Committee** — members grouped by party with roles; Georgia members highlighted; subcommittees as
   collapsible rosters; upcoming meetings; recent meetings with a hearings/markups filter; data date;
@@ -237,7 +246,7 @@ types do. Template in `_includes/entity/committee.html` and `_includes/entity/co
 
 ## Workflow — `.github/workflows/update-congress-committees.yml`
 
-Daily schedule, `workflow_dispatch` with a backfill input. Runs the roster and meetings generators,
+Daily schedule, `workflow_dispatch` with `budget` and `congress` inputs (default: current Congress). Runs the roster and meetings generators,
 validates, commits generated JSON, dispatches the deploy (bot commits fire no `on: push`). Follows the
 tier-1/tier-2 validator split: tier 1 fails only on self-contradiction (counts vs `metadata.count`,
 required fields, every curated code present, no meeting without a curated committee); tier 2
@@ -263,12 +272,13 @@ recorder call, `docs/data-catalog.md` rows. `python scripts/validate_workflow_tr
 ## Launch checklist (in `docs/RECURRING-TASKS.md` §3b once merged; a pointer on the branch until then)
 
 1. Wait until the 120th's committees are organized (House and Senate organizing resolutions adopted
-   and upstream membership updated); the gap detector reports `current` for all 12.
+   and upstream membership updated); the gap detector reports `current` for every curated committee.
 2. Check the curated list against the 120th's committees: renamed (slug stays), retired, new.
 3. Rebase onto `main`, run tests, merge.
-4. Dispatch the workflow with backfill (expect ~2 runs at the 2,000-call budget); confirm counts;
-   deploy; purge Cloudflare.
-5. Add nav/hub links and the sitemap entry.
+4. Dispatch the workflow for the current Congress (its first run backfills it; expect ~1–2 runs at
+   the 2,000-call budget); confirm counts; deploy; purge Cloudflare.
+5. After launch: dispatch with `congress: 119` (~2 runs) to backfill the 119th's meetings as history.
+6. Add nav/hub links and the sitemap entry.
 
 ## Left to the builder
 
