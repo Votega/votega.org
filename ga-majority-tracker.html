@@ -37,7 +37,7 @@ share-description: "Current partisan balance of the Georgia General Assembly. Se
      that keeps the seat bar, stat numbers and totals in the two cards on
      the same rows. Only while the cards sit side by side; when they stack
      on narrow screens this would just add dead space. */
-  @media (min-width: 561px) {
+  @media (min-width: 601px) {
     .tracker-card h2 { min-height: 2.5em; }
   }
   .chamber-stats {
@@ -288,7 +288,7 @@ share-description: "Current partisan balance of the Georgia General Assembly. Se
 
   .loading { color: var(--color-text-muted); font-style: italic; padding: 2rem 0; }
 
-  @media (max-width: 560px) {
+  @media (max-width: 600px) {
     .tracker-banner { grid-template-columns: 1fr; }
     .chamber-stats { gap: 1rem; }
     .stat-num { font-size: 1.9rem; }
@@ -354,7 +354,7 @@ share-description: "Current partisan balance of the Georgia General Assembly. Se
   .unopposed-num { font-size: 2.4rem; font-weight: 700; line-height: 1; color: var(--color-text); }
   .unopposed-den { font-size: 0.9rem; color: var(--color-text-secondary); }
   .unopposed-source { font-size: 0.72rem; color: var(--color-text-muted); margin: 0.8rem auto 0; max-width: 540px; }
-  @media (max-width: 420px) { .unopposed-chambers { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .unopposed-chambers { grid-template-columns: 1fr; } }
 </style>
 {%- assign uh = u.byChamber.house -%}
 {%- assign us = u.byChamber.senate -%}

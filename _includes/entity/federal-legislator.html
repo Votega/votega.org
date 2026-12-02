@@ -71,7 +71,7 @@
     font-size: 0.75rem;
     color: var(--color-text-secondary);
   }
-  @media (max-width: 700px) {
+  @media (max-width: 767px) {
     /* align-items:flex-start above sizes children to min-content; once stacked that
        lets one long unbreakable token (e.g. a full legis.ga.gov URL) widen the column
        past the viewport and scroll the whole page sideways. Stretch clamps it.
@@ -149,7 +149,7 @@
      ga-state-reps.html, race.html), and the tighter type keeps it to two rows
      rather than four. Must come AFTER the .tab-btn rules above — same
      specificity, so source order decides. Desktop is unchanged. */
-  @media (max-width: 540px) {
+  @media (max-width: 600px) {
     .tab-nav { flex-wrap: wrap; }
     .tab-btn { padding: 0.45rem 0.7rem; font-size: 0.82rem; }
   }
@@ -345,7 +345,7 @@
   .vote-terms dt { font-weight: 700; margin-top: 0.5rem; }
   .vote-terms dd { margin: 0.1rem 0 0 0; color: var(--color-text-secondary); }
   .vote-term-shown { display: block; font-weight: normal; font-size: 0.72rem; color: var(--color-text-muted); }
-  @media (min-width: 700px) {
+  @media (min-width: 768px) {
     .vote-terms dl { display: grid; grid-template-columns: 12rem 1fr; gap: 0.5rem 1rem; }
     .vote-terms dt, .vote-terms dd { margin: 0; }
   }

@@ -50,7 +50,7 @@
 .vote-type-note { font-size: 0.8rem; color: var(--color-text-secondary); margin: 0 0 0.6rem 0; }
 /* With three controls a wrapped row parts a label from its control on a phone, so
    each pair takes its own line. */
-@media (max-width: 540px) {
+@media (max-width: 600px) {
   .vote-filter-row-typed { display: grid; grid-template-columns: auto minmax(0, 1fr); }
   .vote-filter-row-typed input[type="search"] { min-width: 0; }
   .vote-filter-row-typed select { justify-self: start; }
