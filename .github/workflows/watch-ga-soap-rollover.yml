@@ -1,0 +1,95 @@
+name: Watch legis.ga.gov SOAP for the new biennium (daily, 19:23 UTC)
+
+permissions:
+  contents: write
+  issues: write   # one tracking issue, commented on each change
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily through the January 2027 rollover. SOAP carries no timestamps, so the only
+    # way to measure how long it lags a new General Assembly is to look every day.
+    # The job skips itself after 2027-02-15; delete this file once the log is read.
+    - cron: '23 19 * * *'
+
+concurrency:
+  group: watch-ga-soap-rollover
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Stop after the rollover window
+        id: window
+        run: |
+          if [ "$(date -u +%F)" \> "2027-02-15" ]; then
+            echo "Past 2027-02-15: nothing to watch. Delete this workflow."
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.window.outputs.active == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: steps.window.outputs.active == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Unauthenticated SOAP calls: GetSessions, plus GetMembersBySession for any
+      # regular session newer than the baseline. Writes the log only on a change.
+      - name: Check SOAP
+        if: steps.window.outputs.active == 'true'
+        run: python scripts/watch_ga_soap_rollover.py | tee "$RUNNER_TEMP/watch.txt"
+
+      - name: Commit and push the log
+        id: commit
+        if: steps.window.outputs.active == 'true'
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/ga-soap-rollover-watch.json
+          if git diff --cached --quiet; then
+            echo "No change"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "SOAP rollover watch: $(grep CHANGED "$RUNNER_TEMP/watch.txt" | head -1)"
+          pushed=0
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push; then pushed=1; break; fi
+            echo "Push attempt $attempt failed, retrying..."
+            sleep 5
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "::error::Push failed after 3 attempts - the log was NOT committed"
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # A comment on one issue is the notification: watchers get an email per change.
+      - name: Report the change
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_TITLE: "legis.ga.gov SOAP: new biennium watch"
+        run: |
+          set -e
+          body="$(date -u +%F): $(grep CHANGED "$RUNNER_TEMP/watch.txt")
+
+          Full log: docs/ga-soap-rollover-watch.json"
+          echo "$body" >> "$GITHUB_STEP_SUMMARY"
+          existing=$(gh issue list --state open --search "in:title $ISSUE_TITLE" \
+            --json number,title --jq "map(select(.title == \"$ISSUE_TITLE\")) | .[0].number")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$ISSUE_TITLE" --body "$body"
+          fi
