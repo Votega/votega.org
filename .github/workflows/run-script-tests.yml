@@ -21,6 +21,11 @@ on:
       - '_includes/entity/**.html'
       - 'assets/scripts/**.js'
       - 'tools/**.html'
+      # test_breakpoints.py scans every page and stylesheet for width media queries.
+      - '*.html'
+      - '_includes/**'
+      - '_layouts/**'
+      - 'assets/css/**'
       - '.github/workflows/run-script-tests.yml'
       - 'assets/data/ga-legislator-ledger.json'
       - 'assets/data/ga-bienniums/**'
@@ -31,6 +36,11 @@ on:
       - '_includes/entity/**.html'
       - 'assets/scripts/**.js'
       - 'tools/**.html'
+      # test_breakpoints.py scans every page and stylesheet for width media queries.
+      - '*.html'
+      - '_includes/**'
+      - '_layouts/**'
+      - 'assets/css/**'
       - '.github/workflows/run-script-tests.yml'
       - 'assets/data/ga-legislator-ledger.json'
       - 'assets/data/ga-bienniums/**'
