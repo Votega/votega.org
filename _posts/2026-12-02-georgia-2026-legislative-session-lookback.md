@@ -75,7 +75,7 @@ That last pair shows a rule that surprises people: **in Georgia, passing is not 
 
 ## The governor's veto day
 
-Every 2026 veto, **{{ b.decidedIn2026.vetoed }}** in all, is dated **May 12**, the last day of the governor's window. Another **{{ b.decidedIn2026.signedMay11to12 }}** of the year's {{ b.decidedIn2026.signed }} signatures came on May 11 and 12; only a handful were signed before Sine Die. All {{ b.vetoSponsorParties.Republican }} vetoed bills had a Republican primary sponsor.
+The governor acted on nearly everything at the deadline. All **{{ b.decidedIn2026.vetoed }}** of the 2026 vetoes are dated **May 12**, the last day of the governor's window. Signings bunched up the same way: of the **{{ b.decidedIn2026.signed }}** bills signed in 2026, **{{ b.decidedIn2026.signedMay11to12 }}** were signed on May 11 or 12, and only a handful before Sine Die. All {{ b.vetoSponsorParties.Republican }} vetoed bills had a Republican primary sponsor.
 
 <div style="overflow-x:auto" markdown="block">
 
