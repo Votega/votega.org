@@ -95,4 +95,4 @@ Two stories stand out. **HB 14** would have made cornbread Georgia's official st
 - See how members voted and how often they broke with their party in [Party Unity]({{ '/ga-party-unity.html' | relative_url }}).
 - The [Majority Tracker]({{ '/ga-majority-tracker.html' | relative_url }}) shows who controls each chamber going into 2027.
 
-*Figures cover the 2026 regular session unless noted; the June special session is not included, apart from the HB 1192 override. Vote counts include final-action roll calls (passage, concurrence, adoption, local calendars) as published by the General Assembly. Bill outcomes cover the 2025&ndash;2026 biennium. Spot an error? Use the correction link at the bottom of the page.*
+*Figures cover the 2026 regular session unless noted; the June special session is not included, apart from the HB 1192 override. Vote counts include final-action roll calls (passage, concurrence, adoption, local calendars) as published by the General Assembly. Bill outcomes cover the 2025&ndash;2026 biennium.
