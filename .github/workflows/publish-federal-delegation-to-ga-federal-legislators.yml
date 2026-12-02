@@ -27,6 +27,7 @@ on:
       - 'assets/data/federal-member-votes.json'  # updated weekly by update-federal-votes.yml
       - 'assets/data/federal-en-bloc-nominees.json'  # written beside it, same job
       - 'scripts/publish_federal_delegation.py'  # republish when the generator itself changes
+      - 'scripts/lib/sibling_publish.py'          # and when the shared publisher changes
 
 jobs:
   publish:

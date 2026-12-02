@@ -21,7 +21,7 @@ deliberately prefers the second:
         This is the authoritative source, so it is what we parse.
 
 The markup is stable CivicPlus boilerplate, so regex parsing (as in
-generate_ga_executive_orders.py) is appropriate and keeps this dependency-free.
+fetch_ga_executive_orders.py) is appropriate and keeps this dependency-free.
 If CivicPlus reskins, scripts/validate_county_meetings.py is what catches it.
 
 Import from a generator in scripts/ (sys.path[0] is scripts/ when run as

@@ -86,7 +86,7 @@ Field detail: `docs/data-schemas.md` (§ `current-members.json`, federal sponsor
 
 | File | Source | Built by | Refresh | Read by | Published to |
 |---|---|---|---|---|---|
-| `ga-executive-orders-<year>.json` (2020–) | gov.georgia.gov executive-action pages | `fetch_ga_executive_orders.py` (current year); `generate_ga_executive_orders.py` (CSV backfill) | `update-ga-executive-orders`: twice daily | `ga-executive.html` | ga-executive-orders (`publish_ga_executive_orders.py`) |
+| `ga-executive-orders-<year>.json` (2020–) | gov.georgia.gov executive-action pages | `fetch_ga_executive_orders.py` | `update-ga-executive-orders`: twice daily | `ga-executive.html` | ga-executive-orders (`publish_ga_executive_orders.py`) |
 | `eo-text/` | the order PDFs' text | `enrich_ga_executive_orders.py` | `update-ga-executive-orders` | `generate_ga_news.py` | ga-executive-orders |
 | `ga-eo-issuers.json` | hand (who may issue orders) | hand, checked by `validate_ga_executive_orders.py` | — | validator | — |
 | `ga-executive.json`, `ga-executive-seats.json` | hand (georgia.gov officeholders) | hand | — | `ga-executive.html`, `build_seat_holds.py` | — |

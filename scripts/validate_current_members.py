@@ -368,6 +368,20 @@ def tier2(roster, index, old_roster=None, old_index=None):
             f"published from the list endpoint alone, so committees, contact info "
             f"and portraits may be stale for them until the next run."]))
 
+    # Committee lists. A failed fetch keeps yesterday's (metadata says so); a big
+    # drop without that flag is new data worth a look, such as a new Congress
+    # whose committees are not assigned yet.
+    if meta.get("committeesCarriedForward"):
+        sections.append(("Committee lists carried forward", [
+            "- The unitedstates/congress-legislators committee files could not be "
+            "fetched, so each member's committed list was kept. The next clean run "
+            "replaces them."]))
+    with_comm = sum(1 for m in members if m.get("committees"))
+    old_with = sum(1 for m in ((old_roster or {}).get("members") or []) if m.get("committees"))
+    if old_with and with_comm < old_with * 0.75:
+        sections.append(("Committee assignments dropped", [
+            f"- {with_comm} members list committees, down from {old_with}."]))
+
     # The milder degraded state: today's fetch failed, but the member's last
     # complete record was republished unchanged, so the tab stays up with an
     # older date. Recovers by itself on the next clean run.

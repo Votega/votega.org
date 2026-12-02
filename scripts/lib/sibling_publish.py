@@ -14,6 +14,7 @@ to GPL-3.0 while /open-data promised attribution-only reuse; emitting them from 
 means the license is stated once and cannot diverge again.
 """
 import base64
+import hashlib
 import json
 import os
 import re
@@ -419,13 +420,20 @@ def _get_sha(url, headers):
         raise
 
 
+def _blob_sha(data):
+    """The git blob sha GitHub reports for a file with exactly these bytes."""
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
 def _put_content(url, remote_path, data, headers):
     """PUT one file, creating or updating it. Fetches the existing sha first.
 
     Retries once on 409/422 by re-fetching the sha: the Contents API is eventually
     consistent, so a create can 422 ("sha wasn't supplied") when a stale read missed
     an existing file, and an update can 409 when the sha moved between read and write.
-    Re-reading the sha and retrying resolves both. On a fatal error the API's own
+    Re-reading the sha and retrying resolves both. Returns None without writing when
+    the file already holds exactly these bytes: the Contents API commits an
+    identical PUT anyway, which made about 10 empty commits per sibling repo a day. On a fatal error the API's own
     JSON message is printed, since "Unprocessable Entity" alone is undiagnosable.
     """
     for attempt in range(2):
@@ -434,6 +442,8 @@ def _put_content(url, remote_path, data, headers):
             "content": base64.b64encode(data).decode(),
         }
         sha = _get_sha(url, headers)
+        if sha and sha == _blob_sha(data):
+            return None
         if sha:
             body["sha"] = sha
         req = urllib.request.Request(
@@ -462,7 +472,10 @@ def _publish(repo, artifacts, token):
     for remote_path, data in artifacts.items():
         url = f"https://api.github.com/repos/{repo}/contents/{remote_path}"
         result = _put_content(url, remote_path, data, headers)
-        print(f"  published {remote_path}: {result['commit']['sha'][:9]}")
+        if result is None:
+            print(f"  unchanged {remote_path}")
+        else:
+            print(f"  published {remote_path}: {result['commit']['sha'][:9]}")
 
 
 def _dry_run(artifacts, out_dir):

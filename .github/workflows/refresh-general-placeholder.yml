@@ -43,6 +43,12 @@ on:
       - 'assets/data/current-members.json'
       - 'scripts/build_general_placeholder.py'
 
+# Both refreshers fire on the same races.json push and commit to main; one run
+# at a time per workflow keeps a burst from exhausting the push retries.
+concurrency:
+  group: refresh-general-placeholder
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-24.04  # pinned through the 2026 general — see RECURRING-TASKS.md
