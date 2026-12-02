@@ -20,7 +20,7 @@ The 2026 regular session of the Georgia General Assembly ran for {{ lb.metadata.
 > - **Sine Die:** Latin for "without a day." It is the last day of the session, when both chambers adjourn with no date set to return. The day can run well past midnight, which is why some votes are dated the next morning.
 > - **Biennium:** the two-year term of a General Assembly. A bill introduced in 2025 stays alive in 2026, so bill outcomes below cover both years.
 > - **Local bill:** a bill that applies only to one county or city, such as changing a local court fee, rather than to the whole state.
-> - **Veto window:** after Sine Die the governor has 40 days to sign or veto the bills passed, which is why decisions in this post land on May 11 and 12. A bill the governor neither signs nor vetoes in that time becomes law anyway. This is set by Article V, Section II, Paragraph IV of the Georgia Constitution.
+> - **Veto window:** after Sine Die the governor has 40 days to sign or veto the bills passed, which is why decisions in this post land on May 11 and 12. A bill the governor neither signs nor vetoes in that time becomes law anyway. This is set by Article III, Section V, Paragraph XIII of the [Georgia Constitution](https://sos.ga.gov/sites/default/files/2022-02/state_constitution.pdf), which also sets the two-thirds vote needed to override a veto.
 
 ## A session that happened at the end
 
