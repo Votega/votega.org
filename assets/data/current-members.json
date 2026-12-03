@@ -1,11 +1,12 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-02T01:44:54.387677+00:00",
+    "generatedAt": "2026-12-03T06:39:36.092035+00:00",
     "source": "Congress.gov API",
     "count": 540,
     "apiVersion": "v3",
     "congress": 119,
-    "enrichmentFailures": 0
+    "enrichmentFailures": 0,
+    "committeesCarriedForward": false
   },
   "members": [
     {
@@ -26,7 +27,7 @@
           }
         ]
       },
-      "updateDate": "2026-12-01T21:00:42Z",
+      "updateDate": "2026-12-02T12:00:34Z",
       "url": "https://api.congress.gov/v3/member/T000493?format=json",
       "leadership": [],
       "contactInfo": {
@@ -42,7 +43,7 @@
       "lastName": "Tedford",
       "sponsoredLegislation": {},
       "cosponsoredLegislation": {},
-      "dataUpdatedAt": "2026-12-02T01:30:00.184672+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:46.286965+00:00",
       "committees": [],
       "birthday": "1969-06-26",
       "gender": "M",
@@ -58,6 +59,91 @@
         {
           "label": "GovTrack",
           "url": "https://www.govtrack.us/congress/members/456789"
+        }
+      ]
+    },
+    {
+      "bioguideId": "H001082",
+      "depiction": {
+        "attribution": "Image courtesy of the Member",
+        "imageUrl": "https://www.congress.gov/img/member/h001082_200.jpg"
+      },
+      "name": "Hern, Kevin",
+      "partyName": "Republican",
+      "state": "Oklahoma",
+      "terms": {
+        "item": [
+          {
+            "chamber": "House of Representatives",
+            "endYear": 2026,
+            "startYear": 2018
+          },
+          {
+            "chamber": "Senate",
+            "startYear": 2026
+          }
+        ]
+      },
+      "updateDate": "2026-12-02T11:32:09Z",
+      "url": "https://api.congress.gov/v3/member/H001082?format=json",
+      "leadership": [],
+      "contactInfo": {
+        "city": "Washington",
+        "district": "DC",
+        "officeAddress": "142 Hart Senate Office Building  Washington, DC 20510",
+        "phoneNumber": "(202) 224-4721",
+        "zipCode": 20515
+      },
+      "officialWebsiteUrl": "https://www.hern.senate.gov/",
+      "birthYear": "1961",
+      "currentMember": true,
+      "honorificName": "Mr.",
+      "firstName": "Kevin",
+      "lastName": "Hern",
+      "sponsoredLegislation": {
+        "count": 71,
+        "url": "https://api.congress.gov/v3/member/H001082/sponsored-legislation"
+      },
+      "cosponsoredLegislation": {
+        "count": 734,
+        "url": "https://api.congress.gov/v3/member/H001082/cosponsored-legislation"
+      },
+      "dataUpdatedAt": "2026-12-03T06:29:46.399854+00:00",
+      "committees": [
+        "House Committee on Ways and Means"
+      ],
+      "birthday": "1961-12-04",
+      "gender": "M",
+      "externalLinks": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kevin_Hern"
+        },
+        {
+          "label": "Ballotpedia",
+          "url": "https://ballotpedia.org/Kevin_Hern"
+        },
+        {
+          "label": "OpenSecrets",
+          "url": "https://www.opensecrets.org/members-of-congress/summary?cid=N00040829"
+        },
+        {
+          "label": "GovTrack",
+          "url": "https://www.govtrack.us/congress/members/412748"
+        }
+      ],
+      "socialLinks": [
+        {
+          "label": "X (Twitter)",
+          "url": "https://x.com/repkevinhern"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/repkevinhern"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UC9XRRGCgGOEtEOwUAo1rYZg"
         }
       ]
     },
@@ -105,89 +191,6 @@
       },
       "dataUpdatedAt": "2026-12-02T01:30:00.548829+00:00",
       "committees": []
-    },
-    {
-      "bioguideId": "H001082",
-      "depiction": {
-        "attribution": "Image courtesy of the Member",
-        "imageUrl": "https://www.congress.gov/img/member/h001082_200.jpg"
-      },
-      "name": "Hern, Kevin",
-      "partyName": "Republican",
-      "state": "Oklahoma",
-      "terms": {
-        "item": [
-          {
-            "chamber": "House of Representatives",
-            "endYear": 2026,
-            "startYear": 2018
-          },
-          {
-            "chamber": "Senate",
-            "startYear": 2026
-          }
-        ]
-      },
-      "updateDate": "2026-12-01T11:48:35Z",
-      "url": "https://api.congress.gov/v3/member/H001082?format=json",
-      "leadership": [],
-      "contactInfo": {
-        "city": "Washington",
-        "district": "DC",
-        "zipCode": 20515
-      },
-      "officialWebsiteUrl": null,
-      "birthYear": "1961",
-      "currentMember": true,
-      "honorificName": "Mr.",
-      "firstName": "Kevin",
-      "lastName": "Hern",
-      "sponsoredLegislation": {
-        "count": 71,
-        "url": "https://api.congress.gov/v3/member/H001082/sponsored-legislation"
-      },
-      "cosponsoredLegislation": {
-        "count": 733,
-        "url": "https://api.congress.gov/v3/member/H001082/cosponsored-legislation"
-      },
-      "dataUpdatedAt": "2026-12-02T01:30:00.898753+00:00",
-      "committees": [
-        "House Committee on Ways and Means"
-      ],
-      "birthday": "1961-12-04",
-      "gender": "M",
-      "externalLinks": [
-        {
-          "label": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Kevin_Hern"
-        },
-        {
-          "label": "Ballotpedia",
-          "url": "https://ballotpedia.org/Kevin_Hern"
-        },
-        {
-          "label": "OpenSecrets",
-          "url": "https://www.opensecrets.org/members-of-congress/summary?cid=N00040829"
-        },
-        {
-          "label": "GovTrack",
-          "url": "https://www.govtrack.us/congress/members/412748"
-        }
-      ],
-      "socialLinks": [
-        {
-          "label": "X (Twitter)",
-          "url": "https://x.com/repkevinhern"
-        },
-        {
-          "label": "Facebook",
-          "url": "https://www.facebook.com/repkevinhern"
-        },
-        {
-          "label": "YouTube",
-          "url": "https://www.youtube.com/channel/UC9XRRGCgGOEtEOwUAo1rYZg"
-        }
-      ]
     },
     {
       "bioguideId": "M001244",
@@ -295,10 +298,10 @@
         "url": "https://api.congress.gov/v3/member/M001246/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 162,
+        "count": 165,
         "url": "https://api.congress.gov/v3/member/M001246/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:01.640642+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:46.704120+00:00",
       "committees": [
         "House Committee on Homeland Security",
         "House Committee on Small Business"
@@ -460,10 +463,10 @@
         "url": "https://api.congress.gov/v3/member/S001232/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 361,
+        "count": 362,
         "url": "https://api.congress.gov/v3/member/S001232/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:02.461997+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:46.912850+00:00",
       "committees": [
         "Senate Committee on Armed Services",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -533,10 +536,10 @@
         "url": "https://api.congress.gov/v3/member/S001150/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 6037,
+        "count": 6039,
         "url": "https://api.congress.gov/v3/member/S001150/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:02.810255+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:47.013326+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Environment and Public Works",
@@ -785,10 +788,10 @@
         "url": "https://api.congress.gov/v3/member/M001243/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 400,
+        "count": 402,
         "url": "https://api.congress.gov/v3/member/M001243/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:03.845951+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:47.329537+00:00",
       "committees": [
         "Senate Committee on Banking, Housing, and Urban Affairs",
         "Senate Committee on Energy and Natural Resources",
@@ -874,10 +877,10 @@
         "url": "https://api.congress.gov/v3/member/K000394/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2054,
+        "count": 2056,
         "url": "https://api.congress.gov/v3/member/K000394/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:04.192300+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:47.434731+00:00",
       "committees": [
         "Senate Committee on Banking, Housing, and Urban Affairs",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -1281,10 +1284,10 @@
         "url": "https://api.congress.gov/v3/member/B001303/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2498,
+        "count": 2500,
         "url": "https://api.congress.gov/v3/member/B001303/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:06.024818+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:47.956983+00:00",
       "committees": [
         "Senate Committee on Banking, Housing, and Urban Affairs",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -1369,10 +1372,10 @@
         "url": "https://api.congress.gov/v3/member/B001299/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1406,
+        "count": 1407,
         "url": "https://api.congress.gov/v3/member/B001299/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:06.368971+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:48.058576+00:00",
       "committees": [
         "Senate Committee on Armed Services",
         "Senate Committee on Banking, Housing, and Urban Affairs",
@@ -1535,10 +1538,10 @@
         "url": "https://api.congress.gov/v3/member/M001218/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 579,
+        "count": 580,
         "url": "https://api.congress.gov/v3/member/M001218/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:07.053766+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:48.267614+00:00",
       "recentSponsored": [
         {
           "type": "HR",
@@ -1561,7 +1564,7 @@
             "actionDate": "2026-10-09",
             "text": "Referred to the Committee on Ways and Means, and in addition to the Committee on Financial Services, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
           },
-          "policyArea": null,
+          "policyArea": "Taxation",
           "billUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10784"
         },
         {
@@ -1784,7 +1787,7 @@
       "sponsorship": {
         "congress": 119,
         "sponsored": 24,
-        "cosponsored": 322
+        "cosponsored": 323
       },
       "committees": [
         "House Committee on Science, Space, and Technology",
@@ -1943,10 +1946,10 @@
         "url": "https://api.congress.gov/v3/member/S001223/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 552,
+        "count": 553,
         "url": "https://api.congress.gov/v3/member/S001223/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:23.762715+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:52.273174+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Science, Space, and Technology"
@@ -2107,14 +2110,14 @@
       "firstName": "Christian",
       "lastName": "Menefee",
       "sponsoredLegislation": {
-        "count": 5,
+        "count": 6,
         "url": "https://api.congress.gov/v3/member/M001245/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 130,
         "url": "https://api.congress.gov/v3/member/M001245/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:24.446773+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:52.482282+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Oversight and Government Reform"
@@ -2189,10 +2192,10 @@
         "url": "https://api.congress.gov/v3/member/W000831/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 406,
+        "count": 407,
         "url": "https://api.congress.gov/v3/member/W000831/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:24.798036+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:52.591927+00:00",
       "committees": [
         "House Committee on Homeland Security",
         "House Committee on Oversight and Government Reform"
@@ -2436,10 +2439,10 @@
         "url": "https://api.congress.gov/v3/member/R000621/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 492,
+        "count": 493,
         "url": "https://api.congress.gov/v3/member/R000621/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:25.815910+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:52.907188+00:00",
       "committees": [
         "House Committee on Natural Resources",
         "House Committee on Oversight and Government Reform"
@@ -2600,10 +2603,10 @@
         "url": "https://api.congress.gov/v3/member/M001235/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 156,
+        "count": 157,
         "url": "https://api.congress.gov/v3/member/M001235/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:26.500608+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:53.113974+00:00",
       "committees": [
         "House Committee on Appropriations"
       ],
@@ -2673,10 +2676,10 @@
         "url": "https://api.congress.gov/v3/member/K000403/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 163,
+        "count": 164,
         "url": "https://api.congress.gov/v3/member/K000403/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:26.835450+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:53.215884+00:00",
       "committees": [
         "House Committee on Natural Resources",
         "House Committee on Transportation and Infrastructure",
@@ -2836,10 +2839,10 @@
         "url": "https://api.congress.gov/v3/member/G000603/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 348,
+        "count": 350,
         "url": "https://api.congress.gov/v3/member/G000603/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:27.534064+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:53.420358+00:00",
       "committees": [
         "House Committee on the Judiciary",
         "House Committee on Oversight and Government Reform",
@@ -3167,10 +3170,10 @@
         "url": "https://api.congress.gov/v3/member/M001227/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 959,
+        "count": 960,
         "url": "https://api.congress.gov/v3/member/M001227/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:28.889376+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:53.836551+00:00",
       "committees": [
         "House Committee on Energy and Commerce"
       ],
@@ -3745,10 +3748,10 @@
         "url": "https://api.congress.gov/v3/member/C001130/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1027,
+        "count": 1028,
         "url": "https://api.congress.gov/v3/member/C001130/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:31.271886+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:54.559455+00:00",
       "committees": [
         "House Committee on the Judiciary",
         "House Committee on Oversight and Government Reform",
@@ -3828,10 +3831,10 @@
         "url": "https://api.congress.gov/v3/member/C001131/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 739,
+        "count": 740,
         "url": "https://api.congress.gov/v3/member/C001131/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:31.617719+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:54.665248+00:00",
       "committees": [
         "House Committee on Oversight and Government Reform",
         "House Committee on Education and Workforce"
@@ -3905,10 +3908,10 @@
         "url": "https://api.congress.gov/v3/member/B001318/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 881,
+        "count": 882,
         "url": "https://api.congress.gov/v3/member/B001318/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:31.956831+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:54.771165+00:00",
       "committees": [
         "House Committee on the Judiciary",
         "House Committee on the Budget"
@@ -4711,10 +4714,10 @@
         "url": "https://api.congress.gov/v3/member/S001216/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1359,
+        "count": 1360,
         "url": "https://api.congress.gov/v3/member/S001216/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:35.359561+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:55.798568+00:00",
       "committees": [
         "House Committee on Energy and Commerce"
       ],
@@ -5201,10 +5204,10 @@
         "url": "https://api.congress.gov/v3/member/J000298/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3206,
+        "count": 3207,
         "url": "https://api.congress.gov/v3/member/J000298/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:37.408658+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:56.420768+00:00",
       "committees": [
         "House Committee on the Judiciary",
         "House Committee on Foreign Affairs",
@@ -5721,10 +5724,10 @@
         "url": "https://api.congress.gov/v3/member/B001292/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2570,
+        "count": 2571,
         "url": "https://api.congress.gov/v3/member/B001292/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:39.554974+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:57.043261+00:00",
       "committees": [
         "Joint Economic Committee",
         "House Committee on Ways and Means"
@@ -5885,14 +5888,14 @@
       "firstName": "Mark",
       "lastName": "Pocan",
       "sponsoredLegislation": {
-        "count": 176,
+        "count": 177,
         "url": "https://api.congress.gov/v3/member/P000607/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 4830,
         "url": "https://api.congress.gov/v3/member/P000607/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:40.233483+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:57.244897+00:00",
       "committees": [
         "House Committee on Appropriations",
         "House Committee on Foreign Affairs"
@@ -6314,10 +6317,10 @@
         "url": "https://api.congress.gov/v3/member/D000617/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3381,
+        "count": 3382,
         "url": "https://api.congress.gov/v3/member/D000617/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:41.936422+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:57.751543+00:00",
       "committees": [
         "House Committee on Ways and Means"
       ],
@@ -6836,10 +6839,10 @@
         "url": "https://api.congress.gov/v3/member/M001160/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 6263,
+        "count": 6264,
         "url": "https://api.congress.gov/v3/member/M001160/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:43.990089+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:58.387524+00:00",
       "committees": [
         "Joint Economic Committee",
         "House Committee on Ways and Means"
@@ -7264,10 +7267,10 @@
         "url": "https://api.congress.gov/v3/member/V000139/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 102,
+        "count": 104,
         "url": "https://api.congress.gov/v3/member/V000139/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:45.932665+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:58.907290+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Homeland Security"
@@ -7428,10 +7431,10 @@
         "url": "https://api.congress.gov/v3/member/R000622/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 464,
+        "count": 467,
         "url": "https://api.congress.gov/v3/member/R000622/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:46.611083+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:59.111966+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Agriculture"
@@ -7506,10 +7509,10 @@
         "url": "https://api.congress.gov/v3/member/M001231/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 355,
+        "count": 359,
         "url": "https://api.congress.gov/v3/member/M001231/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:46.946575+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:59.215296+00:00",
       "committees": [
         "House Committee on Agriculture",
         "House Committee on Education and Workforce"
@@ -7830,14 +7833,14 @@
       "firstName": "Laura",
       "lastName": "Gillen",
       "sponsoredLegislation": {
-        "count": 22,
+        "count": 23,
         "url": "https://api.congress.gov/v3/member/G000602/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 313,
         "url": "https://api.congress.gov/v3/member/G000602/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:48.718993+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:59.629185+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Science, Space, and Technology"
@@ -7992,10 +7995,10 @@
         "url": "https://api.congress.gov/v3/member/D000635/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 405,
+        "count": 406,
         "url": "https://api.congress.gov/v3/member/D000635/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:49.388717+00:00",
+      "dataUpdatedAt": "2026-12-03T06:29:59.838511+00:00",
       "committees": [
         "House Committee on Natural Resources",
         "House Committee on Veterans' Affairs"
@@ -8157,10 +8160,10 @@
         "url": "https://api.congress.gov/v3/member/B001326/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 414,
+        "count": 415,
         "url": "https://api.congress.gov/v3/member/B001326/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:50.305390+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:00.045649+00:00",
       "committees": [
         "House Committee on Financial Services"
       ],
@@ -8489,10 +8492,10 @@
         "url": "https://api.congress.gov/v3/member/A000380/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 697,
+        "count": 698,
         "url": "https://api.congress.gov/v3/member/A000380/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:51.684877+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:00.470169+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Foreign Affairs",
@@ -8655,10 +8658,10 @@
         "url": "https://api.congress.gov/v3/member/S001226/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1335,
+        "count": 1336,
         "url": "https://api.congress.gov/v3/member/S001226/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:52.484818+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:00.687275+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Agriculture"
@@ -8815,14 +8818,14 @@
       "firstName": "Nathaniel",
       "lastName": "Moran",
       "sponsoredLegislation": {
-        "count": 48,
+        "count": 49,
         "url": "https://api.congress.gov/v3/member/M001224/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 489,
+        "count": 490,
         "url": "https://api.congress.gov/v3/member/M001224/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:53.435373+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:00.895928+00:00",
       "committees": [
         "House Committee on Ways and Means",
         "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party",
@@ -9149,10 +9152,10 @@
         "url": "https://api.congress.gov/v3/member/L000602/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1046,
+        "count": 1047,
         "url": "https://api.congress.gov/v3/member/L000602/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:54.792682+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:01.331192+00:00",
       "committees": [
         "House Committee on the Judiciary",
         "House Committee on Education and Workforce"
@@ -9235,10 +9238,10 @@
         "url": "https://api.congress.gov/v3/member/L000599/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2389,
+        "count": 2390,
         "url": "https://api.congress.gov/v3/member/L000599/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:55.143889+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:01.435120+00:00",
       "committees": [
         "House Committee on Financial Services",
         "House Committee on Foreign Affairs"
@@ -9317,14 +9320,14 @@
       "firstName": "Nicholas",
       "lastName": "Langworthy",
       "sponsoredLegislation": {
-        "count": 84,
+        "count": 86,
         "url": "https://api.congress.gov/v3/member/L000600/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 706,
+        "count": 707,
         "url": "https://api.congress.gov/v3/member/L000600/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:55.655676+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:01.543976+00:00",
       "committees": [
         "House Committee on Oversight and Government Reform",
         "House Committee on Energy and Commerce",
@@ -9649,10 +9652,10 @@
         "url": "https://api.congress.gov/v3/member/F000478/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 435,
+        "count": 436,
         "url": "https://api.congress.gov/v3/member/F000478/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:57.012983+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:01.976332+00:00",
       "committees": [
         "House Committee on the Judiciary",
         "House Committee on Energy and Commerce"
@@ -9899,10 +9902,10 @@
         "url": "https://api.congress.gov/v3/member/R000579/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 630,
+        "count": 632,
         "url": "https://api.congress.gov/v3/member/R000579/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:30:58.024543+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:02.306684+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Armed Services"
@@ -10547,10 +10550,10 @@
         "url": "https://api.congress.gov/v3/member/J000304/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 981,
+        "count": 982,
         "url": "https://api.congress.gov/v3/member/J000304/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:00.759797+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:03.177699+00:00",
       "committees": [
         "House Committee on Agriculture",
         "House Committee on Armed Services",
@@ -11827,10 +11830,10 @@
         "url": "https://api.congress.gov/v3/member/D000631/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2217,
+        "count": 2219,
         "url": "https://api.congress.gov/v3/member/D000631/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:07.037246+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:05.227156+00:00",
       "committees": [
         "House Committee on Appropriations",
         "House Committee on Foreign Affairs"
@@ -11913,10 +11916,10 @@
         "url": "https://api.congress.gov/v3/member/O000172/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1668,
+        "count": 1671,
         "url": "https://api.congress.gov/v3/member/O000172/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:07.382624+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:05.339374+00:00",
       "committees": [
         "House Committee on Energy and Commerce"
       ],
@@ -12488,10 +12491,10 @@
         "url": "https://api.congress.gov/v3/member/F000466/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 5730,
+        "count": 5731,
         "url": "https://api.congress.gov/v3/member/F000466/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:09.765612+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:06.071717+00:00",
       "committees": [
         "House Committee on Ways and Means",
         "House Permanent Select Committee on Intelligence"
@@ -12579,10 +12582,10 @@
         "url": "https://api.congress.gov/v3/member/T000478/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1890,
+        "count": 1892,
         "url": "https://api.congress.gov/v3/member/T000478/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:10.108486+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:06.188049+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Ways and Means",
@@ -13253,10 +13256,10 @@
         "url": "https://api.congress.gov/v3/member/B001281/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3270,
+        "count": 3271,
         "url": "https://api.congress.gov/v3/member/B001281/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:12.789061+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:07.061207+00:00",
       "committees": [
         "House Committee on Financial Services"
       ],
@@ -13423,14 +13426,14 @@
       "firstName": "Grace",
       "lastName": "Meng",
       "sponsoredLegislation": {
-        "count": 323,
+        "count": 324,
         "url": "https://api.congress.gov/v3/member/M001188/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 3668,
         "url": "https://api.congress.gov/v3/member/M001188/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:13.466824+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:07.280417+00:00",
       "committees": [
         "House Committee on Appropriations"
       ],
@@ -13508,10 +13511,10 @@
         "url": "https://api.congress.gov/v3/member/B001278/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4213,
+        "count": 4214,
         "url": "https://api.congress.gov/v3/member/B001278/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:13.798368+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:07.384743+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Education and Workforce"
@@ -13679,10 +13682,10 @@
         "url": "https://api.congress.gov/v3/member/D000616/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1533,
+        "count": 1534,
         "url": "https://api.congress.gov/v3/member/D000616/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:14.480558+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:07.602007+00:00",
       "committees": [
         "House Committee on Agriculture",
         "House Committee on Armed Services"
@@ -13765,10 +13768,10 @@
         "url": "https://api.congress.gov/v3/member/F000459/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1533,
+        "count": 1534,
         "url": "https://api.congress.gov/v3/member/F000459/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:14.813626+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:07.706928+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Appropriations"
@@ -13843,14 +13846,14 @@
       "firstName": "Mike",
       "lastName": "Kelly",
       "sponsoredLegislation": {
-        "count": 189,
+        "count": 190,
         "url": "https://api.congress.gov/v3/member/K000376/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2406,
+        "count": 2408,
         "url": "https://api.congress.gov/v3/member/K000376/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:15.156835+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:07.817212+00:00",
       "committees": [
         "House Committee on Ways and Means"
       ],
@@ -14096,10 +14099,10 @@
         "url": "https://api.congress.gov/v3/member/C001067/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 6052,
+        "count": 6055,
         "url": "https://api.congress.gov/v3/member/C001067/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:16.428056+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:08.147209+00:00",
       "committees": [
         "House Committee on Energy and Commerce"
       ],
@@ -14603,10 +14606,10 @@
         "url": "https://api.congress.gov/v3/member/L000491/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2135,
+        "count": 2136,
         "url": "https://api.congress.gov/v3/member/L000491/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:19.033804+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:08.807650+00:00",
       "committees": [
         "House Committee on Agriculture",
         "House Committee on Financial Services"
@@ -15780,10 +15783,10 @@
         "url": "https://api.congress.gov/v3/member/M001234/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 268,
+        "count": 270,
         "url": "https://api.congress.gov/v3/member/M001234/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:23.798641+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:10.308220+00:00",
       "committees": [
         "House Committee on Veterans' Affairs",
         "House Committee on Small Business"
@@ -16185,10 +16188,10 @@
         "url": "https://api.congress.gov/v3/member/H001101/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 338,
+        "count": 340,
         "url": "https://api.congress.gov/v3/member/H001101/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:25.500099+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:10.835316+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Armed Services"
@@ -16267,10 +16270,10 @@
         "url": "https://api.congress.gov/v3/member/G000604/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 395,
+        "count": 397,
         "url": "https://api.congress.gov/v3/member/G000604/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:25.836015+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:10.941622+00:00",
       "committees": [
         "House Committee on Armed Services",
         "House Committee on Veterans' Affairs",
@@ -16345,14 +16348,14 @@
       "firstName": "Julie",
       "lastName": "Fedorchak",
       "sponsoredLegislation": {
-        "count": 17,
+        "count": 18,
         "url": "https://api.congress.gov/v3/member/F000482/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 144,
         "url": "https://api.congress.gov/v3/member/F000482/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:26.365903+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:11.052773+00:00",
       "committees": [
         "House Committee on Energy and Commerce"
       ],
@@ -16825,10 +16828,10 @@
         "url": "https://api.congress.gov/v3/member/M001229/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 679,
+        "count": 680,
         "url": "https://api.congress.gov/v3/member/M001229/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:28.399640+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:11.705649+00:00",
       "committees": [
         "House Committee on Homeland Security",
         "House Committee on Small Business"
@@ -17483,10 +17486,10 @@
         "url": "https://api.congress.gov/v3/member/I000058/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 673,
+        "count": 674,
         "url": "https://api.congress.gov/v3/member/I000058/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:31.291118+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:12.544346+00:00",
       "committees": [
         "House Committee on Appropriations",
         "House Committee on Ethics"
@@ -17819,10 +17822,10 @@
         "url": "https://api.congress.gov/v3/member/D000230/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1576,
+        "count": 1580,
         "url": "https://api.congress.gov/v3/member/D000230/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:33.053621+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:12.970408+00:00",
       "committees": [
         "House Committee on Agriculture",
         "House Committee on Armed Services"
@@ -18237,10 +18240,10 @@
         "url": "https://api.congress.gov/v3/member/S001218/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1677,
+        "count": 1678,
         "url": "https://api.congress.gov/v3/member/S001218/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:35.096702+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:13.509415+00:00",
       "committees": [
         "House Committee on Natural Resources",
         "House Committee on Oversight and Government Reform"
@@ -18315,10 +18318,10 @@
         "url": "https://api.congress.gov/v3/member/R000305/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1899,
+        "count": 1900,
         "url": "https://api.congress.gov/v3/member/R000305/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:35.447154+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:13.619036+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on the Judiciary",
@@ -18973,14 +18976,14 @@
       "firstName": "Jefferson",
       "lastName": "Van Drew",
       "sponsoredLegislation": {
-        "count": 172,
+        "count": 173,
         "url": "https://api.congress.gov/v3/member/V000133/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 2147,
         "url": "https://api.congress.gov/v3/member/V000133/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:38.368554+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:14.469894+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on the Judiciary"
@@ -19446,10 +19449,10 @@
         "url": "https://api.congress.gov/v3/member/T000481/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3504,
+        "count": 3505,
         "url": "https://api.congress.gov/v3/member/T000481/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:40.588105+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:15.088776+00:00",
       "committees": [
         "House Committee on Oversight and Government Reform",
         "House Committee on Financial Services"
@@ -19775,10 +19778,10 @@
         "url": "https://api.congress.gov/v3/member/G000583/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3404,
+        "count": 3405,
         "url": "https://api.congress.gov/v3/member/G000583/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:42.108714+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:15.525464+00:00",
       "committees": [
         "House Permanent Select Committee on Intelligence",
         "House Committee on Financial Services"
@@ -19853,14 +19856,14 @@
       "firstName": "Don",
       "lastName": "Bacon",
       "sponsoredLegislation": {
-        "count": 215,
+        "count": 216,
         "url": "https://api.congress.gov/v3/member/B001298/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3008,
+        "count": 3009,
         "url": "https://api.congress.gov/v3/member/B001298/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:42.454129+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:15.626696+00:00",
       "committees": [
         "House Committee on Agriculture",
         "House Committee on Armed Services"
@@ -20202,10 +20205,10 @@
         "url": "https://api.congress.gov/v3/member/W000822/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4208,
+        "count": 4209,
         "url": "https://api.congress.gov/v3/member/W000822/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:43.814857+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:16.037675+00:00",
       "committees": [
         "House Committee on Appropriations",
         "House Committee on the Budget"
@@ -20549,14 +20552,14 @@
       "firstName": "Debbie",
       "lastName": "Dingell",
       "sponsoredLegislation": {
-        "count": 296,
+        "count": 297,
         "url": "https://api.congress.gov/v3/member/D000624/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3170,
+        "count": 3171,
         "url": "https://api.congress.gov/v3/member/D000624/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:45.370447+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:16.458453+00:00",
       "committees": [
         "House Committee on Natural Resources",
         "House Committee on Energy and Commerce"
@@ -20725,10 +20728,10 @@
         "url": "https://api.congress.gov/v3/member/M001196/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3273,
+        "count": 3274,
         "url": "https://api.congress.gov/v3/member/M001196/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:46.045604+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:16.665680+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Armed Services",
@@ -21568,14 +21571,14 @@
       "firstName": "William",
       "lastName": "Keating",
       "sponsoredLegislation": {
-        "count": 174,
+        "count": 175,
         "url": "https://api.congress.gov/v3/member/K000375/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 2955,
         "url": "https://api.congress.gov/v3/member/K000375/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:49.645655+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:17.727332+00:00",
       "committees": [
         "House Committee on Armed Services",
         "House Committee on Foreign Affairs"
@@ -21836,10 +21839,10 @@
         "url": "https://api.congress.gov/v3/member/T000468/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4532,
+        "count": 4533,
         "url": "https://api.congress.gov/v3/member/T000468/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:50.661409+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:18.043916+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Foreign Affairs"
@@ -21922,10 +21925,10 @@
         "url": "https://api.congress.gov/v3/member/P000597/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4937,
+        "count": 4939,
         "url": "https://api.congress.gov/v3/member/P000597/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:51.000003+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:18.145126+00:00",
       "committees": [
         "House Committee on Agriculture",
         "House Committee on Appropriations"
@@ -22522,10 +22525,10 @@
         "url": "https://api.congress.gov/v3/member/L000562/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4591,
+        "count": 4592,
         "url": "https://api.congress.gov/v3/member/L000562/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:53.677063+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:18.883716+00:00",
       "committees": [
         "House Committee on Oversight and Government Reform",
         "House Committee on Financial Services"
@@ -22694,10 +22697,10 @@
         "url": "https://api.congress.gov/v3/member/M001143/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 6978,
+        "count": 6979,
         "url": "https://api.congress.gov/v3/member/M001143/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:54.361626+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:19.098173+00:00",
       "committees": [
         "House Committee on Appropriations"
       ],
@@ -23040,10 +23043,10 @@
         "url": "https://api.congress.gov/v3/member/F000485/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 102,
+        "count": 103,
         "url": "https://api.congress.gov/v3/member/F000485/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:31:58.006127+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:19.650858+00:00",
       "recentSponsored": [
         {
           "type": "HR",
@@ -23241,7 +23244,7 @@
       "sponsorship": {
         "congress": 119,
         "sponsored": 16,
-        "cosponsored": 102
+        "cosponsored": 103
       },
       "committees": [
         "House Committee on Transportation and Infrastructure",
@@ -23398,10 +23401,10 @@
         "url": "https://api.congress.gov/v3/member/S001228/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 341,
+        "count": 344,
         "url": "https://api.congress.gov/v3/member/S001228/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:32:02.408485+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:23.410880+00:00",
       "committees": [
         "House Committee on the Judiciary",
         "House Committee on Armed Services",
@@ -24418,14 +24421,14 @@
       "firstName": "Erin",
       "lastName": "Houchin",
       "sponsoredLegislation": {
-        "count": 74,
+        "count": 75,
         "url": "https://api.congress.gov/v3/member/H001093/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 510,
         "url": "https://api.congress.gov/v3/member/H001093/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:32:11.008518+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:24.823224+00:00",
       "committees": [
         "House Committee on Energy and Commerce",
         "House Committee on Rules",
@@ -25106,10 +25109,10 @@
         "url": "https://api.congress.gov/v3/member/W000788/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2063,
+        "count": 2066,
         "url": "https://api.congress.gov/v3/member/W000788/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:32:14.905059+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:26.109709+00:00",
       "recentSponsored": [
         {
           "type": "HR",
@@ -25355,7 +25358,7 @@
       "sponsorship": {
         "congress": 119,
         "sponsored": 61,
-        "cosponsored": 527
+        "cosponsored": 530
       },
       "committees": [
         "House Committee on Financial Services"
@@ -25748,10 +25751,10 @@
         "url": "https://api.congress.gov/v3/member/M001211/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1295,
+        "count": 1296,
         "url": "https://api.congress.gov/v3/member/M001211/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:32:57.304598+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:29.833001+00:00",
       "committees": [
         "Joint Committee on Printing",
         "House Committee on Agriculture",
@@ -26649,10 +26652,10 @@
         "url": "https://api.congress.gov/v3/member/D000629/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1605,
+        "count": 1607,
         "url": "https://api.congress.gov/v3/member/D000629/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:33:23.285484+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:47.344895+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Agriculture"
@@ -26723,10 +26726,10 @@
         "url": "https://api.congress.gov/v3/member/B001307/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1122,
+        "count": 1123,
         "url": "https://api.congress.gov/v3/member/B001307/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:33:23.621775+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:47.464348+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Agriculture",
@@ -26806,10 +26809,10 @@
         "url": "https://api.congress.gov/v3/member/U000040/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1132,
+        "count": 1133,
         "url": "https://api.congress.gov/v3/member/U000040/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:33:23.967728+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:47.571019+00:00",
       "committees": [
         "House Committee on Appropriations"
       ],
@@ -26879,10 +26882,10 @@
         "url": "https://api.congress.gov/v3/member/C001117/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1844,
+        "count": 1845,
         "url": "https://api.congress.gov/v3/member/C001117/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:33:24.302699+00:00",
+      "dataUpdatedAt": "2026-12-03T06:30:47.673096+00:00",
       "committees": [
         "Joint Economic Committee",
         "House Committee on Financial Services"
@@ -27709,14 +27712,14 @@
       "firstName": "Raja",
       "lastName": "Krishnamoorthi",
       "sponsoredLegislation": {
-        "count": 173,
+        "count": 174,
         "url": "https://api.congress.gov/v3/member/K000391/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2701,
+        "count": 2703,
         "url": "https://api.congress.gov/v3/member/K000391/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:33:46.589658+00:00",
+      "dataUpdatedAt": "2026-12-03T06:32:00.794624+00:00",
       "committees": [
         "House Committee on Oversight and Government Reform",
         "House Permanent Select Committee on Intelligence",
@@ -28047,10 +28050,10 @@
         "url": "https://api.congress.gov/v3/member/B001295/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1688,
+        "count": 1690,
         "url": "https://api.congress.gov/v3/member/B001295/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:33:47.959393+00:00",
+      "dataUpdatedAt": "2026-12-03T06:32:01.229561+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Agriculture",
@@ -28761,10 +28764,10 @@
         "url": "https://api.congress.gov/v3/member/C001103/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1962,
+        "count": 1963,
         "url": "https://api.congress.gov/v3/member/C001103/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:34:23.389915+00:00",
+      "dataUpdatedAt": "2026-12-03T06:32:48.164525+00:00",
       "recentSponsored": [
         {
           "type": "HRES",
@@ -29010,7 +29013,7 @@
       "sponsorship": {
         "congress": 119,
         "sponsored": 64,
-        "cosponsored": 421
+        "cosponsored": 422
       },
       "committees": [
         "House Committee on Energy and Commerce",
@@ -30036,10 +30039,10 @@
         "url": "https://api.congress.gov/v3/member/J000288/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 6126,
+        "count": 6128,
         "url": "https://api.congress.gov/v3/member/J000288/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:35:22.131766+00:00",
+      "dataUpdatedAt": "2026-12-03T06:33:38.558526+00:00",
       "recentSponsored": [
         {
           "type": "HRES",
@@ -30285,7 +30288,7 @@
       "sponsorship": {
         "congress": 119,
         "sponsored": 23,
-        "cosponsored": 923
+        "cosponsored": 925
       },
       "committees": [
         "House Committee on Transportation and Infrastructure",
@@ -30369,10 +30372,10 @@
         "url": "https://api.congress.gov/v3/member/Q000023/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3884,
+        "count": 3885,
         "url": "https://api.congress.gov/v3/member/Q000023/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:36:34.313905+00:00",
+      "dataUpdatedAt": "2026-12-03T06:33:48.066611+00:00",
       "committees": [
         "House Committee on Appropriations",
         "House Permanent Select Committee on Intelligence"
@@ -30803,10 +30806,10 @@
         "url": "https://api.congress.gov/v3/member/K000385/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2810,
+        "count": 2811,
         "url": "https://api.congress.gov/v3/member/K000385/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:36:36.006868+00:00",
+      "dataUpdatedAt": "2026-12-03T06:33:48.587322+00:00",
       "committees": [
         "House Committee on Energy and Commerce"
       ],
@@ -30888,10 +30891,10 @@
         "url": "https://api.congress.gov/v3/member/S001148/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2253,
+        "count": 2254,
         "url": "https://api.congress.gov/v3/member/S001148/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:36:36.345976+00:00",
+      "dataUpdatedAt": "2026-12-03T06:33:48.697914+00:00",
       "committees": [
         "House Committee on Appropriations"
       ],
@@ -31058,10 +31061,10 @@
         "url": "https://api.congress.gov/v3/member/M000312/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 11955,
+        "count": 11957,
         "url": "https://api.congress.gov/v3/member/M000312/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:36:37.020204+00:00",
+      "dataUpdatedAt": "2026-12-03T06:33:48.911394+00:00",
       "committees": [
         "House Committee on Agriculture",
         "House Committee on Rules"
@@ -31225,10 +31228,10 @@
         "url": "https://api.congress.gov/v3/member/R000395/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2907,
+        "count": 2908,
         "url": "https://api.congress.gov/v3/member/R000395/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:36:37.684043+00:00",
+      "dataUpdatedAt": "2026-12-03T06:33:49.127144+00:00",
       "committees": [
         "House Committee on Appropriations"
       ],
@@ -31576,10 +31579,10 @@
         "url": "https://api.congress.gov/v3/member/W000797/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4543,
+        "count": 4545,
         "url": "https://api.congress.gov/v3/member/W000797/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:02.215478+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:42.745458+00:00",
       "committees": [
         "House Committee on Appropriations",
         "House Committee on Foreign Affairs"
@@ -31752,10 +31755,10 @@
         "url": "https://api.congress.gov/v3/member/C001055/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3175,
+        "count": 3176,
         "url": "https://api.congress.gov/v3/member/C001055/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:02.893760+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:42.958187+00:00",
       "committees": [
         "House Committee on Appropriations"
       ],
@@ -31981,10 +31984,10 @@
         "url": "https://api.congress.gov/v3/member/P000622/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 129,
+        "count": 133,
         "url": "https://api.congress.gov/v3/member/P000622/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:03.917404+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:43.281319+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Small Business"
@@ -32137,14 +32140,14 @@
       "firstName": "George",
       "lastName": "Whitesides",
       "sponsoredLegislation": {
-        "count": 30,
+        "count": 31,
         "url": "https://api.congress.gov/v3/member/W000830/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 335,
+        "count": 336,
         "url": "https://api.congress.gov/v3/member/W000830/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:04.600840+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:43.487119+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Armed Services"
@@ -32223,10 +32226,10 @@
         "url": "https://api.congress.gov/v3/member/T000491/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 340,
+        "count": 341,
         "url": "https://api.congress.gov/v3/member/T000491/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:04.941561+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:43.601388+00:00",
       "committees": [
         "House Committee on Armed Services",
         "House Committee on Small Business"
@@ -32551,10 +32554,10 @@
         "url": "https://api.congress.gov/v3/member/M001238/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 717,
+        "count": 718,
         "url": "https://api.congress.gov/v3/member/M001238/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:06.303083+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:44.016294+00:00",
       "committees": [
         "House Committee on Science, Space, and Technology",
         "House Committee on Foreign Affairs"
@@ -32706,10 +32709,10 @@
         "url": "https://api.congress.gov/v3/member/H001100/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 214,
+        "count": 215,
         "url": "https://api.congress.gov/v3/member/H001100/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:06.986812+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:44.218462+00:00",
       "committees": [
         "House Committee on Natural Resources",
         "House Committee on Transportation and Infrastructure",
@@ -33274,10 +33277,10 @@
         "url": "https://api.congress.gov/v3/member/P000620/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 955,
+        "count": 957,
         "url": "https://api.congress.gov/v3/member/P000620/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:09.358976+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:45.420542+00:00",
       "committees": [
         "House Committee on Financial Services"
       ],
@@ -33852,10 +33855,10 @@
         "url": "https://api.congress.gov/v3/member/G000598/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 839,
+        "count": 840,
         "url": "https://api.congress.gov/v3/member/G000598/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:11.735089+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:46.146247+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Oversight and Government Reform"
@@ -34090,10 +34093,10 @@
         "url": "https://api.congress.gov/v3/member/K000397/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1113,
+        "count": 1114,
         "url": "https://api.congress.gov/v3/member/K000397/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:12.766812+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:46.453339+00:00",
       "committees": [
         "House Committee on Financial Services",
         "House Committee on Foreign Affairs",
@@ -34505,14 +34508,14 @@
       "firstName": "Lauren",
       "lastName": "Boebert",
       "sponsoredLegislation": {
-        "count": 164,
+        "count": 165,
         "url": "https://api.congress.gov/v3/member/B000825/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 939,
         "url": "https://api.congress.gov/v3/member/B000825/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:14.457649+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:46.961805+00:00",
       "committees": [
         "House Committee on Natural Resources",
         "House Committee on Oversight and Government Reform"
@@ -34587,10 +34590,10 @@
         "url": "https://api.congress.gov/v3/member/S001214/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1691,
+        "count": 1693,
         "url": "https://api.congress.gov/v3/member/S001214/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:14.793934+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:47.063400+00:00",
       "committees": [
         "House Committee on Ways and Means",
         "House Permanent Select Committee on Intelligence"
@@ -34673,10 +34676,10 @@
         "url": "https://api.congress.gov/v3/member/H001081/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2985,
+        "count": 2987,
         "url": "https://api.congress.gov/v3/member/H001081/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:15.128778+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:47.165370+00:00",
       "committees": [
         "House Committee on Agriculture",
         "House Committee on Education and Workforce"
@@ -34759,10 +34762,10 @@
         "url": "https://api.congress.gov/v3/member/C001121/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1664,
+        "count": 1665,
         "url": "https://api.congress.gov/v3/member/C001121/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:15.460270+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:47.268265+00:00",
       "committees": [
         "House Committee on Armed Services",
         "House Permanent Select Committee on Intelligence"
@@ -35502,10 +35505,10 @@
         "url": "https://api.congress.gov/v3/member/C001110/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1929,
+        "count": 1935,
         "url": "https://api.congress.gov/v3/member/C001110/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:18.580784+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:48.202882+00:00",
       "committees": [
         "House Committee on the Judiciary",
         "House Committee on Homeland Security"
@@ -35588,10 +35591,10 @@
         "url": "https://api.congress.gov/v3/member/B001300/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3239,
+        "count": 3240,
         "url": "https://api.congress.gov/v3/member/B001300/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:18.915977+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:48.305421+00:00",
       "committees": [
         "House Committee on Energy and Commerce"
       ],
@@ -35669,10 +35672,10 @@
         "url": "https://api.congress.gov/v3/member/C001112/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2973,
+        "count": 2974,
         "url": "https://api.congress.gov/v3/member/C001112/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:19.261025+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:48.405483+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Agriculture",
@@ -35842,10 +35845,10 @@
         "url": "https://api.congress.gov/v3/member/K000389/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3753,
+        "count": 3754,
         "url": "https://api.congress.gov/v3/member/K000389/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:19.956932+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:48.613784+00:00",
       "committees": [
         "House Committee on Armed Services",
         "House Committee on Oversight and Government Reform",
@@ -36363,10 +36366,10 @@
         "url": "https://api.congress.gov/v3/member/V000130/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3218,
+        "count": 3220,
         "url": "https://api.congress.gov/v3/member/V000130/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:21.995023+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:49.234913+00:00",
       "committees": [
         "House Committee on Financial Services"
       ],
@@ -36615,10 +36618,10 @@
         "url": "https://api.congress.gov/v3/member/B001285/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4128,
+        "count": 4130,
         "url": "https://api.congress.gov/v3/member/B001285/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:22.996724+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:49.540781+00:00",
       "committees": [
         "House Committee on Natural Resources",
         "House Committee on Transportation and Infrastructure",
@@ -37213,10 +37216,10 @@
         "url": "https://api.congress.gov/v3/member/C001066/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3723,
+        "count": 3725,
         "url": "https://api.congress.gov/v3/member/C001066/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:25.368672+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:50.263283+00:00",
       "committees": [
         "House Committee on Energy and Commerce",
         "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"
@@ -37974,10 +37977,10 @@
         "url": "https://api.congress.gov/v3/member/S000344/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 5432,
+        "count": 5433,
         "url": "https://api.congress.gov/v3/member/S000344/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:28.402928+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:51.196472+00:00",
       "committees": [
         "House Committee on Financial Services",
         "House Committee on Foreign Affairs"
@@ -38225,10 +38228,10 @@
         "url": "https://api.congress.gov/v3/member/N000147/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 17703,
+        "count": 17704,
         "url": "https://api.congress.gov/v3/member/N000147/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:29.419443+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:51.508920+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Oversight and Government Reform"
@@ -38311,10 +38314,10 @@
         "url": "https://api.congress.gov/v3/member/C001059/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4014,
+        "count": 4015,
         "url": "https://api.congress.gov/v3/member/C001059/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:29.753871+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:51.611997+00:00",
       "committees": [
         "House Committee on Agriculture",
         "House Committee on Foreign Affairs"
@@ -38558,14 +38561,14 @@
       "firstName": "Ken",
       "lastName": "Calvert",
       "sponsoredLegislation": {
-        "count": 286,
+        "count": 287,
         "url": "https://api.congress.gov/v3/member/C000059/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 5241,
         "url": "https://api.congress.gov/v3/member/C000059/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:30.765722+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:51.929777+00:00",
       "committees": [
         "House Committee on Appropriations"
       ],
@@ -38809,10 +38812,10 @@
         "url": "https://api.congress.gov/v3/member/G000607/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 61,
+        "count": 62,
         "url": "https://api.congress.gov/v3/member/G000607/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:31.779584+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:52.257131+00:00",
       "committees": [
         "House Committee on Transportation and Infrastructure",
         "House Committee on Science, Space, and Technology",
@@ -40221,10 +40224,10 @@
         "url": "https://api.congress.gov/v3/member/G000565/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2749,
+        "count": 2750,
         "url": "https://api.congress.gov/v3/member/G000565/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:37.534572+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:54.437831+00:00",
       "committees": [
         "House Committee on Natural Resources",
         "House Committee on Oversight and Government Reform"
@@ -41096,10 +41099,10 @@
         "url": "https://api.congress.gov/v3/member/W000779/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 8710,
+        "count": 8711,
         "url": "https://api.congress.gov/v3/member/W000779/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:40.902517+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:55.479325+00:00",
       "committees": [
         "Senate Committee on Energy and Natural Resources",
         "Senate Committee on Finance",
@@ -41278,10 +41281,10 @@
         "url": "https://api.congress.gov/v3/member/W000790/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1323,
+        "count": 1324,
         "url": "https://api.congress.gov/v3/member/W000790/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:41.581395+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:55.689853+00:00",
       "recentSponsored": [
         {
           "type": "SRES",
@@ -41527,7 +41530,7 @@
       "sponsorship": {
         "congress": 119,
         "sponsored": 31,
-        "cosponsored": 378
+        "cosponsored": 379
       },
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
@@ -41608,10 +41611,10 @@
         "url": "https://api.congress.gov/v3/member/T000278/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 721,
+        "count": 722,
         "url": "https://api.congress.gov/v3/member/T000278/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:47.442898+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:58.268766+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Armed Services",
@@ -41875,14 +41878,14 @@
       "firstName": "John",
       "lastName": "Thune",
       "sponsoredLegislation": {
-        "count": 1090,
+        "count": 1091,
         "url": "https://api.congress.gov/v3/member/T000250/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 2807,
         "url": "https://api.congress.gov/v3/member/T000250/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:48.449593+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:58.582816+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -41971,10 +41974,10 @@
         "url": "https://api.congress.gov/v3/member/V000128/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 6965,
+        "count": 6966,
         "url": "https://api.congress.gov/v3/member/V000128/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:48.781186+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:58.683863+00:00",
       "committees": [
         "Senate Committee on Appropriations",
         "Senate Committee on Banking, Housing, and Urban Affairs",
@@ -42580,10 +42583,10 @@
         "url": "https://api.congress.gov/v3/member/S001194/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2403,
+        "count": 2404,
         "url": "https://api.congress.gov/v3/member/S001194/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:51.183273+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:59.407017+00:00",
       "committees": [
         "Senate Committee on Appropriations",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -42945,10 +42948,10 @@
         "url": "https://api.congress.gov/v3/member/R000618/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 783,
+        "count": 784,
         "url": "https://api.congress.gov/v3/member/R000618/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:52.546790+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:59.819545+00:00",
       "committees": [
         "Senate Committee on Banking, Housing, and Urban Affairs",
         "Senate Committee on Environment and Public Works",
@@ -43032,10 +43035,10 @@
         "url": "https://api.congress.gov/v3/member/P000145/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2271,
+        "count": 2272,
         "url": "https://api.congress.gov/v3/member/P000145/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:52.890771+00:00",
+      "dataUpdatedAt": "2026-12-03T06:36:59.929661+00:00",
       "committees": [
         "Senate Committee on Energy and Natural Resources",
         "Senate Committee on Environment and Public Works",
@@ -43123,10 +43126,10 @@
         "url": "https://api.congress.gov/v3/member/R000608/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2667,
+        "count": 2668,
         "url": "https://api.congress.gov/v3/member/R000608/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:53.228204+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:00.029008+00:00",
       "committees": [
         "Senate Committee on Armed Services",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -43294,14 +43297,14 @@
       "firstName": "Gary",
       "lastName": "Peters",
       "sponsoredLegislation": {
-        "count": 926,
+        "count": 927,
         "url": "https://api.congress.gov/v3/member/P000595/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 3585,
         "url": "https://api.congress.gov/v3/member/P000595/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:53.898631+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:00.234475+00:00",
       "committees": [
         "Senate Committee on Appropriations",
         "Senate Committee on Armed Services",
@@ -43894,14 +43897,14 @@
       "firstName": "Jerry",
       "lastName": "Moran",
       "sponsoredLegislation": {
-        "count": 795,
+        "count": 796,
         "url": "https://api.congress.gov/v3/member/M000934/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 3862,
         "url": "https://api.congress.gov/v3/member/M000934/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:58.618544+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:13.842345+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Appropriations",
@@ -43987,10 +43990,10 @@
         "url": "https://api.congress.gov/v3/member/M001111/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 6438,
+        "count": 6439,
         "url": "https://api.congress.gov/v3/member/M001111/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:41:58.956147+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:13.948723+00:00",
       "committees": [
         "Senate Committee on Appropriations",
         "Senate Committee on Health, Education, Labor, and Pensions",
@@ -44341,10 +44344,10 @@
         "url": "https://api.congress.gov/v3/member/L000570/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3359,
+        "count": 3360,
         "url": "https://api.congress.gov/v3/member/L000570/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:00.306730+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:14.368789+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -44775,14 +44778,14 @@
       "firstName": "John",
       "lastName": "Kennedy",
       "sponsoredLegislation": {
-        "count": 700,
+        "count": 701,
         "url": "https://api.congress.gov/v3/member/K000393/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1185,
+        "count": 1186,
         "url": "https://api.congress.gov/v3/member/K000393/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:02.014574+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:14.885198+00:00",
       "committees": [
         "Senate Committee on Appropriations",
         "Senate Committee on Banking, Housing, and Urban Affairs",
@@ -44866,10 +44869,10 @@
         "url": "https://api.congress.gov/v3/member/K000383/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3243,
+        "count": 3244,
         "url": "https://api.congress.gov/v3/member/K000383/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:02.350165+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:14.991836+00:00",
       "committees": [
         "Senate Committee on Armed Services",
         "Senate Committee on Energy and Natural Resources",
@@ -45030,10 +45033,10 @@
         "url": "https://api.congress.gov/v3/member/L000577/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1815,
+        "count": 1816,
         "url": "https://api.congress.gov/v3/member/L000577/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:03.032318+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:15.214382+00:00",
       "committees": [
         "Senate Committee on Energy and Natural Resources",
         "Senate Committee on Foreign Relations",
@@ -45467,10 +45470,10 @@
         "url": "https://api.congress.gov/v3/member/H000273/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1197,
+        "count": 1199,
         "url": "https://api.congress.gov/v3/member/H000273/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:04.726444+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:15.730618+00:00",
       "committees": [
         "Senate Committee on Commerce, Science, and Transportation",
         "Senate Committee on Energy and Natural Resources",
@@ -45553,10 +45556,10 @@
         "url": "https://api.congress.gov/v3/member/H001089/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 980,
+        "count": 981,
         "url": "https://api.congress.gov/v3/member/H001089/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:05.058883+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:15.832091+00:00",
       "committees": [
         "Senate Committee on Health, Education, Labor, and Pensions",
         "Senate Committee on Homeland Security and Governmental Affairs",
@@ -45724,10 +45727,10 @@
         "url": "https://api.congress.gov/v3/member/H001061/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2055,
+        "count": 2056,
         "url": "https://api.congress.gov/v3/member/H001061/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:05.737869+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:16.033537+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Appropriations",
@@ -45905,14 +45908,14 @@
       "firstName": "Martin",
       "lastName": "Heinrich",
       "sponsoredLegislation": {
-        "count": 670,
+        "count": 672,
         "url": "https://api.congress.gov/v3/member/H001046/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 3358,
         "url": "https://api.congress.gov/v3/member/H001046/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:06.415801+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:16.238216+00:00",
       "committees": [
         "Senate Committee on Appropriations",
         "Senate Committee on Energy and Natural Resources",
@@ -46057,10 +46060,10 @@
         "url": "https://api.congress.gov/v3/member/F000479/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 930,
+        "count": 931,
         "url": "https://api.congress.gov/v3/member/F000479/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:07.092311+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:16.450855+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -46224,10 +46227,10 @@
         "url": "https://api.congress.gov/v3/member/F000463/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1621,
+        "count": 1622,
         "url": "https://api.congress.gov/v3/member/F000463/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:07.771449+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:16.658038+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Appropriations",
@@ -46418,10 +46421,10 @@
         "url": "https://api.congress.gov/v3/member/G000386/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 7611,
+        "count": 7612,
         "url": "https://api.congress.gov/v3/member/G000386/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:08.451855+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:16.860489+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Finance",
@@ -46686,10 +46689,10 @@
         "url": "https://api.congress.gov/v3/member/D000618/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2547,
+        "count": 2548,
         "url": "https://api.congress.gov/v3/member/D000618/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:09.457187+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:17.173212+00:00",
       "committees": [
         "Senate Committee on Energy and Natural Resources",
         "Senate Committee on Finance",
@@ -46774,14 +46777,14 @@
       "firstName": "Tammy",
       "lastName": "Duckworth",
       "sponsoredLegislation": {
-        "count": 608,
+        "count": 609,
         "url": "https://api.congress.gov/v3/member/D000622/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 3426,
         "url": "https://api.congress.gov/v3/member/D000622/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:09.798530+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:17.277450+00:00",
       "committees": [
         "Senate Committee on Armed Services",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -46872,14 +46875,14 @@
       "firstName": "Richard",
       "lastName": "Durbin",
       "sponsoredLegislation": {
-        "count": 2190,
+        "count": 2191,
         "url": "https://api.congress.gov/v3/member/D000563/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 10583,
+        "count": 10584,
         "url": "https://api.congress.gov/v3/member/D000563/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:10.147842+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:17.394807+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Appropriations",
@@ -46963,10 +46966,10 @@
         "url": "https://api.congress.gov/v3/member/C000880/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4450,
+        "count": 4451,
         "url": "https://api.congress.gov/v3/member/C000880/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:10.485253+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:17.495724+00:00",
       "committees": [
         "Senate Committee on Banking, Housing, and Urban Affairs",
         "Senate Committee on Finance",
@@ -47050,10 +47053,10 @@
         "url": "https://api.congress.gov/v3/member/C001113/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2357,
+        "count": 2359,
         "url": "https://api.congress.gov/v3/member/C001113/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:10.827713+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:17.598513+00:00",
       "committees": [
         "Senate Committee on Banking, Housing, and Urban Affairs",
         "Senate Committee on Energy and Natural Resources",
@@ -47234,10 +47237,10 @@
         "url": "https://api.congress.gov/v3/member/C001095/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 1976,
+        "count": 1977,
         "url": "https://api.congress.gov/v3/member/C001095/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:11.509663+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:17.801616+00:00",
       "committees": [
         "Senate Committee on Armed Services",
         "Senate Committee on Energy and Natural Resources",
@@ -47665,14 +47668,14 @@
       "firstName": "Katie",
       "lastName": "Britt",
       "sponsoredLegislation": {
-        "count": 65,
+        "count": 66,
         "url": "https://api.congress.gov/v3/member/B001319/sponsored-legislation"
       },
       "cosponsoredLegislation": {
         "count": 745,
         "url": "https://api.congress.gov/v3/member/B001319/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:13.198276+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:18.307392+00:00",
       "committees": [
         "Senate Committee on Appropriations",
         "Senate Committee on Banking, Housing, and Urban Affairs",
@@ -47758,14 +47761,14 @@
       "firstName": "Ted",
       "lastName": "Budd",
       "sponsoredLegislation": {
-        "count": 282,
+        "count": 283,
         "url": "https://api.congress.gov/v3/member/B001305/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2039,
+        "count": 2040,
         "url": "https://api.congress.gov/v3/member/B001305/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:13.530215+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:18.704715+00:00",
       "committees": [
         "Senate Committee on Armed Services",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -47846,14 +47849,14 @@
       "firstName": "Cory",
       "lastName": "Booker",
       "sponsoredLegislation": {
-        "count": 1086,
+        "count": 1088,
         "url": "https://api.congress.gov/v3/member/B001288/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4388,
+        "count": 4389,
         "url": "https://api.congress.gov/v3/member/B001288/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:13.864754+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:19.147363+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Foreign Relations",
@@ -47937,10 +47940,10 @@
         "url": "https://api.congress.gov/v3/member/B001277/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 6357,
+        "count": 6359,
         "url": "https://api.congress.gov/v3/member/B001277/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:14.198723+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:19.247702+00:00",
       "committees": [
         "Senate Committee on Armed Services",
         "Senate Committee on Homeland Security and Governmental Affairs",
@@ -48030,10 +48033,10 @@
         "url": "https://api.congress.gov/v3/member/B001236/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4268,
+        "count": 4270,
         "url": "https://api.congress.gov/v3/member/B001236/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:14.535425+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:19.351562+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Appropriations",
@@ -48124,10 +48127,10 @@
         "url": "https://api.congress.gov/v3/member/C001047/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4010,
+        "count": 4011,
         "url": "https://api.congress.gov/v3/member/C001047/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:14.873626+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:20.287297+00:00",
       "committees": [
         "Senate Committee on Appropriations",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -48216,10 +48219,10 @@
         "url": "https://api.congress.gov/v3/member/C000127/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4318,
+        "count": 4319,
         "url": "https://api.congress.gov/v3/member/C000127/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:15.218853+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:20.394707+00:00",
       "committees": [
         "Senate Committee on Commerce, Science, and Transportation",
         "Senate Committee on Energy and Natural Resources",
@@ -48307,10 +48310,10 @@
         "url": "https://api.congress.gov/v3/member/B001261/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 2483,
+        "count": 2484,
         "url": "https://api.congress.gov/v3/member/B001261/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:15.566367+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:20.496913+00:00",
       "committees": [
         "Senate Committee on Energy and Natural Resources",
         "Senate Committee on Finance",
@@ -48389,10 +48392,10 @@
         "url": "https://api.congress.gov/v3/member/B001267/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 3336,
+        "count": 3337,
         "url": "https://api.congress.gov/v3/member/B001267/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:15.899486+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:20.602284+00:00",
       "committees": [
         "Senate Committee on Agriculture, Nutrition, and Forestry",
         "Senate Committee on Finance",
@@ -48481,10 +48484,10 @@
         "url": "https://api.congress.gov/v3/member/B001230/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 6927,
+        "count": 6928,
         "url": "https://api.congress.gov/v3/member/B001230/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:16.236238+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:20.707475+00:00",
       "committees": [
         "Senate Committee on Appropriations",
         "Senate Committee on Commerce, Science, and Transportation",
@@ -48572,10 +48575,10 @@
         "url": "https://api.congress.gov/v3/member/B001243/sponsored-legislation"
       },
       "cosponsoredLegislation": {
-        "count": 4924,
+        "count": 4925,
         "url": "https://api.congress.gov/v3/member/B001243/cosponsored-legislation"
       },
-      "dataUpdatedAt": "2026-12-02T01:42:16.574000+00:00",
+      "dataUpdatedAt": "2026-12-03T06:37:20.809073+00:00",
       "committees": [
         "Senate Committee on Commerce, Science, and Transportation",
         "Senate Committee on Finance",
