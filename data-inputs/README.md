@@ -35,3 +35,23 @@ Census 2020 PL 94-171 redistricting data for Georgia, public domain, from https:
 Checked on download: 232,717 blocks (the same set as every block-equivalency workbook above), a state total of 10,711,908, 159 counties, and the 2021 congressional plan's block roll-up matches the shapefile's official `POPULATION` for all 14 districts exactly. So the 2021 plans can be reconciled to the person, like the 2023 ones.
 
 To check every file: `md5sum -c` against the table, or `python -c "import hashlib,sys;print(hashlib.md5(open(sys.argv[1],'rb').read()).hexdigest())" <file>`.
+
+## precincts-2024/
+
+Georgia's statewide precinct boundaries from the Legislative and Congressional Reapportionment Office, https://www.legis.ga.gov/api/document/docs/default-source/reapportionment-document-library/precincts/gaprec_2024-website-shapefile.zip (downloaded 2026-12-02; the zip's files are dated 2025-03-07). Used by `scripts/build_precinct_map.py` to place one dot per precinct: each precinct's centroid, matched to the results by name (`scripts/lib/precinct_match.py`). `extracted/` holds the unzipped shapefile the script reads. NAD83 longitude/latitude; 2,724 records, 27 of them with blank attributes.
+
+| File | Notes | MD5 | Bytes |
+|---|---|---|---|
+| `precincts-2024/gaprec_2024-website-shapefile.zip` | `GaPrec_2024-Website-Shapefile.{shp,shx,dbf,prj}` | `ac6701e510ba39ec68f825cd11465fd2` | 16,477,511 |
+
+## rdh-2026-general/
+
+Redistricting Data Hub, "Georgia 2026 General Election Precinct-Level Results" (`ga_2026_gen_prec_csv.zip`, retrieved by RDH from the Secretary of State on 2026-11-20; downloaded from redistrictingdatahub.org with an account). **Used only as a check**: `build_precinct_map.py build` requires every precinct count it fetched from the Secretary of State to match this file. Its terms (https://redistrictingdatahub.org/terms-and-conditions/) allow noncommercial, nonpartisan use with credit and bar making the data available to anyone who has not agreed to them, so nothing from it is committed or published; the map credits it ("This analysis was conducted using data from the Redistricting Data Hub").
+
+| File | Notes | MD5 | Bytes |
+|---|---|---|---|
+| `rdh-2026-general/ga_2026_gen_prec_csv.zip` | As downloaded: `ga_2026_gen_prec.csv` + `README.txt` (both extracted alongside) | `74b90a1c43a9d8616899dc6e2dc5aa8a` | 259,894 |
+
+## sos-results-2026-general/precinct-results.json
+
+Written by `build_precinct_map.py fetch`: for each county, the Secretary of State's precinct turnout table and the precinct breakdown of Governor, Lieutenant Governor, U.S. Senate and U.S. House. A cache, so the build can rerun offline; refetch rather than repair it.

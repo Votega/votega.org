@@ -1,0 +1,212 @@
+{%- comment -%}
+  Precinct dot map: one dot per precinct, sized by votes cast in the chosen race and shaded by its margin,
+  with a race switcher (Governor, Lieutenant Governor, U.S. Senate, U.S. House).
+  Params:
+    data    = file under assets/data/ built by scripts/build_precinct_map.py (e.g. ga-general-2026-precinct-map.json)
+    heading = optional section heading (default "How each precinct voted")
+  Used by _layouts/election_results.html (front matter `precinct_map:`) and by posts.
+  Data credits: Georgia Secretary of State results; Reapportionment Office precinct locations. Each count was
+  checked against the Redistricting Data Hub's precinct file, which is credited in the note below as its
+  terms ask; none of the Hub's data is published in the JSON.
+{%- endcomment -%}
+{%- assign pm_heading = include.heading | default: "How each precinct voted" -%}
+<section class="pm" id="pm" aria-labelledby="pm-h">
+  <style>
+    .pm { margin: 1.5rem 0; }
+    .pm h2 { font-size: 1.15rem; margin: 0 0 .25rem; }
+    .pm-sub { color: var(--color-text-muted); font-size: .9rem; margin: 0 0 .75rem; }
+    .pm-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .75rem; }
+    .pm-tabs button { font: inherit; font-weight: 600; font-size: .88rem; padding: .35rem .8rem; border-radius: 999px;
+      border: 1px solid var(--color-border); background: var(--color-surface-raised); color: var(--color-text); cursor: pointer; }
+    .pm-tabs button[aria-pressed="true"] { background: var(--color-text); color: var(--color-surface-raised); border-color: var(--color-text); }
+    .pm button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .pm-lede { margin: 0 0 .75rem; }
+    .pm-lede p { margin: .15rem 0; }
+    .pm-grid { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+    .pm-mapbox { position: relative; flex: 1 1 420px; min-width: 0; border: 1px solid var(--color-border); border-radius: 8px;
+      background: var(--color-surface-raised); overflow: hidden; touch-action: pan-y; }
+    .pm-mapbox.zoomed { touch-action: none; }
+    .pm-svg { display: block; width: 100%; height: auto; }
+    .zoomed .pm-svg { cursor: grab; } .zoomed .pm-svg.drag { cursor: grabbing; }
+    .pm-svg .pm-cty { fill: var(--color-surface); stroke: var(--color-border); stroke-width: .6; vector-effect: non-scaling-stroke; }
+    .pm-svg circle { stroke: var(--color-surface-raised); stroke-width: .5; vector-effect: non-scaling-stroke; fill-opacity: .85; }
+    .pm-svg circle.on { stroke: var(--color-text); stroke-width: 2; fill-opacity: 1; }
+    .pm-zoom { position: absolute; top: .5rem; right: .5rem; display: flex; flex-direction: column; gap: .25rem; }
+    .pm-zoom button { width: 2rem; height: 2rem; border: 1px solid var(--color-border); background: var(--color-surface-raised);
+      color: var(--color-text); border-radius: 6px; cursor: pointer; }
+    .pm-side { flex: 1 1 240px; max-width: 340px; font-size: .9rem; }
+    .pm-side h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-muted); margin: 0 0 .35rem; font-weight: 600; }
+    .pm-key { margin: 0 0 1rem; }
+    .pm-ramp { height: 12px; border-radius: 3px; border: 1px solid var(--color-border); }
+    .pm-ramp-l { display: flex; justify-content: space-between; font-size: .78rem; color: var(--color-text-muted); }
+    .pm-sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; margin-top: .5rem; font-size: .78rem; color: var(--color-text-muted); }
+    .pm-sizes circle { fill: none; stroke: var(--color-text-muted); }
+    .pm-read { min-height: 8.5rem; padding: .6rem .8rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-raised); }
+    .pm-read table { border-collapse: collapse; width: 100%; margin-top: .3rem; }
+    .pm-read td { padding: .1rem 0; } .pm-read td.n { text-align: right; font-variant-numeric: tabular-nums; padding-left: .5rem; }
+    .pm-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .35rem; vertical-align: -.05rem; }
+    .pm-dot-r { background: var(--color-party-r); } .pm-dot-d { background: var(--color-party-d); }
+    .pm-muted { color: var(--color-text-muted); }
+    .pm-note { color: var(--color-text-muted); font-size: .8rem; margin-top: .75rem; }
+  </style>
+  <h2 id="pm-h">{{ pm_heading }}</h2>
+  <p class="pm-sub">Each dot is one precinct, placed near its middle. Its size shows how many votes were cast there and its shade shows the margin.</p>
+  <div class="pm-tabs" role="group" aria-label="Race" id="pm-tabs"></div>
+  <div class="pm-lede" id="pm-lede" aria-live="polite"><p class="pm-muted">Loading the precinct map&hellip;</p></div>
+  <div class="pm-grid">
+    <div class="pm-mapbox" id="pm-box">
+      <svg class="pm-svg" id="pm-svg" role="img" aria-labelledby="pm-svg-t"><title id="pm-svg-t">Map of Georgia precincts</title><g id="pm-cty"></g><g id="pm-dots"></g></svg>
+      <div class="pm-zoom">
+        <button type="button" id="pm-in" aria-label="Zoom in"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+        <button type="button" id="pm-out" aria-label="Zoom out"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+        <button type="button" id="pm-reset" aria-label="Reset zoom"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="pm-side">
+      <div class="pm-key">
+        <h3>Margin in the precinct</h3>
+        <div class="pm-ramp" id="pm-ramp"></div>
+        <div class="pm-ramp-l"><span>R +60 or more</span><span>Even</span><span>D +60 or more</span></div>
+        <div class="pm-sizes" id="pm-sizes"></div>
+      </div>
+      <div class="pm-read" id="pm-read" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="pm-note" id="pm-note"></p>
+  <script>
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg';
+    var RACES = [
+      { key: 'gov', label: 'Governor' }, { key: 'ltgov', label: 'Lieutenant Governor' },
+      { key: 'ussen', label: 'U.S. Senate' }, { key: 'ush', label: 'U.S. House' }
+    ];
+    var CAP = 0.6;   // margins of 60 points or more get the full party color
+    var R3K = 5.5;   // radius, in viewBox units, of a 3,000-vote precinct; dot AREA is proportional to votes
+    var HINT = '<h3>Precinct</h3><span class="pm-muted">Hover or tap a dot to see its results. Use + (or Ctrl + scroll) to zoom in on metro areas, then drag to move around.</span>';
+    var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    var pct = function (n, d) { return d ? (n / d * 100).toFixed(1) + '%' : '–'; };
+    var esc = window.escHtml || function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var radius = function (v) { return Math.max(0.6, Math.sqrt(v / 3000) * R3K); };
+    function fill(R, D) {
+      var t = R + D; if (!t || R === D) return 'var(--color-border)';
+      var m = (D - R) / t, s = Math.min(Math.abs(m) / CAP, 1);
+      return 'color-mix(in srgb, var(--color-party-' + (m > 0 ? 'd' : 'r') + ') ' + Math.round(18 + 82 * s) + '%, var(--color-surface-raised))';
+    }
+    var lede = document.getElementById('pm-lede');
+    Promise.all([
+      fetch({{ '/assets/data/ga-counties.json' | relative_url | jsonify }}).then(function (r) { if (!r.ok) throw new Error('ga-counties.json ' + r.status); return r.json(); }),
+      fetch({{ include.data | prepend: '/assets/data/' | relative_url | jsonify }}).then(function (r) { if (!r.ok) throw new Error({{ include.data | jsonify }} + ' ' + r.status); return r.json(); })
+    ]).then(function (res) { start(res[0], res[1]); }).catch(function (e) {
+      console.error('Precinct map:', e);
+      lede.innerHTML = '<p class="pm-muted"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> The precinct map could not be loaded. The race-by-race results on this page are unaffected.</p>';
+      document.getElementById('pm-box').hidden = true;
+    });
+
+    function start(COUNTIES, DATA) {
+      var svg = document.getElementById('pm-svg'), box = document.getElementById('pm-box');
+      var home = COUNTIES.viewBox.slice(), vb = home.slice();
+      svg.setAttribute('viewBox', vb.join(' '));
+      var g = document.getElementById('pm-cty');
+      COUNTIES.counties.forEach(function (c) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', c.d); p.setAttribute('class', 'pm-cty'); g.appendChild(p); });
+
+      var stops = [];
+      for (var i = 0; i <= 10; i++) { var m = -1 + i / 5; stops.push((i === 5 ? 'var(--color-surface-raised)' : fill(m < 0 ? 1 : 1 - m, m > 0 ? 1 : 1 + m)) + ' ' + i * 10 + '%'); }
+      document.getElementById('pm-ramp').style.background = 'linear-gradient(90deg,' + stops.join(',') + ')';
+      document.getElementById('pm-sizes').innerHTML = [500, 3000, 8000].map(function (v) {
+        var r = radius(v) * 1.8;
+        return '<span><svg width="' + (2 * r + 2) + '" height="' + (2 * r + 2) + '" aria-hidden="true"><circle cx="' + (r + 1) + '" cy="' + (r + 1) + '" r="' + r + '"/></svg><br>' + fmt(v) + ' votes</span>';
+      }).join('');
+
+      var dotsG = document.getElementById('pm-dots'), read = document.getElementById('pm-read'), cur = null, race = null;
+      function contest(key, dist) { return DATA.contests[key === 'ush' ? 'ush' + dist : key]; }
+      function nameOf(c, party) { var x = c.cands.filter(function (k) { return k.party === party; })[0]; return x ? x.name : (party === 'R' ? 'Republican' : 'Democrat'); }
+      function show(p, el) {
+        if (cur) cur.classList.remove('on'); cur = el; el.classList.add('on');
+        var v = p.r[race], R = v[0], D = v[1], t = R + D, c = contest(race, v[3]);
+        var rows = [['r', nameOf(c, 'R'), R], ['d', nameOf(c, 'D'), D]].sort(function (a, b) { return b[2] - a[2]; });
+        read.innerHTML = '<h3>' + esc(p.c) + ' County</h3><strong>' + esc(p.n) + '</strong>' +
+          (race === 'ush' ? '<div class="pm-muted">U.S. House, District ' + v[3] + '</div>' : '') +
+          '<table>' + rows.map(function (x) {
+            return '<tr><td><span class="pm-dot pm-dot-' + x[0] + '"></span>' + esc(x[1]) + '</td><td class="n">' + fmt(x[2]) + '</td><td class="n">' + pct(x[2], t) + '</td></tr>';
+          }).join('') + '</table>' +
+          '<div style="margin-top:.35rem">' + (R === D ? 'Tied' : (R > D ? 'R +' : 'D +') + (Math.abs(R - D) / t * 100).toFixed(1)) + '</div>' +
+          (p.g ? '<div class="pm-muted">' + fmt(p.b) + ' ballots cast, ' + pct(p.b, p.g) + ' of ' + fmt(p.g) + ' registered voters</div>' : '');
+      }
+      function summary(key) {
+        var reg = DATA.state.registered, bal = DATA.state.ballots, html;
+        if (key === 'ush') {
+          var R = 0, D = 0, seats = { R: 0, D: 0 };
+          Object.keys(DATA.contests).forEach(function (k) {
+            if (k.indexOf('ush') !== 0) return;
+            DATA.contests[k].cands.forEach(function (x) { if (x.party === 'R') R += x.votes; else if (x.party === 'D') D += x.votes; });
+            var top = DATA.contests[k].cands[0]; if (top) seats[top.party] = (seats[top.party] || 0) + 1;
+          });
+          html = '<p>Across Georgia’s 14 congressional districts, Republican candidates drew <strong>' + fmt(R) + '</strong> votes (' + pct(R, R + D) +
+            ') and Democrats <strong>' + fmt(D) + '</strong> (' + pct(D, R + D) + '). Republicans won ' + seats.R + ' seats and Democrats ' + seats.D + '.</p>';
+        } else {
+          var cs = DATA.contests[key].cands, t = cs.reduce(function (s, x) { return s + x.votes; }, 0);
+          html = '<p>' + cs.map(function (x) { return '<strong>' + esc(x.name) + '</strong> (' + x.party + ') ' + fmt(x.votes) + ' votes, ' + pct(x.votes, t); }).join('; ') + '.</p>';
+        }
+        lede.innerHTML = html + '<p class="pm-muted">' + fmt(bal) + ' Georgians cast a ballot, ' + pct(bal, reg) + ' of the ' + fmt(reg) +
+          ' people on the voter rolls (active and inactive), so about ' + fmt(reg - bal) + ' registered voters did not.</p>';
+      }
+      function note(key) {
+        var u = DATA.metadata.unplaced[key];
+        document.getElementById('pm-note').innerHTML =
+          'Source: Georgia Secretary of State, certified precinct results. Precinct locations: Georgia Legislative and Congressional Reapportionment Office, 2024 statewide precinct map. ' +
+          (u && u.precincts ? fmt(u.precincts) + ' precincts (' + pct(u.votes, u.total) + ' of this race’s votes) are not on the map because they were created or renamed after that map was drawn; their votes are in the totals above. ' : '') +
+          (key === 'ush' ? 'A few precincts are split between two congressional districts; their dot shows the district with more votes there. ' : '') +
+          'Counts include advance, absentee and provisional ballots. ' +
+          'This analysis was conducted using data from the Redistricting Data Hub: every precinct count was checked against its <a href="https://redistrictingdatahub.org/">Georgia 2026 general election precinct-level results</a> ' +
+          '(<a href="https://redistrictingdatahub.org/terms-and-conditions/">terms of use</a>).';
+      }
+      function draw(key) {
+        race = key; cur = null;
+        document.querySelectorAll('#pm-tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.key === key)); });
+        var ps = DATA.precincts.filter(function (p) { var v = p.r[key]; return v && v[0] + v[1] > 0; });
+        ps.sort(function (a, b) { var x = a.r[key], y = b.r[key]; return (y[0] + y[1]) - (x[0] + x[1]); });  // small dots on top
+        var frag = document.createDocumentFragment();
+        ps.forEach(function (p) {
+          var v = p.r[key], c = document.createElementNS(NS, 'circle');
+          c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', radius(v[0] + v[1]));
+          c.style.fill = fill(v[0], v[1]);
+          c.addEventListener('pointerenter', function () { show(p, c); });
+          c.addEventListener('pointerdown', function (e) { e.stopPropagation(); show(p, c); });
+          frag.appendChild(c);
+        });
+        dotsG.textContent = ''; dotsG.appendChild(frag);
+        read.innerHTML = HINT; summary(key); note(key);
+      }
+      RACES.forEach(function (r) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = r.label; b.dataset.key = r.key;
+        b.addEventListener('click', function () { draw(r.key); });
+        document.getElementById('pm-tabs').appendChild(b);
+      });
+
+      // Zoom and pan move the viewBox. The map only takes scroll and drag once zoomed in,
+      // so a reader scrolling the page past it is never trapped.
+      function setVB() { svg.setAttribute('viewBox', vb.join(' ')); box.classList.toggle('zoomed', vb[2] < home[2]); }
+      function zoom(f, cx, cy) {
+        var w = vb[2] * f;
+        if (w >= home[2]) { vb = home.slice(); return setVB(); }
+        if (w < home[2] / 16) return;
+        cx = cx == null ? vb[0] + vb[2] / 2 : cx; cy = cy == null ? vb[1] + vb[3] / 2 : cy;
+        vb = [cx - (cx - vb[0]) * f, cy - (cy - vb[1]) * f, w, vb[3] * f]; setVB();
+      }
+      function toSvg(e) { var r = svg.getBoundingClientRect(); return [vb[0] + (e.clientX - r.left) / r.width * vb[2], vb[1] + (e.clientY - r.top) / r.height * vb[3]]; }
+      svg.addEventListener('wheel', function (e) { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); var p = toSvg(e); zoom(e.deltaY < 0 ? 0.8 : 1.25, p[0], p[1]); }, { passive: false });
+      document.getElementById('pm-in').addEventListener('click', function () { zoom(0.66); });
+      document.getElementById('pm-out').addEventListener('click', function () { zoom(1.5); });
+      document.getElementById('pm-reset').addEventListener('click', function () { vb = home.slice(); setVB(); });
+      var drag = null;
+      svg.addEventListener('pointerdown', function (e) { if (vb[2] >= home[2]) return; drag = { x: e.clientX, y: e.clientY, vb: vb.slice() }; svg.classList.add('drag'); });
+      window.addEventListener('pointermove', function (e) {
+        if (!drag) return; var r = svg.getBoundingClientRect();
+        vb[0] = drag.vb[0] - (e.clientX - drag.x) / r.width * vb[2]; vb[1] = drag.vb[1] - (e.clientY - drag.y) / r.height * vb[3]; setVB();
+      });
+      window.addEventListener('pointerup', function () { drag = null; svg.classList.remove('drag'); });
+      draw('gov');
+    }
+  })();
+  </script>
+</section>

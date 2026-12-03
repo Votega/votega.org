@@ -103,6 +103,6 @@ Conventions and runbooks: `docs/conventions-elections.md`.
 | `race-results-index.json` | Secretary of State results (via `build_results_json.py`) | `build_race_results_index.py` | `publish-results` | `race.html` | ga-races-elections (`publish_results.py`) |
 | `election-status.json` | hand | hand | — | `race.html`, `build_race_results_index.py` | — |
 | `ga-election-calendar.json` | hand, from the Secretary of State election calendar | hand | — | next-election strip, `sample-ballot.html`, `ga-voter-access.html` | — |
-| `ga-governor-2026-county.json` | Secretary of State county results | hand | — | `county-map.html`, `ga-general-2026-results.html` | — |
+| `ga-general-2026-precinct-map.json` | Secretary of State certified precinct results (results.sos.ga.gov), located with the Reapportionment Office's 2024 precinct file (`data-inputs/precincts-2024/`); every count checked against the Redistricting Data Hub precinct file, which is not republished (its terms bar redistribution) | `build_precinct_map.py fetch`, then `build` | one-off, after certification | `precinct-map.html` (results page `precinct_map:`, posts) | — |
 | `candidate-claims.json` | candidate submissions (Tally form), verified | hand | — | `candidate-claims.js` | — |
 | early-vote data | Secretary of State absentee files plus ACS (Georgia Civic Data) | `generate_ga_early_vote.py` | `publish-early-vote-to-ga-races-elections` | early-vote pages | ga-races-elections (`publish_early_vote.py`) |
