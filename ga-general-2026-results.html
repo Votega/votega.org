@@ -15,8 +15,10 @@ results_data: ga-general-2026-results
 results_folder: 2026-general
 # Address/ZIP box on the U.S. House and state legislative tabs (see _layouts/election_results.html)
 district_lookup: true
-# County winner map; shown only once status is certified and the file has votes (see _includes/county-map.html)
-county_map: ga-governor-2026-county.json
+# Precinct dot map (Governor, Lt. Governor, U.S. Senate, U.S. House), shown once status is certified.
+# Built by scripts/build_precinct_map.py; see _includes/precinct-map.html. It replaced the county winner map
+# (county_map: / _includes/county-map.html), whose ga-governor-2026-county.json never received votes.
+precinct_map: ga-general-2026-precinct-map.json
 notice_upcoming: >-
   <strong>Results coming Tuesday, November 3, 2026.</strong> Polls close at
   7:00 PM ET. This page lists every federal, statewide, state legislative, and
