@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-30T22:11:42Z",
+  "generatedAt": "2026-12-04T07:30:41Z",
   "source": "Lumpkin County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Lumpkin County",
   "count": 24
@@ -11,14 +11,14 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-14",
+  "lastActivity": "2026-12-15",
   "topicTotals": {
+   "appointment": 6,
+   "contract": 9,
+   "local-taxes": 10,
    "variance": 3,
-   "development": 9,
-   "appointment": 4,
-   "contract": 7,
-   "local-taxes": 9,
-   "budget": 6
+   "development": 8,
+   "budget": 5
   },
   "dataCenterItems": [],
   "landUseItems": [
@@ -103,20 +103,30 @@
     "tags": [
      "development"
     ]
-   },
-   {
-    "title": "Land Use & Development Regulations Review Committee Meeting",
-    "date": "2026-09-21",
-    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4329,plainText=false)",
-    "tags": [
-     "development"
-    ]
    }
   ],
-  "landUseMeetings": 10,
+  "landUseMeetings": 9,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
+   {
+    "title": "Lumpkin County Board of Commissioners Regular Meeting",
+    "date": "2026-12-15",
+    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4555,plainText=false)",
+    "terms": [
+     "splost"
+    ]
+   },
+   {
+    "title": "Lumpkin County Board of Commissioners Work Session II",
+    "date": "2026-12-15",
+    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4553,plainText=false)",
+    "terms": [
+     "splost"
+    ],
+    "excerpt": "… 2026 5:30 PM 5. Board of Commissioners - Regular Meeting - November 17, 2026 6:00 PM • RESOLUTIONS 6. 2026-68 TSPLOST Resolution Call for Election 7. 2026-71 Resolution Revising the Donation/Loan Policy (County Clerk Melissa Witc …",
+    "excerptTerm": "splost"
+   },
    {
     "title": "Lumpkin County Board of Commissioners Work Session",
     "date": "2026-12-01",
@@ -187,20 +197,9 @@
     "terms": [
      "splost"
     ]
-   },
-   {
-    "title": "Board of Commissioners Special Called Meeting",
-    "date": "2026-09-15",
-    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4333,plainText=false)",
-    "terms": [
-     "ad valorem",
-     "millage"
-    ],
-    "excerpt": "… Establishing & Adopting the 2027 Budget (Finance Director Abby Branan) 2. 2026-54 Resolution Establishing 2026 Ad Valorem Tax Millage Rate (Finance Director Abby Branan) • ADJOURNMENT",
-    "excerptTerm": "ad valorem"
    }
   ],
-  "localTaxCitations": 9,
+  "localTaxCitations": 10,
   "budgetItems": [
    {
     "title": "Lumpkin County Board of Commissioners Regular Meeting",
@@ -241,24 +240,112 @@
     "terms": [
      "decision-then-budget"
     ]
-   },
-   {
-    "title": "Board of Commissioners Special Called Meeting",
-    "date": "2026-09-15",
-    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4333,plainText=false)",
-    "terms": [
-     "decision-then-budget"
-    ],
-    "excerpt": "… 5:00 PM • CALL TO ORDER • RESOLUTIONS 1. 2026-53 Resolution Establishing & Adopting the 2027 Budget (Finance Director Abby Branan) 2. 2026-54 Resolution Establishing 2026 Ad Valorem Tax Millage Rate (Finance …",
-    "excerptTerm": "decision-then-budget"
    }
   ],
-  "budgetCitations": 6,
-  "landUseCitations": 10,
+  "budgetCitations": 5,
+  "landUseCitations": 9,
   "alprCitations": 0,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "1123",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "Lumpkin County Board of Commissioners Regular Meeting",
+   "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4555,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4555,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 6313,
+   "pdfSha256": "8f5760d63e92f365dd4ed8771600b4325c9e9903933904f744c5519f9f38dc20",
+   "topics": {
+    "appointment": 1,
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "appointment",
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "contract",
+    "reappoint",
+    "splost"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "reappoint",
+     "excerpt": "… r Election 7. 2026-71 Resolution Revising the Donation/Loan Policy (County Clerk Melissa Witcher) 8. 2026-72 Reappoint Members to Board of Elections & Registration - Ben English to Seat 1, John Webb to Seat 4, and Ashley Peck to Seat …",
+     "context": "public-comment"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… ector Abby Branan) • REPORTS Department reports can be viewed on www.lumpkincounty.gov • ELECTED OFFICIALS • CONTRACTS/AGREEMENTS 13. 2026-099 Inmate Food Services Contract – Agape Food Service (Sheriff Stacy Jarrard) 14. 2026-100 …",
+     "context": "public-comment"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… 2026 5:30 PM 5. Board of Commissioners - Regular Meeting - November 17, 2026 6:00 PM • RESOLUTIONS 6. 2026-68 TSPLOST Resolution Call for Election 7. 2026-71 Resolution Revising the Donation/Loan Policy (County Clerk Melissa Witc …",
+     "context": "public-comment"
+    }
+   },
+   "flags": [
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "1111",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "Lumpkin County Board of Commissioners Work Session II",
+   "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4553,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4553,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 6003,
+   "pdfSha256": "67bf0e50313797893431e6b5a7fb23bf96960630cde936d64cfde872cebef329",
+   "topics": {
+    "appointment": 1,
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "appointment",
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "contract",
+    "reappoint",
+    "splost"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "reappoint",
+     "excerpt": "… r Election 7. 2026-71 Resolution Revising the Donation/Loan Policy (County Clerk Melissa Witcher) 8. 2026-72 Reappoint Members to Board of Elections & Registration - Ben English to Seat 1, John Webb to Seat 4, and Ashley Peck to Seat …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… on Center Manager Jared Ray) 12. 2026-76 Update the Lumpkin County Fee Schedule (Finance Director Abby Branan) • CONTRACTS/AGREEMENTS 13. 2026-099 Inmate Food Services Contract – Agape Food Service (Sheriff Stacy Jarrard) 14. 2026-100 …",
+     "context": "unknown"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… 2026 5:30 PM 5. Board of Commissioners - Regular Meeting - November 17, 2026 6:00 PM • RESOLUTIONS 6. 2026-68 TSPLOST Resolution Call for Election 7. 2026-71 Resolution Revising the Donation/Loan Policy (County Clerk Melissa Witc …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1157",
    "date": "2026-12-14",
@@ -1053,81 +1140,6 @@
    },
    "flags": [
     "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1310",
-   "date": "2026-09-21",
-   "body": "Land Use & Development Regulations Review Committee",
-   "title": "Land Use & Development Regulations Review Committee Meeting",
-   "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4329,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4329,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 780,
-   "pdfSha256": "d59a1edadbc7a347bd9219bc1ec261c6111ca901d81db2d5b2fe55bb3135173c",
-   "topics": {
-    "development": 1
-   },
-   "tags": [
-    "development"
-   ],
-   "matchedTerms": [
-    "multi-family",
-    "subdivision"
-   ],
-   "topicExcerpts": {
-    "development": {
-     "term": "subdivision",
-     "excerpt": "… pprove the September 8 2026 Land Use & Development Regulations Committee Meeting 2. Review Class V and Class Vi subdivision classes in Chapter 26 Land Use Development 3. Review Multi-Family Housing Chapter 26 — Article XXI • PUBLIC C …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1307",
-   "date": "2026-09-15",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners Special Called Meeting",
-   "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4333,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4333,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 613,
-   "pdfSha256": "c6214d29395bf5b22c9d7c5f9c0f06a2425a4b1822a9fd02d71cff9568922880",
-   "topics": {
-    "budget": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "budget",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "ad valorem",
-    "decision-then-budget",
-    "millage"
-   ],
-   "topicExcerpts": {
-    "budget": {
-     "term": "decision-then-budget",
-     "excerpt": "… 5:00 PM • CALL TO ORDER • RESOLUTIONS 1. 2026-53 Resolution Establishing & Adopting the 2027 Budget (Finance Director Abby Branan) 2. 2026-54 Resolution Establishing 2026 Ad Valorem Tax Millage Rate (Finance …",
-     "context": "agenda-action"
-    },
-    "local-taxes": {
-     "term": "ad valorem",
-     "excerpt": "… Establishing & Adopting the 2027 Budget (Finance Director Abby Branan) 2. 2026-54 Resolution Establishing 2026 Ad Valorem Tax Millage Rate (Finance Director Abby Branan) • ADJOURNMENT",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "budget",
-    "local-taxes"
    ],
    "dataCenterItems": []
   }

@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-30T22:11:38Z",
+  "generatedAt": "2026-12-04T07:28:51Z",
   "source": "Carroll County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Carroll County",
   "count": 25
@@ -15,14 +15,14 @@
   "lastActivity": "2026-12-10",
   "topicTotals": {
    "variance": 6,
-   "data-center": 3,
-   "rezoning": 5,
-   "special-land-use": 6,
-   "contract": 8,
-   "local-taxes": 3,
-   "appointment": 3,
+   "annexation": 4,
+   "appointment": 4,
    "budget": 5,
-   "annexation": 3
+   "rezoning": 6,
+   "special-land-use": 7,
+   "data-center": 3,
+   "contract": 7,
+   "local-taxes": 3
   },
   "dataCenterItems": [
    {
@@ -47,6 +47,16 @@
     "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3048,plainText=false)",
     "tags": [
      "variance"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Special Called Meeting",
+    "date": "2026-12-08",
+    "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3050,plainText=false)",
+    "tags": [
+     "annexation",
+     "rezoning",
+     "special-land-use"
     ]
    },
    {
@@ -147,7 +157,7 @@
     "excerptTerm": "annexation"
    }
   ],
-  "landUseMeetings": 15,
+  "landUseMeetings": 16,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -183,6 +193,15 @@
   ],
   "localTaxCitations": 3,
   "budgetItems": [
+   {
+    "title": "Board of Commissioners Special Called Meeting",
+    "date": "2026-12-08",
+    "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3050,plainText=false)",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision"
+    ]
+   },
    {
     "title": "Board of Commissioners Meeting",
     "date": "2026-09-01",
@@ -222,21 +241,10 @@
      "budget work session",
      "budget-then-decision"
     ]
-   },
-   {
-    "title": "Board of Commissioners FY 2026-2027 Budget Work Session",
-    "date": "2026-04-29",
-    "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2901,plainText=false)",
-    "terms": [
-     "budget work session",
-     "budget-then-decision",
-     "decision-then-budget",
-     "proposed budget"
-    ]
    }
   ],
   "budgetCitations": 5,
-  "landUseCitations": 12,
+  "landUseCitations": 13,
   "alprCitations": 0,
   "dataCenterCitations": 2
  },
@@ -271,6 +279,91 @@
    "flags": [
     "land-use"
    ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "790",
+   "date": "2026-12-08",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Special Called Meeting",
+   "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3050,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3050,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 6460,
+   "pdfSha256": "b836f792b305c6067dc2411ba20fe7adeed98b777bb22b42403fde822d8b084e",
+   "topics": {
+    "annexation": 1,
+    "appointment": 1,
+    "budget": 1,
+    "rezoning": 1,
+    "special-land-use": 1
+   },
+   "tags": [
+    "annexation",
+    "appointment",
+    "budget",
+    "rezoning",
+    "special-land-use"
+   ],
+   "matchedTerms": [
+    "annexation",
+    "appoint",
+    "budget amendment",
+    "budget-then-decision",
+    "conditional use",
+    "reappoint",
+    "rezon"
+   ],
+   "topicExcerpts": {
+    "annexation": {
+     "term": "annexation",
+     "excerpt": "… lds to the Three Rivers Regional Commission to fill the term expiring on December 31, 2026. 10.X. Proposed Annexation and Rezoning - Villa Rica Consideration of Proposed Annexation and Rezoning of 63.926 acres along Hig …",
+     "context": "public-comment"
+    },
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… Consideration to Approve an Advertised Budget Amendment -Alecia Searcy, Finance Director 10.III. Appointments - Employee Sick Leave Council • Consideration of the reappointment of Jeanne Justice and Ken Reeves …",
+     "context": "public-comment"
+    },
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… onmental Finance Authority -Matt Windom, Executive Director, Carroll County Water Authority 10.II. Budget Amendment FY 2026 Consideration to Approve an Advertised Budget Amendment -Alecia Searcy, Finance Direct …",
+     "context": "public-comment"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… 9 of the 3rd District. Owner/Applicant: William Blair/Mike Holder. Commission District 5. 9.II. Z-26-11-01: Rezoning request for 1.5 acres from Agriculture to Commercial for a special events facility at 320 N Hwy 113. Parcel …",
+     "context": "public-comment"
+    },
+    "special-land-use": {
+     "term": "conditional use",
+     "excerpt": "… for or against the application shall be allowed a TOTAL of five minutes to speak in rebuttal. 9.I. C-26-11-01 : Conditional Use request, zoned Agriculture, for a commercial recreation area (West GA Speedway) at 1936 Sammy Dukes Rd. Parcel …",
+     "context": "public-comment"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "839",
+   "date": "2026-12-03",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Work Session",
+   "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3052,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3052,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 1116,
+   "pdfSha256": "05ea9c12791e8ed4b566733a9c4e80ffd6cfdb3b6b646acb2fff4623f1a351ba",
+   "topics": {},
+   "tags": [],
+   "matchedTerms": [],
+   "topicExcerpts": {},
+   "flags": [],
    "dataCenterItems": []
   },
   {
@@ -1110,67 +1203,6 @@
    },
    "flags": [
     "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "807",
-   "date": "2026-04-30",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners Work Session",
-   "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2908,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2908,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 1013,
-   "pdfSha256": "1ae4affa1ef9be56209c7c652c0d9d94140a3e825fc8397a48bdf16b6f67fc45",
-   "topics": {},
-   "tags": [],
-   "matchedTerms": [],
-   "topicExcerpts": {},
-   "flags": [],
-   "dataCenterItems": []
-  },
-  {
-   "id": "867",
-   "date": "2026-04-29",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners FY 2026-2027 Budget Work Session",
-   "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2901,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2901,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 864,
-   "pdfSha256": "70171d50a724b76624bc03e68134f7dfce7a8daf6c4bc331097d7a0013390342",
-   "topics": {
-    "budget": 1,
-    "contract": 1
-   },
-   "tags": [
-    "budget",
-    "contract"
-   ],
-   "matchedTerms": [
-    "budget work session",
-    "budget-then-decision",
-    "contract",
-    "decision-then-budget",
-    "proposed budget"
-   ],
-   "topicExcerpts": {
-    "budget": {
-     "term": "budget work session",
-     "excerpt": "… Room 9:00 AM WORK SESSION 1. FY 2026-2027 BUDGET WORK SESSION 1.I. 1.1 Discussion of the FY 2026-2027 Proposed Budget, including Capital Projects and Contracts …",
-     "context": "unknown"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… T WORK SESSION 1.I. 1.1 Discussion of the FY 2026-2027 Proposed Budget, including Capital Projects and Contracts -Alecia Searcy, Finance Director Persons with special needs relating to handicapped accessibility, …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "budget"
    ],
    "dataCenterItems": []
   }

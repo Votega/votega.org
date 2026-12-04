@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-30T22:11:39Z",
+  "generatedAt": "2026-12-04T07:28:56Z",
   "source": "Douglas County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Douglas County",
   "count": 25
@@ -15,12 +15,12 @@
   ],
   "lastActivity": "2026-12-01",
   "topicTotals": {
-   "rezoning": 5,
    "annexation": 6,
    "budget": 8,
    "contract": 14,
-   "appointment": 5,
-   "local-taxes": 16,
+   "rezoning": 6,
+   "appointment": 4,
+   "local-taxes": 15,
    "development": 5,
    "variance": 6,
    "comprehensive-plan": 2,
@@ -41,6 +41,17 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "BOC Commission Meeting",
+    "date": "2026-12-01",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7715,plainText=false)",
+    "tags": [
+     "annexation",
+     "rezoning"
+    ],
+    "excerpt": "… ending final legal review. 12. Approval of the staff recommendation to raise no formal objection to the request for annexation and rezoning from the City of Austell for property located on Old Alabama Road (parcel ID 02551820004). The parcel …",
+    "excerptTerm": "annexation"
+   },
    {
     "title": "Planning Zoning and BOC",
     "date": "2026-12-01",
@@ -160,14 +171,6 @@
     ],
     "excerpt": "… ed by Lisa Bradshaw Small. Commission District #3. Z2026-68 City of Douglasville – a request for a rezoning from R-A (residential agriculture) to PSP (public semi-public) for a safety driving course and …",
     "excerptTerm": "rezon"
-   },
-   {
-    "title": "BOC Work Session",
-    "date": "2026-08-17",
-    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7477,plainText=false)",
-    "tags": [
-     "annexation"
-    ]
    }
   ],
   "landUseMeetings": 15,
@@ -342,18 +345,21 @@
     ],
     "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) RECESS",
     "excerptTerm": "millage"
-   },
-   {
-    "title": "BOC Work Session",
-    "date": "2026-08-17",
-    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7477,plainText=false)",
-    "terms": [
-     "splost"
-    ]
    }
   ],
-  "localTaxCitations": 16,
+  "localTaxCitations": 15,
   "budgetItems": [
+   {
+    "title": "BOC Commission Meeting",
+    "date": "2026-12-01",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7715,plainText=false)",
+    "terms": [
+     "amend the budget",
+     "decision-then-budget"
+    ],
+    "excerpt": "… Mom & Dad Fund in partnership with DHS, Division of Aging Services Senior Center Modernization & Innovation grants, amend the budget and authorize the Chairman to sign all related documents pending final legal review. 8. Approval for Senior Services …",
+    "excerptTerm": "amend the budget"
+   },
    {
     "title": "BOC Commission Meeting",
     "date": "2026-11-30",
@@ -433,15 +439,6 @@
     ],
     "excerpt": "… Memorial Justice Assistance . Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. 13 Authorization to submit a …",
     "excerptTerm": "amend the budget"
-   },
-   {
-    "title": "BOC Work Session",
-    "date": "2026-08-17",
-    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7477,plainText=false)",
-    "terms": [
-     "amend the budget",
-     "decision-then-budget"
-    ]
    }
   ],
   "budgetCitations": 8,
@@ -450,6 +447,64 @@
   "dataCenterCitations": 2
  },
  "meetings": [
+  {
+   "id": "1382",
+   "date": "2026-12-01",
+   "body": "Board of Commissioners",
+   "title": "BOC Commission Meeting",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7715,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7715,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 9041,
+   "pdfSha256": "14420af80d55136efe3e4b9c5b493dd8753f6edfbfd34419c600052afd4e9cd7",
+   "topics": {
+    "annexation": 1,
+    "budget": 1,
+    "contract": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "annexation",
+    "budget",
+    "contract",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "amend the budget",
+    "annexation",
+    "contract",
+    "decision-then-budget",
+    "rezon"
+   ],
+   "topicExcerpts": {
+    "annexation": {
+     "term": "annexation",
+     "excerpt": "… ending final legal review. 12. Approval of the staff recommendation to raise no formal objection to the request for annexation and rezoning from the City of Austell for property located on Old Alabama Road (parcel ID 02551820004). The parcel …",
+     "context": "agenda-action"
+    },
+    "budget": {
+     "term": "amend the budget",
+     "excerpt": "… Mom & Dad Fund in partnership with DHS, Division of Aging Services Senior Center Modernization & Innovation grants, amend the budget and authorize the Chairman to sign all related documents pending final legal review. 8. Approval for Senior Services …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… a grant amendment for the Opioid Crisis Abatement Trust Grant (GOCAT-000180) to modify the project scope to include contractor services with no change to the budget and authorize the Chairman to sign all related documents, pending final e …",
+     "context": "agenda-action"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… gal review. 12. Approval of the staff recommendation to raise no formal objection to the request for annexation and rezoning from the City of Austell for property located on Old Alabama Road (parcel ID 02551820004). The parcel is 26.243 …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1380",
    "date": "2026-12-01",
@@ -1621,73 +1676,6 @@
    "matchedTerms": [],
    "topicExcerpts": {},
    "flags": [],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1136",
-   "date": "2026-08-17",
-   "body": "Board of Commissioners",
-   "title": "BOC Work Session",
-   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7477,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7477,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 7203,
-   "pdfSha256": "e880a436b101c1eef01169703373b5c015efcaa82ca45f0c35ee65e2eef4124c",
-   "topics": {
-    "annexation": 1,
-    "appointment": 1,
-    "budget": 1,
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "annexation",
-    "appointment",
-    "budget",
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "amend the budget",
-    "annexation",
-    "appoint",
-    "contract",
-    "decision-then-budget",
-    "splost"
-   ],
-   "topicExcerpts": {
-    "annexation": {
-     "term": "annexation",
-     "excerpt": "… and authorize . the Chairman to sign all related documents pending final legal review. (Jill Hopson) 13 Request for annexation of 1.52 acres from unincorporated Douglas County to City . of Douglasville at the southwest corner of Lee Road and Inte …",
-     "context": "public-comment"
-    },
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… by SPLOST 2022 and authorize the Chairman to sign all related documents pending final legal review. (Julia Janka) 24 Appointment of Leonora Thompson to the Animal Control Advisory Board and . authorize the Chairman to sign all related documents …",
-     "context": "unknown"
-    },
-    "budget": {
-     "term": "amend the budget",
-     "excerpt": "… emorial Justice Assistance Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. (Jamie Dapremont) 8. Authori …",
-     "context": "public-comment"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… orize the Chairman to sign all related documents pending final legal review. (Justin Ricks) 16 Approval of an annual contract with Front Line Mobile Health under Solicitation# 26- . 003 to provide 28 Hazmat team specific physicals and 220 NFPA 1 …",
-     "context": "public-comment"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… 1 Backup . Facility Project, extending the contract through 8/31/26, with an increase of $21,014.00, to be funded by SPLOST 2022's Public Safety funds and authorizing the Chairman to sign all related documents pending final legal review. (J …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "land-use",
-    "budget",
-    "local-taxes"
-   ],
    "dataCenterItems": []
   }
  ]

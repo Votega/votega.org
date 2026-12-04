@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-30T22:11:38Z",
+  "generatedAt": "2026-12-04T07:28:56Z",
   "source": "Gwinnett County (gwinnett agenda/minutes PDFs, poppler+OCR)",
   "place": "Gwinnett County",
-  "count": 22
+  "count": 25
  },
  "summary": {
   "flags": [
@@ -12,15 +12,15 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-01",
+  "lastActivity": "2026-12-02",
   "topicTotals": {
-   "appointment": 10,
-   "budget": 8,
-   "contract": 13,
-   "local-taxes": 13,
+   "appointment": 11,
+   "budget": 9,
+   "contract": 15,
+   "local-taxes": 14,
    "development": 1,
-   "rezoning": 3,
-   "variance": 3,
+   "rezoning": 4,
+   "variance": 4,
    "alpr": 2
   },
   "dataCenterItems": [],
@@ -52,9 +52,18 @@
      "rezoning",
      "variance"
     ]
+   },
+   {
+    "title": "Public Hearing",
+    "date": "2026-08-25",
+    "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20260825/a_86782_2026.08.25___AMENDED_Public_Hearing_Agenda.pdf",
+    "tags": [
+     "rezoning",
+     "variance"
+    ]
    }
   ],
-  "landUseMeetings": 3,
+  "landUseMeetings": 4,
   "alprItems": [
    {
     "title": "Business Session",
@@ -75,6 +84,14 @@
   ],
   "alprMeetings": 2,
   "localTaxItems": [
+   {
+    "title": "Business Session",
+    "date": "2026-12-01",
+    "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261201/a_64213_2026.12.01___Business_Session_Agenda.pdf",
+    "terms": [
+     "splost"
+    ]
+   },
    {
     "title": "Work Session",
     "date": "2026-12-01",
@@ -180,8 +197,20 @@
     ]
    }
   ],
-  "localTaxCitations": 13,
+  "localTaxCitations": 14,
   "budgetItems": [
+   {
+    "title": "Business Session",
+    "date": "2026-12-01",
+    "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261201/a_64213_2026.12.01___Business_Session_Agenda.pdf",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision",
+     "decision-then-budget"
+    ],
+    "excerpt": "… Approval/authorization of the October 31, 2026 Monthly Financial Status Report and ratification of all budget amendments. Approval/authorization of a Resolution amending the FY2026 budget to reflect adjustme …",
+    "excerptTerm": "budget amendment"
+   },
    {
     "title": "Work Session",
     "date": "2026-12-01",
@@ -263,28 +292,87 @@
     "excerptTerm": "budget amendment"
    }
   ],
-  "budgetCitations": 8,
-  "landUseCitations": 3,
+  "budgetCitations": 9,
+  "landUseCitations": 4,
   "alprCitations": 2,
   "dataCenterCitations": 0
  },
  "meetings": [
   {
-   "id": "82270",
-   "date": "2026-12-01",
+   "id": "60165",
+   "date": "2026-12-02",
    "body": "Board of Commissioners",
-   "title": "Informal Business Discussion",
-   "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261201/a_82270_2026.12.01___Informal_Business_Discussion_Agenda_1200pm.pdf",
+   "title": "Special Meeting",
+   "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261202/a_60165_2026.12.02___Agenda_Gwinnett_Delegation_Meeting.pdf",
    "textSource": "agenda",
-   "textSourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261201/a_82270_2026.12.01___Informal_Business_Discussion_Agenda_1200pm.pdf",
-   "textMethod": "ocr",
-   "textChars": 389,
-   "pdfSha256": "0b7a13f8db070e9c6688c3e6b1216c6b152c693f01437f23ae89185fa38e2ed6",
+   "textSourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261202/a_60165_2026.12.02___Agenda_Gwinnett_Delegation_Meeting.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 904,
+   "pdfSha256": "56c8b70d2c9fbc06dc60403a62075bbbe0cdb5d6fadcc6cf96339ee7afb6bc37",
    "topics": {},
    "tags": [],
    "matchedTerms": [],
    "topicExcerpts": {},
    "flags": [],
+   "dataCenterItems": []
+  },
+  {
+   "id": "64213",
+   "date": "2026-12-01",
+   "body": "Board of Commissioners",
+   "title": "Business Session",
+   "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261201/a_64213_2026.12.01___Business_Session_Agenda.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261201/a_64213_2026.12.01___Business_Session_Agenda.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 24327,
+   "pdfSha256": "469f8da78242c322b6ed432631266a84be8c2a02ec79d770882e5c3d814a0c65",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "budget amendment",
+    "budget-then-decision",
+    "contract",
+    "decision-then-budget",
+    "splost"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… M Page 2 VI. Consent Agenda A. New Business 1. Commissioners 2026-1469 Approval to appoint Incumbent Raven Brannon to the Region Three Department of Behavioral Health and Development Disabilitie …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… Approval/authorization of the October 31, 2026 Monthly Financial Status Report and ratification of all budget amendments. Approval/authorization of a Resolution amending the FY2026 budget to reflect adjustme …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… artments 2026-1556 Award BL070-26, provision of pressure washing services on an annual contract (December 1, 2026 through November 30, 2027), to Midlands Pressure Wash Services, LLC, amount not to ex …",
+     "context": "unknown"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… nt not to exceed $752,118.75. This contract is funded 14.1% by the Recreation Fund and 1.3% by the 2023 SPLOST Fund. (Recommendation: Approval) 3. Administrative Office of the Courts/Phil Boudewyns …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "budget",
+    "local-taxes"
+   ],
    "dataCenterItems": []
   },
   {
@@ -1191,6 +1279,72 @@
    "textMethod": "ocr",
    "textChars": 390,
    "pdfSha256": "fdde59ab6ccc41a039681927dc5a87b16c7feabcbdd0d85f19467a5be7596607",
+   "topics": {},
+   "tags": [],
+   "matchedTerms": [],
+   "topicExcerpts": {},
+   "flags": [],
+   "dataCenterItems": []
+  },
+  {
+   "id": "86782",
+   "date": "2026-08-25",
+   "body": "Board of Commissioners",
+   "title": "Public Hearing",
+   "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20260825/a_86782_2026.08.25___AMENDED_Public_Hearing_Agenda.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20260825/a_86782_2026.08.25___AMENDED_Public_Hearing_Agenda.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 7722,
+   "pdfSha256": "6c351bd3424fa498935fe82d501317099d89e6d7b8a15c65cae9b10e47428124",
+   "topics": {
+    "contract": 1,
+    "rezoning": 1,
+    "variance": 1
+   },
+   "tags": [
+    "contract",
+    "rezoning",
+    "variance"
+   ],
+   "matchedTerms": [
+    "contract",
+    "rezon",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "contract": {
+     "term": "contract",
+     "excerpt": "… ison 2026-0912 Award RP006-26, provision of professional on-call planning services on a multi-year contract, to multiple vendors. The initial term of this contract shall be August 25, 2026 through December 31, 2026, a …",
+     "context": "unknown"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… mmendation: Approve with Conditions] [Planning Commission Recommendation: Approve with Conditions] 2. Rezonings 2026-1102 REZ2026-00031, Applicant: Atlantic Development Group, LLC c/o Mahaffey Pickens Tucke …",
+     "context": "unknown"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… l Nos. R7287 064 and 436; 5282 and the 5200 Block of Moore Road; Special Use Permit with Concurrent Variances in an R-100 Zoning District for a Place of Worship; 7.65 acres; District 4/Holtkamp [Planning Department Rec …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "9102",
+   "date": "2026-08-18",
+   "body": "Board of Commissioners",
+   "title": "Informal Presentation",
+   "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20260818/a_9102_2026.08.18___Informal_Presentation_Agenda_1100am.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20260818/a_9102_2026.08.18___Informal_Presentation_Agenda_1100am.pdf",
+   "textMethod": "ocr",
+   "textChars": 398,
+   "pdfSha256": "6e851557bfa534b8eaba7338fb40965e023713e43c4fd5ed1f2d98056bdd1065",
    "topics": {},
    "tags": [],
    "matchedTerms": [],

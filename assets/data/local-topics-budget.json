@@ -19,12 +19,6 @@
    "region": "East Georgia"
   },
   {
-   "placeId": "dekalb",
-   "placeName": "DeKalb County",
-   "placeType": "county",
-   "region": "Metro Atlanta"
-  },
-  {
    "placeId": "hall",
    "placeName": "Hall County",
    "placeType": "county",
@@ -41,21 +35,89 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
+   "context": "unknown",
+   "date": "2026-12-08",
+   "docType": "agenda",
+   "excerpt": "… rkus Shelton. 23. To authorize the contribution of funding from the District 2 Commissioner's FY2027 operating budget, to the Community Development Zoning FY2027 operating budget, in support of the Cemetery Preservation Commis …",
+   "excerptTerm": "operating budget",
+   "fips": "13067",
+   "placeId": "cobb",
+   "placeName": "Cobb County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10387,plainText=false)",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "operating budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "public-comment",
+   "date": "2026-12-08",
+   "docType": "agenda",
+   "excerpt": "… onmental Finance Authority -Matt Windom, Executive Director, Carroll County Water Authority 10.II. Budget Amendment FY 2026 Consideration to Approve an Advertised Budget Amendment -Alecia Searcy, Finance Direct …",
+   "excerptTerm": "budget amendment",
+   "fips": "13045",
+   "placeId": "carroll",
+   "placeName": "Carroll County",
+   "placeType": "county",
+   "region": "West Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3050,plainText=false)",
+   "tags": [],
+   "terms": [
+    "budget amendment"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
    "context": "agenda-action",
    "date": "2026-12-03",
    "docType": "agenda",
    "excerpt": "… and authorization for the Grants Manager to sign appropriate documents with approval of associated Budget Resolution - Director, Department of Senior Services Regular Meeting / Public Hearings Agenda …",
    "excerptTerm": "budget resolution",
    "fips": "13117",
+   "followThrough": "not-in-minutes",
+   "meetingId": "463",
+   "outcomes": [],
    "placeId": "forsyth",
    "placeName": "Forsyth County",
    "placeType": "county",
    "region": "Metro Atlanta",
    "sourceType": "ocr",
-   "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5444,plainText=false)",
+   "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5449,plainText=false)",
    "tags": [],
    "terms": [
     "budget resolution"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Committee of the Whole",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-03",
+   "docType": "agenda",
+   "excerpt": "Commission District(s): All To Amend the Fiscal Year 2026 Operating Budget Resolution",
+   "excerptTerm": "decision-then-budget",
+   "fips": "13089",
+   "placeId": "dekalb",
+   "placeName": "DeKalb County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "legistar",
+   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4499&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+   "tags": [],
+   "terms": [
+    "budget resolution",
+    "operating budget"
    ],
    "vendors": []
   },
@@ -65,7 +127,7 @@
    "context": "agenda-action",
    "date": "2026-12-02",
    "docType": "agenda",
-   "excerpt": "Public Hearing for the FY2027 Proposed Operating Budget. Public Hearings",
+   "excerpt": "Public Hearing for the FY2027 Proposed Operating Budget. (CONDUCTED) PUBLIC HEARING CONDUCTED 1 SPEAKER: Robby Caban Public Hearings",
    "excerptTerm": "decision-then-budget",
    "fips": "13121",
    "placeId": "fulton",
@@ -86,7 +148,7 @@
    "context": "agenda-action",
    "date": "2026-12-01",
    "docType": "agenda",
-   "excerpt": "… 12/1/2026 7.8. Williams Pipeline - 911 Tower Site Agreement 8. FINANCE 8.1. Proposed FY2028 Budget Calendar 9. SHERIFF 9.1. Motorola - Command Center Proposal 10. ACCEPTANCE OF BIDS/PROPOSALS 10.1. Meri …",
+   "excerpt": "… of Commissioners Meeting Calendar 7.8. Williams Pipeline - 911 Tower Site Agreement 8. FINANCE 8.1. Proposed FY2028 Budget Calendar 8.2. ACCG - Defined Benefit Plan Contribution 9. SHERIFF 9.1. Motorola - Command Center Proposa …",
    "excerptTerm": "decision-then-budget",
    "fips": "13297",
    "placeId": "walton",
@@ -94,10 +156,13 @@
    "placeType": "county",
    "region": "Metro Atlanta",
    "sourceType": "ocr",
-   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Agenda-0fd20e5f0b134420abc91ca49ab5822c.pdf",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Packet-0fd20e5f0b134420abc91ca49ab5822c.pdf",
    "tags": [],
    "terms": [
-    "budget calendar"
+    "budget calendar",
+    "budget presentation",
+    "budget work session",
+    "proposed budget"
    ],
    "vendors": []
   },
@@ -107,7 +172,7 @@
    "context": "unknown",
    "date": "2026-12-01",
    "docType": "agenda",
-   "excerpt": "… Items 1) Approve a Change Order for the Rocky Branch Lift Station 2) Approve a Budget Transfer for HCM Shop Fencing 3) Approve the FY28 Budget Submittal Plan 4) Approve Propo …",
+   "excerpt": "… Items 1) Approve a Change Order for the Rocky Branch Lift Station 2) Approve a Budget Transfer for HCM Shop Fencing 3) Approve the FY28 Budget Submittal Plan 4) Approve Relin …",
    "excerptTerm": "budget transfer",
    "fips": "13219",
    "placeId": "oconee",
@@ -115,7 +180,7 @@
    "placeType": "county",
    "region": "Northeast Georgia",
    "sourceType": "ocr",
-   "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4340,plainText=false)",
+   "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4344,plainText=false)",
    "tags": [],
    "terms": [
     "budget transfer"
@@ -147,7 +212,7 @@
    "context": "agenda-action",
    "date": "2026-12-01",
    "docType": "agenda",
-   "excerpt": "… nty to make reasonable accommodations for those persons. XI. Finance Services A. Resolution amending the Fiscal Year 2026 budget to reflect year-end adjustments necessary to finalize the County’s FY2026 audit.(Presenter: Joy …",
+   "excerpt": "… y to make reasonable accommodations for those persons. XI. Financial Services A. Resolution amending the Fiscal Year 2026 budget to reflect year-end adjustments necessary to finalize the County’s FY2026 audit. (Presenter: Joy …",
    "excerptTerm": "decision-then-budget",
    "fips": "13151",
    "placeId": "henry",
@@ -155,9 +220,30 @@
    "placeType": "county",
    "region": "Metro Atlanta",
    "sourceType": "ocr",
-   "sourceUrl": "https://henrycoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2716,plainText=false)",
+   "sourceUrl": "https://henrycoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2720,plainText=false)",
    "tags": [],
    "terms": [],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-01",
+   "docType": "agenda",
+   "excerpt": "… Approval/authorization of the October 31, 2026 Monthly Financial Status Report and ratification of all budget amendments. Approval/authorization of a Resolution amending the FY2026 budget to reflect adjustme …",
+   "excerptTerm": "budget amendment",
+   "fips": "13135",
+   "placeId": "gwinnett",
+   "placeName": "Gwinnett County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261201/a_64213_2026.12.01___Business_Session_Agenda.pdf",
+   "tags": [],
+   "terms": [
+    "budget amendment"
+   ],
    "vendors": []
   },
   {
@@ -201,6 +287,51 @@
    "vendors": []
   },
   {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-01",
+   "docType": "agenda",
+   "excerpt": "… Mom & Dad Fund in partnership with DHS, Division of Aging Services Senior Center Modernization & Innovation grants, amend the budget and authorize the Chairman to sign all related documents pending final legal review. 8. Approval for Senior Services …",
+   "excerptTerm": "amend the budget",
+   "fips": "13097",
+   "followThrough": "not-in-minutes",
+   "meetingId": "1382",
+   "outcomes": [],
+   "placeId": "douglas",
+   "placeName": "Douglas County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7715,plainText=false)",
+   "tags": [],
+   "terms": [
+    "amend the budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-01",
+   "docType": "minutes",
+   "excerpt": "… rform all acts necessary to accomplish the intent of this resolution; to authorize the Chief Financial Officer to amend the budget where necessary to reflect an appropriate revenue source and expense; to provide an effective date of this …",
+   "excerptTerm": "amend the budget",
+   "fips": "13063",
+   "placeId": "clayton",
+   "placeName": "Clayton County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://claytoncountyga.primegov.com/Public/CompiledDocument?meetingTemplateId=5460&compileOutputType=1",
+   "tags": [],
+   "terms": [
+    "amend the budget"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Mayor & Commission Meetings",
    "confidence": "high",
    "context": "agenda-action",
@@ -236,7 +367,7 @@
    "placeType": "county",
    "region": "Metro Atlanta",
    "sourceType": "granicus",
-   "sourceUrl": "https://cherokeega.granicus.com/AgendaViewer.php?view_id=1&event_id=1120",
+   "sourceUrl": "https://cherokeega.granicus.com/AgendaViewer.php?view_id=1&clip_id=1647",
    "tags": [],
    "terms": [
     "budget amendment"
@@ -273,6 +404,36 @@
    "excerpt": "… s of fresh food to qualify as a food mart.\" (Sponsored by: Lester M. Miller, Mayor) 5. Appropriations and Budget Transfers a. An Ordinance Of The Macon-Bibb County Commission To Authorize A Budget Transfer Within The Risk …",
    "excerptTerm": "budget transfer",
    "fips": "13021",
+   "followThrough": "recorded",
+   "meetingId": "2582",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "motion": "Approve",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 8
+      }
+     ],
+     "name": "An Ordinance Of The Macon-Bibb County Commission To Authorize A Budget Transfer Within The Risk Management Budget, In The Amount Of $50,000.00, From The Insurance Property Line Item To Insurance Liability Line Item For The Purpose Of Paying Liability Insurance Premiums",
+     "outline": "a.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Approve",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 8
+      }
+     ],
+     "name": "An Ordinance Of The Macon Bibb County Commission To Amend The FY2026 General Fund Budget To $241,234,380 In Total Revenues And $241,234,380 In Total Expenditures And Other Year End Adjustments;",
+     "outline": "d.",
+     "reference": null
+    }
+   ],
    "placeId": "bibb",
    "placeName": "Macon-Bibb County",
    "placeType": "consolidated",
@@ -295,6 +456,9 @@
    "excerpt": "… art.\" (Sponsored by: Lester M. Miller, Mayor) l. An Ordinance Of The Macon-Bibb County Commission To Authorize A Budget Transfer Within The Risk Management Budget, In The Amount Of $50,000.00, From The Insurance Property Line Item To Insurance …",
    "excerptTerm": "budget transfer",
    "fips": "13021",
+   "followThrough": "not-in-minutes",
+   "meetingId": "2526",
+   "outcomes": [],
    "placeId": "bibb",
    "placeName": "Macon-Bibb County",
    "placeType": "consolidated",
@@ -480,6 +644,28 @@
    "tags": [],
    "terms": [
     "recommended budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-11-20",
+   "docType": "agenda",
+   "excerpt": "… partment of Family and Children’s Services Board 2. To request Board approval of the following budget amendments and transfers: FY2026: 1) Appropriate fund balance and transfer funds to departmental budgets …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1753&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "budget transfer"
    ],
    "vendors": []
   },
@@ -1470,27 +1656,6 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "unknown",
-   "date": "2026-11-06",
-   "docType": "agenda",
-   "excerpt": "… B. Appoint Brian Dawsey to the Zoning Board of Appeals 2. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, a) transfer $60,000 from Blueprint Grant Contingency to the …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1750&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
    "context": "agenda-action",
    "date": "2026-11-05",
    "docType": "agenda",
@@ -1560,7 +1725,7 @@
    "context": "agenda-action",
    "date": "2026-11-03",
    "docType": "minutes",
-   "excerpt": "… location. Approved. [Vote: 4 voted in favor; 1 voted against] 12. Consideration of a resolution for final FY 2026 budget amendments. Approved. [Vote: unanimous] 13. Consideration for the surplus of parcel C20-196 and donation to the City of Ceda …",
+   "excerpt": "… and Paschal voting in favor; Commissioner Floyd voted against. 12. Consideration of a resolution for final FY 2026 budget amendments. Chairman Thaxton called for a Motion. Motion was made by Commissioner Paschal to approve the resolution for …",
    "excerptTerm": "budget amendment",
    "fips": "13233",
    "placeId": "polk",
@@ -1568,7 +1733,7 @@
    "placeType": "county",
    "region": "Northwest Georgia",
    "sourceType": "ocr",
-   "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Board%20Actions%20November%2003,%202026.pdf",
+   "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Minutes%20of%20November%2003,%202026.pdf",
    "tags": [],
    "terms": [
     "budget amendment"
@@ -2665,28 +2830,6 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "unknown",
-   "date": "2026-10-16",
-   "docType": "agenda",
-   "excerpt": "… ctive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: FY2026: 1) in the General Fund, increase revenues $18,800,000 to increase …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1747&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment",
-    "budget transfer"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
    "context": "public-comment",
    "date": "2026-10-15",
    "docType": "agenda",
@@ -3702,6 +3845,28 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
+   "context": "unknown",
+   "date": "2026-09-25",
+   "docType": "agenda",
+   "excerpt": "… . Appoint Somi Benson-Jaja to the Coastal Regional Commission 2. To request Board approval of the following budget amendments and transfers: FY2026: 1) In the Multiple Grant Fund, increase revenues and expenditures …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1749&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "budget transfer"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
    "context": "agenda-action",
    "date": "2026-09-24",
    "docType": "agenda",
@@ -3946,42 +4111,6 @@
    "terms": [
     "operating budget"
    ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-09-15",
-   "docType": "agenda",
-   "excerpt": "… 5:00 PM • CALL TO ORDER • RESOLUTIONS 1. 2026-53 Resolution Establishing & Adopting the 2027 Budget (Finance Director Abby Branan) 2. 2026-54 Resolution Establishing 2026 Ad Valorem Tax Millage Rate (Finance …",
-   "excerptTerm": "decision-then-budget",
-   "fips": "13187",
-   "followThrough": "recorded",
-   "meetingId": "1307",
-   "outcomes": [
-    {
-     "motions": [
-      {
-       "motion": "Approve",
-       "result": "passed",
-       "resultText": "Passed",
-       "yes": 4
-      }
-     ],
-     "name": "2026-53 Resolution Establishing & Adopting the 2027 Budget (Finance Director Abby Branan)",
-     "outline": "1.",
-     "reference": null
-    }
-   ],
-   "placeId": "lumpkin",
-   "placeName": "Lumpkin County",
-   "placeType": "county",
-   "region": "Northeast Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4333,plainText=false)",
-   "tags": [],
-   "terms": [],
    "vendors": []
   },
   {
@@ -4267,28 +4396,6 @@
    "tags": [],
    "terms": [
     "amend the budget"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-09-11",
-   "docType": "agenda",
-   "excerpt": "… t Todd Sansbury to the Zoning Board of Appeals 2. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, transfer $48,000 from Contingency to Community Center …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1748&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment",
-    "budget transfer"
    ],
    "vendors": []
   },
@@ -4729,6 +4836,28 @@
    "tags": [],
    "terms": [
     "operating budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-08-28",
+   "docType": "agenda",
+   "excerpt": "… ctive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, increase Museum Revenues $17,673 to increase Museum …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1746&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "budget transfer"
    ],
    "vendors": []
   },
@@ -5182,51 +5311,6 @@
    "tags": [],
    "terms": [
     "operating budget"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "public-comment",
-   "date": "2026-08-17",
-   "docType": "agenda",
-   "excerpt": "… emorial Justice Assistance Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. (Jamie Dapremont) 8. Authori …",
-   "excerptTerm": "amend the budget",
-   "fips": "13097",
-   "followThrough": "not-in-minutes",
-   "meetingId": "1136",
-   "outcomes": [],
-   "placeId": "douglas",
-   "placeName": "Douglas County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7477,plainText=false)",
-   "tags": [],
-   "terms": [
-    "amend the budget"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-08-14",
-   "docType": "agenda",
-   "excerpt": "… tment of Brittany Salley to the Live Oak Public Library Board 2. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, a) Transfer $10,000 from Blueprint Grant Contingency to …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1745&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment"
    ],
    "vendors": []
   },
@@ -5797,6 +5881,27 @@
    "tags": [],
    "terms": [
     "operating budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-07-31",
+   "docType": "agenda",
+   "excerpt": "… tment of Brittany Salley to the Live Oak Public Library Board 2. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, a) Transfer $10,000 from Blueprint Grant Contingency to …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1745&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment"
    ],
    "vendors": []
   },
@@ -6461,29 +6566,6 @@
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "unknown",
-   "date": "2026-07-10",
-   "docType": "agenda",
-   "excerpt": "… tive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: FY2026: 1) In the General Fund, a) Transfer $100,000 from the SWAT operating …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1742&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment",
-    "budget transfer",
-    "operating budget"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
    "date": "2026-07-09",
    "docType": "agenda",
    "excerpt": "… Approve Minutes 5.1. Minutes for the Regular Meeting held on June 4, 2026 at 6:30 p.m. 5.2. Minutes for the Budget Work Session held on June 9, 2026 at 9:00 a.m. 5.3. Minutes for the Budget Work Session held on June 10, 2026 at 9:00 a.m. …",
@@ -6871,6 +6953,28 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
+   "context": "unknown",
+   "date": "2026-06-26",
+   "docType": "agenda",
+   "excerpt": "… tive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: 1) In the Special Service District Fund, transfer $61,945 from Contingency to the …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1740&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "budget resolution"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
    "context": null,
    "date": "2026-06-25",
    "docType": "agenda",
@@ -7225,28 +7329,6 @@
    "tags": [],
    "terms": [
     "budget presentation"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-06-17",
-   "docType": "agenda",
-   "excerpt": "… tive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: 1) In the Special Service District Fund, transfer $61,945 from Contingency to the …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1740&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment",
-    "budget resolution"
    ],
    "vendors": []
   },
@@ -7627,28 +7709,6 @@
    "sourceUrl": "https://cityofcovington.org/ckeditorfiles/files/2026_CityCouncil_0615_Minutes.pdf",
    "tags": [],
    "terms": [],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-06-12",
-   "docType": "agenda",
-   "excerpt": "… PUBLIC HEARING ON THE CHATHAM COUNTY FISCAL YEAR 2027 BUDGET To hold a Public Hearing on the Fiscal Year 2027 Budget as required by State Law. 6. PROCLAMATIONS AND SPECIAL PRESENTATIONS 1. Proclam …",
-   "excerptTerm": "decision-then-budget",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1735&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment",
-    "operating budget"
-   ],
    "vendors": []
   },
   {
@@ -8451,6 +8511,29 @@
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "unknown",
+   "date": "2026-05-22",
+   "docType": "agenda",
+   "excerpt": "… ctive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, increase state revenue $125,000 to increase the Public …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1737&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "budget transfer",
+    "recommended budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
    "date": "2026-05-21",
    "docType": "agenda",
    "excerpt": "… nd 4th Thursday of each month at 5:00 p.m. Call to Order Invocation and Pledge of Allegiance Acceptance of Agenda BUDGET PRESENTATION: 1. County Administrator Steve Rapson and Chief Financial Officer Sheryl Weinmann will provide a presentation rega …",
@@ -8865,27 +8948,6 @@
    "vendors": []
   },
   {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-05-08",
-   "docType": "agenda",
-   "excerpt": "… Community Housing Services Agency, Inc. (CHSA) 2. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, transfer $25,000 from Blueprint Grant Contingency in Other …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1736&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment"
-   ],
-   "vendors": []
-  },
-  {
    "body": "City Council",
    "confidence": "high",
    "context": "unknown",
@@ -8944,6 +9006,27 @@
    "tags": [],
    "terms": [
     "annual budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-05-06",
+   "docType": "agenda",
+   "excerpt": "… Community Housing Services Agency, Inc. (CHSA) 2. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, transfer $25,000 from Blueprint Grant Contingency in Other …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1736&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment"
    ],
    "vendors": []
   },
@@ -9186,31 +9269,6 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "unknown",
-   "date": "2026-04-29",
-   "docType": "agenda",
-   "excerpt": "… Room 9:00 AM WORK SESSION 1. FY 2026-2027 BUDGET WORK SESSION 1.I. 1.1 Discussion of the FY 2026-2027 Proposed Budget, including Capital Projects and Contracts …",
-   "excerptTerm": "budget work session",
-   "fips": "13045",
-   "followThrough": "no-results",
-   "meetingId": "867",
-   "outcomes": [],
-   "placeId": "carroll",
-   "placeName": "Carroll County",
-   "placeType": "county",
-   "region": "West Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2901,plainText=false)",
-   "tags": [],
-   "terms": [
-    "budget work session",
-    "proposed budget"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
    "context": null,
    "date": "2026-04-28",
    "docType": "minutes",
@@ -9226,27 +9284,6 @@
    "tags": [],
    "terms": [
     "budget amendment"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-04-28",
-   "docType": "minutes",
-   "excerpt": "… re at 87.6% and Expenses were at 82.4%. County Manager Denton also asked Commissioners to be thinking of May dates for budget hearings. COMMISSIONER COMMENTS Commissioner McElwee expressed his appreciation of the Chairman and his fellow Commissioners. …",
-   "excerptTerm": "budget hearing",
-   "fips": "13233",
-   "placeId": "polk",
-   "placeName": "Polk County",
-   "placeType": "county",
-   "region": "Northwest Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Minutes%20of%20April%2028,%202026.pdf",
-   "tags": [],
-   "terms": [
-    "budget hearing"
    ],
    "vendors": []
   },
@@ -9348,28 +9385,6 @@
    "tags": [],
    "terms": [
     "budget amendment"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-04-21",
-   "docType": "agenda",
-   "excerpt": "… ive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: 1) In the Multiple Grant Fund, a) Increase revenues and expenditures $1,475 in the …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1730&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment",
-    "budget transfer"
    ],
    "vendors": []
   },
@@ -9720,6 +9735,28 @@
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "unknown",
+   "date": "2026-03-27",
+   "docType": "agenda",
+   "excerpt": "… ive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, for the purpose of purchasing an ADA van for the Chatham …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1731&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "budget transfer"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
    "date": "2026-03-24",
    "docType": "agenda",
    "excerpt": "… 01 S Main Street Lafayette, Georgia 30728 The following constitutes the agenda for the Budget Work Session of the Board of Commissioners of Walker County, Georgia to be held at 4:30 PM on March 24, 2026 …",
@@ -9809,29 +9846,6 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "unknown",
-   "date": "2026-03-13",
-   "docType": "agenda",
-   "excerpt": "… ive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, a) Transfer $300,000 from Contingency to increase Public …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1732&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment",
-    "budget transfer",
-    "operating budget"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
    "context": "agenda-action",
    "date": "2026-03-09",
    "docType": "agenda",
@@ -9914,27 +9928,6 @@
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "unknown",
-   "date": "2026-02-27",
-   "docType": "agenda",
-   "excerpt": "… -Appoint Don Waters to the Chatham County Hospital Authority. 2. To request Board approval of the following budget amendments and transfers: 1) In the Capital Grant Fund, increase revenues and expenditures $856,128 for …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1733&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
    "date": "2026-02-26",
    "docType": "agenda",
    "excerpt": "… tem CIP Projects. Background/History/Details: Staff is recommending mid-year adjustments to the fiscal year 2026 adopted budget. The recommended mid-year adjustments include: 1. Adjustments for variances in actual acquisition cost versus budg …",
@@ -9972,6 +9965,28 @@
    "tags": [],
    "terms": [
     "budget amendment"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-02-13",
+   "docType": "agenda",
+   "excerpt": "… eater Savannah Regional Alliance (GSRA) Board. 2. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, a) Appropriate Fund Balance $51,000 to increase Public …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1728&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "budget transfer"
    ],
    "vendors": []
   },
@@ -10065,6 +10080,48 @@
     "annual budget",
     "operating budget"
    ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-01-30",
+   "docType": "agenda",
+   "excerpt": "… ctive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, a) transfer $37,710 from Contingency to the SAGIS …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1726&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "budget transfer",
+    "operating budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": null,
+   "date": "2026-01-22",
+   "docType": "minutes",
+   "excerpt": null,
+   "excerptTerm": null,
+   "fips": "13137",
+   "placeId": "habersham",
+   "placeName": "Habersham County",
+   "placeType": "county",
+   "region": "Northeast Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.habershamga.com/files/Meeting5225_AdvBoardMinutes%201-22-26.pdf",
+   "tags": [],
+   "terms": [],
    "vendors": []
   },
   {
@@ -10183,28 +10240,6 @@
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "unknown",
-   "date": "2026-01-09",
-   "docType": "agenda",
-   "excerpt": "… ctive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: 1) In the General Fund, a) Increase miscellaneous revenue $2,000 to increase …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1727&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget amendment",
-    "budget transfer"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
    "date": "2026-01-08",
    "docType": "agenda",
    "excerpt": "… responsible for two regional Research and Education Centers: Calhoun with 1586 acres and an operating budget of approximately $600,000 and Blairsville with 415 acres and an operating budget of $400,000. …",
@@ -10261,6 +10296,28 @@
    "terms": [
     "budget resolution",
     "proposed budget"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2025-12-19",
+   "docType": "agenda",
+   "excerpt": "… ctive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: 1) In the Multiple Grant Fund, increase revenues and expenses $480,500 for the …",
+   "excerptTerm": "budget amendment",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1725&Inline=True",
+   "tags": [],
+   "terms": [
+    "budget amendment",
+    "budget transfer"
    ],
    "vendors": []
   },
@@ -10351,52 +10408,6 @@
     "proposed budget"
    ],
    "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2025-12-08",
-   "docType": "agenda",
-   "excerpt": "… (3) Determination of Quorum (4) Approval of Agenda (5) Consent Agenda Items a. Approve any budget amendment for 2024 as needed by our financial auditors and in compliance with all state regulations for approved …",
-   "excerptTerm": "budget amendment",
-   "fips": "13313",
-   "placeId": "whitfield",
-   "placeName": "Whitfield County",
-   "placeType": "county",
-   "region": "Northwest Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://www.whitfieldcountyga.com/Documents/Government/BOC%20Meeting%20Minutes/BOC%20December%208,%202025%20Regular%20Business%20Meeting.pdf",
-   "tags": [],
-   "terms": [
-    "annual budget",
-    "budget amendment",
-    "budget work session",
-    "operating budget"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2025-12-05",
-   "docType": "agenda",
-   "excerpt": "… ctive County staff report and its recommended action. 1. To request Board approval of the following budget amendments and transfers: FY2025: 1) In the Inmate Welfare Fund, increase revenue and expenditures …",
-   "excerptTerm": "budget amendment",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1712&Inline=True",
-   "tags": [],
-   "terms": [
-    "budget adoption",
-    "budget amendment"
-   ],
-   "vendors": []
   }
  ],
  "metadata": {
@@ -10404,11 +10415,11 @@
   "consolidatedScanned": 4,
   "countiesScanned": 59,
   "emoji": "💰",
-  "generatedAt": "2026-11-30T22:42:47Z",
+  "generatedAt": "2026-12-04T08:13:01Z",
   "label": "Budgets",
   "mentionsWithOutcomes": 35,
   "placesScanned": 73,
-  "placesWithMentions": 67,
+  "placesWithMentions": 68,
   "topic": "budget",
   "universeCities": 537,
   "universeConsolidated": 9,

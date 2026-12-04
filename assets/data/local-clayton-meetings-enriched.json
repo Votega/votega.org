@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-11-30T22:11:38Z",
+  "generatedAt": "2026-12-04T07:28:52Z",
   "source": "Clayton County (primegov agenda/minutes PDFs, poppler+OCR)",
   "place": "Clayton County",
-  "count": 24
+  "count": 25
  },
  "summary": {
   "flags": [
@@ -13,18 +13,19 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-17",
+  "lastActivity": "2026-12-01",
   "topicTotals": {
+   "annexation": 1,
+   "appointment": 11,
+   "budget": 14,
+   "contract": 13,
+   "local-taxes": 15,
+   "rezoning": 4,
+   "special-land-use": 7,
    "alpr": 2,
-   "appointment": 10,
-   "budget": 13,
    "comprehensive-plan": 5,
-   "contract": 12,
    "development": 6,
-   "special-land-use": 6,
    "variance": 3,
-   "local-taxes": 14,
-   "rezoning": 3,
    "data-center": 3
   },
   "dataCenterItems": [
@@ -42,6 +43,18 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Regular Business Meeting",
+    "date": "2026-12-01",
+    "sourceUrl": "https://claytoncountyga.primegov.com/Public/CompiledDocument?meetingTemplateId=5460&compileOutputType=1",
+    "tags": [
+     "annexation",
+     "rezoning",
+     "special-land-use"
+    ],
+    "excerpt": "… lution 2026-281, a resolution of the Board of Commissioners withdrawing its objection to the notice of certain proposed annexations and rezoning requests submitted by the City of Hampton, authorizing the county to provide an official response, author …",
+    "excerptTerm": "annexation"
+   },
    {
     "title": "Regular Business Meeting",
     "date": "2026-11-17",
@@ -112,7 +125,7 @@
     "excerptTerm": "conditional use"
    }
   ],
-  "landUseMeetings": 9,
+  "landUseMeetings": 10,
   "alprItems": [
    {
     "title": "Regular Business Meeting",
@@ -139,6 +152,16 @@
   ],
   "alprMeetings": 2,
   "localTaxItems": [
+   {
+    "title": "Regular Business Meeting",
+    "date": "2026-12-01",
+    "sourceUrl": "https://claytoncountyga.primegov.com/Public/CompiledDocument?meetingTemplateId=5460&compileOutputType=1",
+    "terms": [
+     "splost"
+    ],
+    "excerpt": "… a, Georgia, for Scope Change Authorization #5 for a total of $9,901.00. Funding is available through the 2015 SPLOST Fund. Change Order #5 Line Item Cost #5 - Additional inspectio …",
+    "excerptTerm": "splost"
+   },
    {
     "title": "Regular Business Meeting",
     "date": "2026-11-03",
@@ -279,8 +302,19 @@
     ]
    }
   ],
-  "localTaxCitations": 14,
+  "localTaxCitations": 15,
   "budgetItems": [
+   {
+    "title": "Regular Business Meeting",
+    "date": "2026-12-01",
+    "sourceUrl": "https://claytoncountyga.primegov.com/Public/CompiledDocument?meetingTemplateId=5460&compileOutputType=1",
+    "terms": [
+     "amend the budget",
+     "decision-then-budget"
+    ],
+    "excerpt": "… rform all acts necessary to accomplish the intent of this resolution; to authorize the Chief Financial Officer to amend the budget where necessary to reflect an appropriate revenue source and expense; to provide an effective date of this …",
+    "excerptTerm": "amend the budget"
+   },
    {
     "title": "Regular Business Meeting",
     "date": "2026-11-17",
@@ -431,12 +465,95 @@
     ]
    }
   ],
-  "budgetCitations": 13,
-  "landUseCitations": 6,
+  "budgetCitations": 14,
+  "landUseCitations": 7,
   "alprCitations": 2,
   "dataCenterCitations": 2
  },
  "meetings": [
+  {
+   "id": "693",
+   "date": "2026-12-01",
+   "body": "Board of Commissioners",
+   "title": "Regular Business Meeting",
+   "sourceUrl": "https://claytoncountyga.primegov.com/Public/CompiledDocument?meetingTemplateId=5460&compileOutputType=1",
+   "textSource": "minutes",
+   "textSourceUrl": "https://claytoncountyga.primegov.com/Public/CompiledDocument?meetingTemplateId=5460&compileOutputType=1",
+   "textMethod": "pdftotext",
+   "textChars": 34927,
+   "pdfSha256": "ea1faf40cadeb0fd5d36a11eb4fa3395e6a972e69d47f940a9cc0773d31220a7",
+   "topics": {
+    "annexation": 1,
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "local-taxes": 1,
+    "rezoning": 1,
+    "special-land-use": 1
+   },
+   "tags": [
+    "annexation",
+    "appointment",
+    "budget",
+    "contract",
+    "local-taxes",
+    "rezoning",
+    "special-land-use"
+   ],
+   "matchedTerms": [
+    "amend the budget",
+    "annexation",
+    "appoint",
+    "conditional use",
+    "contract",
+    "decision-then-budget",
+    "rezon",
+    "splost"
+   ],
+   "topicExcerpts": {
+    "annexation": {
+     "term": "annexation",
+     "excerpt": "… lution 2026-281, a resolution of the Board of Commissioners withdrawing its objection to the notice of certain proposed annexations and rezoning requests submitted by the City of Hampton, authorizing the county to provide an official response, author …",
+     "context": "agenda-action"
+    },
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… Page 10 MOVER: DeMont Davis, Commissioner SECONDER: , 22. Board Appointment: Sports & Entertainment Council (Commissioner DeMont Davis) Ralph Simpson has resigned from the Sport …",
+     "context": "agenda-action"
+    },
+    "budget": {
+     "term": "amend the budget",
+     "excerpt": "… rform all acts necessary to accomplish the intent of this resolution; to authorize the Chief Financial Officer to amend the budget where necessary to reflect an appropriate revenue source and expense; to provide an effective date of this …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… AGENDA: 1. Approval of November 17, 2026, Regular Business Board Meeting Minutes. 2. Recommendation for Contract Amendment: PSA #22-92A River’s Edge Greenway Trail for Clayton County, Georgia. (Building and Maintenance). …",
+     "context": "agenda-action"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… a, Georgia, for Scope Change Authorization #5 for a total of $9,901.00. Funding is available through the 2015 SPLOST Fund. Change Order #5 Line Item Cost #5 - Additional inspectio …",
+     "context": "agenda-action"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… Page 11 2.01 acres. • 10.21.99: The Board of Commissioners rezoned 24.18 acres from Commercial PUD to Residential PUD, including the proposed personal care …",
+     "context": "agenda-action"
+    },
+    "special-land-use": {
+     "term": "conditional use",
+     "excerpt": "… nit Development (PUD). • 12.19.96: The Board of Commissioners approved Z9612-14 with conditions: Conditional Use Permit request for a day care, personal care home/assisted living center, and hospice on 5 acres. …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "692",
    "date": "2026-11-17",

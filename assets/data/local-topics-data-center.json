@@ -91,12 +91,6 @@
    "region": "Metro Atlanta"
   },
   {
-   "placeId": "habersham",
-   "placeName": "Habersham County",
-   "placeType": "county",
-   "region": "Northeast Georgia"
-  },
-  {
    "placeId": "hall",
    "placeName": "Hall County",
    "placeType": "county",
@@ -157,6 +151,12 @@
    "region": "Northwest Georgia"
   },
   {
+   "placeId": "polk",
+   "placeName": "Polk County",
+   "placeType": "county",
+   "region": "Northwest Georgia"
+  },
+  {
    "placeId": "spalding",
    "placeName": "Spalding County",
    "placeType": "county",
@@ -173,15 +173,30 @@
    "placeName": "Tift County",
    "placeType": "county",
    "region": "South Georgia"
-  },
-  {
-   "placeId": "walton",
-   "placeName": "Walton County",
-   "placeType": "county",
-   "region": "Metro Atlanta"
   }
  ],
  "mentions": [
+  {
+   "body": "City Council",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-08",
+   "docType": "agenda",
+   "excerpt": "… orhood. 4. Mr. Tony Johnson, Re: Neighborhood Storefront Responsibility Ordinance Support. 5. Mr. Paul Olson, Re: Data Centers. 6. Mr. Howard Turner, Re: Open Records Request Process. 7. Mr. Gregory Foster, representing Chatham Woods Neigh …",
+   "excerptTerm": "data center",
+   "fips": "13215",
+   "placeId": "muscogee",
+   "placeName": "Columbus-Muscogee County",
+   "placeType": "consolidated",
+   "region": "West Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/columga-pubu/MEET-Agenda-80714d952978451bb972151e676e3bbc.pdf",
+   "tags": [],
+   "terms": [
+    "data center"
+   ],
+   "vendors": []
+  },
   {
    "body": "Board of Commissioners",
    "confidence": "high",
@@ -197,6 +212,27 @@
    "region": "Metro Atlanta",
    "sourceType": "ocr",
    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10375,plainText=false)",
+   "tags": [],
+   "terms": [
+    "data center"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-12-01",
+   "docType": "agenda",
+   "excerpt": "… ivacy and data security laws in performing the Services. InfraHub will host Client Data and the Application Platform in data centers located in the United States. 8.6 Security Events. If InfraHub discovers or otherwise becomes aware of a Secu …",
+   "excerptTerm": "data center",
+   "fips": "13297",
+   "placeId": "walton",
+   "placeName": "Walton County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Packet-0fd20e5f0b134420abc91ca49ab5822c.pdf",
    "tags": [],
    "terms": [
     "data center"
@@ -233,6 +269,23 @@
    "excerpt": "… pproval/Execution of a Resolution to Extend the Moratorium Regarding Acceptance of New Applications Associated with Data Centers 20. Request Approval to Waive Fees at the Landfill as Requested by the Daughters of the American Revolution 21. …",
    "excerptTerm": "data center",
    "fips": "13077",
+   "followThrough": "recorded",
+   "meetingId": "1100",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "motion": "Execute",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      }
+     ],
+     "name": "Request Approval/Execution of a Resolution to Extend the Moratorium Regarding Acceptance of New Applications Associated with Data Centers",
+     "outline": "19.",
+     "reference": null
+    }
+   ],
    "placeId": "coweta",
    "placeName": "Coweta County",
    "placeType": "county",
@@ -259,7 +312,7 @@
    "placeType": "county",
    "region": "East Georgia",
    "sourceType": "ocr",
-   "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13973,plainText=false)",
+   "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13977,plainText=false)",
    "tags": [],
    "terms": [
     "data center"
@@ -1927,27 +1980,6 @@
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "agenda-action",
-   "date": "2026-09-11",
-   "docType": "agenda",
-   "excerpt": "… §3-102, of the Chatham County Code imposing a temporary moratorium on development related to large scale data centers with an electrical capacity of 10 Megawatts or greater and prohibiting the conversion of warehouses …",
-   "excerptTerm": "data center",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1748&Inline=True",
-   "tags": [],
-   "terms": [
-    "data center"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
    "date": "2026-09-10",
    "docType": "minutes",
    "excerpt": "… onded by Commissioner Darriel Nobles. Motion carried unanimously. Business  Cryptocurrency, Data Mining, and Data Centers Ordinance: County Manager John Jones addressed the Board regarding proposed changes to the Cryptocurrency, Data …",
@@ -2106,6 +2138,27 @@
    "region": "Metro Atlanta",
    "sourceType": "ocr",
    "sourceUrl": "https://cityofcovington.org/ckeditorfiles/files/2026_CityCouncil_0901_Minutes.pdf",
+   "tags": [],
+   "terms": [
+    "data center"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-08-28",
+   "docType": "agenda",
+   "excerpt": "… §3-102, of the Chatham County Code imposing a temporary moratorium on development related to large scale data centers with an electrical capacity of 10 Megawatts or greater and prohibiting the conversion of warehouses …",
+   "excerptTerm": "data center",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1746&Inline=True",
    "tags": [],
    "terms": [
     "data center"
@@ -3031,27 +3084,6 @@
    "context": "agenda-action",
    "date": "2026-07-14",
    "docType": "agenda",
-   "excerpt": "… trict(s): All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKalb County and Board of Commissioners Review of the Study Before DeKalb County’s Data …",
-   "excerptTerm": "data center",
-   "fips": "13089",
-   "placeId": "dekalb",
-   "placeName": "DeKalb County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "legistar",
-   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4482&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "tags": [],
-   "terms": [
-    "data center"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-07-14",
-   "docType": "agenda",
    "excerpt": "… Discussion Regarding the Fiscal Year 2027 Budget and 2026 Millage Rate 2. Discussion Regarding the Coweta County Data Center Ordinance 3. Discussion Regarding the Georgia Cottage Food Law and Local Ordinances Adjournment As set forth in t …",
    "excerptTerm": "data center",
    "fips": "13077",
@@ -3187,27 +3219,6 @@
    "region": "Northwest Georgia",
    "sourceType": "ocr",
    "sourceUrl": "https://www.gordoncountyga.gov/AgendaCenter/ViewFile/Agenda/_07072026-1104",
-   "tags": [],
-   "terms": [
-    "data center"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-07-07",
-   "docType": "agenda",
-   "excerpt": "… The Administration And Planning Department To Update The Recommended Substitute For Text Amendment 2025-0972 Regarding Data Center Regulations. Resolution",
-   "excerptTerm": "data center",
-   "fips": "13089",
-   "placeId": "dekalb",
-   "placeName": "DeKalb County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "legistar",
-   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4480&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
    "tags": [],
    "terms": [
     "data center"
@@ -4040,27 +4051,6 @@
    "vendors": []
   },
   {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-04-28",
-   "docType": "minutes",
-   "excerpt": "… f CN and I-2. The proposed text amendment addresses zoning only and does not regulate anything else regarding data centers (i.e. power, water, etc…). (04/28/26 – Regular Meeting) Chairman Thaxton called for a Motion. Motion was made b …",
-   "excerptTerm": "data center",
-   "fips": "13233",
-   "placeId": "polk",
-   "placeName": "Polk County",
-   "placeType": "county",
-   "region": "Northwest Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Minutes%20of%20April%2028,%202026.pdf",
-   "tags": [],
-   "terms": [
-    "data center"
-   ],
-   "vendors": []
-  },
-  {
    "body": "Sole Commissioner",
    "confidence": "high",
    "context": "unknown",
@@ -4344,6 +4334,27 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
+   "context": null,
+   "date": "2026-03-03",
+   "docType": "minutes",
+   "excerpt": null,
+   "excerptTerm": null,
+   "fips": "13137",
+   "placeId": "habersham",
+   "placeName": "Habersham County",
+   "placeType": "county",
+   "region": "Northeast Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.habershamga.com/files/Meeting5415_Approved%20Minutes-%20March%203-%202026-%20Regular%20Meeting.pdf",
+   "tags": [],
+   "terms": [
+    "data center"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
    "context": "unknown",
    "date": "2026-02-26",
    "docType": "agenda",
@@ -4534,11 +4545,11 @@
   "consolidatedScanned": 4,
   "countiesScanned": 59,
   "emoji": "🏭",
-  "generatedAt": "2026-11-30T22:42:46Z",
+  "generatedAt": "2026-12-04T08:13:00Z",
   "label": "Data centers",
-  "mentionsWithOutcomes": 13,
+  "mentionsWithOutcomes": 14,
   "placesScanned": 73,
-  "placesWithMentions": 43,
+  "placesWithMentions": 44,
   "topic": "data-center",
   "universeCities": 537,
   "universeConsolidated": 9,

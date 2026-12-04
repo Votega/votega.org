@@ -174,6 +174,29 @@
    "vendors": []
   },
   {
+   "body": "Zoning Board of Appeals",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-10",
+   "docType": "agenda",
+   "excerpt": "… ppeals Meeting Minutes 2. ZONING CASES 2.1 Case #26-10-048V James and Ella Edge (BOC Dist. 4) Applicant is requesting a variance to Article 10, Table 10.1 to allow a 29-foot encroachment into a 30-foot undisturbed zoning buffer. 2.2 Case #26-11-055 …",
+   "excerptTerm": "variance",
+   "fips": "13057",
+   "placeId": "cherokee",
+   "placeName": "Cherokee County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "granicus",
+   "sourceUrl": "https://cherokeega.granicus.com/AgendaViewer.php?view_id=1&event_id=1208",
+   "tags": [
+    "variance"
+   ],
+   "terms": [
+    "variance"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Board of Appeals",
    "confidence": "high",
    "context": "unknown",
@@ -216,6 +239,29 @@
    ],
    "terms": [
     "variance"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "City Council",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-12-08",
+   "docType": "agenda",
+   "excerpt": "… located at 4227 Armour Road (parcel # 069-017-008) from Residential Office (RO) Zoning District to Residential Multifamily – 2 (RMF2) Zoning District. (Planning Department and PAC recommend approval.)(Councilor Garrett) 3. 1st Reading …",
+   "excerptTerm": "multifamily",
+   "fips": "13215",
+   "placeId": "muscogee",
+   "placeName": "Columbus-Muscogee County",
+   "placeType": "consolidated",
+   "region": "West Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/columga-pubu/MEET-Agenda-80714d952978451bb972151e676e3bbc.pdf",
+   "tags": [
+    "development"
+   ],
+   "terms": [
+    "multifamily"
    ],
    "vendors": []
   },
@@ -269,6 +315,33 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
+   "context": "public-comment",
+   "date": "2026-12-08",
+   "docType": "agenda",
+   "excerpt": "… lds to the Three Rivers Regional Commission to fill the term expiring on December 31, 2026. 10.X. Proposed Annexation and Rezoning - Villa Rica Consideration of Proposed Annexation and Rezoning of 63.926 acres along Hig …",
+   "excerptTerm": "annexation",
+   "fips": "13045",
+   "placeId": "carroll",
+   "placeName": "Carroll County",
+   "placeType": "county",
+   "region": "West Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://carrollcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3050,plainText=false)",
+   "tags": [
+    "annexation",
+    "rezoning",
+    "special-land-use"
+   ],
+   "terms": [
+    "annexation",
+    "conditional use",
+    "rezon"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
    "context": null,
    "date": "2026-12-04",
    "docType": "agenda",
@@ -298,6 +371,9 @@
    "excerpt": "… -Way Encroachment Ordinance. 14.2. Resolution R-079-26 To Adopt the 20277-2031 Walker County Joint Comprehensive Plan. 14.3. Resolution R-080-26 To Allow for the temporary sale of cigars. 14.4. Resolution R-081-26 to Approve the Is …",
    "excerptTerm": "comprehensive plan",
    "fips": "13295",
+   "followThrough": "no-results",
+   "meetingId": "2199",
+   "outcomes": [],
    "placeId": "walker",
    "placeName": "Walker County",
    "placeType": "county",
@@ -317,41 +393,21 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-12-03",
-   "docType": "agenda",
-   "excerpt": "… with no financial impact on the award. (L. Johnson) REPORT 4. FP-26-9 Majestic Oaks, Phase 2B Final Plat: Consider the subdivision approval of a 22.9-acre parcel to create a 43-lot residential subdivision, Majestic Oaks, Phase 2B, including acceptanc …",
-   "excerptTerm": "subdivision",
-   "fips": "13127",
-   "placeId": "glynn",
-   "placeName": "Glynn County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "granicus",
-   "sourceUrl": "https://glynncounty.granicus.com/AgendaViewer.php?view_id=1&event_id=680",
-   "tags": [
-    "development"
-   ],
-   "terms": [
-    "subdivision"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
    "context": "unknown",
    "date": "2026-12-03",
    "docType": "agenda",
    "excerpt": "… 25MPH on Nap Ridge, Petty Circle, Blue Roan Court and all other property and property rights as shown on Subdivision Plat for Silverwood Phase 2, recorded in Plat Book 230, Pages 193-208, Forsyth County Georgia Records - D …",
    "excerptTerm": "subdivision",
    "fips": "13117",
+   "followThrough": "not-in-minutes",
+   "meetingId": "463",
+   "outcomes": [],
    "placeId": "forsyth",
    "placeName": "Forsyth County",
    "placeType": "county",
    "region": "Metro Atlanta",
    "sourceType": "ocr",
-   "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5444,plainText=false)",
+   "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5449,plainText=false)",
    "tags": [
     "development",
     "rezoning",
@@ -363,6 +419,29 @@
     "rezon",
     "subdivision",
     "variance",
+    "warehouse"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "PWI-Public Works & Infrastructure Committee",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-03",
+   "docType": "agenda",
+   "excerpt": "… obtain various material-handling units, including forklifts and narrow aisle equipment, for use at treatment plants and warehouse. Awarded to HD Hyundai Construction Equipment North America, Inc. Amount Not To Exceed: $600,000.00. Resolution",
+   "excerptTerm": "warehouse",
+   "fips": "13089",
+   "placeId": "dekalb",
+   "placeName": "DeKalb County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "legistar",
+   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4703&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+   "tags": [
+    "development"
+   ],
+   "terms": [
     "warehouse"
    ],
    "vendors": []
@@ -446,9 +525,32 @@
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "unknown",
+   "date": "2026-12-02",
+   "docType": "agenda",
+   "excerpt": "… Task Order (Shanice Amos) • Accept Right-of-Way on Clear Creek Road (Mark Cox) • Accept Right-of-Way within Bates Farm Subdivision (Mark Cox) • Amendments to Development Regulations (Mark Cox) FINANCE • Financial Software Update (TJ Leffew) PROPERT …",
+   "excerptTerm": "subdivision",
+   "fips": "13015",
+   "placeId": "bartow",
+   "placeName": "Bartow County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.bartowcountyga.gov/CommissionerOffice/AGENDA.PUBLIC_MEETING_12-2-2026%20(WEBSITE%20VERSION).pdf",
+   "tags": [
+    "development"
+   ],
+   "terms": [
+    "subdivision"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
    "date": "2026-12-01",
    "docType": "agenda",
-   "excerpt": "… property. 5.2. Z26-0288 - Rezone 86.83 acres from A2OSC to R1OSC to create a 71-lot residential subdivision - Applicant: K and M Home Builders, LLC/Owner: Pleasant Valley Developers, LLC - Property located on Pleasant …",
+   "excerpt": "… 12/1/2026 5.2. Z26-0288 - Rezone 86.83 acres from A2OSC to R1OSC to create a 71-lot residential subdivision - Applicant: K and M Home Builders, LLC/Owner: Pleasant Valley Developers, LLC - Property located on Pleasant …",
    "excerptTerm": "subdivision",
    "fips": "13297",
    "placeId": "walton",
@@ -456,7 +558,7 @@
    "placeType": "county",
    "region": "Metro Atlanta",
    "sourceType": "ocr",
-   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Agenda-0fd20e5f0b134420abc91ca49ab5822c.pdf",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Packet-0fd20e5f0b134420abc91ca49ab5822c.pdf",
    "tags": [
     "development",
     "rezoning"
@@ -472,8 +574,8 @@
    "confidence": "high",
    "context": "agenda-action",
    "date": "2026-12-01",
-   "docType": "agenda",
-   "excerpt": "… Regular Meeting and Executive Session of November 03, 2026. NEW BUSINESS 1. SU26-08: Request from Russell Ergle for a special-use permit for property located on Bollen Road, Rockmart (Parcel # 051-078B). Planning Commission recommended approval. …",
+   "docType": "minutes",
+   "excerpt": "… ession of November 03, 2026. Approved. [Vote: unanimous] NEW BUSINESS 1. SU26-08: Request from Russell Ergle for a special-use permit for property located on Bollen Road, Rockmart (Parcel # 051-078B). Planning Commission recommended approval. …",
    "excerptTerm": "special-use",
    "fips": "13233",
    "placeId": "polk",
@@ -481,7 +583,7 @@
    "placeType": "county",
    "region": "Northwest Georgia",
    "sourceType": "ocr",
-   "sourceUrl": "https://www.polkga.org/Documents/Government/Board%20of%20Commissioners/Regular%20Meeting%20Agenda%20December%2001,%202026.pdf",
+   "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Board%20Actions%20December%2001,%202026.pdf",
    "tags": [
     "special-land-use"
    ],
@@ -504,7 +606,7 @@
    "placeType": "county",
    "region": "Northeast Georgia",
    "sourceType": "ocr",
-   "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4340,plainText=false)",
+   "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4344,plainText=false)",
    "tags": [
     "variance"
    ],
@@ -586,7 +688,7 @@
    "placeType": "county",
    "region": "Metro Atlanta",
    "sourceType": "ocr",
-   "sourceUrl": "https://henrycoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2716,plainText=false)",
+   "sourceUrl": "https://henrycoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2720,plainText=false)",
    "tags": [
     "comprehensive-plan",
     "development",
@@ -609,6 +711,9 @@
    "excerpt": "… ned by Kimberly Frank. Commission District #4. Z2026- Brownstone Equities, LLC – a request for a rezoning from R-LD 95/S2026-96 (residential low density) to C-G (general commercial) and a Special Use Perm …",
    "excerptTerm": "rezon",
    "fips": "13097",
+   "followThrough": "no-results",
+   "meetingId": "1380",
+   "outcomes": [],
    "placeId": "douglas",
    "placeName": "Douglas County",
    "placeType": "county",
@@ -626,12 +731,154 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-01",
+   "docType": "agenda",
+   "excerpt": "… ending final legal review. 12. Approval of the staff recommendation to raise no formal objection to the request for annexation and rezoning from the City of Austell for property located on Old Alabama Road (parcel ID 02551820004). The parcel …",
+   "excerptTerm": "annexation",
+   "fips": "13097",
+   "followThrough": "not-in-minutes",
+   "meetingId": "1382",
+   "outcomes": [],
+   "placeId": "douglas",
+   "placeName": "Douglas County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7715,plainText=false)",
+   "tags": [
+    "annexation",
+    "rezoning"
+   ],
+   "terms": [
+    "annexation",
+    "rezon"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
    "context": "unknown",
    "date": "2026-12-01",
    "docType": "agenda",
    "excerpt": "… ard of Zoning Appeals 12. Request Acceptance of Roadways and Deed of Open Space Restriction Associated with Ellerbe Subdivision, Phase 2 - District 3 13. Request Acceptance of Roadways and Deed of Open Space Restriction Associated with Longbow …",
    "excerptTerm": "subdivision",
    "fips": "13077",
+   "followThrough": "recorded",
+   "meetingId": "1100",
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "motion": "Close Public Hearing",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      },
+      {
+       "motion": "Reopen and",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      }
+     ],
+     "name": "Continuation of a Public Hearing Regarding Potential Rezoning of Lots 34, 35, and 36 Located at 2112 Highway 34 East, Newnan in the Eastwood Estates Development Associated with Condition # 14 of Previous Petition # 014-20 Filed by Dr. Angampally Rajeev - District 4",
+     "outline": "7.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Close the Public Hearing",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      },
+      {
+       "motion": "Deny",
+       "no": 1,
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 4
+      }
+     ],
+     "name": "Public Hearing Regarding Petition # REZ 26-11 Filed By Greentop Road Self Storage (Karl Franzen, Zenco Development, Inc.) Requesting to Rezone Property Located at Greentop Road and U.S. Hwy 29, Newnan - District 3",
+     "outline": "8.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Close the Public Hearing",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      },
+      {
+       "motion": "Deny",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      }
+     ],
+     "name": "Public Hearing Regarding Petition # VAR 26-18 Filed by Greentop Road Self Storage (Karl Franzen, Zenco Development, Inc.) Requesting a Buffer Encroachment Variance for Property Located at Greentop Road and U.S. Hwy 29, Newnan - District 3",
+     "outline": "9.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Approve Withdrawal",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      }
+     ],
+     "name": "Public Hearing Regarding Petition # REZ 26-12 Filed By Greentop Road Self Storage (Karl Franzen, Zenco Development, Inc.) Requesting to Rezone Property Located off Greentop Road, Newnan - District 3",
+     "outline": "10.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Approve Withdrawal",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      }
+     ],
+     "name": "Public Hearing Regarding Petition # VAR 26-19 Filed by Greentop Road Self Storage (Karl Franzen, Zenco Development, Inc) Requesting a Buffer Variance for Property Located off Greentop Road, Newnan - District 3",
+     "outline": "11.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Execute and Accept",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      }
+     ],
+     "name": "Request Acceptance of Roadways and Deed of Open Space Restriction Associated with Ellerbe Subdivision, Phase 2 - District 3",
+     "outline": "12.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Execute and Accept",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 5
+      }
+     ],
+     "name": "Request Acceptance of Roadways and Deed of Open Space Restriction Associated with Longbow Subdivision - District 1",
+     "outline": "13.",
+     "reference": null
+    }
+   ],
    "placeId": "coweta",
    "placeName": "Coweta County",
    "placeType": "county",
@@ -664,7 +911,7 @@
    "placeType": "county",
    "region": "East Georgia",
    "sourceType": "ocr",
-   "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13973,plainText=false)",
+   "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13977,plainText=false)",
    "tags": [
     "development",
     "rezoning",
@@ -708,6 +955,33 @@
    "vendors": []
   },
   {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-01",
+   "docType": "minutes",
+   "excerpt": "… lution 2026-281, a resolution of the Board of Commissioners withdrawing its objection to the notice of certain proposed annexations and rezoning requests submitted by the City of Hampton, authorizing the county to provide an official response, author …",
+   "excerptTerm": "annexation",
+   "fips": "13063",
+   "placeId": "clayton",
+   "placeName": "Clayton County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://claytoncountyga.primegov.com/Public/CompiledDocument?meetingTemplateId=5460&compileOutputType=1",
+   "tags": [
+    "annexation",
+    "rezoning",
+    "special-land-use"
+   ],
+   "terms": [
+    "annexation",
+    "conditional use",
+    "rezon"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Mayor & Commission Meetings",
    "confidence": "high",
    "context": "unknown",
@@ -731,33 +1005,6 @@
    "vendors": []
   },
   {
-   "body": "Planning Commission",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-12-01",
-   "docType": "agenda",
-   "excerpt": "… 26.621 +/- acres of property from AG (General Agriculture) to R-40 (Single Family Residential) for a 25-lot residential subdivision. 2.3 Case #26-12-049 Angel Quintano for 6843 Investments, LLC (BOC Dist. 1) Applicant is pursuing a rezoning from GC to …",
-   "excerptTerm": "subdivision",
-   "fips": "13057",
-   "placeId": "cherokee",
-   "placeName": "Cherokee County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "granicus",
-   "sourceUrl": "https://cherokeega.granicus.com/AgendaViewer.php?view_id=1&event_id=1140",
-   "tags": [
-    "development",
-    "rezoning",
-    "variance"
-   ],
-   "terms": [
-    "rezon",
-    "subdivision",
-    "variance"
-   ],
-   "vendors": []
-  },
-  {
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "agenda-action",
@@ -771,7 +1018,7 @@
    "placeType": "county",
    "region": "Metro Atlanta",
    "sourceType": "granicus",
-   "sourceUrl": "https://cherokeega.granicus.com/AgendaViewer.php?view_id=1&event_id=1120",
+   "sourceUrl": "https://cherokeega.granicus.com/AgendaViewer.php?view_id=1&clip_id=1647",
    "tags": [
     "annexation"
    ],
@@ -794,7 +1041,7 @@
    "placeType": "county",
    "region": "Northwest Georgia",
    "sourceType": "ocr",
-   "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=271",
+   "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&clip_id=268",
    "tags": [
     "annexation"
    ],
@@ -835,6 +1082,9 @@
    "excerpt": "… INDEPENDENT CONTRACTOR AGREEMENT (“Agreement”) is entered into by and between Macon-Bibb County (“County”), a political subdivision of the State of Georgia, and McLeroy, Inc., (“Contractor”) a domestic for-profit corporation with a principal place of …",
    "excerptTerm": "subdivision",
    "fips": "13021",
+   "followThrough": "not-in-minutes",
+   "meetingId": "2582",
+   "outcomes": [],
    "placeId": "bibb",
    "placeName": "Macon-Bibb County",
    "placeType": "consolidated",
@@ -861,6 +1111,9 @@
    "excerpt": "… INDEPENDENT CONTRACTOR AGREEMENT (“Agreement”) is entered into by and between Macon-Bibb County (“County”), a political subdivision of the State of Georgia, and McLeroy, Inc., (“Contractor”) a domestic for-profit corporation with a principal place of …",
    "excerptTerm": "subdivision",
    "fips": "13021",
+   "followThrough": "not-in-minutes",
+   "meetingId": "2526",
+   "outcomes": [],
    "placeId": "bibb",
    "placeName": "Macon-Bibb County",
    "placeType": "consolidated",
@@ -1487,6 +1740,29 @@
    ],
    "terms": [
     "subdivision"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-11-20",
+   "docType": "agenda",
+   "excerpt": "… ce $2,000,000 to increase Transfer Out to the Sewer Fund. 3. Request Board consideration for a variance from the County Noise Control ordinance in connection with an outdoor community event with a live DJ and …",
+   "excerptTerm": "variance",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1753&Inline=True",
+   "tags": [
+    "variance"
+   ],
+   "terms": [
+    "variance"
    ],
    "vendors": []
   },
@@ -2848,7 +3124,6 @@
      "motions": [
       {
        "absent": 2,
-       "next": "Atlanta City Council",
        "result": "passed",
        "resultClass": "adopted-substitute",
        "resultText": "Adopted on substitute",
@@ -2859,7 +3134,7 @@
        "yes": 13
       }
      ],
-     "name": "****AN ORDINANCE BY COUNCILMEMBER BYRON D. AMOS AS SUBSTITUTED BY FINANCE/EXECUTIVE COMMITTEE TO AMEND CHAPTER 14, (AMUSEMENTS AND ENTERTAINMENTS), ARTICLE V TO ENACT ORDINANCES AUTHORIZED BY STATE LAW AT OCGA SEC. 50-27-86 RELATED TO THE OPERATION OF BONA FIDE COIN OPERATED AMUSEMENT MACHINES…",
+     "name": "AN ORDINANCE BY COUNCILMEMBER BYRON D. AMOS AS SUBSTITUTED BY FINANCE/EXECUTIVE COMMITTEE TO AMEND CHAPTER 14, (AMUSEMENTS AND ENTERTAINMENTS), ARTICLE V TO ENACT ORDINANCES AUTHORIZED BY STATE LAW AT OCGA SEC. 50-27-86 RELATED TO THE OPERATION OF BONA FIDE COIN OPERATED AMUSEMENT MACHINES (COAMS);…",
      "outline": null,
      "reference": "26-O-1479"
     },
@@ -2880,24 +3155,6 @@
      "name": "AN ORDINANCE BY COMMUNITY DEVELOPMENT/HUMAN SERVICES COMMITTEE TO AMEND THE LAND USE ELEMENT OF THE 2025 ATLANTA COMPREHENSIVE DEVELOPMENT PLAN (CDP) SO AS TO REDESIGNATE PROPERTY LOCATED AT 432 INMAN STREET SW FROM THE MLSF (MEDIUM LOT SINGLE FAMILY) DEVELOPMENT PATTERN DESIGNATION TO THE LDMU…",
      "outline": null,
      "reference": "26-O-1664"
-    },
-    {
-     "motions": [
-      {
-       "absent": 2,
-       "next": "Community Development/Human Services Committee (11/24/2026 1:30 PM)",
-       "resultClass": "referred",
-       "resultText": "Referred to committee",
-       "tally": [
-        13,
-        0
-       ],
-       "yes": 13
-      }
-     ],
-     "name": "AN ORDINANCE BY COMMUNITY DEVELOPMENT/HUMAN SERVICES COMMITTEE TO AMEND THE LAND USE ELEMENT OF THE 2025 ATLANTA COMPREHENSIVE DEVELOPMENT PLAN (CDP) SO AS TO REDESIGNATE PROPERTY LOCATED AT 661 AND 669 DILL AVENUE, SW FROM THE MLSF (MEDIUM LOT SINGLE FAMILY) DEVELOPMENT PATTERN DESIGNATION TO THE…",
-     "outline": null,
-     "reference": "26-O-1666"
     },
     {
      "motions": [
@@ -2980,19 +3237,19 @@
     {
      "motions": [
       {
-       "next": "Finance/Executive Committee (11/24/2026 1:30 PM)",
+       "next": "Finance/Executive Committee (11/24/2026 2:00 PM)",
        "resultClass": "held",
        "resultText": "Returned as held"
       }
      ],
-     "name": "****AN ORDINANCE BY COUNCILMEMBERS ANDREA L. BOONE, LILIANA BAKHTIARI, THOMAS WORTHY, JASON H. WINSTON, WAYNE MARTIN, ANTONIO LEWIS, MATT WESTMORELAND, ESHÉ COLLINS, AND MICHAEL JULIAN BOND TO AMEND CHAPTER 10 (ALCOHOLIC BEVERAGES), ARTICLE II (DEALERS AND MANUFACTURERS), DIVISION 2 (LICENSE),…",
+     "name": "AN ORDINANCE BY COUNCILMEMBERS ANDREA L. BOONE, LILIANA BAKHTIARI, THOMAS WORTHY, JASON H. WINSTON, WAYNE MARTIN, ANTONIO LEWIS, MATT WESTMORELAND, ESHÉ COLLINS, AND MICHAEL JULIAN BOND TO AMEND CHAPTER 10 (ALCOHOLIC BEVERAGES), ARTICLE II (DEALERS AND MANUFACTURERS), DIVISION 2 (LICENSE),…",
      "outline": null,
      "reference": "26-O-1567"
     },
     {
      "motions": [
       {
-       "next": "Finance/Executive Committee (11/24/2026 1:30 PM)",
+       "next": "Finance/Executive Committee (11/24/2026 2:00 PM)",
        "resultClass": "held",
        "resultText": "Returned as held"
       }
@@ -3017,7 +3274,7 @@
      "motions": [
       {
        "absent": 3,
-       "next": "Zoning Committee (11/23/2026 11:00 AM)",
+       "next": "Zoning Committee (11/23/2026 10:00 AM)",
        "resultClass": "referred",
        "resultText": "Referred to committee",
        "tally": [
@@ -3035,7 +3292,7 @@
      "motions": [
       {
        "absent": 3,
-       "next": "Zoning Committee (11/23/2026 11:00 AM)",
+       "next": "Zoning Committee (11/23/2026 10:00 AM)",
        "resultClass": "referred",
        "resultText": "Referred to committee",
        "tally": [
@@ -3053,7 +3310,7 @@
      "motions": [
       {
        "absent": 3,
-       "next": "Zoning Committee (11/23/2026 11:00 AM)",
+       "next": "Zoning Committee (11/23/2026 10:00 AM)",
        "resultClass": "referred",
        "resultText": "Referred to committee",
        "tally": [
@@ -3071,7 +3328,7 @@
      "motions": [
       {
        "absent": 3,
-       "next": "Zoning Committee (11/23/2026 11:00 AM)",
+       "next": "Zoning Committee (11/23/2026 10:00 AM)",
        "resultClass": "referred",
        "resultText": "Referred to committee",
        "tally": [
@@ -3089,7 +3346,7 @@
      "motions": [
       {
        "absent": 3,
-       "next": "Zoning Committee (11/23/2026 11:00 AM)",
+       "next": "Zoning Committee (11/23/2026 10:00 AM)",
        "resultClass": "referred",
        "resultText": "Referred to committee",
        "tally": [
@@ -3106,7 +3363,7 @@
     {
      "motions": [
       {
-       "next": "Zoning Committee (11/23/2026 11:00 AM)",
+       "next": "Zoning Committee (11/23/2026 10:00 AM)",
        "resultClass": "held",
        "resultText": "Returned as held"
       }
@@ -3118,7 +3375,7 @@
     {
      "motions": [
       {
-       "next": "Community Development/Human Services Committee (11/24/2026 1:30 PM)",
+       "next": "Community Development/Human Services Committee (11/24/2026 11:30 PM)",
        "resultClass": "referred",
        "resultText": "Referred without objection"
       }
@@ -6945,29 +7202,6 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "unknown",
-   "date": "2026-10-16",
-   "docType": "agenda",
-   "excerpt": "… g the Plan 2040- 2045 five year update to the existing Chatham County- Savannah Plan 2040 Comprehensive Plan which will then be forwarded to the Coastal Regional Commission (CRC) and the Georgia Department of Comm …",
-   "excerptTerm": "comprehensive plan",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1747&Inline=True",
-   "tags": [
-    "comprehensive-plan"
-   ],
-   "terms": [
-    "comprehensive plan"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
    "context": "agenda-action",
    "date": "2026-10-15",
    "docType": "agenda",
@@ -9806,34 +10040,6 @@
    "context": "unknown",
    "date": "2026-09-22",
    "docType": "agenda",
-   "excerpt": "… nce Agreement for streets, stormwater management facilities, sewer, and sidewalks in Haselton Phase III Subdivision. Commission District 3. Sheriff's Office 17 Approve the application and award for the 2027 Georgia Highway Enforce …",
-   "excerptTerm": "subdivision",
-   "fips": "13139",
-   "placeId": "hall",
-   "placeName": "Hall County",
-   "placeType": "county",
-   "region": "Northeast Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-353-vm-20260922142429745468.pdf",
-   "tags": [
-    "development",
-    "rezoning",
-    "variance"
-   ],
-   "terms": [
-    "mixed use",
-    "rezon",
-    "subdivision",
-    "variance"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-09-22",
-   "docType": "agenda",
    "excerpt": "… BRS Properties and Investments, LLC c/o Bullard Land Planning; Owner: BRS Properties and Investments, LLC; Rezoning with Concurrent Variance of Tax Parcel No. R5162 050; 3633 Loganville Highway; RA-200 and R- …",
    "excerptTerm": "rezon",
    "fips": "13135",
@@ -10088,33 +10294,6 @@
    ],
    "terms": [
     "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Land Use & Development Regulations Review Committee",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-09-21",
-   "docType": "agenda",
-   "excerpt": "… pprove the September 8 2026 Land Use & Development Regulations Committee Meeting 2. Review Class V and Class Vi subdivision classes in Chapter 26 Land Use Development 3. Review Multi-Family Housing Chapter 26 — Article XXI • PUBLIC C …",
-   "excerptTerm": "subdivision",
-   "fips": "13187",
-   "followThrough": "no-results",
-   "meetingId": "1310",
-   "outcomes": [],
-   "placeId": "lumpkin",
-   "placeName": "Lumpkin County",
-   "placeType": "county",
-   "region": "Northeast Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4329,plainText=false)",
-   "tags": [
-    "development"
-   ],
-   "terms": [
-    "multi-family",
-    "subdivision"
    ],
    "vendors": []
   },
@@ -11101,29 +11280,6 @@
    "terms": [
     "annexation",
     "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-09-11",
-   "docType": "agenda",
-   "excerpt": "… ale data centers with an electrical capacity of 10 Megawatts or greater and prohibiting the conversion of warehouses and large industrial buildings to data centers use within unincorporated Chatham County. …",
-   "excerptTerm": "warehouse",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1748&Inline=True",
-   "tags": [
-    "development"
-   ],
-   "terms": [
-    "warehouse"
    ],
    "vendors": []
   },
@@ -12453,6 +12609,29 @@
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "agenda-action",
+   "date": "2026-08-28",
+   "docType": "agenda",
+   "excerpt": "… le data centers with an electrical capacity of 10 Megawatts or greater and prohibiting the conversion of warehouses and large industrial buildings to data centers use within unincorporated Chatham County. …",
+   "excerptTerm": "warehouse",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1746&Inline=True",
+   "tags": [
+    "development"
+   ],
+   "terms": [
+    "warehouse"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
    "date": "2026-08-27",
    "docType": "agenda",
    "excerpt": "… f the proposed minor final plat approval for 600 North Walkers Mill Road. This request seeks approval for a subdivision consisting of 13 lots that complies with the minimum requirements of two (2) acres per lot and at least 100 …",
@@ -12890,6 +13069,31 @@
    "terms": [
     "comprehensive plan",
     "mixed-use"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-08-25",
+   "docType": "agenda",
+   "excerpt": "… mmendation: Approve with Conditions] [Planning Commission Recommendation: Approve with Conditions] 2. Rezonings 2026-1102 REZ2026-00031, Applicant: Atlantic Development Group, LLC c/o Mahaffey Pickens Tucke …",
+   "excerptTerm": "rezon",
+   "fips": "13135",
+   "placeId": "gwinnett",
+   "placeName": "Gwinnett County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20260825/a_86782_2026.08.25___AMENDED_Public_Hearing_Agenda.pdf",
+   "tags": [
+    "rezoning",
+    "variance"
+   ],
+   "terms": [
+    "rezon",
+    "variance"
    ],
    "vendors": []
   },
@@ -13957,55 +14161,6 @@
    "terms": [
     "annexation",
     "conditional use"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "public-comment",
-   "date": "2026-08-17",
-   "docType": "agenda",
-   "excerpt": "… and authorize . the Chairman to sign all related documents pending final legal review. (Jill Hopson) 13 Request for annexation of 1.52 acres from unincorporated Douglas County to City . of Douglasville at the southwest corner of Lee Road and Inte …",
-   "excerptTerm": "annexation",
-   "fips": "13097",
-   "followThrough": "not-in-minutes",
-   "meetingId": "1136",
-   "outcomes": [],
-   "placeId": "douglas",
-   "placeName": "Douglas County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7477,plainText=false)",
-   "tags": [
-    "annexation"
-   ],
-   "terms": [
-    "annexation"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-08-14",
-   "docType": "agenda",
-   "excerpt": "… 10 12. SECOND READINGS 1. The Petitioner, Richard Peterson, is proposing to rezone 8804 Whitefield Ave from Residential One Family Residential Environmental Overlay to Business …",
-   "excerptTerm": "rezon",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1745&Inline=True",
-   "tags": [
-    "rezoning"
-   ],
-   "terms": [
-    "rezon"
    ],
    "vendors": []
   },
@@ -15600,6 +15755,29 @@
    "vendors": []
   },
   {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-07-31",
+   "docType": "agenda",
+   "excerpt": "… 10 12. SECOND READINGS 1. The Petitioner, Richard Peterson, is proposing to rezone 8804 Whitefield Ave from Residential One Family Residential Environmental Overlay to Business …",
+   "excerptTerm": "rezon",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1745&Inline=True",
+   "tags": [
+    "rezoning"
+   ],
+   "terms": [
+    "rezon"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Planning Commission",
    "confidence": "high",
    "context": "agenda-action",
@@ -16932,31 +17110,6 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-07-14",
-   "docType": "agenda",
-   "excerpt": "… implementation of the DeKalb County Housing Investment Bond Program by approving the creation and implementation of the Multifamily Acquisition Fund, DeKalb Housing Catalyst Multifamily Gap Financing Program, DeKalb HomeStart Down Payment Assistance P …",
-   "excerptTerm": "multifamily",
-   "fips": "13089",
-   "placeId": "dekalb",
-   "placeName": "DeKalb County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "legistar",
-   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4482&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "tags": [
-    "development",
-    "rezoning"
-   ],
-   "terms": [
-    "multifamily",
-    "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
    "context": "unknown",
    "date": "2026-07-14",
    "docType": "agenda",
@@ -17157,29 +17310,6 @@
    "terms": [
     "multifamily",
     "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-07-10",
-   "docType": "agenda",
-   "excerpt": "… ion of executed Resolution to permit MPC to transmit the draft of the Chatham County-Savannah 2040-2045 Comprehensive Plan Update to the State of Georgia. (NOTE: Deadline for submittal was June 26, 2026.) 9. Reque …",
-   "excerptTerm": "comprehensive plan",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1742&Inline=True",
-   "tags": [
-    "comprehensive-plan"
-   ],
-   "terms": [
-    "comprehensive plan"
    ],
    "vendors": []
   },
@@ -17723,63 +17853,6 @@
    "vendors": []
   },
   {
-   "body": "Planning Commission",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-07-07",
-   "docType": "agenda",
-   "excerpt": "COMMISSION DISTRICT(S): 3 and 6 Application of the Director of Planning & Sustainability to amend the land use plan from Light Industrial (LIND) character area to Suburban (SUB) character area, at 1670 Henrico Road. Ordinance",
-   "excerptTerm": "land use plan",
-   "fips": "13089",
-   "placeId": "dekalb",
-   "placeName": "DeKalb County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "legistar",
-   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4532&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "tags": [
-    "comprehensive-plan",
-    "development",
-    "rezoning",
-    "special-land-use"
-   ],
-   "terms": [
-    "apartment",
-    "land use permit",
-    "land use plan",
-    "mixed-use",
-    "rezon",
-    "slup",
-    "special land use",
-    "townhome"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-07-07",
-   "docType": "agenda",
-   "excerpt": "… 7-3.39 to update the Bouldercrest-Cedar Grove-Moreland Overlay District to allow limited office uses, when subject to a Special Land Use Permit and additional criteria with Tier V of the overlay. Ordinance",
-   "excerptTerm": "special land use",
-   "fips": "13089",
-   "placeId": "dekalb",
-   "placeName": "DeKalb County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "legistar",
-   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4480&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "tags": [
-    "special-land-use"
-   ],
-   "terms": [
-    "land use permit",
-    "special land use"
-   ],
-   "vendors": []
-  },
-  {
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": "agenda-action",
@@ -18120,6 +18193,31 @@
     "special exception",
     "subdivision",
     "variance"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-06-26",
+   "docType": "agenda",
+   "excerpt": "… Environmental Overlay and Institutional-Professional Environmental Overlay to Planned Unit Development Multi-Family Environment Overlay. MPC File Number: Z-0426-000617, PINs: 10219 01004, 10219 01007, Th …",
+   "excerptTerm": "multi-family",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1740&Inline=True",
+   "tags": [
+    "development",
+    "rezoning"
+   ],
+   "terms": [
+    "multi-family",
+    "rezon"
    ],
    "vendors": []
   },
@@ -18783,31 +18881,6 @@
    "vendors": []
   },
   {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-06-17",
-   "docType": "agenda",
-   "excerpt": "… Environmental Overlay and Institutional-Professional Environmental Overlay to Planned Unit Development Multi-Family Environment Overlay. MPC File Number: Z-0426-000617, PINs: 10219 01004, 10219 01007, Th …",
-   "excerptTerm": "multi-family",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1740&Inline=True",
-   "tags": [
-    "development",
-    "rezoning"
-   ],
-   "terms": [
-    "multi-family",
-    "rezon"
-   ],
-   "vendors": []
-  },
-  {
    "body": "Board of Appeals",
    "confidence": "high",
    "context": "agenda-action",
@@ -19354,31 +19427,6 @@
     "rezoning"
    ],
    "terms": [
-    "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-06-12",
-   "docType": "agenda",
-   "excerpt": "… Environmental Overlay and Institutional-Professional Environmental Overlay to Planned Unit Development Multi-Family Environment Overlay. MPC File Number: Z-0426-000617, PINs: 10219 01004, 10219 01007, Th …",
-   "excerptTerm": "multi-family",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1735&Inline=True",
-   "tags": [
-    "development",
-    "rezoning"
-   ],
-   "terms": [
-    "multi-family",
     "rezon"
    ],
    "vendors": []
@@ -21536,29 +21584,6 @@
    "vendors": []
   },
   {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-05-08",
-   "docType": "agenda",
-   "excerpt": "… Request Board approval to execute resolution and restrictive covenant pertaining to lot 16 Green Island Subdivision, Green Island, Chatham County, Georgia. This action will place the restrictive covenant on lot 16 which …",
-   "excerptTerm": "subdivision",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1736&Inline=True",
-   "tags": [
-    "development"
-   ],
-   "terms": [
-    "subdivision"
-   ],
-   "vendors": []
-  },
-  {
    "body": "Planning Commission",
    "confidence": "high",
    "context": "agenda-action",
@@ -21764,6 +21789,29 @@
    ],
    "terms": [
     "multifamily",
+    "subdivision"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-05-06",
+   "docType": "agenda",
+   "excerpt": "… Request Board approval to execute resolution and restrictive covenant pertaining to lot 16 Green Island Subdivision, Green Island, Chatham County, Georgia. This action will place the restrictive covenant on lot 16 which …",
+   "excerptTerm": "subdivision",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1736&Inline=True",
+   "tags": [
+    "development"
+   ],
+   "terms": [
     "subdivision"
    ],
    "vendors": []
@@ -22105,31 +22153,6 @@
    ],
    "terms": [
     "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-04-28",
-   "docType": "minutes",
-   "excerpt": "… for roadway paving. (04/28/26 – Regular Meeting) This bid is for paving the roads within the Sunset Valley Subdivision. Several years ago, at the recommendation of the Public Works Director, the County accepted all of the roadways in …",
-   "excerptTerm": "subdivision",
-   "fips": "13233",
-   "placeId": "polk",
-   "placeName": "Polk County",
-   "placeType": "county",
-   "region": "Northwest Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Minutes%20of%20April%2028,%202026.pdf",
-   "tags": [
-    "development",
-    "rezoning"
-   ],
-   "terms": [
-    "rezon",
-    "subdivision"
    ],
    "vendors": []
   },
@@ -22506,29 +22529,6 @@
    ],
    "terms": [
     "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-04-21",
-   "docType": "agenda",
-   "excerpt": "… r assistance when needed for emergency services. 7. Request Board approval to record the subdivision plat for River Marsh, Phase 1, accept the Owners Warranty Agreement and financial guarantee, approve t …",
-   "excerptTerm": "subdivision",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1730&Inline=True",
-   "tags": [
-    "development"
-   ],
-   "terms": [
-    "subdivision"
    ],
    "vendors": []
   },
@@ -23074,6 +23074,29 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
+   "context": null,
+   "date": "2026-04-07",
+   "docType": "agenda",
+   "excerpt": null,
+   "excerptTerm": null,
+   "fips": "13137",
+   "placeId": "habersham",
+   "placeName": "Habersham County",
+   "placeType": "county",
+   "region": "Northeast Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.habershamga.com/files/Meeting5283_04.07.26%20Planning%20Commission%20Meeting%20Agenda.pdf",
+   "tags": [
+    "special-land-use"
+   ],
+   "terms": [
+    "conditional use"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
    "context": "unknown",
    "date": "2026-04-07",
    "docType": "agenda",
@@ -23317,27 +23340,23 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-03-31",
-   "docType": "minutes",
-   "excerpt": "… he Fire Department. Second by Commissioner Liles. Motion passed unanimously. 8. Consider approval of the “Combined Subdivision Participation and Release Form” regarding the ongoing Opioid Settlement Program. Chairman Thaxton called for a …",
-   "excerptTerm": "subdivision",
-   "fips": "13233",
-   "placeId": "polk",
-   "placeName": "Polk County",
+   "context": "unknown",
+   "date": "2026-03-27",
+   "docType": "agenda",
+   "excerpt": "… Clerk. The petitioner, Police Recreation Association of Savannah Inc, is proposing to Rezone/Map Amendment to allow continuation of the existing Residential Duplex and Club/Lodge uses, while imp …",
+   "excerptTerm": "rezon",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
    "placeType": "county",
-   "region": "Northwest Georgia",
+   "region": "Coastal Georgia",
    "sourceType": "ocr",
-   "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Minutes%20of%20March%2031,%202026.pdf",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1731&Inline=True",
    "tags": [
-    "development",
-    "rezoning",
-    "variance"
+    "rezoning"
    ],
    "terms": [
-    "rezon",
-    "subdivision",
-    "variance"
+    "rezon"
    ],
    "vendors": []
   },
@@ -23632,25 +23651,25 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
-   "context": "unknown",
+   "context": "agenda-action",
    "date": "2026-03-16",
    "docType": "agenda",
-   "excerpt": "… 55D 107 SU-191103 – LANDRoCo LLC dba R4 Investments Pettit Rd Major Subdivision 145.988 acres Parcel # 055D 107 RZ-191067 – Sherri Taylor …",
-   "excerptTerm": "subdivision",
-   "fips": "13227",
-   "placeId": "pickens",
-   "placeName": "Pickens County",
+   "excerpt": "… r Residential Developments Of Five Lots Or More And Rezoning To The Residential Single Family (Li-R), Residential Multi-Family (Mi-R), And Planned Development (Pd) Land Use Districts PUBLIC COMMENTS: During this time, members of the publ …",
+   "excerptTerm": "multi-family",
+   "fips": "13137",
+   "placeId": "habersham",
+   "placeName": "Habersham County",
    "placeType": "county",
-   "region": "Northwest Georgia",
+   "region": "Northeast Georgia",
    "sourceType": "ocr",
-   "sourceUrl": "https://www.pickenscountyga.gov/AgendaCenter/ViewFile/Agenda/_03162026-177",
+   "sourceUrl": "https://www.habershamga.com/files/Meeting5215_0%20Agenda%20for%2003.16.26%20BOC%20Meeting.pdf",
    "tags": [
     "development",
     "rezoning"
    ],
    "terms": [
-    "rezon",
-    "subdivision"
+    "multi-family",
+    "rezon"
    ],
    "vendors": []
   },
@@ -23677,29 +23696,6 @@
    "terms": [
     "future land use",
     "mixed-use",
-    "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "unknown",
-   "date": "2026-03-13",
-   "docType": "agenda",
-   "excerpt": "… Clerk. 1. The petitioner, Police Recreation Association of Savannah Inc, is proposing to Rezone/Map Amendment to allow continuation of the existing Residential Duplex and Club/Lodge uses, while imp …",
-   "excerptTerm": "rezon",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1732&Inline=True",
-   "tags": [
-    "rezoning"
-   ],
-   "terms": [
     "rezon"
    ],
    "vendors": []
@@ -24067,6 +24063,29 @@
    "body": "Board of Commissioners",
    "confidence": "high",
    "context": null,
+   "date": "2026-03-03",
+   "docType": "minutes",
+   "excerpt": null,
+   "excerptTerm": null,
+   "fips": "13137",
+   "placeId": "habersham",
+   "placeName": "Habersham County",
+   "placeType": "county",
+   "region": "Northeast Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.habershamga.com/files/Meeting5415_Approved%20Minutes-%20March%203-%202026-%20Regular%20Meeting.pdf",
+   "tags": [
+    "development"
+   ],
+   "terms": [
+    "subdivision"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": null,
    "date": "2026-03-02",
    "docType": "agenda",
    "excerpt": null,
@@ -24105,29 +24124,6 @@
    "region": "West Georgia",
    "sourceType": "ocr",
    "sourceUrl": "https://drive.google.com/file/d/1t0NOX_4wLp88WQ9pLjquxlZiITECzRPY/view",
-   "tags": [
-    "rezoning"
-   ],
-   "terms": [
-    "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-02-27",
-   "docType": "agenda",
-   "excerpt": "… D READINGS The petitioner, Police Recreation Association of Savannah Inc, is proposing to Rezone/Map Amendment to allow continuation of the existing Residential Duplex and Club/Lodge uses, while imple …",
-   "excerptTerm": "rezon",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1733&Inline=True",
    "tags": [
     "rezoning"
    ],
@@ -24399,6 +24395,31 @@
     "rezoning"
    ],
    "terms": [
+    "rezon"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-02-16",
+   "docType": "agenda",
+   "excerpt": "… and Planned Development (PD) Land Use Districts and Possible Extension of Same b. Discussion Regarding Annexation Petition Filed by Cook Construction and Real Estate for Annexation of 88.44 Acres (Parcel 048 022, Parcel 050 0 …",
+   "excerptTerm": "annexation",
+   "fips": "13137",
+   "placeId": "habersham",
+   "placeName": "Habersham County",
+   "placeType": "county",
+   "region": "Northeast Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.habershamga.com/files/Meeting6881_0%20Agenda%20for%2002.16.26%20BOC%20Meeting.pdf",
+   "tags": [
+    "annexation",
+    "rezoning"
+   ],
+   "terms": [
+    "annexation",
     "rezon"
    ],
    "vendors": []
@@ -24867,6 +24888,29 @@
    "vendors": []
   },
   {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-01-30",
+   "docType": "agenda",
+   "excerpt": "… D READINGS The petitioner, Police Recreation Association of Savannah Inc, is proposing to Rezone/Map Amendment to allow continuation of the existing Residential Duplex and Club/Lodge uses, while imple …",
+   "excerptTerm": "rezon",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1726&Inline=True",
+   "tags": [
+    "rezoning"
+   ],
+   "terms": [
+    "rezon"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Planning Commission",
    "confidence": "high",
    "context": "agenda-action",
@@ -25140,6 +25184,29 @@
    "vendors": []
   },
   {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-01-20",
+   "docType": "agenda",
+   "excerpt": "… if time remains in the originally allotted ten (10) minutes. a. CU-26-01: Application from Doug Campbell Seeking Conditional Use of 35 Acre Property Located at 850 Preacher Campbell Rd (Parcel 020 036) in the LI, Low Intensity District for t …",
+   "excerptTerm": "conditional use",
+   "fips": "13137",
+   "placeId": "habersham",
+   "placeName": "Habersham County",
+   "placeType": "county",
+   "region": "Northeast Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.habershamga.com/files/Meeting5212_0%20Agenda%20for%2001.20.26%20BOC%20Meeting.pdf",
+   "tags": [
+    "special-land-use"
+   ],
+   "terms": [
+    "conditional use"
+   ],
+   "vendors": []
+  },
+  {
    "body": "City Council",
    "confidence": "high",
    "context": "agenda-action",
@@ -25267,29 +25334,6 @@
    "terms": [
     "comprehensive plan",
     "multi-family",
-    "rezon"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-01-09",
-   "docType": "agenda",
-   "excerpt": "… ed items. The petitioner, Police Recreation Association of Savannah Inc, is proposing to Rezone/Map Amendment to allow continuation of the existing Residential Duplex and Club/Lodge uses, while imple …",
-   "excerptTerm": "rezon",
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1727&Inline=True",
-   "tags": [
-    "rezoning"
-   ],
-   "terms": [
     "rezon"
    ],
    "vendors": []
@@ -25475,6 +25519,38 @@
    "vendors": []
   },
   {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2025-12-15",
+   "docType": "minutes",
+   "excerpt": "… rty directly across the road was rezoned to High Intensity District roughly one year ago, and the land to the north was annexed into the City of Baldwin in 2021 and zoned as industrial. This part of the county is expected to continue seeing indust …",
+   "excerptTerm": "annexed",
+   "fips": "13137",
+   "placeId": "habersham",
+   "placeName": "Habersham County",
+   "placeType": "county",
+   "region": "Northeast Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.habershamga.com/files/Meeting5212_4%20Minutes%20for%2012.15.25%20BOC%20Meeting.pdf",
+   "tags": [
+    "annexation",
+    "comprehensive-plan",
+    "development",
+    "rezoning",
+    "special-land-use"
+   ],
+   "terms": [
+    "annexed",
+    "comprehensive plan",
+    "conditional use",
+    "land use plan",
+    "rezon",
+    "subdivision"
+   ],
+   "vendors": []
+  },
+  {
    "body": "City Council",
    "confidence": "high",
    "context": null,
@@ -25498,33 +25574,6 @@
     "variance"
    ],
    "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2025-12-08",
-   "docType": "agenda",
-   "excerpt": "… 2-018). The motion was approved 4-0, with Commissioners Staten, Robbins, Thomas and Jones in agreement. City of Dalton Annexation – Parcel 12-159-01-029: Motion was made by Commissioner Staten and seconded by Commissioner Jones for no land use class …",
-   "excerptTerm": "annexation",
-   "fips": "13313",
-   "placeId": "whitfield",
-   "placeName": "Whitfield County",
-   "placeType": "county",
-   "region": "Northwest Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://www.whitfieldcountyga.com/Documents/Government/BOC%20Meeting%20Minutes/BOC%20December%208,%202025%20Regular%20Business%20Meeting.pdf",
-   "tags": [
-    "annexation",
-    "development",
-    "rezoning"
-   ],
-   "terms": [
-    "annexation",
-    "rezon",
-    "subdivision"
-   ],
-   "vendors": []
   }
  ],
  "metadata": {
@@ -25532,9 +25581,9 @@
   "consolidatedScanned": 4,
   "countiesScanned": 59,
   "emoji": "🏗️",
-  "generatedAt": "2026-11-30T22:42:46Z",
+  "generatedAt": "2026-12-04T08:13:00Z",
   "label": "Land use",
-  "mentionsWithOutcomes": 68,
+  "mentionsWithOutcomes": 69,
   "placesScanned": 73,
   "placesWithMentions": 69,
   "topic": "land-use",
