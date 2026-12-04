@@ -267,7 +267,9 @@ present last session's data as current, or a former member as sitting.
 
 ## 9. Security, abuse, and limits
 
-- No auth, no cookies, no PII stored; **no request logging beyond Cloudflare's aggregate analytics**.
+- No auth, no cookies, no PII stored; **no request logging beyond Cloudflare's aggregate analytics**
+  and one tool-use counter: an Analytics Engine data point per tool call holding only the tool name and
+  an ok/error flag (`USAGE` binding, dataset `votega_mcp_usage`; never arguments, IPs, headers or client).
   A ZIP entered by a user is personal-ish data and is not logged. **Workers Observability
   invocation logs break this rule:** found in Phase 0, each event stores the client IP, the
   full request headers and the URL. They were on only for the Phase 0 measurements, and were

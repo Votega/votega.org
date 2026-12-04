@@ -8,7 +8,9 @@
  * docs/superpowers/specs/2026-10-23-mcp-server-design.md.
  *
  * Privacy (spec §9): no request logging (Workers Observability is off in wrangler.jsonc), no
- * cookies, no state. A ZIP a user enters is used for the lookup and kept nowhere.
+ * cookies, no state. A ZIP a user enters is used for the lookup and kept nowhere. The one thing
+ * counted is which tool ran and whether it succeeded: an Analytics Engine data point holding the
+ * tool name and an ok/error flag, never an argument, IP, header or client name (USAGE binding).
  *
  * Workers forbid random values at module scope and freeze the clock there (Date reads
  * 1970-01-01), so the clock is read inside each request.
@@ -20,10 +22,20 @@
  */
 import { createMcpHandler } from "agents/mcp/server";
 import { httpLoader, type Loader } from "./data";
-import { createServer, VERSION } from "./server";
+import { createServer, VERSION, type RecordToolUse } from "./server";
 import type { Meta } from "./types";
 
 export const MAX_BODY = 16 * 1024; // spec §9
+
+/** The Analytics Engine binding, absent in tests and local runs. */
+type Env = { USAGE?: { writeDataPoint(point: { blobs?: string[]; doubles?: number[]; indexes?: string[] }): void } };
+
+/** Tool name and outcome only; the sole index is the tool name so queries sample per tool. */
+export function usageRecorder(env: unknown): RecordToolUse {
+  const usage = (env as Env | undefined)?.USAGE;
+  if (!usage) return () => {};
+  return (tool, ok) => usage.writeDataPoint({ indexes: [tool], blobs: [tool, ok ? "ok" : "error"], doubles: [1] });
+}
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body, null, 2), {
@@ -41,7 +53,7 @@ export function makeWorker(loaderFor: (nowMs: number) => Loader = (now) => httpL
         const len = Number(request.headers.get("content-length") ?? "0");
         if (len > MAX_BODY) return json({ error: "request body too large" }, 413);
         const loader = loaderFor(now);
-        const handler = createMcpHandler(() => createServer(loader, now), {
+        const handler = createMcpHandler(() => createServer(loader, now, usageRecorder(env)), {
           route: "/mcp",
           allowedHostnames: ["mcp.votega.org", "localhost", "127.0.0.1"],
         });

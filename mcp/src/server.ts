@@ -34,16 +34,36 @@ const FIPS = z
   .regex(/^13\d{3}$/)
   .describe("5-digit Georgia county FIPS code, e.g. 13217 (Newton County).");
 
-async function guarded(run: () => Promise<ToolResult>): Promise<ToolResult> {
+/**
+ * Usage counter hook: called once per tool call with the tool's name and whether it succeeded.
+ * Nothing else is passed, so nothing else can be recorded (spec §9: no IPs, headers, arguments or
+ * client identity). The Worker wires it to an Analytics Engine dataset; tests and local runs omit it.
+ */
+export type RecordToolUse = (tool: string, ok: boolean) => void;
+
+async function guarded(
+  tool: string,
+  record: RecordToolUse,
+  run: () => Promise<ToolResult>,
+): Promise<ToolResult> {
+  let result: ToolResult;
   try {
-    return await run();
+    result = await run();
   } catch (err) {
-    if (err instanceof UnavailableError) return fail("VoteGA's data is unavailable right now. Try again later.");
-    return fail("Something went wrong reading VoteGA's data.");
+    result =
+      err instanceof UnavailableError
+        ? fail("VoteGA's data is unavailable right now. Try again later.")
+        : fail("Something went wrong reading VoteGA's data.");
   }
+  try {
+    record(tool, !result.isError);
+  } catch {
+    // Counting must never break an answer.
+  }
+  return result;
 }
 
-export function createServer(loader: Loader, nowMs: number) {
+export function createServer(loader: Loader, nowMs: number, record: RecordToolUse = () => {}) {
   const server = new McpServer({ name: "votega", version: VERSION });
 
   server.registerTool(
@@ -62,7 +82,7 @@ export function createServer(loader: Loader, nowMs: number) {
       }),
       annotations: READ_ONLY,
     },
-    async (args) => guarded(() => findMyRepresentatives(loader, args)),
+    async (args) => guarded("find_my_representatives", record, () => findMyRepresentatives(loader, args)),
   );
 
   server.registerTool(
@@ -81,7 +101,7 @@ export function createServer(loader: Loader, nowMs: number) {
       }),
       annotations: READ_ONLY,
     },
-    async (args) => guarded(() => findLocalOfficials(loader, args, nowMs)),
+    async (args) => guarded("find_local_officials", record, () => findLocalOfficials(loader, args, nowMs)),
   );
 
   server.registerTool(
@@ -106,7 +126,7 @@ export function createServer(loader: Loader, nowMs: number) {
       }),
       annotations: READ_ONLY,
     },
-    async (args) => guarded(() => searchLegislators(loader, args)),
+    async (args) => guarded("search_legislators", record, () => searchLegislators(loader, args)),
   );
 
   server.registerTool(
@@ -126,7 +146,7 @@ export function createServer(loader: Loader, nowMs: number) {
       }),
       annotations: READ_ONLY,
     },
-    async (args) => guarded(() => getLegislator(loader, args)),
+    async (args) => guarded("get_legislator", record, () => getLegislator(loader, args)),
   );
 
   server.registerTool(
@@ -146,7 +166,7 @@ export function createServer(loader: Loader, nowMs: number) {
       }),
       annotations: READ_ONLY,
     },
-    async (args) => guarded(() => getLegislatorVotes(loader, args)),
+    async (args) => guarded("get_legislator_votes", record, () => getLegislatorVotes(loader, args)),
   );
 
   server.registerTool(
@@ -168,7 +188,7 @@ export function createServer(loader: Loader, nowMs: number) {
       }),
       annotations: READ_ONLY,
     },
-    async (args) => guarded(() => searchBills(loader, args)),
+    async (args) => guarded("search_bills", record, () => searchBills(loader, args)),
   );
 
   server.registerTool(
@@ -187,7 +207,7 @@ export function createServer(loader: Loader, nowMs: number) {
       }),
       annotations: READ_ONLY,
     },
-    async (args) => guarded(() => getBill(loader, args)),
+    async (args) => guarded("get_bill", record, () => getBill(loader, args)),
   );
 
   server.registerTool(
@@ -207,7 +227,7 @@ export function createServer(loader: Loader, nowMs: number) {
       }),
       annotations: READ_ONLY,
     },
-    async (args) => guarded(() => searchRaces(loader, args)),
+    async (args) => guarded("search_races", record, () => searchRaces(loader, args)),
   );
 
   server.registerTool(
@@ -220,7 +240,7 @@ export function createServer(loader: Loader, nowMs: number) {
       inputSchema: z.object({ id: z.string().min(1).max(120) }),
       annotations: READ_ONLY,
     },
-    async (args) => guarded(() => getCandidate(loader, args)),
+    async (args) => guarded("get_candidate", record, () => getCandidate(loader, args)),
   );
 
   server.registerTool(
@@ -240,7 +260,7 @@ export function createServer(loader: Loader, nowMs: number) {
       }),
       annotations: READ_ONLY,
     },
-    async (args) => guarded(() => searchLocalGovernment(loader, args, nowMs)),
+    async (args) => guarded("search_local_government", record, () => searchLocalGovernment(loader, args, nowMs)),
   );
 
   server.registerTool(
@@ -253,7 +273,7 @@ export function createServer(loader: Loader, nowMs: number) {
       inputSchema: z.object({}),
       annotations: READ_ONLY,
     },
-    async () => guarded(() => getDataFreshness(loader, nowMs)),
+    async () => guarded("get_data_freshness", record, () => getDataFreshness(loader, nowMs)),
   );
 
   server.registerPrompt(
