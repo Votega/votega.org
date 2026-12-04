@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 
-INCLUDE = pathlib.Path(__file__).resolve().parent.parent / "_includes/entity/ga-legislator.html"
+INCLUDE = pathlib.Path(__file__).resolve().parent.parent / "assets/scripts/entity/ga-legislator.js"
 
 PICK_CASES = [
     (["current", "2025_26"], None, "current"),

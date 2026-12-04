@@ -229,7 +229,7 @@ def test_former_list_data_for_federal_reps_page():
 
 
 def test_include_reads_every_frozen_file_through_dataurl():
-    html = open(os.path.join(ROOT, "_includes", "entity", "federal-legislator.html"), encoding="utf-8").read()
+    html = open(os.path.join(ROOT, "assets", "scripts", "entity", "federal-legislator.js"), encoding="utf-8").read()
     bare = re.findall(r"assets/data/(federal-[a-z\-]+|current-members|curated-federal-bills)", html)
     # The one mention is dataUrl()'s own prefix comment/implementation, which names the directory, not a file.
     check("no bare live path to a per-Congress file", sorted(set(b for b in bare if b != "federal-congresses")), [])
