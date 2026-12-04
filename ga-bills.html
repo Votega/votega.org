@@ -267,6 +267,7 @@ breadcrumb:
     border-top: 1px solid var(--color-border-subtle);
   }
   .bill-card.open .bill-detail { display: block; }
+  .bill-detail-status { margin: 0.75rem 0 0; font-size: 0.88rem; color: var(--color-text-muted); }
 
   .detail-section { margin-top: 0.75rem; }
   .detail-label {
@@ -538,12 +539,18 @@ breadcrumb:
 
   // Root-absolute: the site is served at the domain root, and a bare-relative
   // path would break if this page were ever reached under a directory.
+  // The list, search and filters read the slim index; a bill's full record (status
+  // history, step text, votes, links) is a ~100-bill shard fetched when its card opens.
+  // The full file is the fallback if the index is missing (build_ga_bills_index.py).
+  const INDEX_URL = '/assets/data/ga-bills-index.json';
+  const DETAILS_DIR = '/assets/data/ga-bill-details/';   // <legislationId / shardSize>.json
   const DATA_URL  = '/assets/data/ga-bills.json';
   const FROZEN_DIR = '/assets/data/ga-bienniums/';   // <tag>/ga-bills.json, see freeze_ga_bills.py
   const PER_PAGE  = 50;
   const RESOLVE   = VoteGA.billsResolve;
 
   let allBills     = [];
+  let billByAnchor = {};        // card id -> bill, for opening a card from the list
   let filtered     = [];
   let currentPage  = 1;
   let chamberTab    = '';
@@ -1017,27 +1024,9 @@ breadcrumb:
     return '<span class="bill-status-badge badge-session">' + escHtml(name) + '</span>';
   }
 
-  // ── Bill card HTML ────────────────────────────────────────────────────────
-  function cardHtml(bill, idx) {
-    const sc        = bill._status;
-    const chamberLbl = bill.chamber === 'lower' ? 'House' : 'Senate';
-    const isRes      = bill.billType === 'resolution';
-    const sponsor    = sponsorLine(bill.sponsors);
-    const subjectTag = bill.subjects && bill.subjects.length
-      ? '<span class="bill-subject-tag">' + escHtml(toTitleCase(bill.subjects[0])) + '</span><span class="bill-meta-sep">&middot;</span>'
-      : '';
-    // Headline the LATEST passage vote (the one that decided the bill's last chamber),
-    // not whichever happens to be first in the array. Ties on date keep the later entry.
-    let headlineVote = null;
-    (bill.passageVotes || []).forEach(function (v) {
-      if (!headlineVote || (v.date || '') >= (headlineVote.date || '')) headlineVote = v;
-    });
-    const voteInline = headlineVote
-      ? '<span class="bill-meta-sep">&middot;</span>'
-        + '<span class="bill-vote-inline"><span class="vote-yes-txt">' + headlineVote.yea + ' yes</span>'
-        + '&nbsp;&middot;&nbsp;<span class="vote-no-txt">' + headlineVote.nay + ' no</span></span>'
-      : '';
-
+  // The opened card's body. Needs the bill's full record (links, step text, every
+  // vote); a bill from the slim index gets it from loadDetails() first.
+  function detailInnerHtml(bill) {
     // "What it does" is the trimmed caption (see billGist); the caption itself is
     // kept verbatim behind the disclosure, because the trimmed form is a reading
     // aid and the official text is the record.
@@ -1066,6 +1055,36 @@ breadcrumb:
       + (bill.billUrl ? '<a class="detail-link" href="' + escHtml(bill.billUrl) + '" target="_blank" rel="noopener">&#128279; legis.ga.gov</a>' : '')
       + (bill.textUrl ? '<a class="detail-link" href="' + escHtml(bill.textUrl) + '" target="_blank" rel="noopener">&#128196; Bill text</a>' : '')
       + '</div>';
+    return trackerHtml(bill)
+      + summary
+      + abstract
+      + (bill.stage ? '' : governorDetail)
+      + allSponsors
+      + secondSponsorHtml(bill.secondChamberSponsor)
+      + voteBars
+      + links;
+  }
+
+  // ── Bill card HTML ────────────────────────────────────────────────────────
+  function cardHtml(bill, idx) {
+    const sc        = bill._status;
+    const chamberLbl = bill.chamber === 'lower' ? 'House' : 'Senate';
+    const isRes      = bill.billType === 'resolution';
+    const sponsor    = sponsorLine(bill.sponsors);
+    const subjectTag = bill.subjects && bill.subjects.length
+      ? '<span class="bill-subject-tag">' + escHtml(toTitleCase(bill.subjects[0])) + '</span><span class="bill-meta-sep">&middot;</span>'
+      : '';
+    // Headline the LATEST passage vote (the one that decided the bill's last chamber),
+    // not whichever happens to be first in the array. Ties on date keep the later entry.
+    let headlineVote = null;
+    (bill.passageVotes || []).forEach(function (v) {
+      if (!headlineVote || (v.date || '') >= (headlineVote.date || '')) headlineVote = v;
+    });
+    const voteInline = headlineVote
+      ? '<span class="bill-meta-sep">&middot;</span>'
+        + '<span class="bill-vote-inline"><span class="vote-yes-txt">' + headlineVote.yea + ' yes</span>'
+        + '&nbsp;&middot;&nbsp;<span class="vote-no-txt">' + headlineVote.nay + ' no</span></span>'
+      : '';
 
     const anchorId = billAnchorId(bill);
     return '<div class="bill-card" id="' + anchorId + '">'
@@ -1091,16 +1110,9 @@ breadcrumb:
       + voteInline
       + '</div>'
       + '</div>'
-      + '<div class="bill-detail">'
-      + trackerHtml(bill)
-      + summary
-      + abstract
-      + (bill.stage ? '' : governorDetail)
-      + allSponsors
-      + secondSponsorHtml(bill.secondChamberSponsor)
-      + voteBars
-      + links
-      + '</div>'
+      + (bill._full
+          ? '<div class="bill-detail">' + detailInnerHtml(bill) + '</div>'
+          : '<div class="bill-detail" data-pending="1"></div>')
       + '</div>';
   }
 
@@ -1111,7 +1123,53 @@ breadcrumb:
     const open = card.classList.toggle('open');
     const hdr  = card.querySelector('.bill-card-header');
     if (hdr) hdr.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) hydrateCard(card);
   };
+
+  // ── Bill details (opened cards) ───────────────────────────────────────────
+  // The slim index carries what the list needs; the rest of a bill is in a shard of
+  // ~100 bills keyed by legislationId. One shard fetch serves every bill in it, and a
+  // failed one is dropped so the next open retries.
+  const detailShards = {};   // shard number -> Promise<{legislationId: detail}>
+
+  function loadDetails(bill) {
+    if (bill._full) return Promise.resolve(bill);
+    const size = billsMeta.detailShardSize || 100;
+    const n = Math.floor(Number(bill.legislationId) / size);
+    if (!detailShards[n]) {
+      detailShards[n] = fetch(DETAILS_DIR + n + '.json?v=' + encodeURIComponent(billsMeta.generatedAt || ''))
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) { return d.bills || {}; });
+      detailShards[n].catch(function () { delete detailShards[n]; });
+    }
+    return detailShards[n].then(function (bills) {
+      const d = bills[String(bill.legislationId)];
+      if (!d) throw new Error('no detail for ' + bill.legislationId);
+      Object.assign(bill, d);
+      bill._full = true;
+      return bill;
+    });
+  }
+
+  // Fill an opened card's body, once. The card element may be re-rendered (paging)
+  // while the fetch is in flight, so look it up again by id instead of keeping it.
+  function hydrateCard(card) {
+    const bill = billByAnchor[card.id];
+    const body = card.querySelector('.bill-detail');
+    if (!bill || !body || !body.hasAttribute('data-pending')) return;
+    body.innerHTML = '<p class="bill-detail-status" role="status">Loading bill details&hellip;</p>';
+    loadDetails(bill).then(function () {
+      const el = document.getElementById(card.id);
+      const b = el && el.querySelector('.bill-detail');
+      if (b) { b.innerHTML = detailInnerHtml(bill); b.removeAttribute('data-pending'); }
+    }).catch(function (err) {
+      console.error('ga-bills: could not load details for ' + bill.identifier, err);
+      body.setAttribute('data-pending', '1');
+      body.innerHTML = '<p class="bill-detail-status" role="alert">The details for this bill could not be loaded just now. '
+        + 'Close and reopen it to try again, or <a href="https://www.legis.ga.gov/legislation/' + encodeURIComponent(bill.legislationId)
+        + '" target="_blank" rel="noopener">view it on legis.ga.gov</a>.</p>';
+    });
+  }
 
   // ── Filter & sort ─────────────────────────────────────────────────────────
   // The date "Most recent" sorts on: the most recent thing that actually happened
@@ -1425,8 +1483,11 @@ breadcrumb:
     return (RESOLVE.tagToBiennium(tag) || tag).replace('-', '–');
   }
 
-  function prepare(data) {
+  // `full`: the records carry everything (frozen files, or the full-file fallback);
+  // otherwise they are slim index rows whose details load on open.
+  function prepare(data, full) {
     const bills = (data.bills || []).map(function (b) {
+      b._full = !!full;
       b._status = classifyStatus(b);
       b._partyLine = (b.passageVotes || []).some(function (v) {
         const pli = computePartyLineInfo(v.partyTally);
@@ -1456,7 +1517,7 @@ breadcrumb:
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       })
-      .then(function (data) { return (frozenData[tag] = prepare(data)); });
+      .then(function (data) { return (frozenData[tag] = prepare(data, true)); });
   }
 
   function dataNoteHtml(meta, tag) {
@@ -1487,6 +1548,8 @@ breadcrumb:
     activeTag = tag;
     billsMeta = meta;
     allBills  = ds.bills;
+    billByAnchor = {};
+    allBills.forEach(function (b) { billByAnchor[billAnchorId(b)] = b; });
     sessionFilter = '';
     elSubject.value = '';
     if (elCommittee) elCommittee.value = '';
@@ -1704,6 +1767,7 @@ breadcrumb:
       card.classList.add('open');
       const hdr = card.querySelector('.bill-card-header');
       if (hdr) hdr.setAttribute('aria-expanded', 'true');
+      hydrateCard(card);
       card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
@@ -1801,13 +1865,24 @@ breadcrumb:
     .then(function (d) { billSummaries = (d && d.summaries) || {}; })
     .catch(function () {});
 
-  Promise.all([linkDataReady, summariesReady]).then(function () { return fetch(DATA_URL); })
-    .then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(function (data) {
-      liveData = prepare(data);
+  // The slim index first; if it is missing or unreadable, the full file (every bill
+  // then arrives with its details, so nothing waits on a shard).
+  function loadLive() {
+    return fetch(INDEX_URL)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) { return { data: data, full: false }; })
+      .catch(function (err) {
+        console.warn('ga-bills: index unavailable, loading the full file', err);
+        return fetch(DATA_URL)
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (data) { return { data: data, full: true }; });
+      });
+  }
+
+  Promise.all([linkDataReady, summariesReady]).then(loadLive)
+    .then(function (res) {
+      const data = res.data;
+      liveData = prepare(data, res.full);
       liveBiennium = (data.metadata || {}).biennium || '';
       buildBienniumDropdown();
       installData(liveData, '');
