@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-04T03:44:08.537856+00:00",
+    "generatedAt": "2026-12-04T14:09:35.645943+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,21 +24,25 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 127,
+    "count": 126,
     "windowDays": 45,
     "entityTagged": 81,
     "topicCounts": {
       "education": 13,
-      "courts": 10,
-      "healthcare": 18,
-      "surveillance": 1,
-      "elections": 34,
+      "courts": 9,
+      "elections": 33,
       "ethics": 5,
-      "budget": 10
+      "budget": 10,
+      "healthcare": 17
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
+    },
     "vg-ga-p-000263": {
       "name": "Raphael G. Warnock",
       "url": null,
@@ -51,11 +55,6 @@
       "candidateIds": [
         "challenger-buddy-carter-senate-2026"
       ]
-    },
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
-      "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000039": {
       "name": "Chris Carr",
@@ -187,6 +186,38 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "f75571fa35fd",
+      "title": "'We live in an interesting timeline': Kristin Chenoweth on the power of music, Dolly and Christmas",
+      "url": "https://www.gpb.org/news/2026/12/04/we-live-in-interesting-timeline-kristin-chenoweth-on-the-power-of-music-dolly-and",
+      "source": "GPB News",
+      "publishedAt": "2026-12-04T13:19:00+00:00",
+      "snippet": "Award-winning actress and singer Kristin Chenoweth is back in Georgia for an evening with the Atlanta Symphony Orchestra on Dec. 16 and returns on April 24 to the River Center in Columbus.",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "1c59eabe2472",
+      "title": "GPB morning headlines for December 4, 2026",
+      "url": "https://www.gpb.org/news/2026/12/04/gpb-morning-headlines-for-december-4-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-04T13:14:54+00:00",
+      "snippet": "The Southern Poverty Law Center is suing outgoing Georgia Gov. Brian Kemp over a bill that requires local law enforcement agencies to cooperate with U.S. Immigration and Customs Enforcement; The state",
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
+      "topics": []
+    },
+    {
+      "id": "05d433ea3d72",
+      "title": "Georgia’s new legislative office building is ready for the 2027 session",
+      "url": "https://georgiarecorder.com/2026/12/04/georgias-new-legislative-office-building-is-ready-for-the-2027-session/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-04T09:00:49+00:00",
+      "snippet": "Georgia’s new legislative office building is set to make its debut this winter, opening in time to provide a sparkling and more spacious public venue when the lawmaking cranks back up in January.  Kno",
+      "entityIds": [],
+      "topics": []
+    },
+    {
       "id": "a066bc21cdff",
       "title": "Standing on 100 years of shoulders: Spelman, Morehouse choirs celebrate centennial Christmas concert",
       "url": "https://www.gpb.org/news/2026/12/03/standing-on-100-years-of-shoulders-spelman-morehouse-choirs-celebrate-centennial",
@@ -233,43 +264,6 @@
         "vg-ga-p-000024"
       ],
       "topics": [
-        "courts"
-      ]
-    },
-    {
-      "id": "dec238ce4650",
-      "title": "Report: Savannah River Site fire burned radioactive material — possibly a rare plutonium isotope",
-      "url": "https://www.gpb.org/news/2026/12/03/report-savannah-river-site-fire-burned-radioactive-material-possibly-rare-plutonium",
-      "source": "GPB News",
-      "publishedAt": "2026-12-03T19:03:00+00:00",
-      "snippet": "In October, a technician performed a reaction with rare plutonium and curium residues. Then, a fire ignited.",
-      "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "4c8c39f51960",
-      "title": "Thousands would be newly insured under Georgia Medicaid expansion. But state plans remains unclear",
-      "url": "https://www.gpb.org/news/2026/12/03/thousands-would-be-newly-insured-under-georgia-medicaid-expansion-state-plans",
-      "source": "GPB News",
-      "publishedAt": "2026-12-03T17:33:00+00:00",
-      "snippet": "An analysis from the nonprofit Georgia Health Initiative shows that if the state expands Medicaid, almost 200,000 people could be newly insured.",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
-      ]
-    },
-    {
-      "id": "c5bc54a16091",
-      "title": "Georgia Today: Flock layoffs; Laboratory fire origins; Governor Brian Kemp sued",
-      "url": "https://www.gpb.org/news/2026/12/03/georgia-today-flock-layoffs-laboratory-fire-origins-governor-brian-kemp-sued",
-      "source": "GPB News",
-      "publishedAt": "2026-12-03T15:33:53+00:00",
-      "snippet": "On the December 3rd edition: Flock Safety has laid off more than a quarter of its workforce; We learn the origins of the fire at Savannah River National Laboratory; And Governor Brian Kemp is sued by ",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
-      "topics": [
-        "surveillance",
         "courts"
       ]
     },
@@ -1738,18 +1732,6 @@
       "topics": [
         "elections",
         "education"
-      ]
-    },
-    {
-      "id": "5f2100178d89",
-      "title": "Obama rallies with Georgia Democratic candidates as early voting winds down",
-      "url": "https://georgiarecorder.com/2026/10/29/obama-rallies-with-georgia-democratic-candidates-as-early-voting-winds-down/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-10-29T04:47:25+00:00",
-      "snippet": "With a U.S. Senate seat, the governor’s mansion and a slew of other statewide races on the ballot, former President Barack Obama visited Georgia Wednesday to fire up supporters to elect a slate of Dem",
-      "entityIds": [],
-      "topics": [
-        "elections"
       ]
     },
     {
