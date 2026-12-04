@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-04T14:09:35.645943+00:00",
+    "generatedAt": "2026-12-04T22:15:46.874955+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,24 +24,31 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 126,
+    "count": 129,
     "windowDays": 45,
-    "entityTagged": 81,
+    "entityTagged": 80,
     "topicCounts": {
-      "education": 13,
-      "courts": 9,
-      "elections": 33,
+      "elections": 34,
+      "education": 14,
+      "healthcare": 20,
+      "courts": 8,
       "ethics": 5,
-      "budget": 10,
-      "healthcare": 17
+      "budget": 10
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
+    "vg-ga-p-000344": {
+      "name": "Lydia Powell",
       "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
+      "candidateIds": [
+        "challenger-lydia-powell-super-2026"
+      ]
+    },
+    "vg-ga-p-000264": {
+      "name": "Jon Ossoff",
+      "url": null,
+      "bioguideId": "O000174"
     },
     "vg-ga-p-000263": {
       "name": "Raphael G. Warnock",
@@ -55,6 +62,11 @@
       "candidateIds": [
         "challenger-buddy-carter-senate-2026"
       ]
+    },
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000039": {
       "name": "Chris Carr",
@@ -101,11 +113,6 @@
       "candidateIds": [
         "ga-house-161-2026-d-1"
       ]
-    },
-    "vg-ga-p-000264": {
-      "name": "Jon Ossoff",
-      "url": null,
-      "bioguideId": "O000174"
     },
     "vg-ga-p-000030": {
       "name": "Burt Jones",
@@ -186,6 +193,91 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "27e8e957fbbb",
+      "title": "Georgia School Superintendent-elect Lydia Powell announces priorities",
+      "url": "https://www.gpb.org/news/2026/12/04/georgia-school-superintendent-elect-lydia-powell-announces-priorities",
+      "source": "GPB News",
+      "publishedAt": "2026-12-04T20:54:00+00:00",
+      "snippet": "Georgia’s incoming school superintendent says she’s ready to hit the ground running when she is sworn in January 2027.",
+      "entityIds": [
+        "vg-ga-p-000344"
+      ],
+      "topics": [
+        "elections",
+        "education"
+      ]
+    },
+    {
+      "id": "8388043e2742",
+      "title": "Georgia Today: Flu update; one last SEC Championship; CHOA emergency room",
+      "url": "https://www.gpb.org/news/2026/12/04/georgia-today-flu-update-one-last-sec-championship-choa-emergency-room",
+      "source": "GPB News",
+      "publishedAt": "2026-12-04T20:32:52+00:00",
+      "snippet": "On the Dec. 4 edition: Children's Healthcare of Atlanta wants to build a freestanding emergency room for kids southeast of Atlanta; the flu has killed almost 50 people in Georgia this season; and the ",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "0f7d38d5bef3",
+      "title": "GPB evening headlines for December 4, 2026",
+      "url": "https://www.gpb.org/news/2026/12/04/gpb-evening-headlines-for-december-4-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-04T20:27:08+00:00",
+      "snippet": "The state health department says the flu has killed 48 Georgians so far this season. Brightmark Energy pulls the plug on Upton County plant.",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "6085e7625f09",
+      "title": "Sen. Ossoff Condemns Loganville Mosque Attacks",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-condemns-loganville-mosque-attacks/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-04T20:06:02+00:00",
+      "snippet": "Loganville, Ga. — U.S. Senator Jon Ossoff released the following statement today condemning the Loganville Mosque attacks. “I strongly condemn the recent heinous attacks targeting the Loganville Islam",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
+      "id": "c484c0f37117",
+      "title": "Georgia health department reports 48 deaths from flu so far this season, mostly older adults",
+      "url": "https://www.gpb.org/news/2026/12/04/georgia-health-department-reports-48-deaths-flu-so-far-season-mostly-older-adults",
+      "source": "GPB News",
+      "publishedAt": "2026-12-04T18:21:00+00:00",
+      "snippet": "The state health department says the flu has killed 48 Georgians so far this influenza season. Data show that the majority of deaths were among older adults.",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "dcdc8c111582",
+      "title": "Georgia and Texas bring the curtain down on 35 years of SEC championship games",
+      "url": "https://www.gpb.org/news/2026/12/04/georgia-and-texas-bring-the-curtain-down-on-35-years-of-sec-championship-games",
+      "source": "GPB News",
+      "publishedAt": "2026-12-04T16:18:45+00:00",
+      "snippet": "Before they even scoop up the last piece of confetti in Atlanta, the winner of the SEC championship will already be moving on to bigger and better things. The loser will too. It’s the reason that this",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "9ad6e3f02f2e",
+      "title": "Scores on new English tests show about half of Georgia students ready for next grade",
+      "url": "https://capitol-beat.org/2026/12/scores-on-new-english-tests-show-about-half-of-georgia-students-ready-for-next-grade/?utm_source=rss&utm_medium=rss&utm_campaign=scores-on-new-english-tests-show-about-half-of-georgia-students-ready-for-next-grade",
+      "source": "Capitol Beat",
+      "publishedAt": "2026-12-04T15:12:54+00:00",
+      "snippet": "ATLANTA — About half of the students who took Georgia’s newly designed annual public school test for English scored well enough to indicate they were fully prepared for the next grade. Between 46% and",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
       "id": "f75571fa35fd",
       "title": "'We live in an interesting timeline': Kristin Chenoweth on the power of music, Dolly and Christmas",
       "url": "https://www.gpb.org/news/2026/12/04/we-live-in-interesting-timeline-kristin-chenoweth-on-the-power-of-music-dolly-and",
@@ -193,18 +285,6 @@
       "publishedAt": "2026-12-04T13:19:00+00:00",
       "snippet": "Award-winning actress and singer Kristin Chenoweth is back in Georgia for an evening with the Atlanta Symphony Orchestra on Dec. 16 and returns on April 24 to the River Center in Columbus.",
       "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "1c59eabe2472",
-      "title": "GPB morning headlines for December 4, 2026",
-      "url": "https://www.gpb.org/news/2026/12/04/gpb-morning-headlines-for-december-4-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-04T13:14:54+00:00",
-      "snippet": "The Southern Poverty Law Center is suing outgoing Georgia Gov. Brian Kemp over a bill that requires local law enforcement agencies to cooperate with U.S. Immigration and Customs Enforcement; The state",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
       "topics": []
     },
     {
@@ -216,18 +296,6 @@
       "snippet": "Georgia’s new legislative office building is set to make its debut this winter, opening in time to provide a sparkling and more spacious public venue when the lawmaking cranks back up in January.  Kno",
       "entityIds": [],
       "topics": []
-    },
-    {
-      "id": "a066bc21cdff",
-      "title": "Standing on 100 years of shoulders: Spelman, Morehouse choirs celebrate centennial Christmas concert",
-      "url": "https://www.gpb.org/news/2026/12/03/standing-on-100-years-of-shoulders-spelman-morehouse-choirs-celebrate-centennial",
-      "source": "GPB News",
-      "publishedAt": "2026-12-03T21:48:00+00:00",
-      "snippet": "Students spoke about how it feels to contribute to this 100-year-old Atlanta tradition.",
-      "entityIds": [],
-      "topics": [
-        "education"
-      ]
     },
     {
       "id": "e2e10f99eb8b",
@@ -252,20 +320,6 @@
         "vg-ga-p-000258"
       ],
       "topics": []
-    },
-    {
-      "id": "4822cc364df8",
-      "title": "Southern Poverty Law Center, others sue Kemp over law requiring law enforcement to work with ICE",
-      "url": "https://www.gpb.org/news/2026/12/03/southern-poverty-law-center-others-sue-kemp-over-law-requiring-law-enforcement-work",
-      "source": "GPB News",
-      "publishedAt": "2026-12-03T19:57:00+00:00",
-      "snippet": "The Southern Poverty Law Center is suing outgoing Georgia Gov. Brian Kemp over a law that requires local law enforcement agencies to cooperate with U.S. Immigration and Customs Enforcement.",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
-      "topics": [
-        "courts"
-      ]
     },
     {
       "id": "7668640860f7",
@@ -977,20 +1031,6 @@
       ]
     },
     {
-      "id": "a7860faa43c6",
-      "title": "Georgia’s next secretary of state announces transition team",
-      "url": "https://capitol-beat.org/2026/11/georgias-next-secretary-of-state-announces-transition-team/?utm_source=rss&utm_medium=rss&utm_campaign=georgias-next-secretary-of-state-announces-transition-team",
-      "source": "Capitol Beat",
-      "publishedAt": "2026-11-19T22:27:33+00:00",
-      "snippet": "ATLANTA — Democrat Penny Brown Reynolds, who will be Georgia’s first Black secretary of state, said her transition team includes U.S. Sens. Raphael Warnock and Jon Ossoff, former U.N. Ambassador Andre",
-      "entityIds": [
-        "vg-ga-p-000263",
-        "vg-ga-p-000264",
-        "vg-ga-p-000361"
-      ],
-      "topics": []
-    },
-    {
       "id": "807c280b7495",
       "title": "Sen. Ossoff Applauds House Committee Passage of Ocmulgee Mounds National Park Legislation",
       "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-applauds-house-committee-passage-of-ocmulgee-mounds-national-park-legislation/",
@@ -1359,19 +1399,6 @@
       "topics": []
     },
     {
-      "id": "7d90246b1deb",
-      "title": "Warnock, Ossoff Secure More Than $74 Million in Federal Funding for Railroad Safety, Blocked Crossing Relief Across Georgia",
-      "url": "https://www.ossoff.senate.gov/press-releases/warnock-ossoff-secure-more-than-74-million-in-federal-funding-for-railroad-safety-blocked-crossing-relief-across-georgia/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-11-12T20:40:59+00:00",
-      "snippet": "Senators Reverend Raphael Warnock and Jon Ossoff secured more than $74.2 million in federal funding to improve safety and help eliminate blocked rail crossings in Georgia The funding will support rail",
-      "entityIds": [
-        "vg-ga-p-000263",
-        "vg-ga-p-000264"
-      ],
-      "topics": []
-    },
-    {
       "id": "d850331c197a",
       "title": "Commentary: Will we finally expand Medicaid in Georgia?",
       "url": "https://georgiarecorder.com/2026/11/12/will-we-finally-expand-medicaid-in-georgia/",
@@ -1397,6 +1424,19 @@
       "topics": [
         "healthcare"
       ]
+    },
+    {
+      "id": "0fcb773fe190",
+      "title": "Warnock, Ossoff Secure More Than $74 Million in Federal Funding for Railroad Safety, Blocked Crossing Relief Across Georgia",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-ossoff-secure-more-than-74-million-in-federal-funding-for-railroad-safety-blocked-crossing-relief-across-georgia/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2026-11-12T17:07:58+00:00",
+      "snippet": "Senators Reverend Raphael Warnock and Jon Ossoff secured more than $74.2 million in federal funding to improve safety and help eliminate blocked rail crossings in Georgia The funding will support rail",
+      "entityIds": [
+        "vg-ga-p-000263",
+        "vg-ga-p-000264"
+      ],
+      "topics": []
     },
     {
       "id": "54569608667f",
