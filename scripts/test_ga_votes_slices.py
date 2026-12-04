@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Invariants of the GA roll-call index + per-member slices (build_member_votes_slices.py).
 
-The legislator page (_includes/entity/ga-legislator.html) decodes these files with
+The legislator page (assets/scripts/entity/ga-legislator.js) decodes these files with
 conventions of its own, and a drift between the two sides fails silently: the page
 reads a missing slice as "this member has no roll calls in our data", and an unknown
 vote code decodes to undefined. So every legislator page could show an empty or
@@ -28,7 +28,7 @@ import build_member_votes_slices as B  # noqa: E402
 from lib.votes_schema import VOTE_CODES, VOTE_DECODE  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INCLUDE = os.path.join(ROOT, "_includes", "entity", "ga-legislator.html")
+INCLUDE = os.path.join(ROOT, "assets", "scripts", "entity", "ga-legislator.js")
 
 failures = []
 

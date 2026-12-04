@@ -229,7 +229,7 @@ with tempfile.TemporaryDirectory() as tmp:
 # error anywhere. So the test reads the include and compares.
 
 INCLUDE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                       '_includes', 'entity', 'federal-legislator.html')
+                       'assets', 'scripts', 'entity', 'federal-legislator.js')
 
 print("Cross-language constants (python <-> the entity include):")
 with open(INCLUDE, encoding='utf-8') as fh:

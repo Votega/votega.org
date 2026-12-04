@@ -1,5 +1,5 @@
 /*
- * financeCandidateId (_includes/entity/ga-legislator.html) — which races.json
+ * financeCandidateId (assets/scripts/entity/ga-legislator.js) — which races.json
  * candidate a legislator page reads campaign-finance overrides for. A first-term
  * member's ballot rows carry no existingMemberId, and once their race is certified
  * there is no live seat race at all, so it also follows the roster's
@@ -14,7 +14,7 @@ const path = require('node:path');
 const { REPO_ROOT } = require('./load-browser-module');
 
 const include = fs.readFileSync(
-  path.join(REPO_ROOT, '_includes/entity/ga-legislator.html'), 'utf8');
+  path.join(REPO_ROOT, 'assets/scripts/entity/ga-legislator.js'), 'utf8');
 const take = name => {
   const found = include.match(new RegExp(`  function ${name}\\([\\s\\S]*?\\n  }\\r?\\n`));
   assert.ok(found, `${name} not found in the include`);
