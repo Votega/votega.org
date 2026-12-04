@@ -26,6 +26,7 @@ Field detail: `docs/ga-soap-data-dictionary.md` (SOAP fields and derived fields)
 | `ga-legis-sessions.json` | legis.ga.gov SOAP `Session/GetSessions` | `generate_legis_sessions.py` | `update-legis-sessions`: Sundays | bills and votes producers | — |
 | `curated-ga-bills.json` | hand (maintainer's key-bill list) | hand | — | `generate_curated_ga_bills.py` | — |
 | `curated-ga-bill-votes.json` | legis.ga.gov, for the curated list | `generate_curated_ga_bills.py` | `update-curated-ga-bills`: Tue/Thu | `ga-legislator.html` | — |
+| `ga-bills-index.json` + `ga-bill-details/<n>.json` | derived from `ga-bills.json` | `build_ga_bills_index.py` | `update-ga-bills` and `update-ga-votes` (own step + commit, after the `ga-bills.json` commit) | `ga-bills.html` (list/search/filters read the index; an opened card fetches its shard) | — |
 | `ga-sponsorship-index.json` + `ga-sponsorship/` | derived from `ga-bills.json` | `build_sponsorship_slices.py` | `update-ga-bills` | `ga-legislator.html` | — |
 | `ga-bienniums/<tag>/` | frozen copies of the bills, votes and roster at biennium end | `freeze_ga_bills.py`, `freeze_ga_biennium.py`, `freeze_ga_party_unity.py` | once per biennium (`archive-ga-session`) | `ga-bills.html`, `ga-legislator.html`, MCP | ga-legislation, ga-legislators |
 | `ga-ballot-measures.json` | Georgia Secretary of State (ballot questions) | hand, checked by `validate_ballot_measures.py` | `validate-ballot-measures` | `ga-ballot-measures.html`, `sample-ballot.html`, results pages | ga-legislation (`publish_ga_ballot_measures.py`) |
