@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-05T14:55:08.049581+00:00",
+    "generatedAt": "2026-12-05T22:05:52.309096+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,20 +24,27 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 129,
+    "count": 128,
     "windowDays": 45,
-    "entityTagged": 82,
+    "entityTagged": 80,
     "topicCounts": {
-      "education": 15,
       "elections": 34,
-      "healthcare": 19,
-      "courts": 8,
+      "healthcare": 20,
+      "education": 14,
+      "courts": 7,
       "ethics": 5,
       "budget": 10
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000334": {
+      "name": "Katherine E. Juhan-Arnold",
+      "url": null,
+      "candidateIds": [
+        "challenger-katherine-juhan-arnold-agcom-2026"
+      ]
+    },
     "vg-ga-p-000251": {
       "name": "Brian Jack",
       "url": null,
@@ -81,13 +88,6 @@
         "challenger-chris-carr-gov-2026"
       ]
     },
-    "vg-ga-p-000334": {
-      "name": "Katherine E. Juhan-Arnold",
-      "url": null,
-      "candidateIds": [
-        "challenger-katherine-juhan-arnold-agcom-2026"
-      ]
-    },
     "vg-ga-p-000254": {
       "name": "Nikema Williams",
       "url": null,
@@ -111,13 +111,6 @@
       "name": "Andrew S. Clyde",
       "url": null,
       "bioguideId": "C001116"
-    },
-    "vg-ga-p-000466": {
-      "name": "David Dillie",
-      "url": null,
-      "candidateIds": [
-        "ga-house-161-2026-d-1"
-      ]
     },
     "vg-ga-p-000030": {
       "name": "Burt Jones",
@@ -197,6 +190,42 @@
   },
   "mergedEntities": {},
   "items": [
+    {
+      "id": "8c1da8865da6",
+      "title": "Furor over newly elected Democrats shows weakened parties",
+      "url": "https://thecurrentga.org/2026/12/05/furor-over-newly-elected-democrats-shows-weakened-parties/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-05T18:20:13+00:00",
+      "snippet": "The decline of political party influence in candidate vetting has led to questionable nominations in Georgia, exemplified by the controversial credentials of electees like Katherine Juhan-Arnold and K",
+      "entityIds": [
+        "vg-ga-p-000334"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "9b2c4dd09499",
+      "title": "Georgia health department reports 48 deaths from flu so far this season, mostly older adults",
+      "url": "https://thecurrentga.org/2026/12/05/georgia-health-department-reports-48-deaths-from-flu-so-far-this-season-mostly-older-adults/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-05T16:14:33+00:00",
+      "snippet": "Georgia's state health department reported that 48 people have died from the flu this season, marking an increase in both hospitalizations and outpatient visits compared to last year.\nThe Current is a",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "28e1a2a3ab88",
+      "title": "Report: Savannah River Site fire burned radioactive material — possibly a rare plutonium isotope",
+      "url": "https://thecurrentga.org/2026/12/05/report-savannah-river-site-fire-burned-radioactive-material-possibly-a-rare-plutonium-isotope/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-05T15:34:12+00:00",
+      "snippet": "A technician sustained minor injuries during a 45-minute fire fueled by radiological material while processing Mark-18A targets at the Savannah River National Laboratory in Aiken, South Carolina.\nThe ",
+      "entityIds": [],
+      "topics": []
+    },
     {
       "id": "46411060a30f",
       "title": "It's not easy being Mr. Darcy",
@@ -508,16 +537,6 @@
       ]
     },
     {
-      "id": "d70b4cdff73c",
-      "title": "A year after IP shutdown, aquifer starts to stabilize",
-      "url": "https://thecurrentga.org/2026/12/01/a-year-after-ip-shutdown-aquifer-starts-to-stabilize/",
-      "source": "The Current GA",
-      "publishedAt": "2026-12-01T23:32:59+00:00",
-      "snippet": "State regulators and local officials reported that the Floridan aquifer levels in Coastal Georgia have begun to stabilize following a significant reduction in water withdrawal by International Paper.\n",
-      "entityIds": [],
-      "topics": []
-    },
-    {
       "id": "a4799f86d660",
       "title": "Medicaid expansion would save Georgia money while increasing coverage, study finds",
       "url": "https://capitol-beat.org/2026/12/medicaid-expansion-would-save-georgia-money-while-increasing-coverage-study-finds/?utm_source=rss&utm_medium=rss&utm_campaign=medicaid-expansion-would-save-georgia-money-while-increasing-coverage-study-finds",
@@ -608,21 +627,6 @@
       ],
       "topics": [
         "budget"
-      ]
-    },
-    {
-      "id": "9b85f2d7e1d1",
-      "title": "Activist files second lawsuit seeking to block Democrat David Dillie from Georgia House",
-      "url": "https://thecurrentga.org/2026/11/30/activist-files-second-lawsuit-seeking-to-block-democrat-david-dillie-from-georgia-house/",
-      "source": "The Current GA",
-      "publishedAt": "2026-11-30T23:53:02+00:00",
-      "snippet": "Conservative activist Holly Kesler has filed a lawsuit in Effingham County Superior Court seeking to invalidate Democrat David Dillie's narrow victory in Georgia's District 161 house race, citing conc",
-      "entityIds": [
-        "vg-ga-p-000466"
-      ],
-      "topics": [
-        "elections",
-        "courts"
       ]
     },
     {
@@ -1826,32 +1830,6 @@
         "vg-ga-p-000024"
       ],
       "topics": []
-    },
-    {
-      "id": "d4e7028b0a21",
-      "title": "ICYMI: Congresswoman Nikema Williams Holds Veterans Town Hall",
-      "url": "https://nikemawilliams.house.gov/posts/icymi-congresswoman-nikema-williams-holds-veterans-town-hall",
-      "source": "Rep. Nikema Williams (GA-05, press)",
-      "publishedAt": "2026-10-21T19:08:33+00:00",
-      "snippet": "ATLANTA, GA — Congresswoman Nikema Williams (GA-05) held a Veterans Town Hall and Resource Fair to bring together veterans, military families, community organizations, and service providers to discuss",
-      "entityIds": [
-        "vg-ga-p-000254"
-      ],
-      "topics": []
-    },
-    {
-      "id": "2c1a62576a3f",
-      "title": "McBath Bill to Stop Human Trafficking Signed Into Law",
-      "url": "https://mcbath.house.gov/2026/10/21/mcbath-bill-to-stop-human-trafficking-signed-into-law/",
-      "source": "Rep. Lucy McBath (GA-06, press)",
-      "publishedAt": "2026-10-21T15:03:00+00:00",
-      "snippet": "Atlanta, GA – Bipartisan legislation led by Rep. Lucy McBath (D-GA) and House Education and Workforce Committee Chairman Tim Walberg (R-MI) has been signed into law. H.R. 4307, the Enhancing Detection",
-      "entityIds": [
-        "vg-ga-p-000262"
-      ],
-      "topics": [
-        "education"
-      ]
     }
   ]
 }
