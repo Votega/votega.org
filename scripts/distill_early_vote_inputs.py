@@ -7,7 +7,9 @@ the VOTER-LEVEL files (absentee and voter history: names, addresses) are never c
 
   results       full SoS results export -> scripts/data/early-vote/results-<year>.json
                 (the top-of-ticket race's county totals by voting method, plus the county winner)
-  registration  the SoS active/inactive voter table (.xlsx) -> scripts/data/early-vote/registration-<date>.csv
+  registration  the SoS active/inactive voter table (.xlsx) -> scripts/data/early-vote/registration-<date>.csv,
+                plus registration-<date>.source.json recording which download it came from (file name, SHA-256,
+                file time) and whether it is identical to the previous snapshot
 
 generate_ga_early_vote.py takes the distilled results anywhere it takes the raw export (--prior-json) and the
 CSV anywhere it takes the xlsx (--registration). See scripts/data/early-vote/README.md for the refresh.
@@ -18,6 +20,10 @@ Usage:
 """
 import argparse
 import csv
+import datetime
+import glob
+import hashlib
+import json
 import os
 import sys
 
@@ -49,6 +55,48 @@ def cmd_registration(a):
         for r in sorted(reg.values(), key=lambda r: r["name"]):
             w.writerow([r["name"], r["total"], r["active"]])
     print(f"wrote {out}: {len(reg)} counties, {sum(r['active'] for r in reg.values()):,} active voters")
+    side = write_registration_source(os.path.expanduser(a.path), out, a.date, reg)
+    if side["identical_to_previous"]:
+        print(f"WARNING: {os.path.basename(out)} is identical to {side['identical_to_previous']}. "
+              "Check that this is a fresh download from the Secretary of State.", file=sys.stderr)
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def previous_snapshot(out):
+    """The registration-<date>.csv dated just before `out` in the same folder, or None."""
+    folder, name = os.path.split(out)
+    earlier = sorted(os.path.basename(p) for p in glob.glob(os.path.join(folder, "registration-*.csv"))
+                     if os.path.basename(p) < name)
+    return os.path.join(folder, earlier[-1]) if earlier else None
+
+
+def write_registration_source(src, out, date, reg):
+    """Write registration-<date>.source.json beside `out`: where the snapshot came from, so a refresh that
+    re-used an old download can be spotted later. Only the file's base name is kept, never its local path."""
+    prev = previous_snapshot(out)
+    side = {
+        "downloaded": date,
+        "source_file": os.path.basename(src),
+        "source_sha256": _sha256(src),
+        "source_modified_utc": datetime.datetime.fromtimestamp(os.path.getmtime(src), datetime.timezone.utc)
+                                       .strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "csv_sha256": _sha256(out),
+        "total_voters": sum(r["total"] for r in reg.values()),
+        "active_voters": sum(r["active"] for r in reg.values()),
+        "identical_to_previous": os.path.basename(prev) if prev and _sha256(prev) == _sha256(out) else None,
+    }
+    path = out[:-len(".csv")] + ".source.json" if out.endswith(".csv") else out + ".source.json"
+    with atomic_write(path) as f:
+        json.dump(side, f, indent=1)
+        f.write("\n")
+    return side
 
 
 def main(argv=None):

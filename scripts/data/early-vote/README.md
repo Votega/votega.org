@@ -14,6 +14,7 @@ What every field in the SoS files means, and the traps in them, is in [DATA-DICT
 | File | What it is | Replace when |
 |---|---|---|
 | `registration-YYYY-MM-DD.csv` | Active and total registered voters by county (SoS "active/inactive" table, as a CSV) | each refresh: download a fresh table and re-distill |
+| `registration-YYYY-MM-DD.source.json` | Which download each snapshot came from (file name, SHA-256, file time) and whether it repeats the previous snapshot. Written by the distill step; snapshots before 2026-12 have none | each refresh, with its CSV |
 | `results-2022.json` | 2022 general, Governor: county totals by voting method + county winner | never (certified) |
 | `results-2024.json` | 2024 general, President: same | never (certified) |
 
