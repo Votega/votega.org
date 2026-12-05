@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-05T05:13:38.999610+00:00",
+    "generatedAt": "2026-12-05T14:55:08.049581+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -26,11 +26,11 @@
     ],
     "count": 129,
     "windowDays": 45,
-    "entityTagged": 81,
+    "entityTagged": 82,
     "topicCounts": {
+      "education": 15,
       "elections": 34,
-      "education": 14,
-      "healthcare": 20,
+      "healthcare": 19,
       "courts": 8,
       "ethics": 5,
       "budget": 10
@@ -38,6 +38,11 @@
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000251": {
+      "name": "Brian Jack",
+      "url": null,
+      "bioguideId": "J000311"
+    },
     "vg-ga-p-000344": {
       "name": "Lydia Powell",
       "url": null,
@@ -193,6 +198,30 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "46411060a30f",
+      "title": "It's not easy being Mr. Darcy",
+      "url": "https://www.gpb.org/news/2026/12/05/its-not-easy-being-mr-darcy",
+      "source": "GPB News",
+      "publishedAt": "2026-12-05T12:00:09+00:00",
+      "snippet": "A convincing Pride and Prejudice adaptation comes down to a convincing Darcy. The new Netflix adaptation starring Emma Corrin as Lizzie and Jack Lowden as Darcy doesn't have enough spark.",
+      "entityIds": [
+        "vg-ga-p-000251"
+      ],
+      "topics": []
+    },
+    {
+      "id": "cc586d62dcc6",
+      "title": "New UGA economic forecast: Uncertainty awaits in 2027 for Georgia, national economies",
+      "url": "https://georgiarecorder.com/2026/12/05/new-uga-economic-forecast-uncertainty-awaits-in-2027-for-georgia-national-economies/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-05T09:00:07+00:00",
+      "snippet": "Georgia’s economy is set to slightly outpace the U.S. economy in 2027, but that’s about where the economic good news ends. That’s according to Santanu Chatterjee, who is the dean of the Terry College ",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
       "id": "27e8e957fbbb",
       "title": "Georgia School Superintendent-elect Lydia Powell announces priorities",
       "url": "https://www.gpb.org/news/2026/12/04/georgia-school-superintendent-elect-lydia-powell-announces-priorities",
@@ -241,28 +270,6 @@
       "entityIds": [
         "vg-ga-p-000264"
       ],
-      "topics": []
-    },
-    {
-      "id": "c484c0f37117",
-      "title": "Georgia health department reports 48 deaths from flu so far this season, mostly older adults",
-      "url": "https://www.gpb.org/news/2026/12/04/georgia-health-department-reports-48-deaths-flu-so-far-season-mostly-older-adults",
-      "source": "GPB News",
-      "publishedAt": "2026-12-04T18:21:00+00:00",
-      "snippet": "The state health department says the flu has killed 48 Georgians so far this influenza season. Data show that the majority of deaths were among older adults.",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
-      ]
-    },
-    {
-      "id": "dcdc8c111582",
-      "title": "Georgia and Texas bring the curtain down on 35 years of SEC championship games",
-      "url": "https://www.gpb.org/news/2026/12/04/georgia-and-texas-bring-the-curtain-down-on-35-years-of-sec-championship-games",
-      "source": "GPB News",
-      "publishedAt": "2026-12-04T16:18:45+00:00",
-      "snippet": "Before they even scoop up the last piece of confetti in Atlanta, the winner of the SEC championship will already be moving on to bigger and better things. The loser will too. It’s the reason that this",
-      "entityIds": [],
       "topics": []
     },
     {
