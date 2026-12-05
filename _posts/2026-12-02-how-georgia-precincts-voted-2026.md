@@ -16,7 +16,7 @@ Georgia's **November 3, 2026** general election was decided precinct by precinct
 - **Two maps in one.** Keisha Lance Bottoms won the governor's race with 54.3% of the vote, a margin of 362,989. She carried 1,353 precincts to Rick Jackson's 1,217. The dots show where those votes sat: dense blue clusters in metro Atlanta, Savannah, Augusta, Columbus, Macon and Albany, and red across most of the rest of the state.
 - **Metro Atlanta made the difference.** In Fulton, DeKalb, Cobb, Gwinnett and Clayton counties, Lance Bottoms led by 705,150 votes (1,129,664 to 424,514). In the other 154 counties, Jackson led by 342,161 (1,486,412 to 1,144,251).
 - **The Senate race ran ahead of the top of the ticket.** Jon Ossoff won 59.0% of the vote, nearly 5 points more than Lance Bottoms. In 177 precincts, voters chose Jackson for governor and Ossoff for the Senate. No precinct went the other way.
-- **Turnout varied widely.** Statewide, 4,218,118 Georgians cast a ballot, 56.0% of the 7,535,442 people on the voter rolls, which include inactive voters. In most precincts, turnout fell between about 44% and 69%.
+- **Turnout varied widely.** Statewide, 4,218,118 Georgians cast a ballot, 56.0% of the 7,535,442 active registered voters. (Counting the roughly 700,000 inactive registrations too, turnout was about 51%.) In most precincts, turnout fell between about 44% and 69%.
 
 The full race-by-race counts, including every state legislative race, are on the [2026 general election results page]({{ '/ga-general-2026-results/' | relative_url }}).
 

@@ -148,7 +148,7 @@
           html = '<p>' + cs.map(function (x) { return '<strong>' + esc(x.name) + '</strong> (' + x.party + ') ' + fmt(x.votes) + ' votes, ' + pct(x.votes, t); }).join('; ') + '.</p>';
         }
         lede.innerHTML = html + '<p class="pm-muted">' + fmt(bal) + ' Georgians cast a ballot, ' + pct(bal, reg) + ' of the ' + fmt(reg) +
-          ' people on the voter rolls (active and inactive), so about ' + fmt(reg - bal) + ' registered voters did not.</p>';
+          ' active registered voters, so about ' + fmt(reg - bal) + ' of them did not vote.</p>';
       }
       function note(key) {
         var u = DATA.metadata.unplaced[key];
