@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:28:56Z",
+  "generatedAt": "2026-12-07T22:41:01Z",
   "source": "Douglas County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Douglas County",
   "count": 25
@@ -13,8 +13,10 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-01",
+  "lastActivity": "2026-12-14",
   "topicTotals": {
+   "special-land-use": 2,
+   "variance": 7,
    "annexation": 6,
    "budget": 8,
    "contract": 14,
@@ -22,9 +24,7 @@
    "appointment": 4,
    "local-taxes": 15,
    "development": 5,
-   "variance": 6,
    "comprehensive-plan": 2,
-   "special-land-use": 1,
    "data-center": 2,
    "alpr": 2
   },
@@ -41,6 +41,17 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Planning Zoning Variance",
+    "date": "2026-12-14",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7739,plainText=false)",
+    "tags": [
+     "special-land-use",
+     "variance"
+    ],
+    "excerpt": "… pprove the minutes from the November 16, 2026 Variance meeting. AGENDA V2026-16 Andrew Whatley – a request for a Special Exception Variance to reduce the side setback from 15’ – 3’ for a 288 square foot shed located at 3 …",
+    "excerptTerm": "special exception"
+   },
    {
     "title": "BOC Commission Meeting",
     "date": "2026-12-01",
@@ -173,7 +184,7 @@
     "excerptTerm": "rezon"
    }
   ],
-  "landUseMeetings": 15,
+  "landUseMeetings": 16,
   "alprItems": [
    {
     "title": "BOC Commission Meeting",
@@ -442,11 +453,51 @@
    }
   ],
   "budgetCitations": 8,
-  "landUseCitations": 13,
+  "landUseCitations": 14,
   "alprCitations": 2,
   "dataCenterCitations": 2
  },
  "meetings": [
+  {
+   "id": "1383",
+   "date": "2026-12-14",
+   "body": "Planning & Zoning",
+   "title": "Planning Zoning Variance",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7739,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7739,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 1524,
+   "pdfSha256": "33d55af2740fe0c605388f0bae185ee832c2e8996a3e702cfb81d59f1f73b5f5",
+   "topics": {
+    "special-land-use": 1,
+    "variance": 1
+   },
+   "tags": [
+    "special-land-use",
+    "variance"
+   ],
+   "matchedTerms": [
+    "special exception",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "special-land-use": {
+     "term": "special exception",
+     "excerpt": "… pprove the minutes from the November 16, 2026 Variance meeting. AGENDA V2026-16 Andrew Whatley – a request for a Special Exception Variance to reduce the side setback from 15’ – 3’ for a 288 square foot shed located at 3 …",
+     "context": "agenda-action"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "DOUGLAS COUNTY ZONING VARIANCE HEARING AGENDA December 14, 2026 Call to Order - Planni …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1382",
    "date": "2026-12-01",
@@ -1658,24 +1709,6 @@
    "flags": [
     "local-taxes"
    ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1312",
-   "date": "2026-08-17",
-   "body": "Planning & Zoning",
-   "title": "Joint BOC/P&Z Special Called Meeting",
-   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7470,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7470,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 1345,
-   "pdfSha256": "23d6bb4dd11670d92fd3a478abab7aa0362ea7799c0e66736184115114b6a849",
-   "topics": {},
-   "tags": [],
-   "matchedTerms": [],
-   "topicExcerpts": {},
-   "flags": [],
    "dataCenterItems": []
   }
  ]

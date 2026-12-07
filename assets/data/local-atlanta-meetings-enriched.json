@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:28:59Z",
+  "generatedAt": "2026-12-07T22:41:04Z",
   "source": "City of Atlanta (iqm2 agenda/minutes PDFs, poppler+OCR)",
   "place": "City of Atlanta",
-  "count": 19
+  "count": 20
  },
  "summary": {
   "flags": [
@@ -13,13 +13,13 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-24",
+  "lastActivity": "2026-12-07",
   "topicTotals": {
+   "appointment": 13,
+   "contract": 18,
+   "development": 19,
    "annexation": 13,
-   "appointment": 12,
    "comprehensive-plan": 8,
-   "contract": 17,
-   "development": 18,
    "local-taxes": 12,
    "alpr": 3,
    "rezoning": 5,
@@ -46,6 +46,14 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Committee on Council - Regular Committee Meeting",
+    "date": "2026-12-07",
+    "sourceUrl": "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=3976&Inline=True",
+    "tags": [
+     "development"
+    ]
+   },
    {
     "title": "Community Development/Human Services Committee - Regular Committee Meeting",
     "date": "2026-11-24",
@@ -155,7 +163,7 @@
     "excerptTerm": "subdivision"
    }
   ],
-  "landUseMeetings": 19,
+  "landUseMeetings": 20,
   "alprItems": [
    {
     "title": "Public Safety & Legal Administration Committee - Regular Committee Meeting",
@@ -449,11 +457,60 @@
    }
   ],
   "budgetCitations": 12,
-  "landUseCitations": 10,
+  "landUseCitations": 11,
   "alprCitations": 3,
   "dataCenterCitations": 3
  },
  "meetings": [
+  {
+   "id": "4407",
+   "date": "2026-12-07",
+   "body": "Committee on Council",
+   "title": "Committee on Council - Regular Committee Meeting",
+   "sourceUrl": "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=3976&Inline=True",
+   "textSource": "agenda",
+   "textSourceUrl": "https://atlantacityga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=3976&Inline=True",
+   "textMethod": "pdftotext",
+   "textChars": 7862,
+   "pdfSha256": "024f34c26525024d2505d322aad6873be4d189e64510b33d9f95bec0036b248b",
+   "topics": {
+    "appointment": 1,
+    "contract": 1,
+    "development": 1
+   },
+   "tags": [
+    "appointment",
+    "contract",
+    "development"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "contract",
+    "reappoint",
+    "subdivision"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… of the Municipal Clerk BACE Report H. COMMUNICATION(S) 26-C-5098 (1) - A COMMUNICATION FROM MAYOR ANDRE DICKENS APPOINTING MR. RYAN FETZ TO SERVE AS A MEMBER OF THE WESTSIDE/HOWELL MILL COMMUNITY I …",
+     "context": "public-comment"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… O CONDUCT AN INDEPENDENT INVESTIGATION INTO THE CITY OF ATLANTA’S ENGAGEMENT, CONTRACT, PAYMENTS, AND ADMINISTRATIVE ACTIONS RELATING TO FORIS WEBB, III; AND FOR OTHER PURPOSES. …",
+     "context": "public-comment"
+    },
+    "development": {
+     "term": "subdivision",
+     "excerpt": "… PTER 2 (ADMINISTRATION), ARTICLE II (COUNCIL), DIVISION 2 (MEETINGS), SUBDIVISION II (RULES OF PROCEDURE), SECTION 2-41 (PROCLAMATIONS AND CITATIONS), SECTION 2-104 REMARKS FRO …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "4340",
    "date": "2026-11-24",

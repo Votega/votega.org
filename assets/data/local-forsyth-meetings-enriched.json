@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:28:53Z",
+  "generatedAt": "2026-12-07T22:41:00Z",
   "source": "Forsyth County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Forsyth County",
   "count": 25
@@ -12,15 +12,15 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-03",
+  "lastActivity": "2026-12-08",
   "topicTotals": {
    "budget": 21,
    "contract": 25,
+   "local-taxes": 15,
    "development": 13,
    "rezoning": 19,
    "special-land-use": 9,
    "variance": 13,
-   "local-taxes": 15,
    "appointment": 8,
    "alpr": 2,
    "comprehensive-plan": 6
@@ -256,6 +256,14 @@
   "alprMeetings": 2,
   "localTaxItems": [
    {
+    "title": "December 8, 2026 Agenda BOC Work Session",
+    "date": "2026-12-08",
+    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5460,plainText=false)",
+    "terms": [
+     "splost"
+    ]
+   },
+   {
     "title": "Board of Commissioners Regular Meeting",
     "date": "2026-11-19",
     "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5419,plainText=false)",
@@ -368,18 +376,19 @@
     "terms": [
      "splost"
     ]
-   },
-   {
-    "title": "Board of Commissioners Regular Meeting",
-    "date": "2026-06-04",
-    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5141,plainText=false)",
-    "terms": [
-     "lhost"
-    ]
    }
   ],
   "localTaxCitations": 15,
   "budgetItems": [
+   {
+    "title": "December 8, 2026 Agenda BOC Work Session",
+    "date": "2026-12-08",
+    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5460,plainText=false)",
+    "terms": [
+     "budget resolution",
+     "decision-then-budget"
+    ]
+   },
    {
     "title": "Board of Commissioners Regular Meeting",
     "date": "2026-12-03",
@@ -578,16 +587,6 @@
     ],
     "excerpt": "… held on June 9, 2026 (as anticipated by Board Rule 1.07.01): (A) Board approval of a Budget Resolution for the replacement of a total loss for Unit #372 - Chief of Staff of Business Operations, Sheriff …",
     "excerptTerm": "budget resolution"
-   },
-   {
-    "title": "Board of Commissioners Work Session",
-    "date": "2026-06-09",
-    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5154,plainText=false)",
-    "terms": [
-     "budget resolution"
-    ],
-    "excerpt": "… Reports V. Items for Consideration and Discussion (1) Board consideration and approval of a Budget Resolution for the replacement of a total loss for Unit #372 - Chief of Staff of Business Operations, Sheriff's Offi …",
-    "excerptTerm": "budget resolution"
    }
   ],
   "budgetCitations": 21,
@@ -596,6 +595,58 @@
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "470",
+   "date": "2026-12-08",
+   "body": "Board of Commissioners",
+   "title": "December 8, 2026 Agenda BOC Work Session",
+   "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5460,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5460,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 18490,
+   "pdfSha256": "122efe29ab51524ba8813889b948918c901f1161efd93ca4ae4a9ca9b621d234",
+   "topics": {
+    "budget": 1,
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "budget",
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "budget resolution",
+    "contract",
+    "decision-then-budget",
+    "procurement",
+    "splost",
+    "task order"
+   ],
+   "topicExcerpts": {
+    "budget": {
+     "term": "budget resolution",
+     "excerpt": "… ecute the Federal Transit Administration FY 2026 Certifications and Assurances, and approve Budget Resolutions to accept and appropriate the FTA Section 5307 Urbanized Area Formula Grant funding totaling $5,056,345. …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "procurement",
+     "excerpt": "… approval to renew various Annual Agreements for Calendar Year 2027 as presented - Director, Department of Procurement (6) Board consideration of and authorization for the Chairman to execute subgrant agreements b …",
+     "context": "unknown"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… onsideration and approval of Commitment Change Order #001 to agreement RFP 26-64-1514, Design Services for SPLOST IX Bundle 6 Projects (effective June 18, 2026) with Holt Consulting Company, LLC in the amount of $147,015 …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "budget",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "463",
    "date": "2026-12-03",
@@ -2276,56 +2327,6 @@
    },
    "flags": [
     "land-use",
-    "budget",
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "451",
-   "date": "2026-06-04",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners Regular Meeting",
-   "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5141,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5141,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 8006,
-   "pdfSha256": "de4b286394f30a85d42fbf571a2b39490201385b93d6bebac9f3c310cb236629",
-   "topics": {
-    "budget": 1,
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "budget",
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "budget resolution",
-    "contract",
-    "lhost",
-    "task order"
-   ],
-   "topicExcerpts": {
-    "budget": {
-     "term": "budget resolution",
-     "excerpt": "… e Emergency Management Agency/911 Department, with approval of the associated Budget Resolution – Director, Department of Emergency Management Agency (B) Board authorization f …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "task order",
-     "excerpt": "… ons #1 & #12 - Director, Department of Public Facilities (F) Board approval of Task Order HS-19 with Hazen and Sawyer under the Standard Service Agreement for Water and Sewer Engineering …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "lhost",
-     "excerpt": "… County's local delegation to the General Assembly asking for local law to conduct a LHOST - County Manager (Item first discussed at the May 12, 2026 Work Session Meeting) …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
     "budget",
     "local-taxes"
    ],

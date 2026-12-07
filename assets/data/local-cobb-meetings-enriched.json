@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:28:59Z",
+  "generatedAt": "2026-12-07T22:41:02Z",
   "source": "Cobb County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Cobb County",
   "count": 25
@@ -16,6 +16,7 @@
   "lastActivity": "2027-01-13",
   "topicTotals": {
    "variance": 10,
+   "special-land-use": 7,
    "appointment": 7,
    "budget": 7,
    "contract": 10,
@@ -24,7 +25,6 @@
    "annexation": 5,
    "data-center": 2,
    "rezoning": 6,
-   "special-land-use": 6,
    "development": 5
   },
   "dataCenterItems": [
@@ -51,9 +51,19 @@
     ]
    },
    {
+    "title": "BOC Zoning Hearing",
+    "date": "2026-12-15",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10391,plainText=false)",
+    "tags": [
+     "special-land-use"
+    ],
+    "excerpt": "… 10. LUP-39-2026 District 4 - 76 Windy Hill Road 11. LUP-42-2026 District 2 - 690 Mitchell Drive 12. SLUP-11-2026 District 2 - 465 Big Shanty Road BOC REGULAR CASES AND NEW BUSINESS 13. Z-22-2026 District 3 - 2450 Lo …",
+    "excerptTerm": "slup"
+   },
+   {
     "title": "Board of Zoning Appeals Variance Hearing",
     "date": "2026-12-09",
-    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10369,plainText=false)",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10393,plainText=false)",
     "tags": [
      "variance"
     ]
@@ -189,7 +199,7 @@
     "excerptTerm": "annexation"
    }
   ],
-  "landUseMeetings": 16,
+  "landUseMeetings": 17,
   "alprItems": [
    {
     "title": "Legislative Breakfast @ 10:00 a.m.",
@@ -208,7 +218,7 @@
    {
     "title": "BOC Regular Meeting",
     "date": "2026-12-08",
-    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10387,plainText=false)",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10389,plainText=false)",
     "terms": [
      "splost",
      "tax allocation district"
@@ -285,7 +295,7 @@
    {
     "title": "BOC Regular Meeting",
     "date": "2026-12-08",
-    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10387,plainText=false)",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10389,plainText=false)",
     "terms": [
      "budget amendment",
      "budget-then-decision",
@@ -367,7 +377,7 @@
    }
   ],
   "budgetCitations": 7,
-  "landUseCitations": 14,
+  "landUseCitations": 15,
   "alprCitations": 1,
   "dataCenterCitations": 2
  },
@@ -409,17 +419,31 @@
    "date": "2026-12-15",
    "body": "Board of Commissioners",
    "title": "BOC Zoning Hearing",
-   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10351,plainText=false)",
+   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10391,plainText=false)",
    "textSource": "agenda",
-   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10351,plainText=false)",
+   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10391,plainText=false)",
    "textMethod": "pdftotext",
-   "textChars": 803,
-   "pdfSha256": "99abc443a2d66e44019c012f9637b27059e445efaa014cd8861df88982f50836",
-   "topics": {},
-   "tags": [],
-   "matchedTerms": [],
-   "topicExcerpts": {},
-   "flags": [],
+   "textChars": 2858,
+   "pdfSha256": "d2cf53b5d1ebbfc4b207421396eec15106814475ef81204793345b76dc72d0fd",
+   "topics": {
+    "special-land-use": 1
+   },
+   "tags": [
+    "special-land-use"
+   ],
+   "matchedTerms": [
+    "slup"
+   ],
+   "topicExcerpts": {
+    "special-land-use": {
+     "term": "slup",
+     "excerpt": "… 10. LUP-39-2026 District 4 - 76 Windy Hill Road 11. LUP-42-2026 District 2 - 690 Mitchell Drive 12. SLUP-11-2026 District 2 - 465 Big Shanty Road BOC REGULAR CASES AND NEW BUSINESS 13. Z-22-2026 District 3 - 2450 Lo …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
    "dataCenterItems": []
   },
   {
@@ -427,12 +451,12 @@
    "date": "2026-12-09",
    "body": "Board of Zoning Appeals",
    "title": "Board of Zoning Appeals Variance Hearing",
-   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10369,plainText=false)",
+   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10393,plainText=false)",
    "textSource": "agenda",
-   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10369,plainText=false)",
+   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10393,plainText=false)",
    "textMethod": "pdftotext",
-   "textChars": 1994,
-   "pdfSha256": "53c847775cfb79debb9340993a1f7787ad35229fafbcacd455972181f51d2d6e",
+   "textChars": 2171,
+   "pdfSha256": "f641622f75d65a15593367dc2c7b1fa13bb9dfa5b5aa686eb6f21686e2de6018",
    "topics": {
     "variance": 1
    },
@@ -459,12 +483,12 @@
    "date": "2026-12-08",
    "body": "Board of Commissioners",
    "title": "BOC Regular Meeting",
-   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10387,plainText=false)",
+   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10389,plainText=false)",
    "textSource": "agenda",
-   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10387,plainText=false)",
+   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10389,plainText=false)",
    "textMethod": "pdftotext",
-   "textChars": 12783,
-   "pdfSha256": "11c965fa87a6e2b2ab75afbf34037c5316f49490798f87a2931114a3aaa77339",
+   "textChars": 13059,
+   "pdfSha256": "e6a6f253da7218cfbc3f47b29750957e01dcef9084c45fd219091db347fff784",
    "topics": {
     "appointment": 1,
     "budget": 1,

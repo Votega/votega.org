@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:30:46Z",
+  "generatedAt": "2026-12-07T22:41:11Z",
   "source": "Floyd County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Floyd County",
   "count": 25
@@ -13,13 +13,13 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-24",
+  "lastActivity": "2026-12-08",
   "topicTotals": {
    "appointment": 11,
    "budget": 7,
    "contract": 21,
    "local-taxes": 22,
-   "rezoning": 16,
+   "rezoning": 15,
    "data-center": 2,
    "development": 5,
    "alpr": 2
@@ -156,19 +156,9 @@
     ],
     "excerpt": "… XVIII. NEW BUSINESS 1. Consider request from Engineering to approve acceptance of roads in the Old Summerville Village subdivision onto county maintenance. The roads included are Cassina Way NW, Sweetspire Drive NW, and Silverbell Lane NW and an asso …",
     "excerptTerm": "subdivision"
-   },
-   {
-    "title": "Board of Commissioners",
-    "date": "2026-01-13",
-    "sourceUrl": "https://floydcountyga.granicus.com/AgendaViewer.php?view_id=1&clip_id=130",
-    "tags": [
-     "rezoning"
-    ],
-    "excerpt": "… 0 Rockmart Highway as listed on the Parcel Viewer), Silver Creek, GA 30173, Floyd County Tax Parcel K17030, requests to rezone from Suburban Residential (S-R) to Community Commercial (C-C). Staff recommended denial. Planning Commission voted to …",
-    "excerptTerm": "rezon"
    }
   ],
-  "landUseMeetings": 18,
+  "landUseMeetings": 17,
   "alprItems": [
    {
     "title": "Board of Commissioners Meeting",
@@ -189,6 +179,14 @@
   ],
   "alprMeetings": 2,
   "localTaxItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-12-08",
+    "sourceUrl": "https://floydcountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7299,plainText=false)",
+    "terms": [
+     "splost"
+    ]
+   },
    {
     "title": "Board of Commissioners Meeting",
     "date": "2026-11-24",
@@ -340,18 +338,18 @@
     "terms": [
      "splost"
     ]
-   },
-   {
-    "title": "Board of Commissioners Meeting",
-    "date": "2026-02-10",
-    "sourceUrl": "https://floydcountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=50,plainText=false)",
-    "terms": [
-     "splost"
-    ]
    }
   ],
   "localTaxCitations": 22,
   "budgetItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-12-08",
+    "sourceUrl": "https://floydcountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7299,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ]
+   },
    {
     "title": "Board of Commissioners Meeting",
     "date": "2026-11-24",
@@ -399,24 +397,73 @@
     "terms": [
      "budget transfer"
     ]
-   },
-   {
-    "title": "Board of Commissioners",
-    "date": "2026-01-13",
-    "sourceUrl": "https://floydcountyga.granicus.com/AgendaViewer.php?view_id=1&clip_id=130",
-    "terms": [
-     "decision-then-budget"
-    ],
-    "excerpt": "… sing 2023 SPLOST funds from GL Account # 320648 - 66150. This vendor supplied a responsive and responsible proposal. 4. Adopt FY26 Budget. XX. OTHER BUSINESS XXI. PUBLIC COMMENT ON NON-AGENDA ITEMS XXII. ADJOURN Agenda",
-    "excerptTerm": "decision-then-budget"
    }
   ],
   "budgetCitations": 7,
-  "landUseCitations": 16,
+  "landUseCitations": 15,
   "alprCitations": 2,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "13",
+   "date": "2026-12-08",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Meeting",
+   "sourceUrl": "https://floydcountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7299,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://floydcountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7299,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 6495,
+   "pdfSha256": "cc0479955f10e50b73ab3b35d52a2e583e27788cdf466e677c0e035e51749ee1",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "contract",
+    "decision-then-budget",
+    "reappoint",
+    "splost",
+    "task order"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "reappoint",
+     "excerpt": "… ng a road closure off Cave Spring Road at Third Street and Simms Avenue. XII. Chairman's Report 1. Consider reappointing Wade Hoyt IV to the Circuit Public Defender. This will be his second full term and will expire on 9/30/ …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… st Relocation in the amount of $39,937. This is included in the FY 2027 Capital Projects budget. 3. Adopt FY27 Budget XIX. Other Business XX. Public Comment on Non-Agenda Items XXI. Adjourn",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… d. 2. Consider a request from Parks and Recreation to approve Courtesy Ford Ice Skating Sponsorship Contract in the amount of $8,500. This requires a budget increase of $8,500 to GL #530816-45386, Ice Skating revenue. …",
+     "context": "unknown"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… eeting, TBD, 2027 h. Rome Floyd Planning Commission Next Meeting, TBD, 2027 i. SPLOST Project Overview Committee Next Meeting, TBD, 2027 j. Transportation Policy Committee …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "budget",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "37",
    "date": "2026-11-24",
@@ -1684,72 +1731,6 @@
    },
    "flags": [
     "land-use",
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "granicus:130",
-   "date": "2026-01-13",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners",
-   "sourceUrl": "https://floydcountyga.granicus.com/AgendaViewer.php?view_id=1&clip_id=130",
-   "textSource": "agenda",
-   "textSourceUrl": "https://floydcountyga.granicus.com/AgendaViewer.php?view_id=1&clip_id=130",
-   "textMethod": "html",
-   "textChars": 12352,
-   "pdfSha256": null,
-   "topics": {
-    "appointment": 1,
-    "budget": 1,
-    "contract": 1,
-    "local-taxes": 1,
-    "rezoning": 1
-   },
-   "tags": [
-    "appointment",
-    "budget",
-    "contract",
-    "local-taxes",
-    "rezoning"
-   ],
-   "matchedTerms": [
-    "appoint",
-    "contract",
-    "decision-then-budget",
-    "rezon",
-    "splost"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… sitories of county funds. 3. Adopt a resolution to matters related to the collection of taxes. 4. Adopt a resolution to appoint McRae, Smith, Peek, Harman, & Monroe LLP to serve as County Attorney of Floyd County, for the year 2026. 5. Adopt a res …",
-     "context": "agenda-action"
-    },
-    "budget": {
-     "term": "decision-then-budget",
-     "excerpt": "… sing 2023 SPLOST funds from GL Account # 320648 - 66150. This vendor supplied a responsive and responsible proposal. 4. Adopt FY26 Budget. XX. OTHER BUSINESS XXI. PUBLIC COMMENT ON NON-AGENDA ITEMS XXII. ADJOURN Agenda",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… EPORT XVI. ATTORNEY'S REPORT XVII. CONSENT AGENDA 1. Consider request from Parks and Recreation to ratify a sponsorship contract with Chick-Fil-A. 2. Consider request from Parks and Recreation to approve a sponsorship contract with Texas Roadhouse. …",
-     "context": "agenda-action"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… ting, Wednesday, January 21, 10:00 AM, 2026 g. Airport Commission Next Meeting, Wednesday, January 21, 4:00 PM, 2026 h. SPLOST Project Overview Committee Next Meeting, TBD i. RFPR Advisory Committee Next Meeting, Tuesday, February 17, 12:00 PM, 2 …",
-     "context": "agenda-action"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… 0 Rockmart Highway as listed on the Parcel Viewer), Silver Creek, GA 30173, Floyd County Tax Parcel K17030, requests to rezone from Suburban Residential (S-R) to Community Commercial (C-C). Staff recommended denial. Planning Commission voted to …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use",
-    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []

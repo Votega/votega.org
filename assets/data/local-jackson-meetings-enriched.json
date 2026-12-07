@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:30:46Z",
+  "generatedAt": "2026-12-07T22:41:12Z",
   "source": "Jackson County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Jackson County",
   "count": 25
@@ -8,23 +8,31 @@
  "summary": {
   "flags": [
    "budget",
+   "data-center",
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-03",
+  "lastActivity": "2026-12-07",
   "topicTotals": {
-   "comprehensive-plan": 12,
-   "contract": 7,
+   "appointment": 12,
+   "budget": 6,
+   "contract": 8,
+   "data-center": 1,
+   "comprehensive-plan": 11,
    "development": 6,
-   "rezoning": 14,
+   "rezoning": 13,
    "annexation": 4,
-   "appointment": 11,
-   "special-land-use": 4,
+   "special-land-use": 3,
    "local-taxes": 4,
-   "budget": 5,
-   "variance": 2
+   "variance": 1
   },
-  "dataCenterItems": [],
+  "dataCenterItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-12-07",
+    "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1973,plainText=false)"
+   }
+  ],
   "landUseItems": [
    {
     "title": "Planning Commission Meeting",
@@ -194,19 +202,6 @@
     ],
     "excerpt": "… Allan Johnston, 1141 Bolton-Gordon Road, Commerce; 1.5 acres (Map 012/Parcel 025F) Request to rezone from A-2 (Agricultural Rural Farm District) to MH (Manufactured Housing District) to facilitate a propert …",
     "excerptTerm": "rezon"
-   },
-   {
-    "title": "Planning Commission Meeting",
-    "date": "2026-05-28",
-    "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1854,plainText=false)",
-    "tags": [
-     "comprehensive-plan",
-     "rezoning",
-     "special-land-use",
-     "variance"
-    ],
-    "excerpt": "… hnston, 1141 Bolton-Gordon Road, Commerce; 1.5 acres (Map 012/Parcel 025F) Request to rezone from A-2 (Agricultural Rural Farm District) to MH (Manufactured Housing District) to facilitate a pro …",
-    "excerptTerm": "rezon"
    }
   ],
   "landUseMeetings": 16,
@@ -255,6 +250,14 @@
   "budgetItems": [
    {
     "title": "Board of Commissioners Meeting",
+    "date": "2026-12-07",
+    "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1973,plainText=false)",
+    "terms": [
+     "budget calendar"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Meeting",
     "date": "2026-09-21",
     "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1930,plainText=false)",
     "terms": [
@@ -300,12 +303,78 @@
     ]
    }
   ],
-  "budgetCitations": 5,
-  "landUseCitations": 16,
+  "budgetCitations": 6,
+  "landUseCitations": 15,
   "alprCitations": 0,
-  "dataCenterCitations": 0
+  "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "919",
+   "date": "2026-12-07",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Meeting",
+   "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1973,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1973,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 11036,
+   "pdfSha256": "d2547ea6ddc6a33612598d0565648375de8ed6faa3ace4f07842f41170eb5a4d",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "data-center": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "data-center"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "award of",
+    "budget calendar",
+    "contract",
+    "data center",
+    "reappoint"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… to address the board on any item that is not listed on this agenda. 6. Reports 7. Recognitions, Appointments, and Special Items A. Jackson County Airport Authority - 3 Year Term To reappoint t …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "budget calendar",
+     "excerpt": "… stently to support organizational business and decision-making. B. Jackson County FY2028 Budget Calendar The purpose of this agenda item is to request approval from the Board of Commissioner …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… for the development, review, and adoption of the County's FY2028 budget. C. Approval for Contract Award of RFP 260010 CI Work Release Transportation Bid Review to approve recommendation of contract aw …",
+     "context": "unknown"
+    },
+    "data-center": {
+     "term": "data center",
+     "excerpt": "… enance expenses associated with the consolidated agreement. O. Courthouse and Jail / 911 Data Center UPS Replacement The Department of Information Technology (DoIT) requests approval to replace …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use",
+    "data-center",
+    "budget"
+   ],
+   "dataCenterItems": [
+    {
+     "title": "Board of Commissioners Meeting",
+     "date": "2026-12-07",
+     "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1973,plainText=false)"
+    }
+   ]
+  },
   {
    "id": "963",
    "date": "2026-12-03",
@@ -1387,63 +1456,6 @@
    },
    "flags": [
     "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "889",
-   "date": "2026-05-28",
-   "body": "Planning Commission",
-   "title": "Planning Commission Meeting",
-   "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1854,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1854,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 5075,
-   "pdfSha256": "e39617583354cd4769ff340a18f58866d11bbf12b8c3a6a0c3819359fc49cc3f",
-   "topics": {
-    "comprehensive-plan": 1,
-    "rezoning": 1,
-    "special-land-use": 1,
-    "variance": 1
-   },
-   "tags": [
-    "comprehensive-plan",
-    "rezoning",
-    "special-land-use",
-    "variance"
-   ],
-   "matchedTerms": [
-    "comprehensive plan",
-    "future land use",
-    "rezon",
-    "special exception",
-    "variance"
-   ],
-   "topicExcerpts": {
-    "comprehensive-plan": {
-     "term": "future land use",
-     "excerpt": "… B) Request to change the Character Area Map from \"Suburban\" to \"Rural\" and change the Future Land Use Map from \"Residential\" to \"Agricultural/Forestry\" Jackson County Pl …",
-     "context": "unknown"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… hnston, 1141 Bolton-Gordon Road, Commerce; 1.5 acres (Map 012/Parcel 025F) Request to rezone from A-2 (Agricultural Rural Farm District) to MH (Manufactured Housing District) to facilitate a pro …",
-     "context": "agenda-action"
-    },
-    "special-land-use": {
-     "term": "special exception",
-     "excerpt": "… for comprehensive plan amendments, rezonings, special uses, variances, administrative variances, and special exceptions, and to correct minor inconsistencies in the existing code J. UDC Text Amendment: Amend …",
-     "context": "unknown"
-    },
-    "variance": {
-     "term": "variance",
-     "excerpt": "… e and standardize application requirements for comprehensive plan amendments, rezonings, special uses, variances, administrative variances, and special exceptions, and to correct minor inconsistenc …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "land-use"
    ],
    "dataCenterItems": []
   }

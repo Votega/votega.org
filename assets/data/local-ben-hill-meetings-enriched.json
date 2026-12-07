@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:31:34Z",
+  "generatedAt": "2026-12-07T22:41:12Z",
   "source": "Ben Hill County (htmltable agenda/minutes PDFs, poppler+OCR)",
   "place": "Ben Hill County",
-  "count": 12
+  "count": 13
  },
  "summary": {
   "flags": [
@@ -12,13 +12,13 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-10-06",
+  "lastActivity": "2026-11-03",
   "topicTotals": {
+   "local-taxes": 3,
    "comprehensive-plan": 3,
    "special-land-use": 4,
    "variance": 1,
    "appointment": 7,
-   "local-taxes": 2,
    "contract": 4,
    "data-center": 1,
    "budget": 1,
@@ -92,6 +92,16 @@
   "alprMeetings": 0,
   "localTaxItems": [
    {
+    "title": "November 3, 2026 Regular Monthly Meeting",
+    "date": "2026-11-03",
+    "sourceUrl": "https://www.benhillcounty-ga.gov/wp-content/uploads/2026/12/November2026monthlymeetingminutes.pdf",
+    "terms": [
+     "splost"
+    ],
+    "excerpt": "… way • Utilities relocation will start in about a month, waiting on approval from Fitzgerald Utilities • Road T-Splost construction 8-12 months with the project taking approximately 18 months New Business: Resolution By The Board o …",
+    "excerptTerm": "splost"
+   },
+   {
     "title": "August 13, 2026 Special Called Meeting",
     "date": "2026-08-13",
     "sourceUrl": "https://www.benhillcounty-ga.gov/wp-content/uploads/2026/09/specialcalledmeetingminutes08132026.doc.pdf",
@@ -110,7 +120,7 @@
     ]
    }
   ],
-  "localTaxCitations": 2,
+  "localTaxCitations": 3,
   "budgetItems": [
    {
     "title": "April 7, 2026 Regular Monthly Meeting",
@@ -130,6 +140,38 @@
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "2026-11-03-regular-monthly-meeting",
+   "date": "2026-11-03",
+   "body": "Board of Commissioners",
+   "title": "November 3, 2026 Regular Monthly Meeting",
+   "sourceUrl": "https://www.benhillcounty-ga.gov/wp-content/uploads/2026/12/November2026monthlymeetingminutes.pdf",
+   "textSource": "minutes",
+   "textSourceUrl": "https://www.benhillcounty-ga.gov/wp-content/uploads/2026/12/November2026monthlymeetingminutes.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 9271,
+   "pdfSha256": "47103b6a997b1c28b3fdfe82c9223863006c2cbe639cc05b1e64b61a6bb6e07b",
+   "topics": {
+    "local-taxes": 1
+   },
+   "tags": [
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "splost"
+   ],
+   "topicExcerpts": {
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… way • Utilities relocation will start in about a month, waiting on approval from Fitzgerald Utilities • Road T-Splost construction 8-12 months with the project taking approximately 18 months New Business: Resolution By The Board o …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "2026-10-06-regular-monthly-meeting",
    "date": "2026-10-06",

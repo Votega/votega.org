@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:30:27Z",
+  "generatedAt": "2026-12-07T22:41:07Z",
   "source": "Columbia County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Columbia County",
   "count": 25
@@ -12,16 +12,16 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-03",
+  "lastActivity": "2026-12-08",
   "topicTotals": {
    "rezoning": 18,
    "variance": 20,
-   "contract": 12,
+   "contract": 11,
    "data-center": 1,
    "development": 4,
    "special-land-use": 8,
    "appointment": 3,
-   "alpr": 2,
+   "alpr": 1,
    "local-taxes": 2
   },
   "dataCenterItems": [
@@ -254,19 +254,9 @@
     ],
     "excerpt": "… (H1f) Authorization of Payment to Mainline Information Systems for Unitrends Appliance g. (H1g) Purchase of Genetec Servers from Dell for Life Cycle Replacement h. (H1h) Deductive Change Order 01 with R.D. Brown for the Sheri …",
     "excerptTerm": "genetec"
-   },
-   {
-    "title": "Board of Commissioners Meeting",
-    "date": "2026-06-16",
-    "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13650,plainText=false)",
-    "terms": [
-     "genetec"
-    ],
-    "excerpt": "… r Munis 2026-2027 Authorization of Payment g. (H1g) Agreement Renewal Number Four with A3 Communications for Genetec Video Management System Support h. (H1h) Agreement Renewal Number Two with Structure Med …",
-    "excerptTerm": "genetec"
    }
   ],
-  "alprMeetings": 2,
+  "alprMeetings": 1,
   "localTaxItems": [
    {
     "title": "Board of Commissioners Meeting",
@@ -292,10 +282,28 @@
   "budgetItems": [],
   "budgetCitations": 0,
   "landUseCitations": 22,
-  "alprCitations": 2,
+  "alprCitations": 1,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "2564",
+   "date": "2026-12-08",
+   "body": "Board of Commissioners",
+   "title": "Audit Committee",
+   "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13980,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13980,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 3398,
+   "pdfSha256": "3cede70881446dfd4725f6d1690a81b7327c839a167efc6ce417e2d808535238",
+   "topics": {},
+   "tags": [],
+   "matchedTerms": [],
+   "topicExcerpts": {},
+   "flags": [],
+   "dataCenterItems": []
+  },
   {
    "id": "2630",
    "date": "2026-12-03",
@@ -1422,47 +1430,6 @@
    },
    "flags": [
     "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2585",
-   "date": "2026-06-16",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners Meeting",
-   "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13650,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13650,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 9079,
-   "pdfSha256": "5bd48bd335c2c716e78668a104d472c6b0ef4332a4a8c314f45b8b6641e4290e",
-   "topics": {
-    "alpr": 1,
-    "contract": 1
-   },
-   "tags": [
-    "alpr",
-    "contract"
-   ],
-   "matchedTerms": [
-    "contract",
-    "genetec",
-    "procurement"
-   ],
-   "topicExcerpts": {
-    "alpr": {
-     "term": "genetec",
-     "excerpt": "… r Munis 2026-2027 Authorization of Payment g. (H1g) Agreement Renewal Number Four with A3 Communications for Genetec Video Management System Support h. (H1h) Agreement Renewal Number Two with Structure Med …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "procurement",
-     "excerpt": "… G Property and Liability Insurance Renewal d. (H1d) Revision of the Comprehensive Policy Manual Number 603.1 Procurement e. (H1e) Uniform Rental Services Agreement with Cintas Corporation f. (H1f) Tyler Munis 2026-20 …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "alpr"
    ],
    "dataCenterItems": []
   }

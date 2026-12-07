@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:30:26Z",
+  "generatedAt": "2026-12-07T22:41:07Z",
   "source": "City of Carrollton (gdrive agenda/minutes PDFs, poppler+OCR)",
   "place": "City of Carrollton",
-  "count": 23
+  "count": 24
  },
  "summary": {
   "flags": [
@@ -12,12 +12,12 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-19",
+  "lastActivity": "2026-12-07",
   "topicTotals": {
-   "appointment": 12,
+   "appointment": 13,
+   "development": 7,
+   "rezoning": 18,
    "budget": 4,
-   "development": 6,
-   "rezoning": 17,
    "annexation": 6,
    "local-taxes": 2,
    "alpr": 1,
@@ -25,6 +25,15 @@
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "City Council 2026-12-07",
+    "date": "2026-12-07",
+    "sourceUrl": "https://drive.google.com/file/d/1F2cWVPFmoIYBNFoHkcBCs_HMmyZ_L67s/view",
+    "tags": [
+     "development",
+     "rezoning"
+    ]
+   },
    {
     "title": "City Council Work Session 2026-11-19",
     "date": "2026-11-19",
@@ -174,7 +183,7 @@
     ]
    }
   ],
-  "landUseMeetings": 17,
+  "landUseMeetings": 18,
   "alprItems": [
    {
     "title": "City Council Work Session 2026-03-19",
@@ -247,11 +256,60 @@
    }
   ],
   "budgetCitations": 4,
-  "landUseCitations": 17,
+  "landUseCitations": 18,
   "alprCitations": 1,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "2026-12-07",
+   "date": "2026-12-07",
+   "body": "City Council",
+   "title": "City Council 2026-12-07",
+   "sourceUrl": "https://drive.google.com/file/d/1F2cWVPFmoIYBNFoHkcBCs_HMmyZ_L67s/view",
+   "textSource": "agenda",
+   "textSourceUrl": "https://drive.google.com/file/d/1F2cWVPFmoIYBNFoHkcBCs_HMmyZ_L67s/view",
+   "textMethod": "pdftotext",
+   "textChars": 3071,
+   "pdfSha256": "fc232589d9c15e6075ee72e5f0064da7c16d309077d103b0934794dbfe17ac1d",
+   "topics": {
+    "appointment": 1,
+    "development": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "appointment",
+    "development",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "mixed use",
+    "rezon"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… Work Session and will be presented for consideration as a single item and as one vote.) 4.A Board Appointments: Downtown Advisory Board (2) 43 …",
+     "context": "public-comment"
+    },
+    "development": {
+     "term": "mixed use",
+     "excerpt": "… 116 Lucille Avenue Rezoning 3. Request From M-1 (Light Industry) to Mixed Use PD 8 – 42 App …",
+     "context": "public-comment"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… - 502 Bradley Street & 116 Lucille Avenue Rezoning 3. Request From M-1 (Light Industry) to Mixed Use PD …",
+     "context": "public-comment"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": [],
+   "agendaPacketTrimmed": true
+  },
   {
    "id": "2026-11-19",
    "date": "2026-11-19",

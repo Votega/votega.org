@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:39:37Z",
+  "generatedAt": "2026-12-07T22:49:14Z",
   "source": "Spalding County (granicus agenda HTML)",
   "place": "Spalding County",
   "count": 25
@@ -11,19 +11,29 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-17",
+  "lastActivity": "2026-12-07",
   "topicTotals": {
+   "local-taxes": 9,
+   "rezoning": 8,
    "variance": 5,
    "development": 4,
-   "local-taxes": 8,
-   "rezoning": 7,
    "appointment": 5,
    "budget": 2,
-   "contract": 11,
+   "contract": 10,
    "special-land-use": 5
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Board of Commissioners - Regular Meeting",
+    "date": "2026-12-07",
+    "sourceUrl": "https://spaldingcounty.granicus.com/AgendaViewer.php?view_id=1&event_id=931",
+    "tags": [
+     "rezoning"
+    ],
+    "excerpt": "… ing, Article 4-General Procedures, revising application withdrawal procedures. 8. Second Reading: Rezoning of 1394 Carter Road, Owner Andrew Smith, from R-1 Single Family Residential to AR-1 Agricultural and Res …",
+    "excerptTerm": "rezon"
+   },
    {
     "title": "Planning Commission",
     "date": "2026-11-17",
@@ -136,10 +146,21 @@
     "excerptTerm": "warehouse"
    }
   ],
-  "landUseMeetings": 10,
+  "landUseMeetings": 11,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
+   {
+    "title": "Board of Commissioners - Regular Meeting",
+    "date": "2026-12-07",
+    "sourceUrl": "https://spaldingcounty.granicus.com/AgendaViewer.php?view_id=1&event_id=931",
+    "terms": [
+     "referendum",
+     "splost"
+    ],
+    "excerpt": "… s Center. 4. Consider approval of Resolution 2026-RES-034 Accepting and Establishing the Official SPLOST Referendum and Authorized Project Record. 5. Consider approval of the 2026 Georgia Rehoused Recipient Grant A …",
+    "excerptTerm": "splost"
+   },
    {
     "title": "Board of Commissioners - Extraordinary Session",
     "date": "2026-11-16",
@@ -215,7 +236,7 @@
     "excerptTerm": "referendum"
    }
   ],
-  "localTaxCitations": 8,
+  "localTaxCitations": 9,
   "budgetItems": [
    {
     "title": "Board of Commissioners - Regular Meeting",
@@ -239,11 +260,53 @@
    }
   ],
   "budgetCitations": 2,
-  "landUseCitations": 10,
+  "landUseCitations": 11,
   "alprCitations": 0,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "931",
+   "date": "2026-12-07",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners - Regular Meeting",
+   "sourceUrl": "https://spaldingcounty.granicus.com/AgendaViewer.php?view_id=1&event_id=931",
+   "textSource": "agenda",
+   "textSourceUrl": "https://spaldingcounty.granicus.com/AgendaViewer.php?view_id=1&event_id=931",
+   "textMethod": "pdftotext",
+   "textChars": 5789,
+   "contentSha256": "bcb2689c8b2e54aa8f6c8e08b20e4eb0665d3646124e304e6e5d100281df3059",
+   "topics": {
+    "local-taxes": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "local-taxes",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "referendum",
+    "rezon",
+    "splost"
+   ],
+   "topicExcerpts": {
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… s Center. 4. Consider approval of Resolution 2026-RES-034 Accepting and Establishing the Official SPLOST Referendum and Authorized Project Record. 5. Consider approval of the 2026 Georgia Rehoused Recipient Grant A …",
+     "context": "agenda-action"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… ing, Article 4-General Procedures, revising application withdrawal procedures. 8. Second Reading: Rezoning of 1394 Carter Road, Owner Andrew Smith, from R-1 Single Family Residential to AR-1 Agricultural and Res …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1043",
    "date": "2026-11-17",
@@ -1182,36 +1245,6 @@
    "flags": [
     "land-use"
    ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1038",
-   "date": "2026-07-27",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners - Special Called Meeting",
-   "sourceUrl": "https://spaldingcounty.granicus.com/AgendaViewer.php?view_id=1&event_id=1038",
-   "textSource": "agenda",
-   "textSourceUrl": "https://spaldingcounty.granicus.com/AgendaViewer.php?view_id=1&event_id=1038",
-   "textMethod": "pdftotext",
-   "textChars": 1490,
-   "contentSha256": "234bf300199746c7106fd64a1ecf9a3366a28d879d5730850687dd84426f52d2",
-   "topics": {
-    "contract": 1
-   },
-   "tags": [
-    "contract"
-   ],
-   "matchedTerms": [
-    "contract"
-   ],
-   "topicExcerpts": {
-    "contract": {
-     "term": "contract",
-     "excerpt": "… ner Reginald Watts to lead the Pledge to the Flag. IV. AGENDA ITEMS 1. Consider Juvenile Indigent Defense Contract with Childress & Justice, LLC. 2. Consider approval of Master Service Agreement for Guardian Ad Litem Service …",
-     "context": "unknown"
-    }
-   },
-   "flags": [],
    "dataCenterItems": []
   }
  ]

@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:30:46Z",
+  "generatedAt": "2026-12-07T22:41:11Z",
   "source": "City of Dalton (teammunicode agenda/minutes PDFs, poppler+OCR)",
   "place": "City of Dalton",
-  "count": 5
+  "count": 6
  },
  "summary": {
   "flags": [
@@ -11,11 +11,11 @@
    "data-center",
    "land-use"
   ],
-  "lastActivity": "2026-11-16",
+  "lastActivity": "2026-12-07",
   "topicTotals": {
+   "budget": 4,
+   "contract": 5,
    "appointment": 2,
-   "budget": 3,
-   "contract": 4,
    "data-center": 1,
    "development": 1
   },
@@ -44,6 +44,17 @@
   "localTaxItems": [],
   "localTaxCitations": 0,
   "budgetItems": [
+   {
+    "title": "Mayor and Council Meeting",
+    "date": "2026-12-07",
+    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-a1a1edf488fe43f1809b5176c228b1ea.pdf",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision"
+    ],
+    "excerpt": "… Seven (7) Various Locations 12. Resolution 26-24 Acceptance of Right-of-Way Deed - Riverburch Parkway 13. FY2026 Budget Amendment #4 Supplemental Business Announcements: 14. The Mayor and Council Meeting scheduled for Monday, December 21, 2026 …",
+    "excerptTerm": "budget amendment"
+   },
    {
     "title": "Mayor and Council Meeting",
     "date": "2026-11-16",
@@ -86,12 +97,53 @@
     ]
    }
   ],
-  "budgetCitations": 3,
+  "budgetCitations": 4,
   "landUseCitations": 1,
   "alprCitations": 0,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "170",
+   "date": "2026-12-07",
+   "body": "Mayor and Council",
+   "title": "Mayor and Council Meeting",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-a1a1edf488fe43f1809b5176c228b1ea.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-a1a1edf488fe43f1809b5176c228b1ea.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 2555,
+   "pdfSha256": "39fb9e689a2528ebc6b5e4e70f30627b963e636e09d5ea75164f17ec39c5bcbb",
+   "topics": {
+    "budget": 1,
+    "contract": 1
+   },
+   "tags": [
+    "budget",
+    "contract"
+   ],
+   "matchedTerms": [
+    "budget amendment",
+    "budget-then-decision",
+    "contract"
+   ],
+   "topicExcerpts": {
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… Seven (7) Various Locations 12. Resolution 26-24 Acceptance of Right-of-Way Deed - Riverburch Parkway 13. FY2026 Budget Amendment #4 Supplemental Business Announcements: 14. The Mayor and Council Meeting scheduled for Monday, December 21, 2026 …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… lications 9. Review of (144) 2027 Alcohol Beverage License Application Renewals 10. Dilbeck Mowing & Landscaping Contract - Three (3) Cemetery Locations 11. Dilbeck Mowing & Landscaping Contract - Seven (7) Various Locations 12. Resolu …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "180",
    "date": "2026-11-16",

@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:31:34Z",
+  "generatedAt": "2026-12-07T22:41:12Z",
   "source": "Polk County (revize agenda/minutes PDFs, poppler+OCR)",
   "place": "Polk County",
   "count": 25
@@ -14,12 +14,12 @@
   ],
   "lastActivity": "2026-12-01",
   "topicTotals": {
-   "appointment": 5,
+   "appointment": 4,
    "contract": 3,
    "special-land-use": 1,
-   "budget": 7,
-   "local-taxes": 8,
-   "alpr": 1,
+   "alpr": 2,
+   "budget": 6,
+   "local-taxes": 7,
    "variance": 4,
    "development": 2,
    "comprehensive-plan": 1
@@ -99,6 +99,16 @@
   "landUseMeetings": 7,
   "alprItems": [
    {
+    "title": "Finance Committee Minutes - November 9, 2026",
+    "date": "2026-11-09",
+    "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Finance%20Committee%20Minutes%20November%2009,%202026.pdf",
+    "terms": [
+     "body cam"
+    ],
+    "excerpt": "… he Committee aware of additional unforeseen costs resulting from issues with the Axis project to replace vehicle and body cameras for the Police Department and Sheriff’s Office informing them that he is going to seek reimbursement of the addi …",
+    "excerptTerm": "body cam"
+   },
+   {
     "title": "Public Safety Committee Minutes - October 19, 2026",
     "date": "2026-10-19",
     "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Public%20Safety%20Committee%20Minutes%20October%2019,%202026.pdf",
@@ -109,7 +119,7 @@
     "excerptTerm": "flock"
    }
   ],
-  "alprMeetings": 1,
+  "alprMeetings": 2,
   "localTaxItems": [
    {
     "title": "Regular Meeting Minutes - November 3, 2026",
@@ -176,20 +186,9 @@
     "terms": [
      "splost"
     ]
-   },
-   {
-    "title": "Regular Meeting Minutes - June 2, 2026",
-    "date": "2026-06-02",
-    "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Minutes%20of%20June%2002,%202026.pdf",
-    "terms": [
-     "homestead option sales tax",
-     "lhost"
-    ],
-    "excerpt": "… unanimously. 5. Consider a proposed Resolution requesting the assistance of our local legislators regarding a Local Homestead Option Sales Tax (LHOST). Chairman Thaxton called for a Motion. Motion was made by Commissioner Paschal to approve the proposed …",
-    "excerptTerm": "homestead option sales tax"
    }
   ],
-  "localTaxCitations": 8,
+  "localTaxCitations": 7,
   "budgetItems": [
    {
     "title": "Regular Meeting Minutes - November 3, 2026",
@@ -257,22 +256,11 @@
     ],
     "excerpt": "… hey had no issue with adding the $6,000.00 back to the budget so, as a formality, he is making the Board aware that the budget has been amended to include this. He also mentioned that he has reviewed the new digest numbers received from Chief Appraiser Dana Shell …",
     "excerptTerm": "budget-then-decision"
-   },
-   {
-    "title": "Regular Meeting Minutes - June 2, 2026",
-    "date": "2026-06-02",
-    "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Minutes%20of%20June%2002,%202026.pdf",
-    "terms": [
-     "budget work session",
-     "budget-then-decision"
-    ],
-    "excerpt": "… candidates on their campaigns. Commissioner Floyd echoed Commissioner McElwee’s comments and reminded everyone of the Budget Work Session scheduled for Friday, June 05 at 9:00 a.m. Commissioner Paschal expressed his appreciation to all of those in attendan …",
-    "excerptTerm": "budget work session"
    }
   ],
-  "budgetCitations": 7,
+  "budgetCitations": 6,
   "landUseCitations": 7,
-  "alprCitations": 1,
+  "alprCitations": 2,
   "dataCenterCitations": 0
  },
  "meetings": [
@@ -358,6 +346,38 @@
    "matchedTerms": [],
    "topicExcerpts": {},
    "flags": [],
+   "dataCenterItems": []
+  },
+  {
+   "id": "2026-11-09-finance-committee",
+   "date": "2026-11-09",
+   "body": "Finance Committee",
+   "title": "Finance Committee Minutes - November 9, 2026",
+   "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Finance%20Committee%20Minutes%20November%2009,%202026.pdf",
+   "textSource": "minutes",
+   "textSourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Finance%20Committee%20Minutes%20November%2009,%202026.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 2240,
+   "pdfSha256": "2659dfaa5a0f52cedd97c3a7cbcef8de85685ba820550a8b5a162a3849bcd973",
+   "topics": {
+    "alpr": 1
+   },
+   "tags": [
+    "alpr"
+   ],
+   "matchedTerms": [
+    "body cam"
+   ],
+   "topicExcerpts": {
+    "alpr": {
+     "term": "body cam",
+     "excerpt": "… he Committee aware of additional unforeseen costs resulting from issues with the Axis project to replace vehicle and body cameras for the Police Department and Sheriff’s Office informing them that he is going to seek reimbursement of the addi …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "alpr"
+   ],
    "dataCenterItems": []
   },
   {
@@ -1040,57 +1060,6 @@
    },
    "flags": [
     "budget"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2026-06-02",
-   "date": "2026-06-02",
-   "body": "Board of Commissioners",
-   "title": "Regular Meeting Minutes - June 2, 2026",
-   "sourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Minutes%20of%20June%2002,%202026.pdf",
-   "textSource": "minutes",
-   "textSourceUrl": "https://www.polkga.org/Documents/Government/Minutes%20and%20Agendas/Regular%20Meeting%20Minutes%20of%20June%2002,%202026.pdf",
-   "textMethod": "pdftotext",
-   "textChars": 5634,
-   "pdfSha256": "16c749d733269e1165bb96a19cf13f790547d1cf8da3c9d64bd274960313a157",
-   "topics": {
-    "appointment": 1,
-    "budget": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "appointment",
-    "budget",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "appoint",
-    "budget work session",
-    "budget-then-decision",
-    "homestead option sales tax",
-    "lhost"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… located in the southwest corner of Polk County. Second by Commissioner McElwee. Motion unanimously. 4. Consider an appointment of Police Chief Kiki Evans to the Highland Rivers Behavioral Health Board. Assistant County Manager Connor …",
-     "context": "agenda-action"
-    },
-    "budget": {
-     "term": "budget work session",
-     "excerpt": "… candidates on their campaigns. Commissioner Floyd echoed Commissioner McElwee’s comments and reminded everyone of the Budget Work Session scheduled for Friday, June 05 at 9:00 a.m. Commissioner Paschal expressed his appreciation to all of those in attendan …",
-     "context": "agenda-action"
-    },
-    "local-taxes": {
-     "term": "homestead option sales tax",
-     "excerpt": "… unanimously. 5. Consider a proposed Resolution requesting the assistance of our local legislators regarding a Local Homestead Option Sales Tax (LHOST). Chairman Thaxton called for a Motion. Motion was made by Commissioner Paschal to approve the proposed …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "budget",
-    "local-taxes"
    ],
    "dataCenterItems": []
   }
