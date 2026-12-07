@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-07T05:12:43.752337+00:00",
+    "generatedAt": "2026-12-07T17:53:46.786247+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,20 +24,33 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 124,
+    "count": 126,
     "windowDays": 45,
     "entityTagged": 78,
     "topicCounts": {
+      "education": 14,
       "elections": 32,
-      "healthcare": 18,
-      "education": 12,
+      "ethics": 6,
+      "healthcare": 17,
       "courts": 7,
-      "ethics": 5,
       "budget": 10
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000264": {
+      "name": "Jon Ossoff",
+      "url": null,
+      "bioguideId": "O000174"
+    },
+    "vg-ga-p-000039": {
+      "name": "Chris Carr",
+      "url": null,
+      "rosterId": "ocd-person/57002bfc-2ba0-48cd-85d4-94673c5bf75a",
+      "candidateIds": [
+        "challenger-chris-carr-gov-2026"
+      ]
+    },
     "vg-ga-p-000334": {
       "name": "Katherine E. Juhan-Arnold",
       "url": null,
@@ -45,15 +58,10 @@
         "challenger-katherine-juhan-arnold-agcom-2026"
       ]
     },
-    "vg-ga-p-000251": {
-      "name": "Brian Jack",
+    "vg-ga-p-000262": {
+      "name": "Lucy McBath",
       "url": null,
-      "bioguideId": "J000311"
-    },
-    "vg-ga-p-000264": {
-      "name": "Jon Ossoff",
-      "url": null,
-      "bioguideId": "O000174"
+      "bioguideId": "M001208"
     },
     "vg-ga-p-000024": {
       "name": "Brian Kemp",
@@ -73,23 +81,10 @@
         "challenger-buddy-carter-senate-2026"
       ]
     },
-    "vg-ga-p-000039": {
-      "name": "Chris Carr",
-      "url": null,
-      "rosterId": "ocd-person/57002bfc-2ba0-48cd-85d4-94673c5bf75a",
-      "candidateIds": [
-        "challenger-chris-carr-gov-2026"
-      ]
-    },
     "vg-ga-p-000254": {
       "name": "Nikema Williams",
       "url": null,
       "bioguideId": "W000788"
-    },
-    "vg-ga-p-000262": {
-      "name": "Lucy McBath",
-      "url": null,
-      "bioguideId": "M001208"
     },
     "vg-ga-p-000160": {
       "name": "Mike Cheokas",
@@ -184,6 +179,68 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "857d32804a53",
+      "title": "Georgia won the final SEC Championship. Southern football fans say goodbye to an annual tradition",
+      "url": "https://www.gpb.org/news/2026/12/07/georgia-won-the-final-sec-championship-southern-football-fans-say-goodbye-annual",
+      "source": "GPB News",
+      "publishedAt": "2026-12-07T16:19:20+00:00",
+      "snippet": "On Saturday, the No. 1-ranked Georgia Bulldogs won the final SEC Championship game as college football moves to a 24-team playoff in 2027.",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
+      "id": "8b9925177f7c",
+      "title": "Sen. Ossoff-Backed Bipartisan Bill to Bolster Georgia’s Economic Development Signed into Law",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-backed-bipartisan-bill-to-bolster-georgias-economic-development-signed-into-law/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-07T15:40:48+00:00",
+      "snippet": "Washington, D.C. — A bipartisan bill cosponsored by U.S. Senator Jon Ossoff to bolster American manufacturing and economic development has been signed into law. The bipartisan Critical Infrastructure ",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
+      "id": "21ffaaafac38",
+      "title": "GPB morning headlines for December 7, 2026",
+      "url": "https://www.gpb.org/news/2026/12/07/gpb-morning-headlines-for-december-7-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-07T14:09:07+00:00",
+      "snippet": "Last week, Google celebrated the ongoing construction of a data center near Augusta. Days later, it announced plans to add another one in the Effingham County city of Rincon; Governor-elect Keisha Lan",
+      "entityIds": [],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "58354d3197aa",
+      "title": "UGA forecast: recession risk falls but remains high as economy leans on AI and wealthier consumers",
+      "url": "https://capitol-beat.org/2026/12/uga-forecast-recession-risk-falls-but-remains-high-as-economy-leans-on-ai-and-wealthier-consumers/?utm_source=rss&utm_medium=rss&utm_campaign=uga-forecast-recession-risk-falls-but-remains-high-as-economy-leans-on-ai-and-wealthier-consumers",
+      "source": "Capitol Beat",
+      "publishedAt": "2026-12-07T13:51:34+00:00",
+      "snippet": "ATLANTA — The chance of a recession hitting Georgia next year is more than double that of an average year, but the state has pulled back from the precipice, according to economists at the University o",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
+      "id": "646824c6867e",
+      "title": "Carr Indicts Three in Cobb County for Retail Theft Scheme Targeting Harbor Freight",
+      "url": "https://law.georgia.gov/press-releases/2026-12-07/carr-indicts-three-cobb-county-retail-theft-scheme-targeting-harbor",
+      "source": "Attorney General Chris Carr (press)",
+      "publishedAt": "2026-12-07T12:00:00+00:00",
+      "snippet": "COBB COUNTY, GEORGIA – Georgia Attorney General Chris Carr today announced that his Organized Retail Crime Unit has secured a new indictment in Cobb County charging three individuals with Racketeering",
+      "entityIds": [
+        "vg-ga-p-000039"
+      ],
+      "topics": [
+        "ethics"
+      ]
+    },
+    {
       "id": "8c1da8865da6",
       "title": "Furor over newly elected Democrats shows weakened parties",
       "url": "https://thecurrentga.org/2026/12/05/furor-over-newly-elected-democrats-shows-weakened-parties/",
@@ -217,18 +274,6 @@
       "publishedAt": "2026-12-05T15:34:12+00:00",
       "snippet": "A technician sustained minor injuries during a 45-minute fire fueled by radiological material while processing Mark-18A targets at the Savannah River National Laboratory in Aiken, South Carolina.\nThe ",
       "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "46411060a30f",
-      "title": "It's not easy being Mr. Darcy",
-      "url": "https://www.gpb.org/news/2026/12/05/its-not-easy-being-mr-darcy",
-      "source": "GPB News",
-      "publishedAt": "2026-12-05T12:00:09+00:00",
-      "snippet": "A convincing Pride and Prejudice adaptation comes down to a convincing Darcy. The new Netflix adaptation starring Emma Corrin as Lizzie and Jack Lowden as Darcy doesn't have enough spark.",
-      "entityIds": [
-        "vg-ga-p-000251"
-      ],
       "topics": []
     },
     {
@@ -266,6 +311,18 @@
       "topics": [
         "education"
       ]
+    },
+    {
+      "id": "090a6ed7529f",
+      "title": "Forbes: ‘Another Hearing To Slander Unions’: Lucy McBath Torches GOP Over Hearing On PRO Act",
+      "url": "https://mcbath.house.gov/2026/12/04/forbes-another-hearing-to-slander-unions-lucy-mcbath-torches-gop-over-hearing-on-pro-act/",
+      "source": "Rep. Lucy McBath (GA-06, press)",
+      "publishedAt": "2026-12-04T14:22:32+00:00",
+      "snippet": "",
+      "entityIds": [
+        "vg-ga-p-000262"
+      ],
+      "topics": []
     },
     {
       "id": "05d433ea3d72",
@@ -911,18 +968,6 @@
       ]
     },
     {
-      "id": "1b740cb4c1a8",
-      "title": "Board of Regents elects new leadership for 2027",
-      "url": "https://capitol-beat.org/2026/11/board-of-regents-elects-new-leadership-for-2027/?utm_source=rss&utm_medium=rss&utm_campaign=board-of-regents-elects-new-leadership-for-2027",
-      "source": "Capitol Beat",
-      "publishedAt": "2026-11-20T17:35:27+00:00",
-      "snippet": "ATLANTA — Two Bulldogs will take leadership roles at the Georgia Board of Regents next year, after the body elected Dr. Deep J. Shah, a primary care physician, as the incoming chair and retired real e",
-      "entityIds": [],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
       "id": "2ec9afb5de7e",
       "title": "Congresswoman Nikema Williams Leads Push to Restore CDC’s Drowning Prevention Program",
       "url": "https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-leads-push-to-restore-cdcs-drowning-prevention-program",
@@ -1177,18 +1222,6 @@
       "topics": []
     },
     {
-      "id": "7f4c017244ec",
-      "title": "Carr: $12 Million in Restitution and Lease Forgiveness for Georgians Misled by Acima Rental Agreements",
-      "url": "https://law.georgia.gov/press-releases/2026-11-17/carr-12-million-restitution-and-lease-forgiveness-georgians-misled-acima",
-      "source": "Attorney General Chris Carr (press)",
-      "publishedAt": "2026-11-17T12:00:00+00:00",
-      "snippet": "ATLANTA, GA — Georgia Attorney General Chris Carr has secured more than $12 million in restitution and loan forgiveness for over 17,000 Georgia consumers as part of a multistate settlement agreement w",
-      "entityIds": [
-        "vg-ga-p-000039"
-      ],
-      "topics": []
-    },
-    {
       "id": "9a263b80641c",
       "title": "Georgia begins construction on new psychiatric hospital for prisoners",
       "url": "https://georgiarecorder.com/2026/11/17/georgia-begins-construction-on-new-forensic-psychiatric-hospital-for-prisoners/",
@@ -1302,20 +1335,6 @@
         "vg-ga-p-000264"
       ],
       "topics": []
-    },
-    {
-      "id": "f6e8feae99bb",
-      "title": "Sens. Ossoff Continuing Push to Ban Health Insurance Companies from Denying or Delaying Needed Health Care",
-      "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-continuing-push-to-ban-health-insurance-companies-from-denying-or-delaying-needed-health-care/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-11-13T14:57:25+00:00",
-      "snippet": "This year, Sen. Ossoff has offered two Senate amendments to ban insurance companies from denying or delaying needed care Washington, D.C. — U.S. Senator Jon Ossoff is continuing his work to ban health",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": [
-        "healthcare"
-      ]
     },
     {
       "id": "2e9865f3878f",
