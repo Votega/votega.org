@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-08T05:54:53.541683+00:00",
+    "generatedAt": "2026-12-08T17:27:59.100276+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,31 +24,29 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 128,
+    "count": 126,
     "windowDays": 45,
-    "entityTagged": 79,
+    "entityTagged": 78,
     "topicCounts": {
-      "elections": 33,
-      "education": 15,
+      "education": 14,
+      "budget": 11,
+      "healthcare": 18,
       "ethics": 6,
-      "healthcare": 17,
-      "courts": 7,
-      "budget": 10
+      "elections": 29,
+      "courts": 7
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
-    "vg-ga-p-000335": {
-      "name": "Keisha Lance Bottoms",
-      "url": null,
-      "candidateIds": [
-        "challenger-keisha-bottoms-gov-2026"
-      ]
-    },
     "vg-ga-p-000264": {
       "name": "Jon Ossoff",
       "url": null,
       "bioguideId": "O000174"
+    },
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000039": {
       "name": "Chris Carr",
@@ -69,11 +67,6 @@
       "name": "Lucy McBath",
       "url": null,
       "bioguideId": "M001208"
-    },
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
-      "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000263": {
       "name": "Raphael G. Warnock",
@@ -133,6 +126,13 @@
         "challenger-mike-collins-senate-2026"
       ]
     },
+    "vg-ga-p-000335": {
+      "name": "Keisha Lance Bottoms",
+      "url": null,
+      "candidateIds": [
+        "challenger-keisha-bottoms-gov-2026"
+      ]
+    },
     "vg-ga-p-000021": {
       "name": "Brad Raffensperger",
       "url": null,
@@ -179,66 +179,76 @@
   "mergedEntities": {},
   "items": [
     {
-      "id": "25aaba305dd8",
-      "title": "Gov.-elect Keisha Lance Bottoms addresses new and returning legislators in Athens",
-      "url": "https://www.gpb.org/news/2026/12/07/gov-elect-keisha-lance-bottoms-addresses-new-and-returning-legislators-in-athens",
-      "source": "GPB News",
-      "publishedAt": "2026-12-07T20:59:00+00:00",
-      "snippet": "Gov.-elect Keisha Lance Bottoms addressed new and returning lawmakers in Athens on Sunday at the biennial legislative training institute.",
+      "id": "12a8727ba29b",
+      "title": "Sen. Ossoff Working Across the Aisle to Help Solve Georgia Mail Delays, Hold USPS Leadership Accountable for Poor Performance",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-working-across-the-aisle-to-help-solve-georgia-mail-delays-hold-usps-leadership-accountable-for-poor-performance/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-08T16:06:27+00:00",
+      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff is backing a bipartisan bill to hold U.S. Postal Service leadership accountable for poor performance. Sen. Ossoff recently cosponsored the bipartisan No Bonu",
       "entityIds": [
-        "vg-ga-p-000335"
+        "vg-ga-p-000264"
       ],
-      "topics": [
-        "elections"
-      ]
+      "topics": []
     },
     {
-      "id": "191c8cf3f970",
-      "title": "North Georgia's McCaysville presses on with annual tradition amid ongoing recovery from floods",
-      "url": "https://www.gpb.org/news/2026/12/07/north-georgias-mccaysville-presses-on-annual-tradition-amid-ongoing-recovery-floods",
+      "id": "9bb0e590cbf2",
+      "title": "GPB morning headlines for December 8, 2026",
+      "url": "https://www.gpb.org/news/2026/12/08/gpb-morning-headlines-for-december-8-2026",
       "source": "GPB News",
-      "publishedAt": "2026-12-07T20:33:00+00:00",
-      "snippet": "Businesses and churches still remain closed in McCaysville. But on Saturday, over 100 people lined the downtown streets for the parade, cheering on the high school bands and homemade floats. GPB's Sof",
+      "publishedAt": "2026-12-08T14:19:58+00:00",
+      "snippet": "Tuesday, Dec. 8, is the last day for Georgia military families to enroll in a program that helps match patients with providers; Georgia Tech’s senior engineering students showcased their solutions to ",
       "entityIds": [],
       "topics": [
         "education"
       ]
     },
     {
-      "id": "feb606adc049",
-      "title": "GPB evening headlines for December 7, 2026",
-      "url": "https://www.gpb.org/news/2026/12/07/gpb-evening-headlines-for-december-7-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-07T20:25:06+00:00",
-      "snippet": "Governor-elect Keisha Lance Bottoms addressed new and returning lawmakers at the biennial legislative training institute.\nFlooding hit parts of north Georgia last night, including McCaysville, still r",
+      "id": "603a34d6d0d9",
+      "title": "Gov. Kemp: November Tax Revenues Up 1.4%; Adjusted Year-to-Date Revenues Up 4.1%",
+      "url": "https://gov.georgia.gov/press-releases/2026-12-08/gov-kemp-november-tax-revenues-14-adjusted-year-date-revenues-41",
+      "source": "Gov. Brian Kemp (press)",
+      "publishedAt": "2026-12-08T12:00:00+00:00",
+      "snippet": "ATLANTA – The State of Georgia’s net tax collections during the month of November totaled roughly $2.43 billion, for an increase of $34.5 million, or 1.4%, compared to FY 2026, when net tax collection",
       "entityIds": [
-        "vg-ga-p-000335"
+        "vg-ga-p-000024"
       ],
       "topics": [
-        "elections"
+        "budget"
       ]
     },
     {
-      "id": "ccf7c6373eeb",
-      "title": "Georgia Today: Winter weather; Second Google data center; GHSA Flag Football",
-      "url": "https://www.gpb.org/news/2026/12/07/georgia-today-winter-weather-second-google-data-center-ghsa-flag-football",
+      "id": "622ef8d62e9e",
+      "title": "The GHSA Flag Football Championships kick off Tuesday in Atlanta. Here's what to expect",
+      "url": "https://www.gpb.org/news/2026/12/08/the-ghsa-flag-football-championships-kick-off-tuesday-in-atlanta-heres-what-expect",
       "source": "GPB News",
-      "publishedAt": "2026-12-07T19:46:49+00:00",
-      "snippet": "On the Dec. 7 edition: Sunday's heavy rains caused more flooding in parts of North Georgia; Google plans to build yet another data center in the state; and the final SEC Championship was Saturday.",
+      "publishedAt": "2026-12-08T09:48:00+00:00",
+      "snippet": "The GHSA Flag Football Championships kick off Tuesday at Mercedes-Benz Stadium in Atlanta where 10 teams will compete in back-to-back games.",
       "entityIds": [],
       "topics": []
     },
     {
-      "id": "857d32804a53",
-      "title": "Georgia won the final SEC Championship. Southern football fans say goodbye to an annual tradition",
-      "url": "https://www.gpb.org/news/2026/12/07/georgia-won-the-final-sec-championship-southern-football-fans-say-goodbye-annual",
-      "source": "GPB News",
-      "publishedAt": "2026-12-07T16:19:20+00:00",
-      "snippet": "On Saturday, the No. 1-ranked Georgia Bulldogs won the final SEC Championship game as college football moves to a 24-team playoff in 2027.",
-      "entityIds": [],
+      "id": "ca4a851cea6c",
+      "title": "On the agenda for 2027: A full debate on Medicaid expansion",
+      "url": "https://georgiarecorder.com/2026/12/08/on-the-agenda-for-2027-a-full-debate-on-medicaid-expansion/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-08T09:00:25+00:00",
+      "snippet": "For more than a decade, Republican leaders in Georgia have blocked Medicaid expansion, arguing it was too costly.  Instead, Gov. Brian Kemp launched Georgia Pathways to Coverage, a partial expansion p",
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
       "topics": [
-        "education"
+        "healthcare"
       ]
+    },
+    {
+      "id": "676585702d1b",
+      "title": "Manufacturing Danger: The BioLab Story - Run to Failure",
+      "url": "https://www.gpb.org/news/2026/12/08/manufacturing-danger-the-biolab-story-run-failure",
+      "source": "GPB News",
+      "publishedAt": "2026-12-08T09:00:00+00:00",
+      "snippet": "Nine days before the 2024 BioLab fire in Conyers, Georgia, workers were still repairing the warehouse sprinkler system. Federal investigators later found that a corroded sprinkler leaked water onto po",
+      "entityIds": [],
+      "topics": []
     },
     {
       "id": "8b9925177f7c",
@@ -251,18 +261,6 @@
         "vg-ga-p-000264"
       ],
       "topics": []
-    },
-    {
-      "id": "21ffaaafac38",
-      "title": "GPB morning headlines for December 7, 2026",
-      "url": "https://www.gpb.org/news/2026/12/07/gpb-morning-headlines-for-december-7-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-07T14:09:07+00:00",
-      "snippet": "Last week, Google celebrated the ongoing construction of a data center near Augusta. Days later, it announced plans to add another one in the Effingham County city of Rincon; Governor-elect Keisha Lan",
-      "entityIds": [],
-      "topics": [
-        "elections"
-      ]
     },
     {
       "id": "58354d3197aa",
@@ -1375,18 +1373,6 @@
       ]
     },
     {
-      "id": "fbc383038885",
-      "title": "Sen. Ossoff Celebrates Groundbreaking of New Veterans’ Cemetery in Augusta",
-      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-celebrates-groundbreaking-of-new-veterans-cemetery-in-augusta/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-11-13T15:00:08+00:00",
-      "snippet": "Augusta, Ga. — U.S. Senator Jon Ossoff released the following statement celebrating the groundbreaking of the new veterans’ cemetery in Augusta. “Today, I join all in Augusta and the CSRA in celebrati",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": []
-    },
-    {
       "id": "2e9865f3878f",
       "title": "Gov. Kemp Announces Appointments to Cobb State Court",
       "url": "https://gov.georgia.gov/press-releases/2026-11-13/gov-kemp-announces-appointments-cobb-state-court",
@@ -1490,20 +1476,6 @@
       ],
       "topics": [
         "budget"
-      ]
-    },
-    {
-      "id": "924f3326fe92",
-      "title": "Gov. Kemp: SupplyHouse Plans 330 New Jobs in Henry County",
-      "url": "https://gov.georgia.gov/press-releases/2026-11-12/gov-kemp-supplyhouse-plans-330-new-jobs-henry-county",
-      "source": "Gov. Brian Kemp (press)",
-      "publishedAt": "2026-11-12T12:00:00+00:00",
-      "snippet": "ATLANTA – Governor Brian P. Kemp today announced that SupplyHouse, a leading online plumbing, HVAC, and electrical supplies distributor, will invest an estimated $19 million to establish new logistics",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
-      "topics": [
-        "elections"
       ]
     },
     {
