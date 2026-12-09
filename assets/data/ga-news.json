@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-09T03:02:49.312832+00:00",
+    "generatedAt": "2026-12-09T19:42:03.521622+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,29 +24,41 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 130,
+    "count": 128,
     "windowDays": 45,
-    "entityTagged": 80,
+    "entityTagged": 82,
     "topicCounts": {
-      "education": 17,
-      "courts": 8,
+      "elections": 30,
       "healthcare": 18,
-      "budget": 11,
-      "ethics": 6,
-      "elections": 28
+      "courts": 9,
+      "education": 13,
+      "budget": 9,
+      "ethics": 6
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
-    "vg-ga-p-000254": {
-      "name": "Nikema Williams",
+    "vg-ga-p-000335": {
+      "name": "Keisha Lance Bottoms",
       "url": null,
-      "bioguideId": "W000788"
+      "candidateIds": [
+        "challenger-keisha-bottoms-gov-2026"
+      ]
+    },
+    "vg-ga-p-000262": {
+      "name": "Lucy McBath",
+      "url": null,
+      "bioguideId": "M001208"
     },
     "vg-ga-p-000264": {
       "name": "Jon Ossoff",
       "url": null,
       "bioguideId": "O000174"
+    },
+    "vg-ga-p-000263": {
+      "name": "Raphael G. Warnock",
+      "url": null,
+      "bioguideId": "W000790"
     },
     "vg-ga-p-000024": {
       "name": "Brian Kemp",
@@ -61,22 +73,22 @@
         "challenger-chris-carr-gov-2026"
       ]
     },
+    "vg-ga-p-000255": {
+      "name": "Andrew S. Clyde",
+      "url": null,
+      "bioguideId": "C001116"
+    },
+    "vg-ga-p-000254": {
+      "name": "Nikema Williams",
+      "url": null,
+      "bioguideId": "W000788"
+    },
     "vg-ga-p-000334": {
       "name": "Katherine E. Juhan-Arnold",
       "url": null,
       "candidateIds": [
         "challenger-katherine-juhan-arnold-agcom-2026"
       ]
-    },
-    "vg-ga-p-000262": {
-      "name": "Lucy McBath",
-      "url": null,
-      "bioguideId": "M001208"
-    },
-    "vg-ga-p-000263": {
-      "name": "Raphael G. Warnock",
-      "url": null,
-      "bioguideId": "W000790"
     },
     "vg-ga-p-000258": {
       "name": "Earl L. \"Buddy\" Carter",
@@ -94,11 +106,6 @@
       "candidateIds": [
         "ga-house-151-2026-r-1"
       ]
-    },
-    "vg-ga-p-000255": {
-      "name": "Andrew S. Clyde",
-      "url": null,
-      "bioguideId": "C001116"
     },
     "vg-ga-p-000030": {
       "name": "Burt Jones",
@@ -126,13 +133,6 @@
         "challenger-mike-collins-senate-2026"
       ]
     },
-    "vg-ga-p-000335": {
-      "name": "Keisha Lance Bottoms",
-      "url": null,
-      "candidateIds": [
-        "challenger-keisha-bottoms-gov-2026"
-      ]
-    },
     "vg-ga-p-000021": {
       "name": "Brad Raffensperger",
       "url": null,
@@ -157,6 +157,11 @@
         "ga-house-25-2026-r-2"
       ]
     },
+    "vg-ga-p-000256": {
+      "name": "Rick W. Allen",
+      "url": null,
+      "bioguideId": "A000372"
+    },
     "vg-ga-p-000035": {
       "name": "Carolyn Hugley",
       "url": null,
@@ -166,11 +171,6 @@
         "ga-house-141-2026-d-1"
       ]
     },
-    "vg-ga-p-000256": {
-      "name": "Rick W. Allen",
-      "url": null,
-      "bioguideId": "A000372"
-    },
     "vg-ga-p-000697": {
       "name": "Peter Hubbard",
       "url": null
@@ -179,37 +179,131 @@
   "mergedEntities": {},
   "items": [
     {
-      "id": "8d85fc7cf7a6",
-      "title": "Georgia Tech Capstone Design Expo shows off student solutions to real-world issues",
-      "url": "https://www.gpb.org/news/2026/12/08/georgia-tech-capstone-design-expo-shows-off-student-solutions-real-world-issues",
+      "id": "dbcca1b53acb",
+      "title": "Gov.-elect Keisha Lance Bottoms promises to pause state incentives for data centers",
+      "url": "https://www.gpb.org/news/2026/12/09/gov-elect-keisha-lance-bottoms-promises-pause-state-incentives-for-data-centers",
       "source": "GPB News",
-      "publishedAt": "2026-12-08T21:13:00+00:00",
-      "snippet": "Senior engineering students created medical devices, infrastructure plans and robots to address issues across the state.",
-      "entityIds": [],
+      "publishedAt": "2026-12-09T19:15:00+00:00",
+      "snippet": "Throughout Gov.-elect Keisha Lance Bottoms' campaign, she promised to rein in data centers if elected. More details are emerging on how that could look when she takes office in January.",
+      "entityIds": [
+        "vg-ga-p-000335"
+      ],
       "topics": [
-        "education"
+        "elections"
       ]
     },
     {
-      "id": "2b7b25a99fa6",
-      "title": "GPB evening headlines for December 8, 2026",
-      "url": "https://www.gpb.org/news/2026/12/08/gpb-evening-headlines-for-december-8-2026",
+      "id": "ae2a09d1528d",
+      "title": "McBath Announces Sixth District Winners of 2026 Congressional App Challenge",
+      "url": "https://mcbath.house.gov/2026/12/09/mcbath-announces-sixth-district-winners-of-2026-congressional-app-challenge/",
+      "source": "Rep. Lucy McBath (GA-06, press)",
+      "publishedAt": "2026-12-09T18:42:24+00:00",
+      "snippet": "Atlanta, GA — This week, Representative Lucy McBath (GA-06) announced the winners of the 2026 Congressional App Challenge for Georgia’s Sixth Congressional District. The Congressional App Challenge in",
+      "entityIds": [
+        "vg-ga-p-000262"
+      ],
+      "topics": []
+    },
+    {
+      "id": "99d370726add",
+      "title": "Federal Investigation Spearheaded by Sen. Ossoff Uncovers Nearly Half of “Natural Deaths” in Prisons Involved Deficient Health Care",
+      "url": "https://www.ossoff.senate.gov/press-releases/federal-investigation-spearheaded-by-sen-ossoff-uncovers-nearly-half-of-natural-deaths-in-prisons-involved-deficient-health-care/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-09T16:09:49+00:00",
+      "snippet": "Washington, D.C. — A Federal watchdog investigation spearheaded by U.S. Senator Jon Ossoff has uncovered nearly half of “natural deaths” in prison involved deficient health care. The Government Accoun",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "7e421cc828a8",
+      "title": "GPB morning headlines for December 9, 2026",
+      "url": "https://www.gpb.org/news/2026/12/09/gpb-morning-headlines-for-december-9-2026",
       "source": "GPB News",
-      "publishedAt": "2026-12-08T20:39:46+00:00",
-      "snippet": "East Georgia's Columbia County is giving tech giant Google $9.6 billion in incentives for a planned data center campus.\nTuesday is the last day for Georgia military families to enroll in a program tha",
+      "publishedAt": "2026-12-09T14:10:57+00:00",
+      "snippet": "Gov.-elect Keisha Lance Bottoms promised to rein in data centers if elected. More details are emerging on how that could look when she takes office in January; East Georgia's Columbia County is giving",
+      "entityIds": [
+        "vg-ga-p-000335"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "c1fc7ca805b2",
+      "title": "Warnock-Led Bipartisan Bill to Support Animal Shelters Passes Senate",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-led-bipartisan-bill-to-support-animal-shelters-passes-senate/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2026-12-09T14:04:02+00:00",
+      "snippet": "Yesterday, the U.S. Senate passed Senator Warnock’s bipartisan BARK Act, which would make it easier for animal shelters to receive essential donations The Bark Act creates donor liability protections ",
+      "entityIds": [
+        "vg-ga-p-000263"
+      ],
+      "topics": []
+    },
+    {
+      "id": "3a834c238f4f",
+      "title": "GEMA and National Weather Service share tips for Winter Weather Preparedness Week",
+      "url": "https://www.gpb.org/news/2026/12/09/gema-and-national-weather-service-share-tips-for-winter-weather-preparedness-week",
+      "source": "GPB News",
+      "publishedAt": "2026-12-09T13:04:00+00:00",
+      "snippet": "The Georgia Emergency Management and Homeland Security Agency (GEMA/HS) is working in partnership with the National Weather Service (NWS) for Winter Weather Preparedness Week through Dec. 11.",
       "entityIds": [],
       "topics": []
     },
     {
-      "id": "096053494100",
-      "title": "Georgia standardized tests suggest worth in the 'Science of Reading' and to more room for growth",
-      "url": "https://www.gpb.org/news/2026/12/08/georgia-standardized-tests-suggest-worth-in-the-science-of-reading-and-more-room",
-      "source": "GPB News",
-      "publishedAt": "2026-12-08T20:31:11+00:00",
-      "snippet": "Three years into Georgia's push into so-called \"Science of Reading\" literacy education, the schools with the most experience with the techniques appear to be making up ground.",
-      "entityIds": [],
+      "id": "6ef8e7efaf6d",
+      "title": "Gov. Kemp Announces Record $44 Million for Local Transportation and Airport Infrastructure Projects",
+      "url": "https://gov.georgia.gov/press-releases/2026-12-09/gov-kemp-announces-record-44-million-local-transportation-and-airport",
+      "source": "Gov. Brian Kemp (press)",
+      "publishedAt": "2026-12-09T12:00:00+00:00",
+      "snippet": "ATLANTA – Governor Brian P. Kemp and the State Road and Tollway Authority (SRTA) Board of Directors today approved an unprecedented $44 million in funding through the Georgia Transportation Infrastruc",
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
+      "topics": []
+    },
+    {
+      "id": "cf9c79b34b9e",
+      "title": "Gov. Kemp Announces Gwinnett Judicial Appointments",
+      "url": "https://gov.georgia.gov/press-releases/2026-12-09/gov-kemp-announces-gwinnett-judicial-appointments",
+      "source": "Gov. Brian Kemp (press)",
+      "publishedAt": "2026-12-09T12:00:00+00:00",
+      "snippet": "ATLANTA – Governor Brian P. Kemp today announced the following judicial appointments: the Honorable Keith A. Farmer to the State Court of Gwinnett County, filling the vacancy created by the appointmen",
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
       "topics": [
-        "education"
+        "courts"
+      ]
+    },
+    {
+      "id": "0ec333004437",
+      "title": "Carr: Personal Care Attendant Pleads Guilty to Timesheet Theft",
+      "url": "https://law.georgia.gov/press-releases/2026-12-09/carr-personal-care-attendant-pleads-guilty-timesheet-theft",
+      "source": "Attorney General Chris Carr (press)",
+      "publishedAt": "2026-12-09T12:00:00+00:00",
+      "snippet": "GWINNETT COUNTY, GA – Georgia Attorney General Chris Carr today announced that Siavash Jamshidi-Barzi, 62, of Sugar Hill, has pleaded guilty to one count of Theft by Taking regarding the submission of",
+      "entityIds": [
+        "vg-ga-p-000039"
+      ],
+      "topics": []
+    },
+    {
+      "id": "d3aea21deed7",
+      "title": "Rep. Clyde Elected House Freedom Caucus Chairman",
+      "url": "http://clyde.house.gov/news/documentsingle.aspx?DocumentID=3915",
+      "source": "Rep. Andrew Clyde (GA-09, press)",
+      "publishedAt": "2026-12-09T05:00:00+00:00",
+      "snippet": "WASHINGTON, D.C. — On Tuesday night, the House Freedom Caucus elected Representative Andrew Clyde (GA-09) as its new Chairman.\n                         \n                        Clyde is the seventh Ch",
+      "entityIds": [
+        "vg-ga-p-000255"
+      ],
+      "topics": [
+        "elections"
       ]
     },
     {
@@ -237,18 +331,6 @@
       ]
     },
     {
-      "id": "8e5e5e1b3dd4",
-      "title": "Georgia Today: Measles tracking; Columbia County data center; Healthcare enrollment deadline",
-      "url": "https://www.gpb.org/news/2026/12/08/georgia-today-measles-tracking-columbia-county-data-center-healthcare-enrollment",
-      "source": "GPB News",
-      "publishedAt": "2026-12-08T19:16:45+00:00",
-      "snippet": "On the Dec. 8 edition: As the political fight over what counts as a measles death continues, Atlanta-based epidemiologists weigh in; Google is receiving $9.6 billion in incentives for a planned data c",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
-      ]
-    },
-    {
       "id": "0a8541b1b525",
       "title": "Warmer climates threaten to destabilize American alligator populations",
       "url": "https://thecurrentga.org/2026/12/08/warmer-climates-threaten-to-destabilize-american-alligator-populations/",
@@ -271,18 +353,6 @@
         "vg-ga-p-000264"
       ],
       "topics": []
-    },
-    {
-      "id": "9bb0e590cbf2",
-      "title": "GPB morning headlines for December 8, 2026",
-      "url": "https://www.gpb.org/news/2026/12/08/gpb-morning-headlines-for-december-8-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-08T14:19:58+00:00",
-      "snippet": "Tuesday, Dec. 8, is the last day for Georgia military families to enroll in a program that helps match patients with providers; Georgia Tech’s senior engineering students showcased their solutions to ",
-      "entityIds": [],
-      "topics": [
-        "education"
-      ]
     },
     {
       "id": "603a34d6d0d9",
@@ -721,18 +791,6 @@
       "topics": [
         "elections"
       ]
-    },
-    {
-      "id": "d3aea21deed7",
-      "title": "Rep. Clyde Urges FEMA to Conduct Comprehensive Damage Assessment Following Catastrophic Flooding",
-      "url": "http://clyde.house.gov/news/documentsingle.aspx?DocumentID=3892",
-      "source": "Rep. Andrew Clyde (GA-09, press)",
-      "publishedAt": "2026-12-01T05:00:00+00:00",
-      "snippet": "WASHINGTON, D.C. — This week, Congressman Andrew Clyde (GA-09) sent a letter to Federal Emergency Management Agency (FEMA) Administrator Cameron Hamilton urging the agency to include the entire floodp",
-      "entityIds": [
-        "vg-ga-p-000255"
-      ],
-      "topics": []
     },
     {
       "id": "c9603f8b2d40",
@@ -1199,18 +1257,6 @@
       ]
     },
     {
-      "id": "c845dbfa724a",
-      "title": "Carr Secures Major Win for Georgia Law Enforcement with FCC Contraband Cell Phone Jamming Rule",
-      "url": "https://law.georgia.gov/press-releases/2026-11-19/carr-secures-major-win-georgia-law-enforcement-fcc-contraband-cell-phone",
-      "source": "Attorney General Chris Carr (press)",
-      "publishedAt": "2026-11-19T12:00:00+00:00",
-      "snippet": "ATLANTA, GA – Georgia Attorney General Chris Carr has secured a major win in the fight to combat contraband cell phones in correctional facilities. For years, Carr has led a multistate effort to allow",
-      "entityIds": [
-        "vg-ga-p-000039"
-      ],
-      "topics": []
-    },
-    {
       "id": "29519b4b8606",
       "title": "Commentary: Bookman: Welcome to Bleorgia",
       "url": "https://georgiarecorder.com/2026/11/19/bookman-welcome-to-bleorgia/",
@@ -1398,20 +1444,6 @@
       ]
     },
     {
-      "id": "c4d59cd01149",
-      "title": "Sen. Ossoff Working to Make College More Affordable for Georgia Students",
-      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-working-to-make-college-more-affordable-for-georgia-students/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-11-16T16:24:17+00:00",
-      "snippet": "Washington, D.C. — U.S Senator Ossoff is working to make college more affordable for Georgia students. Sen. Ossoff is cosponsoring the Pell Grant Preservation and Expansion Act of 2026 to increase the",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": [
-        "education"
-      ]
-    },
-    {
       "id": "0b12fa9b69f0",
       "title": "Gov. Kemp Leads Mission to Austria and Germany",
       "url": "https://gov.georgia.gov/press-releases/2026-11-16/gov-kemp-leads-mission-austria-and-germany",
@@ -1465,18 +1497,6 @@
       ]
     },
     {
-      "id": "53a32880a7ee",
-      "title": "Gov. Kemp Announces 182 Appointments and Reappointments to Boards, Authorities, and Commissions",
-      "url": "https://gov.georgia.gov/press-releases/2026-11-13/gov-kemp-announces-182-appointments-and-reappointments-boards-authorities",
-      "source": "Gov. Brian Kemp (press)",
-      "publishedAt": "2026-11-13T12:00:00+00:00",
-      "snippet": "Atlanta, GA – Governor Brian P. Kemp today announced 182 appointments and reappointments to various state boards, authorities, and commissions.",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
-      "topics": []
-    },
-    {
       "id": "1ac16a8c3e9f",
       "title": "With a New Congress on the Horizon, McBath and 17 US Lawmakers Arrive at COP31 to Signal America’s Return to Sensible Climate Policy",
       "url": "https://mcbath.house.gov/2026/11/13/with-a-new-congress-on-the-horizon-mcbath-and-17-us-lawmakers-arrive-at-cop31-to-signal-americas-return-to-sensible-climate-policy/",
@@ -1489,6 +1509,18 @@
       "topics": [
         "elections"
       ]
+    },
+    {
+      "id": "50e97b945b65",
+      "title": "Ground broken for veterans cemetery project in Augusta",
+      "url": "http://allen.house.gov/news/documentsingle.aspx?DocumentID=7487",
+      "source": "Rep. Rick Allen (GA-12, press)",
+      "publishedAt": "2026-11-13T05:00:00+00:00",
+      "snippet": "Originally Published in FOX54 News\nBy: Daniel Matesevac\n\nAUGUSTA, Ga. (WFXG) – Friday morning, local, state and national leaders came together to break ground on the site for the Georgia Memorial Vete",
+      "entityIds": [
+        "vg-ga-p-000256"
+      ],
+      "topics": []
     },
     {
       "id": "10591ab378dc",
@@ -1541,20 +1573,6 @@
         "vg-ga-p-000264"
       ],
       "topics": []
-    },
-    {
-      "id": "54569608667f",
-      "title": "Gov. Kemp: October Tax Revenues Up 0.2%",
-      "url": "https://gov.georgia.gov/press-releases/2026-11-12/gov-kemp-october-tax-revenues-02",
-      "source": "Gov. Brian Kemp (press)",
-      "publishedAt": "2026-11-12T12:00:00+00:00",
-      "snippet": "ATLANTA – The State of Georgia’s net tax collections during the month of October totaled roughly $2.71 billion, for an increase of $6.7 million, or 0.2%, compared to October 2025, when net tax collect",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
-      "topics": [
-        "budget"
-      ]
     },
     {
       "id": "24ca45e5496a",
@@ -1611,18 +1629,6 @@
       ]
     },
     {
-      "id": "eec4c06e03a3",
-      "title": "WATCH: Warnock Delivers Veterans Day Message",
-      "url": "https://www.warnock.senate.gov/newsroom/press-releases/watch-warnock-delivers-veterans-day-message/",
-      "source": "Sen. Raphael Warnock (press)",
-      "publishedAt": "2026-11-11T10:53:08+00:00",
-      "snippet": "Today, Senator Reverend Raphael Warnock delivered a Veterans Day message honoring the service and sacrifice of America’s veterans The son of a World War II veteran, Senator Warnock is committed to ens",
-      "entityIds": [
-        "vg-ga-p-000263"
-      ],
-      "topics": []
-    },
-    {
       "id": "3b1dd302efeb",
       "title": "Georgia’s Latinos shift toward Democratic candidates, for now",
       "url": "https://georgiarecorder.com/2026/11/11/georgias-latinos-shift-toward-democratic-candidates-for-now/",
@@ -1665,20 +1671,6 @@
       "snippet": "This coverage is made possible through a partnership between WABE and Grist, a nonprofit environmental media organization. Beginning in January, three of the five officials on the Georgia Public Servi",
       "entityIds": [],
       "topics": []
-    },
-    {
-      "id": "50e97b945b65",
-      "title": "Congressman Allen, Colleagues Lead Bipartisan Letter Requesting EFRP Funding for Foresters and Landowners",
-      "url": "http://allen.house.gov/news/documentsingle.aspx?DocumentID=7451",
-      "source": "Rep. Rick Allen (GA-12, press)",
-      "publishedAt": "2026-11-09T05:00:00+00:00",
-      "snippet": "On Friday, Congressman Rick W. Allen (GA-12) joined a bipartisan group of Members in sending a letter to House Appropriations Committee Chairman Tom Cole and Ranking Member Rosa DeLauro requesting add",
-      "entityIds": [
-        "vg-ga-p-000256"
-      ],
-      "topics": [
-        "budget"
-      ]
     },
     {
       "id": "3415f0e9f19d",
@@ -1797,21 +1789,6 @@
         "vg-ga-p-000335"
       ],
       "topics": []
-    },
-    {
-      "id": "bef3b9daa3d5",
-      "title": "U.S. Sen. Jon Ossoff wins reelection in Georgia and coasts to a second term",
-      "url": "https://georgiarecorder.com/2026/11/03/u-s-sen-jon-ossoff-wins-reelection-in-georgia-and-coasts-to-a-second-term/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-11-04T00:56:47+00:00",
-      "snippet": "Six more years. That’s what Georgia voters gave Democratic U.S. Sen. Jon Ossoff on Tuesday, handing him a win over Republican Congressman Mike Collins and sending him back to Washington for a second t",
-      "entityIds": [
-        "vg-ga-p-000253",
-        "vg-ga-p-000264"
-      ],
-      "topics": [
-        "elections"
-      ]
     },
     {
       "id": "a72532d93fa5",
