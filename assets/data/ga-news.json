@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-08T17:27:59.100276+00:00",
+    "generatedAt": "2026-12-09T03:02:49.312832+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,20 +24,25 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 126,
+    "count": 130,
     "windowDays": 45,
-    "entityTagged": 78,
+    "entityTagged": 80,
     "topicCounts": {
-      "education": 14,
-      "budget": 11,
+      "education": 17,
+      "courts": 8,
       "healthcare": 18,
+      "budget": 11,
       "ethics": 6,
-      "elections": 29,
-      "courts": 7
+      "elections": 28
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000254": {
+      "name": "Nikema Williams",
+      "url": null,
+      "bioguideId": "W000788"
+    },
     "vg-ga-p-000264": {
       "name": "Jon Ossoff",
       "url": null,
@@ -80,11 +85,6 @@
       "candidateIds": [
         "challenger-buddy-carter-senate-2026"
       ]
-    },
-    "vg-ga-p-000254": {
-      "name": "Nikema Williams",
-      "url": null,
-      "bioguideId": "W000788"
     },
     "vg-ga-p-000160": {
       "name": "Mike Cheokas",
@@ -179,6 +179,88 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "8d85fc7cf7a6",
+      "title": "Georgia Tech Capstone Design Expo shows off student solutions to real-world issues",
+      "url": "https://www.gpb.org/news/2026/12/08/georgia-tech-capstone-design-expo-shows-off-student-solutions-real-world-issues",
+      "source": "GPB News",
+      "publishedAt": "2026-12-08T21:13:00+00:00",
+      "snippet": "Senior engineering students created medical devices, infrastructure plans and robots to address issues across the state.",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
+      "id": "2b7b25a99fa6",
+      "title": "GPB evening headlines for December 8, 2026",
+      "url": "https://www.gpb.org/news/2026/12/08/gpb-evening-headlines-for-december-8-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-08T20:39:46+00:00",
+      "snippet": "East Georgia's Columbia County is giving tech giant Google $9.6 billion in incentives for a planned data center campus.\nTuesday is the last day for Georgia military families to enroll in a program tha",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "096053494100",
+      "title": "Georgia standardized tests suggest worth in the 'Science of Reading' and to more room for growth",
+      "url": "https://www.gpb.org/news/2026/12/08/georgia-standardized-tests-suggest-worth-in-the-science-of-reading-and-more-room",
+      "source": "GPB News",
+      "publishedAt": "2026-12-08T20:31:11+00:00",
+      "snippet": "Three years into Georgia's push into so-called \"Science of Reading\" literacy education, the schools with the most experience with the techniques appear to be making up ground.",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
+      "id": "f073e2ef9a3c",
+      "title": "Congresswoman Nikema Williams, Senators Warren and Rosen Reintroduce Sunlight in Workplace Harassment Act",
+      "url": "https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-senators-warren-and-rosen-reintroduce-sunlight-in-workplace-harassment-act",
+      "source": "Rep. Nikema Williams (GA-05, press)",
+      "publishedAt": "2026-12-08T20:11:09+00:00",
+      "snippet": "WASHINGTON, D.C. – Today, Congresswoman Nikema Williams (GA-05) reintroduced the Sunlight in Workplace Harassment Act, legislation to require large, public corporations to publicly report all settleme",
+      "entityIds": [
+        "vg-ga-p-000254"
+      ],
+      "topics": []
+    },
+    {
+      "id": "cf9b472a5792",
+      "title": "Does Georgia law intended for abuse victims apply to convicted murderers on death row?",
+      "url": "https://georgiarecorder.com/2026/12/08/does-georgia-law-intended-for-abuse-victims-apply-to-convicted-murderers-on-death-row/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-08T19:32:13+00:00",
+      "snippet": "Justices on Georgia’s highest court are set to decide whether a law passed to protect abuse victims should also protect a convicted killer. “Your position (is), whether we like it or not, whether we’r",
+      "entityIds": [],
+      "topics": [
+        "courts"
+      ]
+    },
+    {
+      "id": "8e5e5e1b3dd4",
+      "title": "Georgia Today: Measles tracking; Columbia County data center; Healthcare enrollment deadline",
+      "url": "https://www.gpb.org/news/2026/12/08/georgia-today-measles-tracking-columbia-county-data-center-healthcare-enrollment",
+      "source": "GPB News",
+      "publishedAt": "2026-12-08T19:16:45+00:00",
+      "snippet": "On the Dec. 8 edition: As the political fight over what counts as a measles death continues, Atlanta-based epidemiologists weigh in; Google is receiving $9.6 billion in incentives for a planned data c",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "0a8541b1b525",
+      "title": "Warmer climates threaten to destabilize American alligator populations",
+      "url": "https://thecurrentga.org/2026/12/08/warmer-climates-threaten-to-destabilize-american-alligator-populations/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-08T18:24:08+00:00",
+      "snippet": "New research from the University of Georgia suggests that rising global temperatures could disrupt alligator populations by significantly altering sex ratios during egg incubation.\nThe Current is an i",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
       "id": "12a8727ba29b",
       "title": "Sen. Ossoff Working Across the Aisle to Help Solve Georgia Mail Delays, Hold USPS Leadership Accountable for Poor Performance",
       "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-working-across-the-aisle-to-help-solve-georgia-mail-delays-hold-usps-leadership-accountable-for-poor-performance/",
@@ -217,16 +299,6 @@
       ]
     },
     {
-      "id": "622ef8d62e9e",
-      "title": "The GHSA Flag Football Championships kick off Tuesday in Atlanta. Here's what to expect",
-      "url": "https://www.gpb.org/news/2026/12/08/the-ghsa-flag-football-championships-kick-off-tuesday-in-atlanta-heres-what-expect",
-      "source": "GPB News",
-      "publishedAt": "2026-12-08T09:48:00+00:00",
-      "snippet": "The GHSA Flag Football Championships kick off Tuesday at Mercedes-Benz Stadium in Atlanta where 10 teams will compete in back-to-back games.",
-      "entityIds": [],
-      "topics": []
-    },
-    {
       "id": "ca4a851cea6c",
       "title": "On the agenda for 2027: A full debate on Medicaid expansion",
       "url": "https://georgiarecorder.com/2026/12/08/on-the-agenda-for-2027-a-full-debate-on-medicaid-expansion/",
@@ -239,16 +311,6 @@
       "topics": [
         "healthcare"
       ]
-    },
-    {
-      "id": "676585702d1b",
-      "title": "Manufacturing Danger: The BioLab Story - Run to Failure",
-      "url": "https://www.gpb.org/news/2026/12/08/manufacturing-danger-the-biolab-story-run-failure",
-      "source": "GPB News",
-      "publishedAt": "2026-12-08T09:00:00+00:00",
-      "snippet": "Nine days before the 2024 BioLab fire in Conyers, Georgia, workers were still repairing the warehouse sprinkler system. Federal investigators later found that a corroded sprinkler leaked water onto po",
-      "entityIds": [],
-      "topics": []
     },
     {
       "id": "8b9925177f7c",
@@ -287,6 +349,22 @@
       "topics": [
         "ethics"
       ]
+    },
+    {
+      "id": "b7005b17baae",
+      "title": "Lowering flags to half-staff on Tuesday, December 8, 2026, in honor and memory of Attorney General Mike Bowers",
+      "url": "https://gov.georgia.gov/document/2026-executive-order/12072601/download",
+      "source": "Gov. Brian Kemp (executive orders)",
+      "publishedAt": "2026-12-07T00:00:00+00:00",
+      "snippet": "WHEREAS: Former Attorney General of Georgia Mike Bowers, a towering legal and political figure in the State of Georgia, passed away on Friday, December 4, 2026; and WHEREAS: Bowers began his legal…",
+      "category": "Flag at Half-Staff",
+      "orderNumber": "12.07.26.01",
+      "archiveUrl": "https://web.archive.org/web/20261208202138/https://gov.georgia.gov/document/2026-executive-order/12072601/download",
+      "sha256": "99778b5f4318659222e20ef1e4a5704f10aeda5e55a1f51b42f8ff6e21afd67a",
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
+      "topics": []
     },
     {
       "id": "8c1da8865da6",
@@ -1733,30 +1811,6 @@
       ],
       "topics": [
         "elections"
-      ]
-    },
-    {
-      "id": "1c29b61ccc8d",
-      "title": "Here are five things to watch as Georgia voters head to the polls on Election Day",
-      "url": "https://georgiarecorder.com/2026/11/03/here-are-five-things-to-watch-as-georgia-voters-head-to-the-polls-on-election-day/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-11-03T09:00:41+00:00",
-      "snippet": "Who will be Georgia’s next governor? Will Republicans overcome the apparent Democratic lead built up during early voting? Which party will run state government starting next year?  And when can Georgi",
-      "entityIds": [],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
-      "id": "77fdc84bcc2e",
-      "title": "Georgia helped inspire the Medicaid work rules. Its own rules could soon end.",
-      "url": "https://georgiarecorder.com/2026/11/02/georgia-helped-inspire-the-medicaid-work-rules-its-own-rules-could-soon-end/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-11-02T10:00:39+00:00",
-      "snippet": "After years of searching for affordable health insurance, Trey Wright discovered Georgia Pathways to Coverage. The state’s limited Medicaid expansion program allowed the 27-year-old living in the rura",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
       ]
     },
     {
