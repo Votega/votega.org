@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-09T19:42:03.521622+00:00",
+    "generatedAt": "2026-12-10T09:07:31.125769+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,20 +24,25 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 128,
+    "count": 126,
     "windowDays": 45,
-    "entityTagged": 82,
+    "entityTagged": 80,
     "topicCounts": {
-      "elections": 30,
+      "courts": 10,
       "healthcare": 18,
-      "courts": 9,
+      "elections": 28,
       "education": 13,
-      "budget": 9,
+      "budget": 8,
       "ethics": 6
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000261": {
+      "name": "Sanford D. Bishop",
+      "url": null,
+      "bioguideId": "B000490"
+    },
     "vg-ga-p-000335": {
       "name": "Keisha Lance Bottoms",
       "url": null,
@@ -133,14 +138,6 @@
         "challenger-mike-collins-senate-2026"
       ]
     },
-    "vg-ga-p-000021": {
-      "name": "Brad Raffensperger",
-      "url": null,
-      "rosterId": "ocd-person/02e75ac0-4350-4305-980e-8dc0462c5cc1",
-      "candidateIds": [
-        "challenger-brad-raffensperger-gov-2026"
-      ]
-    },
     "vg-ga-p-000361": {
       "name": "Penny Brown Reynolds",
       "url": null,
@@ -170,14 +167,74 @@
       "candidateIds": [
         "ga-house-141-2026-d-1"
       ]
-    },
-    "vg-ga-p-000697": {
-      "name": "Peter Hubbard",
-      "url": null
     }
   },
   "mergedEntities": {},
   "items": [
+    {
+      "id": "902938bfd64a",
+      "title": "Bishop & Scott Lead U.S. House Passage of Ocmulgee Mounds National Park Redesignation Act",
+      "url": "http://bishop.house.gov/node/8485",
+      "source": "Rep. Sanford Bishop (GA-02, press)",
+      "publishedAt": "2026-12-10T02:25:22+00:00",
+      "snippet": "Bishop & Scott Lead U.S. House Passage of Ocmulgee Mounds National Park Redesignation Act\n\n  \n    \n      Image or Video    \n                  \n\n  \n  \n  \n    \n      Image    \n                    \n\n\n\n\n ",
+      "entityIds": [
+        "vg-ga-p-000261"
+      ],
+      "topics": []
+    },
+    {
+      "id": "cce4d30892ad",
+      "title": "Georgia Supreme Court to hear child abuse cases against Archdiocese of Atlanta",
+      "url": "https://capitol-beat.org/2026/12/georgia-supreme-court-to-hear-child-abuse-cases-against-archdiocese-of-atlanta/?utm_source=rss&utm_medium=rss&utm_campaign=georgia-supreme-court-to-hear-child-abuse-cases-against-archdiocese-of-atlanta",
+      "source": "Capitol Beat",
+      "publishedAt": "2026-12-09T21:53:17+00:00",
+      "snippet": "ATLANTA — The Georgia Supreme Court has decided to hear appeals in a dozen lawsuits against the Archdiocese of Atlanta alleging the church concealed evidence of child sexual abuse by priests decades a",
+      "entityIds": [],
+      "topics": [
+        "courts"
+      ]
+    },
+    {
+      "id": "ce24ebccc830",
+      "title": "Emory Hospital performs 1,000 organ transplants in a single year — the first nationwide",
+      "url": "https://www.gpb.org/news/2026/12/09/emory-hospital-performs-1000-organ-transplants-in-single-year-the-first-nationwide",
+      "source": "GPB News",
+      "publishedAt": "2026-12-09T20:23:00+00:00",
+      "snippet": "Currently there are 3,700 people on the organ transplant waiting list in Georgia and most of those are for kidney transplants.",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "9f5f07ac4ee9",
+      "title": "GPB evening headlines for December 9, 2026",
+      "url": "https://www.gpb.org/news/2026/12/09/gpb-evening-headlines-for-december-9-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-09T19:51:33+00:00",
+      "snippet": "State utility regulators heard arguments in a case involving a data center getting power from on-site gas-burning engines.\nMore details are emerging on how Gov.-elect Keisha Lance Bottoms could rein i",
+      "entityIds": [
+        "vg-ga-p-000335"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "b2465e2e55b6",
+      "title": "Georgia Today: Clarkston clinic; Data center laws; Atlanta short-term rentals",
+      "url": "https://www.gpb.org/news/2026/12/09/georgia-today-clarkston-clinic-data-center-laws-atlanta-short-term-rentals",
+      "source": "GPB News",
+      "publishedAt": "2026-12-09T19:15:52+00:00",
+      "snippet": "On the Dec. 9 edition: Gov.-elect Keisha Lance Bottoms reveals her plans for dealing with data centers; Atlanta could see a limit to short term rentals; and Emory's transplant center completed a thous",
+      "entityIds": [
+        "vg-ga-p-000335"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
     {
       "id": "dbcca1b53acb",
       "title": "Gov.-elect Keisha Lance Bottoms promises to pause state incentives for data centers",
@@ -219,20 +276,6 @@
       ]
     },
     {
-      "id": "7e421cc828a8",
-      "title": "GPB morning headlines for December 9, 2026",
-      "url": "https://www.gpb.org/news/2026/12/09/gpb-morning-headlines-for-december-9-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-09T14:10:57+00:00",
-      "snippet": "Gov.-elect Keisha Lance Bottoms promised to rein in data centers if elected. More details are emerging on how that could look when she takes office in January; East Georgia's Columbia County is giving",
-      "entityIds": [
-        "vg-ga-p-000335"
-      ],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
       "id": "c1fc7ca805b2",
       "title": "Warnock-Led Bipartisan Bill to Support Animal Shelters Passes Senate",
       "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-led-bipartisan-bill-to-support-animal-shelters-passes-senate/",
@@ -242,16 +285,6 @@
       "entityIds": [
         "vg-ga-p-000263"
       ],
-      "topics": []
-    },
-    {
-      "id": "3a834c238f4f",
-      "title": "GEMA and National Weather Service share tips for Winter Weather Preparedness Week",
-      "url": "https://www.gpb.org/news/2026/12/09/gema-and-national-weather-service-share-tips-for-winter-weather-preparedness-week",
-      "source": "GPB News",
-      "publishedAt": "2026-12-09T13:04:00+00:00",
-      "snippet": "The Georgia Emergency Management and Homeland Security Agency (GEMA/HS) is working in partnership with the National Weather Service (NWS) for Winter Weather Preparedness Week through Dec. 11.",
-      "entityIds": [],
       "topics": []
     },
     {
@@ -635,19 +668,6 @@
       "topics": [
         "elections",
         "ethics"
-      ]
-    },
-    {
-      "id": "89e08007c5a9",
-      "title": "New forecast looks at full Medicaid expansion math in Georgia under ‘One Big Beautiful Bill’",
-      "url": "https://thecurrentga.org/2026/12/02/new-forecast-looks-at-full-medicaid-expansion-math-in-georgia-under-one-big-beautiful-bill/",
-      "source": "The Current GA",
-      "publishedAt": "2026-12-02T23:31:38+00:00",
-      "snippet": "A new report from the Georgia Health Initiative found that full Medicaid expansion could cut Georgia's uninsured rate nearly in half despite new federal policy changes introduced by the H.R. 1 tax law",
-      "entityIds": [],
-      "topics": [
-        "budget",
-        "healthcare"
       ]
     },
     {
@@ -1135,20 +1155,6 @@
       "topics": [
         "elections",
         "healthcare"
-      ]
-    },
-    {
-      "id": "4379ce1ff754",
-      "title": "It’s official: Raffensperger certifies Nov. 3 election results",
-      "url": "https://capitol-beat.org/2026/11/its-official-raffensperger-certifies-nov-3-election-results/?utm_source=rss&utm_medium=rss&utm_campaign=its-official-raffensperger-certifies-nov-3-election-results",
-      "source": "Capitol Beat",
-      "publishedAt": "2026-11-20T19:38:21+00:00",
-      "snippet": "ATLANTA — The Democratic candidates who swept Republicans out of power on Nov. 3 no longer have an asterisk beside their names. Secretary of State Brad Raffensperger certified the election results on ",
-      "entityIds": [
-        "vg-ga-p-000021"
-      ],
-      "topics": [
-        "elections"
       ]
     },
     {
@@ -1748,46 +1754,6 @@
       "publishedAt": "2026-11-04T07:25:30+00:00",
       "snippet": "Democrats have won the majority of governor’s offices for the first time in 16 years after the GOP racked up major losses across the country. Democrats flipped governorships in Georgia, Iowa, Nevada, ",
       "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "eb80c68a7692",
-      "title": "Democrats flip statewide offices up and down the ballot in Georgia; state House is in play",
-      "url": "https://georgiarecorder.com/2026/11/04/democrats-flip-statewide-offices-up-and-down-the-ballot-in-georgia-state-house-is-in-play/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-11-04T07:20:21+00:00",
-      "snippet": "Tuesday night was a clean sweep for Georgia Democrats, with voters electing Democrats to every statewide office that was on the ballot.  Voters reelected U.S. Sen. Jon Ossoff by a wide margin and elec",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
-      "id": "f03b057a74f7",
-      "title": "Democrats gain control of Georgia board that regulates utilities for first time in decades",
-      "url": "https://georgiarecorder.com/2026/11/04/democrats-gain-control-of-georgia-board-that-regulates-utilities-for-first-time-in-decades/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-11-04T05:01:27+00:00",
-      "snippet": "Voters have handed Democrats control of the Georgia Public Service Commission, a little known but important regulatory board that influences how much Georgians pay for energy. Democrats Peter Hubbard,",
-      "entityIds": [
-        "vg-ga-p-000697"
-      ],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
-      "id": "cd8a4ee1268f",
-      "title": "Keisha Lance Bottoms will be Georgia’s next governor in historic win",
-      "url": "https://georgiarecorder.com/2026/11/03/keisha-lance-bottoms-will-be-georgias-next-governor-in-historic-win/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-11-04T02:27:48+00:00",
-      "snippet": "Keisha Lance Bottoms, the former mayor of Atlanta, will be the first Democrat to occupy Georgia’s top office in more than two decades and the first Black woman governor anywhere in the country. Bottom",
-      "entityIds": [
-        "vg-ga-p-000335"
-      ],
       "topics": []
     },
     {
