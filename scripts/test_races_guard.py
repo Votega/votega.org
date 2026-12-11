@@ -3,7 +3,7 @@
 on the edit its writer is allowed to make.
 
 The winner and editorial-field checks are covered by test_race_winners.py and
-test_races_rebuild_preserves_curation.py. This file covers the other six. Fixtures
+test_races_rebuild_preserves_curation.py. This file covers the other seven. Fixtures
 only: no races.json, no network. Exits 0 on success, 1 on failure.
 
 Usage:
@@ -177,6 +177,81 @@ def equal_except_cases():
         doc(), edited(lambda d: d.update(extra=1)), "updatedAt"))
 
 
+def is_leg(rid):
+    return rid.startswith("ga-house-") or rid.startswith("ga-senate-")
+
+
+def leg_doc():
+    return {
+        "_note": "n",
+        "updatedAt": "2026-11-01T00:00:00Z",
+        "races": [
+            {"id": "us-senate-2026", "phases": {"general": {"candidates": [cand("s1", "S")]}}},
+            {"id": "ga-house-1-2026", "phases": {"primary": {"ballots": {"R": [cand("h1", "H")]}}}},
+            {"id": "governor-2026", "phases": {"general": {"candidates": [cand("g1", "G")]}}},
+            {"id": "ga-senate-2-2026", "phases": {"primary": {"ballots": {"D": [cand("s2", "T")]}}}},
+        ],
+    }
+
+
+def leg_edited(fn):
+    d = leg_doc()
+    fn(d)
+    return d
+
+
+def drop(d, rid):
+    d["races"][:] = [r for r in d["races"] if r["id"] != rid]
+
+
+def only_legislative_cases():
+    print("assert_only_legislative_changed")
+    passes("rebuilding a legislative race passes", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: race(d, "ga-house-1-2026")["phases"]["primary"]
+                              ["ballots"]["R"].append(cand("h2", "I"))), is_leg))
+    passes("adding a new legislative district passes", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: d["races"].append({"id": "ga-house-2-2026", "phases": {}})),
+        is_leg))
+    passes("a new updatedAt passes", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: d.update(updatedAt="2026-12-11T00:00:00Z")), is_leg))
+    raises("dropping a non-legislative race aborts", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: drop(d, "governor-2026")), is_leg))
+    raises("emptying every non-legislative race aborts", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: d["races"].__setitem__(
+            slice(None), [r for r in d["races"] if is_leg(r["id"])])), is_leg))
+    raises("editing a non-legislative race aborts", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: race(d, "us-senate-2026").update(activePhase="runoff")),
+        is_leg))
+    raises("adding a non-legislative race aborts", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: d["races"].append({"id": "psc-2026", "phases": {}})),
+        is_leg))
+    raises("reordering non-legislative races aborts", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: d["races"].reverse()), is_leg))
+    raises("changing another top-level key aborts", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: d.update(_note="changed")), is_leg))
+    raises("dropping a legislative race aborts by default", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: drop(d, "ga-senate-2-2026")), is_leg))
+    passes("dropping one is allowed with allow_dropped", lambda: G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: drop(d, "ga-senate-2-2026")), is_leg, allow_dropped=True))
+    raises("dropping every legislative race aborts even with allow_dropped",
+           lambda: G.assert_only_legislative_changed(
+               leg_doc(), leg_edited(lambda d: (drop(d, "ga-senate-2-2026"),
+                                                drop(d, "ga-house-1-2026"))),
+               is_leg, allow_dropped=True))
+    summary = G.assert_only_legislative_changed(
+        leg_doc(), leg_edited(lambda d: (drop(d, "ga-senate-2-2026"),
+                                         d["races"].append({"id": "ga-house-2-2026"}),
+                                         race(d, "ga-house-1-2026").update(note="x"))),
+        is_leg, allow_dropped=True)
+    want = {"added": ["ga-house-2-2026"], "dropped": ["ga-senate-2-2026"],
+            "changed": ["ga-house-1-2026"]}
+    if summary == want:
+        print("  ok   it reports added, dropped and changed legislative races")
+    else:
+        print(f"  FAIL summary: {summary} != {want}")
+        failures.append("summary")
+
+
 def main():
     race_set_cases()
     phase_transition_cases()
@@ -184,6 +259,7 @@ def main():
     membership_cases()
     only_race_cases()
     equal_except_cases()
+    only_legislative_cases()
     if failures:
         print(f"\n{len(failures)} failure(s): {failures}")
         return 1

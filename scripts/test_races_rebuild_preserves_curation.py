@@ -86,6 +86,21 @@ B.carry_forward_editorial(old, other)
 check("carry: does not lend a bio to a different person",
       "bio" in other["races"][0]["phases"]["primary"]["ballots"]["Democrat"][0], False)
 
+# legalName: the qualifying name kept when `name` became the ballot name (2026-10-30).
+# Nothing regenerates it, and search uses it so the old name still finds the person;
+# a rebuild once dropped 70 of them from primary ballots.
+legal_old = doc({"id": "ga-house-1-2026-d-2", "name": "Butch Parrish",
+                 "legalName": "Larry J Parrish"})
+legal_rebuilt = doc({"id": "ga-house-1-2026-d-2", "name": "Butch Parrish"})
+check("guard refuses to drop a legalName",
+      raises(lambda: assert_editorial_fields_preserved(legal_old, legal_rebuilt)), True)
+B.carry_forward_editorial(legal_old, legal_rebuilt)
+check("carry: legalName restored",
+      legal_rebuilt["races"][0]["phases"]["primary"]["ballots"]["Democrat"][0].get("legalName"),
+      "Larry J Parrish")
+check("guard passes once legalName is carried",
+      raises(lambda: assert_editorial_fields_preserved(legal_old, legal_rebuilt)), False)
+
 after_carry = copy.deepcopy(rebuilt)
 check("guard passes after carry + member link",
       raises(lambda: assert_editorial_fields_preserved(

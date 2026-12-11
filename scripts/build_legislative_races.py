@@ -19,6 +19,9 @@ Usage:
   python scripts/build_legislative_races.py --allow-loss    # accept a reduction
   python scripts/build_legislative_races.py --allow-editorial-loss
                                                             # accept curated fields vanishing
+  python scripts/build_legislative_races.py --allow-race-drop
+                                                            # accept a legislative race the
+                                                            # source no longer lists
   python scripts/build_legislative_races.py --force-reset --allow-loss
                                                             # old behaviour:
                                                             # reset every race
@@ -32,6 +35,7 @@ import apply_overrides
 import sync_candidate_profiles
 from lib.atomic_io import write_json_atomic
 from lib.races_guard import (RacesGuardError, assert_editorial_fields_preserved,
+                             assert_only_legislative_changed, assert_race_set_preserved,
                              name_parts, phase_candidates)
 
 SRC       = Path("assets/data/ga-legislative-candidates.json")
@@ -42,6 +46,7 @@ OVERRIDES  = Path("assets/data/ga-race-candidate-overrides.json")
 FORCE_RESET = "--force-reset" in sys.argv
 ALLOW_LOSS  = "--allow-loss" in sys.argv
 ALLOW_EDITORIAL_LOSS = "--allow-editorial-loss" in sys.argv
+ALLOW_RACE_DROP = "--allow-race-drop" in sys.argv
 
 # --- Cycle parameters: the one place to change at a cycle rollover (2026 -> 2028).
 # Race IDs, the `cycle` field, and the phase election dates all derive from these,
@@ -463,7 +468,9 @@ def build_races(src_data: dict, member_lookup: dict, candidate_overrides: dict, 
 
     return races
 
-CARRIED_FIELDS = ("bio", "imageUrl", "website", "email")
+# legalName is the qualifying name kept when `name` became the ballot name (2026-10-30);
+# the source export never carries it, and search uses it so the old name still finds them.
+CARRIED_FIELDS = ("bio", "imageUrl", "website", "email", "legalName")
 
 
 def carry_forward_editorial(before: dict, after: dict) -> int:
@@ -599,7 +606,8 @@ def main():
             if r["id"] in merged_by_id:
                 out_races.append(merged_by_id[r["id"]])
                 seen.add(r["id"])
-            # a legislative race no longer in source is dropped, as before
+            # a legislative race no longer in source is dropped only with
+            # --allow-race-drop (assert_only_legislative_changed below)
         else:
             out_races.append(r)
     for r in new_races:                      # districts that are new this run
@@ -608,6 +616,23 @@ def main():
 
     dest["races"] = out_races
     dest["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # This script owns the state House and Senate races and nothing else. The candidate
+    # count above cannot see the federal, statewide and judicial races, so a bad
+    # is_legislative() or source parse could drop them all and still pass (tech-debt F25).
+    try:
+        leg = assert_only_legislative_changed(dest_snapshot, dest, is_legislative,
+                                              allow_dropped=ALLOW_RACE_DROP)
+    except RacesGuardError as e:
+        print(f"\nERROR: {e}\n\nThis script may only rebuild legislative races. Nothing was "
+              f"written.\nIf the source really retired a district, re-run with "
+              f"--allow-race-drop.", file=sys.stderr)
+        sys.exit(1)
+    print(f"\nLegislative races: {len(leg['changed'])} rebuilt with changes, "
+          f"{len(leg['added'])} added, {len(leg['dropped'])} dropped"
+          + (f" ({', '.join(leg['dropped'][:6])})" if leg["dropped"] else "")
+          + "; every other race untouched")
+    rebuilt = copy.deepcopy(dest)             # baseline for the passes below
 
     # The rebuilt primary ballots come straight from the source export, so every bio,
     # photo, website, email, display name and hand-pinned member link curated since the
@@ -649,6 +674,15 @@ def main():
                   f"loss is intended re-run with --allow-editorial-loss.", file=sys.stderr)
             sys.exit(1)
         print(f"\nnote: --allow-editorial-loss: {e}")
+
+    # The override and profile-sync passes above edit candidates; they never add or
+    # remove a race.
+    try:
+        assert_race_set_preserved(rebuilt, dest)
+    except RacesGuardError as e:
+        print(f"\nERROR: {e} (in the override or profile-sync pass). Nothing was written.",
+              file=sys.stderr)
+        sys.exit(1)
 
     write_json_atomic(DEST, dest, indent=2)
 
