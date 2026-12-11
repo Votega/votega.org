@@ -468,7 +468,9 @@ def build_races(src_data: dict, member_lookup: dict, candidate_overrides: dict, 
 
     return races
 
-CARRIED_FIELDS = ("bio", "imageUrl", "website", "email")
+# legalName is the qualifying name kept when `name` became the ballot name (2026-10-30);
+# the source export never carries it, and search uses it so the old name still finds them.
+CARRIED_FIELDS = ("bio", "imageUrl", "website", "email", "legalName")
 
 
 def carry_forward_editorial(before: dict, after: dict) -> int:

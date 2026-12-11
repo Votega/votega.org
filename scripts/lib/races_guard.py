@@ -290,7 +290,8 @@ def assert_only_winners_changed(before, after, expected_ids):
 
 # Fields a person curates by hand (or that a hand-pinned link carries). A rebuild from
 # the source export cannot regenerate them, so losing one is data loss, not a refresh.
-EDITORIAL_FIELDS = ("bio", "imageUrl", "website", "email",
+# legalName is the qualifying name kept when `name` became the ballot name (2026-10-30).
+EDITORIAL_FIELDS = ("bio", "imageUrl", "website", "email", "legalName",
                     "existingMemberId", "existingMemberSource")
 
 
