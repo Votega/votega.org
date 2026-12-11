@@ -243,6 +243,28 @@
  ],
  "mentions": [
   {
+   "body": "Board of County Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-15",
+   "docType": "agenda",
+   "excerpt": "… provide benefits to our employees. I have personally seen some of the expenses the Sheriff's Office has in-car radios, body-worn cameras, in-car dash cameras have all gone up over 100% in these past five years. Their vehicles have gone up as much a …",
+   "excerptTerm": "body-worn",
+   "fips": "13039",
+   "placeId": "camden",
+   "placeName": "Camden County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://www.camdencountyga.gov/AgendaCenter/ViewFile/Agenda/_12152026-687",
+   "tags": [],
+   "terms": [
+    "body-worn",
+    "dash cam"
+   ],
+   "vendors": []
+  },
+  {
    "body": "City Council",
    "confidence": "high",
    "context": "agenda-action",
@@ -264,6 +286,27 @@
    "vendors": [
     "Flock Safety"
    ]
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "medium",
+   "context": null,
+   "date": "2026-12-08",
+   "docType": "agenda",
+   "excerpt": null,
+   "excerptTerm": null,
+   "fips": "13089",
+   "placeId": "dekalb",
+   "placeName": "DeKalb County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "legistar",
+   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4500&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+   "tags": [],
+   "terms": [
+    "crime center"
+   ],
+   "vendors": []
   },
   {
    "body": "Board of Commissioners",
@@ -1601,6 +1644,27 @@
   },
   {
    "body": "Board of Commissioners",
+   "confidence": "medium",
+   "context": null,
+   "date": "2026-07-31",
+   "docType": "agenda",
+   "excerpt": null,
+   "excerptTerm": null,
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1741&Inline=True",
+   "tags": [],
+   "terms": [
+    "axon enterprise"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
    "confidence": "high",
    "context": "public-comment",
    "date": "2026-07-28",
@@ -2187,29 +2251,6 @@
     "axon enterprise"
    ],
    "vendors": []
-  },
-  {
-   "body": "City Council",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2025-12-15",
-   "docType": "minutes",
-   "excerpt": "… . Motion made by Council Member Henderson, seconded by Council Member Rutberg to approve a 3 year contract with Flock, for integration of security cameras. Year 1 $100,200.00 Year 2 …",
-   "excerptTerm": "flock",
-   "fips": null,
-   "placeId": "covington",
-   "placeName": "City of Covington",
-   "placeType": "city",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://cityofcovington.org/ckeditorfiles/files/2025_CityCouncil_1215_Minutes.pdf",
-   "tags": [],
-   "terms": [
-    "flock"
-   ],
-   "vendors": [
-    "Flock Safety"
-   ]
   }
  ],
  "metadata": {
@@ -2217,7 +2258,7 @@
   "consolidatedScanned": 4,
   "countiesScanned": 59,
   "emoji": "📷",
-  "generatedAt": "2026-12-07T23:15:40Z",
+  "generatedAt": "2026-12-11T02:57:00Z",
   "label": "ALPR / surveillance",
   "mentionsWithOutcomes": 4,
   "placesScanned": 73,

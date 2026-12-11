@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-07T22:41:07Z",
+  "generatedAt": "2026-12-11T02:23:21Z",
   "source": "Columbus-Muscogee County (teammunicode agenda/minutes PDFs, poppler+OCR)",
   "place": "Columbus-Muscogee County",
-  "count": 24
+  "count": 25
  },
  "summary": {
   "flags": [
@@ -13,13 +13,13 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-08",
+  "lastActivity": "2026-12-15",
   "topicTotals": {
-   "appointment": 19,
+   "appointment": 20,
+   "budget": 7,
+   "development": 15,
    "contract": 18,
    "data-center": 12,
-   "development": 14,
-   "budget": 6,
    "alpr": 2,
    "local-taxes": 7,
    "special-land-use": 2
@@ -34,6 +34,14 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Council Agenda - Regular Meeting",
+    "date": "2026-12-15",
+    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/columga-pubu/MEET-Agenda-e6a7412f5202451cb90f750364378f30.pdf",
+    "tags": [
+     "development"
+    ]
+   },
    {
     "title": "Council Agenda - Regular Meeting",
     "date": "2026-11-17",
@@ -83,7 +91,7 @@
     ]
    }
   ],
-  "landUseMeetings": 18,
+  "landUseMeetings": 19,
   "alprItems": [
    {
     "title": "Council Agenda - Regular Meeting",
@@ -176,6 +184,17 @@
   "budgetItems": [
    {
     "title": "Council Agenda - Regular Meeting",
+    "date": "2026-12-15",
+    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/columga-pubu/MEET-Agenda-e6a7412f5202451cb90f750364378f30.pdf",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision"
+    ],
+    "excerpt": "… provide reserved parking spaces on 12th Street limitations; and for other purposes.(Mayor Pro-Tem) 4. FY26 FINAL BUDGET AMENDMENT Approve an Ordinance amending the budgets for the Fiscal Year 2026 by appropriating amounts in each fund for …",
+    "excerptTerm": "budget amendment"
+   },
+   {
+    "title": "Council Agenda - Regular Meeting",
     "date": "2026-11-10",
     "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/columga-pubu/MEET-Agenda-a34e3b3060e441c88066b0f7b0c950d3.pdf",
     "terms": [
@@ -232,12 +251,63 @@
     ]
    }
   ],
-  "budgetCitations": 6,
-  "landUseCitations": 6,
+  "budgetCitations": 7,
+  "landUseCitations": 7,
   "alprCitations": 2,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "2026-12-15",
+   "date": "2026-12-15",
+   "body": "City Council",
+   "title": "Council Agenda - Regular Meeting",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/columga-pubu/MEET-Agenda-e6a7412f5202451cb90f750364378f30.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/columga-pubu/MEET-Agenda-e6a7412f5202451cb90f750364378f30.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 18761,
+   "pdfSha256": "ae2c5e57bcfdf1a0264f3c474b95fb27b5c39876edd6d1908f5c92e16428703e",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "development": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "development"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "budget amendment",
+    "budget-then-decision",
+    "multifamily",
+    "reappoint"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… Commissioners 11-09-26 Planning Advisory Commission 10-21-26 Planning Advisory Commission 11-18-26 BOARD APPOINTMENTS - ACTION REQUESTED 5. MAYOR’S APPOINTMENTS – ANY NOMINATIONS MAY BE CONFIRMED FOR THIS MEETING: A. COL …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… provide reserved parking spaces on 12th Street limitations; and for other purposes.(Mayor Pro-Tem) 4. FY26 FINAL BUDGET AMENDMENT Approve an Ordinance amending the budgets for the Fiscal Year 2026 by appropriating amounts in each fund for …",
+     "context": "agenda-action"
+    },
+    "development": {
+     "term": "multifamily",
+     "excerpt": "… located at 4227 Armour Road (parcel # 069-017-008) from Residential Office (RO) Zoning District to Residential Multifamily – 2 (RMF2) Zoning District. (Planning Department and PAC recommend approval.)(Councilor Garrett) 3. 2nd Reading …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "2026-12-08",
    "date": "2026-12-08",

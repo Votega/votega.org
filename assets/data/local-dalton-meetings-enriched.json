@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-07T22:41:11Z",
+  "generatedAt": "2026-12-11T02:24:41Z",
   "source": "City of Dalton (teammunicode agenda/minutes PDFs, poppler+OCR)",
   "place": "City of Dalton",
-  "count": 6
+  "count": 7
  },
  "summary": {
   "flags": [
@@ -14,10 +14,11 @@
   "lastActivity": "2026-12-07",
   "topicTotals": {
    "budget": 4,
-   "contract": 5,
+   "contract": 6,
    "appointment": 2,
    "data-center": 1,
-   "development": 1
+   "development": 1,
+   "rezoning": 1
   },
   "dataCenterItems": [
    {
@@ -36,9 +37,19 @@
     "tags": [
      "development"
     ]
+   },
+   {
+    "title": "Mayor and Council Meeting",
+    "date": "2026-10-05",
+    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-49ea12bb7866432e83d0f9fa39fa5fcd.pdf",
+    "tags": [
+     "rezoning"
+    ],
+    "excerpt": "… idential (R-4). Parcel (12-146-02-000). 7. Second Reading Ordinance 26-18 To hear the request of BC Managing LLC to rezone from Low Density Single Family Residential (R-2) to Zero Lot Line Residential (R-4) a tract of land totali …",
+    "excerptTerm": "rezon"
    }
   ],
-  "landUseMeetings": 2,
+  "landUseMeetings": 3,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [],
@@ -98,7 +109,7 @@
    }
   ],
   "budgetCitations": 4,
-  "landUseCitations": 1,
+  "landUseCitations": 2,
   "alprCitations": 0,
   "dataCenterCitations": 1
  },
@@ -360,6 +371,46 @@
     }
    },
    "flags": [],
+   "dataCenterItems": []
+  },
+  {
+   "id": "169",
+   "date": "2026-10-05",
+   "body": "Mayor and Council",
+   "title": "Mayor and Council Meeting",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-49ea12bb7866432e83d0f9fa39fa5fcd.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-49ea12bb7866432e83d0f9fa39fa5fcd.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 2286,
+   "pdfSha256": "a3f07466af87ff723b03df71f4de8173d74536355d05d9da7c460930ed80bc40",
+   "topics": {
+    "contract": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "contract",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "contract",
+    "rezon"
+   ],
+   "topicExcerpts": {
+    "contract": {
+     "term": "contract",
+     "excerpt": "… Review of Two (2) Alcohol Violation Recommendations by the Public Safety Commission 9. Concession Point of Sale Contract with Square Page 1 of 2 MAYOR AND COUNCIL MEETING AGENDA OCTOBER 05, 202 …",
+     "context": "unknown"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… idential (R-4). Parcel (12-146-02-000). 7. Second Reading Ordinance 26-18 To hear the request of BC Managing LLC to rezone from Low Density Single Family Residential (R-2) to Zero Lot Line Residential (R-4) a tract of land totali …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
    "dataCenterItems": []
   }
  ]

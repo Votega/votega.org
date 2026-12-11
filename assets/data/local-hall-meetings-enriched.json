@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-07T22:41:07Z",
+  "generatedAt": "2026-12-11T02:23:23Z",
   "source": "Hall County (agendapub agenda/minutes PDFs, poppler+OCR)",
   "place": "Hall County",
   "count": 16
@@ -9,21 +9,33 @@
   "flags": [
    "land-use"
   ],
-  "lastActivity": "2026-12-08",
+  "lastActivity": "2026-12-10",
   "topicTotals": {
-   "variance": 9,
    "appointment": 8,
    "contract": 7,
    "development": 9,
    "rezoning": 8,
-   "special-land-use": 2
+   "variance": 9,
+   "special-land-use": 1
   },
   "dataCenterItems": [],
   "landUseItems": [
    {
+    "title": "Voting Meeting",
+    "date": "2026-12-10",
+    "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-335-vm-20261210172532098737.pdf",
+    "tags": [
+     "development",
+     "rezoning",
+     "variance"
+    ],
+    "excerpt": "… | Commission District 4 | Udis Calderon, applicant 71 3411 Springdale Forrest Circle | Special Use | for a minor subdivision | on a 2.09± acre tract located on the north side of Springdale Forrest Circle approximately 330 feet northwe …",
+    "excerptTerm": "subdivision"
+   },
+   {
     "title": "Planning Commission Meeting",
     "date": "2026-12-08",
-    "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-363-vm-20261204160752842680.pdf",
+    "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-363-vm-20261208130849334585.pdf",
     "tags": [
      "variance"
     ],
@@ -124,19 +136,6 @@
     ],
     "excerpt": "… ted annual cost is $184,924.00. Public Hearing to amend Hall County's Zoning Map as follows: 25 2632 Sardis Road | Rezone | from Residential 1 (R-1) and Suburban Shopping (S-S) to Highway Business (H-B) | on a 25.90± acre tract loca …",
     "excerptTerm": "rezon"
-   },
-   {
-    "title": "Work Session",
-    "date": "2026-10-05",
-    "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-332-ws-20261002185713484412.pdf",
-    "tags": [
-     "development",
-     "rezoning",
-     "special-land-use",
-     "variance"
-    ],
-    "excerpt": "… ssion District 3 | Sullins Engineering, LLC, applicant 17 3004 Candler Road | Special Use | for a nonresidential subdivision | on an 8.19± acre tract located on the southwest corner of Candler Road and Dale Road | Zoned AR-1; Tax Parc …",
-    "excerptTerm": "subdivision"
    }
   ],
   "landUseMeetings": 10,
@@ -152,16 +151,82 @@
  },
  "meetings": [
   {
-   "id": "2162",
+   "id": "2168",
+   "date": "2026-12-10",
+   "body": "Board of Commissioners",
+   "title": "Voting Meeting",
+   "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-335-vm-20261210172532098737.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-335-vm-20261210172532098737.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 25714,
+   "pdfSha256": "4ba828e10451531783ff267a465a33d432c4452b6b6035ceccfc4c9d4e5359e1",
+   "topics": {
+    "appointment": 1,
+    "contract": 1,
+    "development": 1,
+    "rezoning": 1,
+    "variance": 1
+   },
+   "tags": [
+    "appointment",
+    "contract",
+    "development",
+    "rezoning",
+    "variance"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "award of",
+    "contract",
+    "procurement",
+    "rezon",
+    "subdivision",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… iff's Office to United Contracting & Roofing of Clarkesville, GA, in the amount of $1,397,720.00. 21 Approve the appointment of Mark Turner to the Avita Community Partners Board to serve an unexpired term to December 31, 2028. Commissi …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "award of",
+     "excerpt": "… Sheriff's Office to Smyrna Police Distributors, Inc. of Smyrna, GA, in the amount of $92,819.00. 20 Approve the award of RFQ/P #47-019 Hall County Jail Complete Roof Replacement for the Sheriff's Office to United Contracting & Roofing …",
+     "context": "unknown"
+    },
+    "development": {
+     "term": "subdivision",
+     "excerpt": "… | Commission District 4 | Udis Calderon, applicant 71 3411 Springdale Forrest Circle | Special Use | for a minor subdivision | on a 2.09± acre tract located on the north side of Springdale Forrest Circle approximately 330 feet northwe …",
+     "context": "agenda-action"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… . Commission District 2. Public Hearing to amend Hall County's Zoning Map as follows: 66 4510 Browns Bridge Road | Rezone | from Agricultural Residential 1 (AR-1) to Highway Business (H-B) | on a 1.384± acre tract located on the nor …",
+     "context": "agenda-action"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… 6 of 9 68 4510 Browns Bridge Road | Variance to Section 6.2 | to GCOD standards | on a 1.384± acre tract located on the north side of Browns Bridge Road a …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "2165",
    "date": "2026-12-08",
    "body": "Board of Commissioners",
    "title": "Planning Commission Meeting",
-   "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-363-vm-20261204160752842680.pdf",
+   "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-363-vm-20261208130849334585.pdf",
    "textSource": "agenda",
-   "textSourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-363-vm-20261204160752842680.pdf",
+   "textSourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-363-vm-20261208130849334585.pdf",
    "textMethod": "pdftotext",
    "textChars": 2558,
-   "pdfSha256": "67fc3db7fde20feb99da2f68972e99705098c649c52e97ebdf3018e1d361e56b",
+   "pdfSha256": "9924f932b8f41a709f41f032ec061c87b718765d7fb7c6a7294975fa3ba8f516",
    "topics": {
     "variance": 1
    },
@@ -768,79 +833,6 @@
     "variance": {
      "term": "variance",
      "excerpt": "… Proposed Use: Accessory dwelling unit | Commission District 4 | Sergio Felix, applicant 34 1322 Ralston Street | Variance to Section 5.3 | to reduce the minimum yards | on a 0.147 ± acre tract located on the west side of Ralston Street …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1957",
-   "date": "2026-10-05",
-   "body": "Board of Commissioners",
-   "title": "Work Session",
-   "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-332-ws-20261002185713484412.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-332-ws-20261002185713484412.pdf",
-   "textMethod": "pdftotext",
-   "textChars": 12026,
-   "pdfSha256": "a681ffd7d0380cbe3abe6730db424b5a549cb3e5d4ecc61dc9782d7ab473a6d2",
-   "topics": {
-    "appointment": 1,
-    "contract": 1,
-    "development": 1,
-    "rezoning": 1,
-    "special-land-use": 1,
-    "variance": 1
-   },
-   "tags": [
-    "appointment",
-    "contract",
-    "development",
-    "rezoning",
-    "special-land-use",
-    "variance"
-   ],
-   "matchedTerms": [
-    "appoint",
-    "award of",
-    "conditional use",
-    "contract",
-    "rezon",
-    "subdivision",
-    "variance"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… unty Government’s Website - www.hallcounty.org Monday, October 05, 2026 - 03:00 PM Call to Order Appointments for Consideration 1 Appointment to the Planning Commission to serve an unexpired term to January 31, …",
-     "context": "unknown"
-    },
-    "contract": {
-     "term": "award of",
-     "excerpt": "… 2026 Voting Meeting until the October 8, 2026 Voting Meeting. Community Services and Parks 2 Approve the award of RFQ/P #47-012 New Water Lines at River Forks Park and Campground for Parks & Leisure Services to Kytle Backhoe …",
-     "context": "unknown"
-    },
-    "development": {
-     "term": "subdivision",
-     "excerpt": "… ssion District 3 | Sullins Engineering, LLC, applicant 17 3004 Candler Road | Special Use | for a nonresidential subdivision | on an 8.19± acre tract located on the southwest corner of Candler Road and Dale Road | Zoned AR-1; Tax Parc …",
-     "context": "agenda-action"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… ROK Technologies, LLC of Mount Pleasant, SC. The estimated annual cost is $117,879.00. 12 2632 Sardis Road | Rezone | from Residential 1 (R-1) and Suburban Shopping (S-S) to Highway Business (H-B) | on a 25.90± acre tract locat …",
-     "context": "unknown"
-    },
-    "special-land-use": {
-     "term": "conditional use",
-     "excerpt": "… : 3-lot subdivision | Commission District 1 | Hudson Land Holdings, LLC, applicant 20 1322 Ralston Street | Conditional Use | to expand a non-conforming use | on a 0.147± acre tract located on the west side of Ralston Street approximately …",
-     "context": "agenda-action"
-    },
-    "variance": {
-     "term": "variance",
-     "excerpt": "… Proposed Use: Accessory dwelling unit | Commission District 4 | Sergio Felix, applicant 21 1322 Ralston Street | Variance to Section 5.3 | to reduce the minimum yards | on a 0.147 ± acre tract located on the west side of Ralston Street …",
      "context": "agenda-action"
     }
    },

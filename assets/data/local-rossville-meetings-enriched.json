@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-07T22:41:08Z",
+  "generatedAt": "2026-12-11T02:24:32Z",
   "source": "City of Rossville (packetarchive agenda/minutes PDFs, poppler+OCR)",
   "place": "City of Rossville",
-  "count": 2
+  "count": 3
  },
  "summary": {
   "flags": [
@@ -13,17 +13,23 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-09",
+  "lastActivity": "2026-12-14",
   "topicTotals": {
-   "appointment": 2,
-   "contract": 2,
-   "data-center": 2,
+   "appointment": 3,
+   "comprehensive-plan": 1,
+   "contract": 3,
+   "data-center": 3,
    "development": 1,
    "local-taxes": 2,
    "alpr": 1,
    "budget": 1
   },
   "dataCenterItems": [
+   {
+    "title": "December 14, 2026 City Council Meeting",
+    "date": "2026-12-14",
+    "sourceUrl": "https://www.rossvillega.gov/s/Agenda-Packet-December-2026.pdf"
+   },
    {
     "title": "November 9, 2026 City Council Meeting",
     "date": "2026-11-09",
@@ -36,7 +42,7 @@
    }
   ],
   "landUseItems": [],
-  "landUseMeetings": 2,
+  "landUseMeetings": 3,
   "alprItems": [
    {
     "title": "October 12, 2026 City Council Meeting",
@@ -82,9 +88,51 @@
   "budgetCitations": 1,
   "landUseCitations": 0,
   "alprCitations": 1,
-  "dataCenterCitations": 2
+  "dataCenterCitations": 3
  },
  "meetings": [
+  {
+   "id": "2026-12-city-council",
+   "date": "2026-12-14",
+   "body": "City Council",
+   "title": "December 14, 2026 City Council Meeting",
+   "sourceUrl": "https://www.rossvillega.gov/s/Agenda-Packet-December-2026.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://static1.squarespace.com/static/60f35413670cec307f56614e/t/6b19c8dab4c85d4c8f67c90d/1796851930134/Agenda+Packet+December+2026.pdf",
+   "textMethod": "ocr",
+   "textChars": 49577,
+   "pdfSha256": "2cfdd5bbcb8e84a1b8d40c479950dc411c6508effb95941cbfbcc36f5f0bf462",
+   "topics": {
+    "appointment": 1,
+    "comprehensive-plan": 1,
+    "contract": 1,
+    "data-center": 1
+   },
+   "tags": [
+    "appointment",
+    "comprehensive-plan",
+    "contract",
+    "data-center"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "comprehensive plan",
+    "contract",
+    "data center"
+   ],
+   "topicExcerpts": {},
+   "flags": [
+    "land-use",
+    "data-center"
+   ],
+   "dataCenterItems": [
+    {
+     "title": "December 14, 2026 City Council Meeting",
+     "date": "2026-12-14",
+     "sourceUrl": "https://www.rossvillega.gov/s/Agenda-Packet-December-2026.pdf"
+    }
+   ]
+  },
   {
    "id": "2026-11-city-council",
    "date": "2026-11-09",

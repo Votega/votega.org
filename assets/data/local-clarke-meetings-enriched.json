@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-07T22:41:08Z",
+  "generatedAt": "2026-12-11T02:23:23Z",
   "source": "Athens-Clarke County (civicplus agenda/minutes PDFs, poppler+OCR)",
   "place": "Athens-Clarke County",
   "count": 25
@@ -13,13 +13,13 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-16",
+  "lastActivity": "2027-01-07",
   "topicTotals": {
    "comprehensive-plan": 5,
+   "rezoning": 7,
    "budget": 3,
    "contract": 6,
    "local-taxes": 7,
-   "rezoning": 7,
    "development": 6,
    "appointment": 3,
    "alpr": 1,
@@ -35,6 +35,17 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "January Planning Commission Meeting",
+    "date": "2027-01-07",
+    "sourceUrl": "https://www.accgov.com/AgendaCenter/ViewFile/Agenda/_01072027-3166",
+    "tags": [
+     "comprehensive-plan",
+     "rezoning"
+    ],
+    "excerpt": "… Habersham Partners I, LLC Request: Rezone from AR (Agricultural Residential) to C-G (Commercial General), and Future Land Use change from Rural to General Business. Tax ID: 102 019 2. 660 West Broad St, 600 W Broad St, 363 …",
+    "excerptTerm": "future land use"
+   },
    {
     "title": "December Planning Commission Agenda",
     "date": "2026-12-10",
@@ -109,17 +120,6 @@
      "development",
      "rezoning"
     ]
-   },
-   {
-    "title": "October Planning Commission",
-    "date": "2026-10-01",
-    "sourceUrl": "https://www.accgov.com/AgendaCenter/ViewFile/Agenda/_10012026-3079",
-    "tags": [
-     "comprehensive-plan",
-     "rezoning"
-    ],
-    "excerpt": "… Athens-Clarke County Unified Government Request: Rezone from AR (Agricultural Residential) to G (Government), and Future Land Use change from Rural to Government. Tax ID: 303 010J 2. Street Name Change – Petitioner: Terence R. Stephens, J …",
-    "excerptTerm": "future land use"
    }
   ],
   "landUseMeetings": 10,
@@ -261,6 +261,46 @@
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "3166",
+   "date": "2027-01-07",
+   "body": "Planning Commission",
+   "title": "January Planning Commission Meeting",
+   "sourceUrl": "https://www.accgov.com/AgendaCenter/ViewFile/Agenda/_01072027-3166",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.accgov.com/AgendaCenter/ViewFile/Agenda/_01072027-3166",
+   "textMethod": "pdftotext",
+   "textChars": 2762,
+   "pdfSha256": "0180cd894d81629113526ba60a1dff5bfd19e4df13edaea3e1d89103a11c5b80",
+   "topics": {
+    "comprehensive-plan": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "comprehensive-plan",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "future land use",
+    "rezon"
+   ],
+   "topicExcerpts": {
+    "comprehensive-plan": {
+     "term": "future land use",
+     "excerpt": "… Habersham Partners I, LLC Request: Rezone from AR (Agricultural Residential) to C-G (Commercial General), and Future Land Use change from Rural to General Business. Tax ID: 102 019 2. 660 West Broad St, 600 W Broad St, 363 …",
+     "context": "agenda-action"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… ting minutes 3. MACORTS review and public comment OLD BUSINESS 1. 2325 Commerce Road – ZONE-2026-08-1811 Type I – Rezone Petitioner: Rohail Hada, Atai Construction Owner: Habersham Partners I, LLC Request: Rezone from AR ( …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "3161",
    "date": "2026-12-16",
@@ -1123,46 +1163,6 @@
    "matchedTerms": [],
    "topicExcerpts": {},
    "flags": [],
-   "dataCenterItems": []
-  },
-  {
-   "id": "3079",
-   "date": "2026-10-01",
-   "body": "Planning Commission",
-   "title": "October Planning Commission",
-   "sourceUrl": "https://www.accgov.com/AgendaCenter/ViewFile/Agenda/_10012026-3079",
-   "textSource": "agenda",
-   "textSourceUrl": "https://www.accgov.com/AgendaCenter/ViewFile/Agenda/_10012026-3079",
-   "textMethod": "pdftotext",
-   "textChars": 3892,
-   "pdfSha256": "3307b836a7cc1fbc2c969e2d933bfa379bda5a3130e98a06d8d5b5a404275065",
-   "topics": {
-    "comprehensive-plan": 1,
-    "rezoning": 1
-   },
-   "tags": [
-    "comprehensive-plan",
-    "rezoning"
-   ],
-   "matchedTerms": [
-    "future land use",
-    "rezon"
-   ],
-   "topicExcerpts": {
-    "comprehensive-plan": {
-     "term": "future land use",
-     "excerpt": "… Athens-Clarke County Unified Government Request: Rezone from AR (Agricultural Residential) to G (Government), and Future Land Use change from Rural to Government. Tax ID: 303 010J 2. Street Name Change – Petitioner: Terence R. Stephens, J …",
-     "context": "agenda-action"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… 3. 3650, 3653, 3700, 3702, 3704, 3706, 3708, 3710 Atlanta Hwy. – PD-2026-07-1456 and ZONE-2026-07-1457 Type II – Rezone Petitioner: Athens-Clarke County Owner: Leaven Group LLC Request: Remove Planned Development and Esta …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
-   ],
    "dataCenterItems": []
   }
  ]

@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-07T22:41:10Z",
+  "generatedAt": "2026-12-11T02:24:35Z",
   "source": "Liberty County (civicplus agenda/minutes PDFs, poppler+OCR)",
   "place": "Liberty County",
   "count": 25
@@ -12,13 +12,13 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-01",
+  "lastActivity": "2026-12-17",
   "topicTotals": {
-   "contract": 7,
-   "local-taxes": 3,
-   "appointment": 4,
+   "appointment": 5,
+   "budget": 2,
+   "contract": 8,
+   "local-taxes": 4,
    "variance": 2,
-   "budget": 1,
    "data-center": 1,
    "rezoning": 3,
    "development": 1,
@@ -94,6 +94,17 @@
   "alprMeetings": 0,
   "localTaxItems": [
    {
+    "title": "12/17/2026 LCBOC Meeting Materials",
+    "date": "2026-12-17",
+    "sourceUrl": "https://www.libertycountyga.gov/AgendaCenter/ViewFile/Agenda/_12172026-676",
+    "terms": [
+     "referendum",
+     "splost"
+    ],
+    "excerpt": "… General Obligations Budget Amendment- Ms. Samantha Richardson ** B. Resolution calling for SPLOST referendum – Mr. Kelly Davis** C. Employment Contract with Mr. Clenton Wells – Mr. Joseph Mosley** …",
+    "excerptTerm": "splost"
+   },
+   {
     "title": "11-12-2026 Work Session and Special Called Meeting",
     "date": "2026-11-12",
     "sourceUrl": "https://www.libertycountyga.gov/AgendaCenter/ViewFile/Agenda/_11122026-672",
@@ -122,8 +133,19 @@
     ]
    }
   ],
-  "localTaxCitations": 3,
+  "localTaxCitations": 4,
   "budgetItems": [
+   {
+    "title": "12/17/2026 LCBOC Meeting Materials",
+    "date": "2026-12-17",
+    "sourceUrl": "https://www.libertycountyga.gov/AgendaCenter/ViewFile/Agenda/_12172026-676",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision"
+    ],
+    "excerpt": "… ancial Report – Ms. Samantha Richardson 6. New Business: A. Resolution 2026-12-02 General Obligations Budget Amendment- Ms. Samantha Richardson ** B. Resolution calling for SPLOST referendum – Mr. Kelly Davis** …",
+    "excerptTerm": "budget amendment"
+   },
    {
     "title": "LCBOC 10/15/2026 Meeting Materials",
     "date": "2026-10-15",
@@ -136,12 +158,71 @@
     "excerptTerm": "amend the budget"
    }
   ],
-  "budgetCitations": 1,
+  "budgetCitations": 2,
   "landUseCitations": 5,
   "alprCitations": 0,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "676",
+   "date": "2026-12-17",
+   "body": "Board of Commissioners",
+   "title": "12/17/2026 LCBOC Meeting Materials",
+   "sourceUrl": "https://www.libertycountyga.gov/AgendaCenter/ViewFile/Agenda/_12172026-676",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.libertycountyga.gov/AgendaCenter/ViewFile/Agenda/_12172026-676",
+   "textMethod": "pdftotext",
+   "textChars": 2999,
+   "pdfSha256": "02a08d5b7b9310385183f865e4184ccc9c527d1adaaae9a92976b82317821f26",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "budget amendment",
+    "budget-then-decision",
+    "contract",
+    "referendum",
+    "splost"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… Frasier** E. Hospital Authority Board nominations – Vice-Chairman Gary Gilliard** F. DFCS Board appointment – Vice-Chairman Gary Gilliard** 7. Administration Report 8. Adjourn **Board action is anticipated. …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… ancial Report – Ms. Samantha Richardson 6. New Business: A. Resolution 2026-12-02 General Obligations Budget Amendment- Ms. Samantha Richardson ** B. Resolution calling for SPLOST referendum – Mr. Kelly Davis** …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… Richardson ** B. Resolution calling for SPLOST referendum – Mr. Kelly Davis** C. Employment Contract with Mr. Clenton Wells – Mr. Joseph Mosley** D. Membership to the Georgia Association of Black Elected Offi …",
+     "context": "agenda-action"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… General Obligations Budget Amendment- Ms. Samantha Richardson ** B. Resolution calling for SPLOST referendum – Mr. Kelly Davis** C. Employment Contract with Mr. Clenton Wells – Mr. Joseph Mosley** …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "budget",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "674",
    "date": "2026-12-01",
@@ -834,24 +915,6 @@
    "textMethod": "pdftotext",
    "textChars": 164,
    "pdfSha256": "b57582afce0bb89661c9fd6483481a27271291440825cd9be9c7e9a75489e703",
-   "topics": {},
-   "tags": [],
-   "matchedTerms": [],
-   "topicExcerpts": {},
-   "flags": [],
-   "dataCenterItems": []
-  },
-  {
-   "id": "601",
-   "date": "2025-12-18",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners Mid-month Meeting Materials",
-   "sourceUrl": "https://www.libertycountyga.gov/AgendaCenter/ViewFile/Agenda/_12182025-601",
-   "textSource": "agenda",
-   "textSourceUrl": "https://www.libertycountyga.gov/AgendaCenter/ViewFile/Agenda/_12182025-601",
-   "textMethod": "pdftotext",
-   "textChars": 173,
-   "pdfSha256": "4b89c5f9308e3979406fc13d13814c6cc2d359cbcc61fb42be747061782da3a3",
    "topics": {},
    "tags": [],
    "matchedTerms": [],

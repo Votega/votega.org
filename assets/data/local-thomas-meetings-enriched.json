@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-07T22:41:11Z",
+  "generatedAt": "2026-12-11T02:26:11Z",
   "source": "Thomas County (nimblecal agenda/minutes PDFs, poppler+OCR)",
   "place": "Thomas County",
   "count": 25
@@ -13,22 +13,31 @@
    "local-taxes",
    "millage-budget"
   ],
-  "lastActivity": "2026-12-01",
+  "lastActivity": "2026-12-08",
   "topicTotals": {
-   "budget": 8,
-   "contract": 8,
-   "development": 4,
-   "rezoning": 4,
+   "appointment": 3,
+   "budget": 9,
+   "contract": 9,
+   "development": 5,
+   "local-taxes": 7,
+   "rezoning": 5,
    "comprehensive-plan": 3,
    "special-land-use": 3,
-   "local-taxes": 6,
    "variance": 1,
    "millage-budget": 2,
-   "alpr": 3,
-   "appointment": 2
+   "alpr": 3
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Commissioners' Board Meeting",
+    "date": "2026-12-08",
+    "sourceUrl": "https://thomascountyboc.org/uploads/files/bc/ff/bcffc27c592298658a39d2be422815d5.pdf",
+    "tags": [
+     "development",
+     "rezoning"
+    ]
+   },
    {
     "title": "Commission Board Meeting",
     "date": "2026-11-24",
@@ -73,7 +82,7 @@
     ]
    }
   ],
-  "landUseMeetings": 4,
+  "landUseMeetings": 5,
   "alprItems": [
    {
     "title": "Commission Board Meeting",
@@ -103,6 +112,16 @@
   ],
   "alprMeetings": 3,
   "localTaxItems": [
+   {
+    "title": "Commissioners' Board Meeting",
+    "date": "2026-12-08",
+    "sourceUrl": "https://thomascountyboc.org/uploads/files/bc/ff/bcffc27c592298658a39d2be422815d5.pdf",
+    "terms": [
+     "flost",
+     "hotel/motel tax",
+     "splost"
+    ]
+   },
    {
     "title": "Purchasing Committee",
     "date": "2026-11-03",
@@ -156,8 +175,22 @@
     ]
    }
   ],
-  "localTaxCitations": 6,
+  "localTaxCitations": 7,
   "budgetItems": [
+   {
+    "title": "Commissioners' Board Meeting",
+    "date": "2026-12-08",
+    "sourceUrl": "https://thomascountyboc.org/uploads/files/bc/ff/bcffc27c592298658a39d2be422815d5.pdf",
+    "terms": [
+     "annual budget",
+     "balanced budget",
+     "budget amendment",
+     "budget resolution",
+     "budget-then-decision",
+     "decision-then-budget",
+     "proposed budget"
+    ]
+   },
    {
     "title": "Commission Board Meeting",
     "date": "2026-11-24",
@@ -233,12 +266,67 @@
     ]
    }
   ],
-  "budgetCitations": 8,
-  "landUseCitations": 4,
+  "budgetCitations": 9,
+  "landUseCitations": 5,
   "alprCitations": 3,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "2026-12-08-board-of-commissioners",
+   "date": "2026-12-08",
+   "body": "Board of Commissioners",
+   "title": "Commissioners' Board Meeting",
+   "sourceUrl": "https://thomascountyboc.org/uploads/files/bc/ff/bcffc27c592298658a39d2be422815d5.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://thomascountyboc.org/uploads/files/bc/ff/bcffc27c592298658a39d2be422815d5.pdf",
+   "textMethod": "ocr",
+   "textChars": 44938,
+   "pdfSha256": "7406088b7ec913b699cb16b8eff59bfc771576ccbf8450c9f4d40813f7add9b8",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "development": 1,
+    "local-taxes": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "development",
+    "local-taxes",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "annual budget",
+    "appoint",
+    "balanced budget",
+    "budget amendment",
+    "budget resolution",
+    "budget-then-decision",
+    "contract",
+    "decision-then-budget",
+    "flost",
+    "hotel/motel tax",
+    "procurement",
+    "proposed budget",
+    "purchase order",
+    "reappoint",
+    "rezon",
+    "splost",
+    "subdivision",
+    "warehouse"
+   ],
+   "topicExcerpts": {},
+   "flags": [
+    "land-use",
+    "budget",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "2026-12-01-purchasing-committee",
    "date": "2026-12-01",
@@ -907,24 +995,6 @@
     "millage-budget",
     "local-taxes"
    ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2026-08-06-board-of-commissioners",
-   "date": "2026-08-06",
-   "body": "Board of Commissioners",
-   "title": "Special Called Meeting",
-   "sourceUrl": "https://thomascountyboc.org/uploads/files/32/bf/32bffc5c6d72a19803e976863eccb6fd.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://thomascountyboc.org/uploads/files/32/bf/32bffc5c6d72a19803e976863eccb6fd.pdf",
-   "textMethod": "ocr",
-   "textChars": 302,
-   "pdfSha256": "ba0fab9deeb7c7e4cac8686bad9b4d55f5059afdd403128961f25f957021c5ba",
-   "topics": {},
-   "tags": [],
-   "matchedTerms": [],
-   "topicExcerpts": {},
-   "flags": [],
    "dataCenterItems": []
   }
  ]

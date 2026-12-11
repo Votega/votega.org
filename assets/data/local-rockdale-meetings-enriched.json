@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-07T22:41:00Z",
+  "generatedAt": "2026-12-11T02:21:56Z",
   "source": "Rockdale County (wpmedia agenda/minutes PDFs, poppler+OCR)",
   "place": "Rockdale County",
   "count": 25
@@ -19,11 +19,11 @@
    "development": 9,
    "rezoning": 8,
    "special-land-use": 5,
-   "alpr": 3,
-   "appointment": 13,
-   "contract": 16,
-   "budget": 7,
+   "appointment": 14,
+   "budget": 8,
+   "contract": 17,
    "local-taxes": 17,
+   "alpr": 3,
    "data-center": 6,
    "variance": 2,
    "annexation": 1
@@ -170,6 +170,14 @@
   "alprMeetings": 3,
   "localTaxItems": [
    {
+    "title": "Board of Commissioners 2026-11-10",
+    "date": "2026-11-10",
+    "sourceUrl": "https://www.rockdalecountyga.gov/wp-content/uploads/2026/12/BOC-minutes-11.10.26.pdf",
+    "terms": [
+     "splost"
+    ]
+   },
+   {
     "title": "Board of Commissioners 2026-10-20",
     "date": "2026-10-20",
     "sourceUrl": "https://www.rockdalecountyga.gov/wp-content/uploads/2026/10/BOC-minutes-10.20.26.pdf",
@@ -308,18 +316,18 @@
     "terms": [
      "splost"
     ]
-   },
-   {
-    "title": "Board of Commissioners 2026-03-03",
-    "date": "2026-03-03",
-    "sourceUrl": "https://www.rockdalecountyga.gov/wp-content/uploads/2026/03/BOC-minutes-3.3.26.pdf",
-    "terms": [
-     "splost"
-    ]
    }
   ],
   "localTaxCitations": 17,
   "budgetItems": [
+   {
+    "title": "Board of Commissioners 2026-11-10",
+    "date": "2026-11-10",
+    "sourceUrl": "https://www.rockdalecountyga.gov/wp-content/uploads/2026/12/BOC-minutes-11.10.26.pdf",
+    "terms": [
+     "budget ordinance"
+    ]
+   },
    {
     "title": "Board of Commissioners 2026-10-20",
     "date": "2026-10-20",
@@ -386,7 +394,7 @@
     ]
    }
   ],
-  "budgetCitations": 7,
+  "budgetCitations": 8,
   "landUseCitations": 7,
   "alprCitations": 3,
   "dataCenterCitations": 6
@@ -445,6 +453,43 @@
    },
    "flags": [
     "land-use"
+   ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "2026-11-10-board-of-commissioners",
+   "date": "2026-11-10",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners 2026-11-10",
+   "sourceUrl": "https://www.rockdalecountyga.gov/wp-content/uploads/2026/12/BOC-minutes-11.10.26.pdf",
+   "textSource": "minutes",
+   "textSourceUrl": "https://www.rockdalecountyga.gov/wp-content/uploads/2026/12/BOC-minutes-11.10.26.pdf",
+   "textMethod": "ocr",
+   "textChars": 14400,
+   "pdfSha256": "901c4ffcad64ae6a01406ee29d8415b87b63801a0ba8be9f5e17163e3ad09c86",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "award of",
+    "budget ordinance",
+    "contract",
+    "splost"
+   ],
+   "topicExcerpts": {},
+   "flags": [
+    "budget",
+    "local-taxes"
    ],
    "dataCenterItems": []
   },
@@ -1467,32 +1512,6 @@
     "appoint",
     "contract",
     "reappoint",
-    "splost"
-   ],
-   "topicExcerpts": {},
-   "flags": [
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2026-03-03-board-of-commissioners",
-   "date": "2026-03-03",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners 2026-03-03",
-   "sourceUrl": "https://www.rockdalecountyga.gov/wp-content/uploads/2026/03/BOC-minutes-3.3.26.pdf",
-   "textSource": "minutes",
-   "textSourceUrl": "https://www.rockdalecountyga.gov/wp-content/uploads/2026/03/BOC-minutes-3.3.26.pdf",
-   "textMethod": "ocr",
-   "textChars": 15003,
-   "pdfSha256": "0ca472ff0929ac448decbace1cca87c51d89f10d1baf28e2e6260dcf5a781889",
-   "topics": {
-    "local-taxes": 1
-   },
-   "tags": [
-    "local-taxes"
-   ],
-   "matchedTerms": [
     "splost"
    ],
    "topicExcerpts": {},

@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-04T07:28:48Z",
+  "generatedAt": "2026-12-11T02:21:34Z",
   "source": "DeKalb County (Legistar structured API)",
   "place": "DeKalb County",
   "count": 25
@@ -13,15 +13,15 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-03",
+  "lastActivity": "2026-12-08",
   "topicTotals": {
-   "contract": 653,
+   "special-land-use": 40,
    "appointment": 78,
-   "development": 18,
-   "local-taxes": 23,
-   "alpr": 8,
-   "special-land-use": 38,
-   "budget": 1,
+   "budget": 2,
+   "contract": 733,
+   "development": 19,
+   "local-taxes": 26,
+   "alpr": 9,
    "rezoning": 58,
    "comprehensive-plan": 6,
    "data-center": 19
@@ -50,6 +50,17 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Board of Commissioners",
+    "date": "2026-12-08",
+    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4500&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+    "tags": [
+     "development",
+     "special-land-use"
+    ],
+    "excerpt": "… obtain various material-handling units, including forklifts and narrow aisle equipment, for use at treatment plants and warehouse. Awarded to HD Hyundai Construction Equipment North America, Inc. Amount Not To Exceed: $600,000.00. Resolution",
+    "excerptTerm": "warehouse"
+   },
    {
     "title": "Committee of the Whole",
     "date": "2026-12-03",
@@ -170,8 +181,18 @@
     "excerptTerm": "land use plan"
    }
   ],
-  "landUseMeetings": 20,
+  "landUseMeetings": 21,
   "alprItems": [
+   {
+    "title": "Board of Commissioners",
+    "date": "2026-12-08",
+    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4500&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+    "terms": [
+     "crime center"
+    ],
+    "excerpt": "Commission District(s): All CO - Change Order No. 1 to Contract No. 2000433, Accurint Virtual Crime Center Database Software for Investigative Intelligence and Crime Reporting (Sole Source). For use by Police Services to obtai …",
+    "excerptTerm": "crime center"
+   },
    {
     "title": "Committee of the Whole",
     "date": "2026-12-03",
@@ -255,8 +276,18 @@
     "excerptTerm": "dashcam"
    }
   ],
-  "alprMeetings": 8,
+  "alprMeetings": 9,
   "localTaxItems": [
+   {
+    "title": "Board of Commissioners",
+    "date": "2026-12-08",
+    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4500&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+    "terms": [
+     "splost"
+    ],
+    "excerpt": "… tenance, repair, and replacement services at County-owned facilities. Seeking increase in contract funds and to release SPLOST funds previously allocated in the amount of $924,399.30. Awarded to Hawk Construction Company, LLC. Total Amount Not To …",
+    "excerptTerm": "splost"
+   },
    {
     "title": "Committee of the Whole",
     "date": "2026-12-03",
@@ -368,8 +399,20 @@
     "excerptTerm": "splost"
    }
   ],
-  "localTaxCitations": 11,
+  "localTaxCitations": 12,
   "budgetItems": [
+   {
+    "title": "Board of Commissioners",
+    "date": "2026-12-08",
+    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4500&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+    "terms": [
+     "budget resolution",
+     "decision-then-budget",
+     "operating budget"
+    ],
+    "excerpt": "Commission District(s): All To Amend the Fiscal Year 2026 Operating Budget Resolution",
+    "excerptTerm": "decision-then-budget"
+   },
    {
     "title": "Committee of the Whole",
     "date": "2026-12-03",
@@ -383,12 +426,124 @@
     "excerptTerm": "decision-then-budget"
    }
   ],
-  "budgetCitations": 1,
-  "landUseCitations": 10,
-  "alprCitations": 8,
+  "budgetCitations": 2,
+  "landUseCitations": 11,
+  "alprCitations": 9,
   "dataCenterCitations": 3
  },
  "meetings": [
+  {
+   "eventId": 4500,
+   "date": "2026-12-08",
+   "body": "Board of Commissioners",
+   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4500&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+   "itemCount": 180,
+   "topics": {
+    "special-land-use": 2,
+    "appointment": 5,
+    "budget": 1,
+    "contract": 84,
+    "development": 1,
+    "local-taxes": 1,
+    "alpr": 1
+   },
+   "matchedTerms": [
+    "appoint",
+    "budget resolution",
+    "contract",
+    "crime center",
+    "decision-then-budget",
+    "land use permit",
+    "operating budget",
+    "slup",
+    "special land use",
+    "splost",
+    "warehouse"
+   ],
+   "topicExcerpts": {
+    "special-land-use": {
+     "term": "special land use",
+     "excerpt": "COMMISSION DISTRICT(S): 3 and 6 Application of Rohail Hada for a Special Land Use Permit (SLUP) to allow fuel pumps in Tier 1 of the Bouldercrest Overlay District and the C-1 (Local Commercial) zoning …",
+     "context": "agenda-action"
+    },
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "APPOINTMENTS NOT REQUIRING BOARD ACTION - FOR INFORMATION ONLY",
+     "context": "agenda-action"
+    },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "Commission District(s): All To Amend the Fiscal Year 2026 Operating Budget Resolution",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "Purchasing & Contracting",
+     "context": "agenda-action"
+    },
+    "development": {
+     "term": "warehouse",
+     "excerpt": "… obtain various material-handling units, including forklifts and narrow aisle equipment, for use at treatment plants and warehouse. Awarded to HD Hyundai Construction Equipment North America, Inc. Amount Not To Exceed: $600,000.00. Resolution",
+     "context": "agenda-action"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… tenance, repair, and replacement services at County-owned facilities. Seeking increase in contract funds and to release SPLOST funds previously allocated in the amount of $924,399.30. Awarded to Hawk Construction Company, LLC. Total Amount Not To …",
+     "context": "agenda-action"
+    },
+    "alpr": {
+     "term": "crime center",
+     "excerpt": "Commission District(s): All CO - Change Order No. 1 to Contract No. 2000433, Accurint Virtual Crime Center Database Software for Investigative Intelligence and Crime Reporting (Sole Source). For use by Police Services to obtai …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget",
+    "alpr",
+    "local-taxes"
+   ],
+   "dataCenterItems": [],
+   "landUseItems": [
+    {
+     "title": "COMMISSION DISTRICT(S): 3 and 6 Application of Rohail Hada for a Special Land Use Permit (SLUP) to allow fuel pumps in Tier 1 of the Bouldercrest Overlay District and the C-1 (Loca",
+     "matterFile": "2026-1269",
+     "matterType": "Ordinance",
+     "tags": [
+      "special-land-use"
+     ],
+     "passed": "Pass",
+     "action": "Withdrawn without prejudice",
+     "mover": "Nicole Massiah",
+     "districts": "3 and 6 Application of Rohail Hada for a Special Land Use Permit (SLUP) to allow fuel pumps in Tier 1 of the Bouldercrest Overlay District and the C-1 (Local Commercial) zoning district, at 2510 Bouldercrest Road"
+    },
+    {
+     "title": "COMMISSION DISTRICT(S): 3 and 6 Application of Rohail Hada for a Special Land Use Permit (SLUP) to allow an accessory alcohol outlet Tier 1 of the Bouldercrest Overlay District and",
+     "matterFile": "2026-1270",
+     "matterType": "Ordinance",
+     "tags": [
+      "special-land-use"
+     ],
+     "passed": "Pass",
+     "action": "Withdrawn without prejudice",
+     "mover": "Nicole Massiah",
+     "districts": "3 and 6 Application of Rohail Hada for a Special Land Use Permit (SLUP) to allow an accessory alcohol outlet Tier 1 of the Bouldercrest Overlay District and in the C-1 (Local Commercial) zoning district, at 2510 Bouldercrest Road"
+    },
+    {
+     "title": "Commission District(s): All CA - Cooperative Agreement - Forklifts, Lift Trucks with Related Products and Services (Sourcewell Contract No. 053024-HCE). For use by Department of Wa",
+     "matterFile": "2026-1365",
+     "matterType": "Resolution",
+     "tags": [
+      "contract",
+      "development"
+     ],
+     "passed": "Pass",
+     "action": "Approved",
+     "mover": "Robert Patrick",
+     "districts": "All CA - Cooperative Agreement - Forklifts, Lift Trucks with Related Products and Services (Sourcewell Contract No. 053024-HCE). For use by Department of Watershed Management (DWM) to obtain various material-handling units, including forklifts and narrow aisle equipment, for use at treatment plants and warehouse. Awarded to HD Hyundai Construction Equipment North America, Inc. Amount Not To Exceed: $600,000.00"
+    }
+   ]
+  },
   {
    "eventId": 4499,
    "date": "2026-12-03",
@@ -508,19 +663,20 @@
    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4703&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
    "itemCount": 123,
    "topics": {
-    "contract": 42,
-    "local-taxes": 1,
+    "contract": 44,
+    "local-taxes": 3,
     "development": 1
    },
    "matchedTerms": [
     "contract",
+    "procurement",
     "splost",
     "warehouse"
    ],
    "topicExcerpts": {
     "contract": {
-     "term": "contract",
-     "excerpt": "Commission District(s): All CO - Change Order No. 3 to Contract Nos. 1324314 and 1324317 Rental of Various Heavy Equipment. For use by the Department of Watershed Management (DWM) and …",
+     "term": "procurement",
+     "excerpt": "-presentation provided by Paul DeNard, District Engineer and Matthew Fowler, Planning & Procurement Chief GDOT -Question CJ: regarding the express lanes project, are there future community meetings planned? -response pr …",
      "context": "agenda-action"
     },
     "local-taxes": {
@@ -548,9 +704,9 @@
       "contract",
       "development"
      ],
-     "passed": null,
-     "action": null,
-     "mover": null,
+     "passed": "Pass",
+     "action": "Recommended for approval.",
+     "mover": "Chakira Johnson",
      "districts": "All CA - Cooperative Agreement - Forklifts, Lift Trucks with Related Products and Services (Sourcewell Contract No. 053024-HCE). For use by Department of Watershed Management (DWM) to obtain various material-handling units, including forklifts and narrow aisle equipment, for use at treatment plants and warehouse. Awarded to HD Hyundai Construction Equipment North America, Inc. Amount Not To Exceed: $600,000.00"
     }
    ]
@@ -562,7 +718,7 @@
    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4702&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
    "itemCount": 44,
    "topics": {
-    "contract": 7,
+    "contract": 8,
     "alpr": 1
    },
    "matchedTerms": [
@@ -3269,37 +3425,6 @@
      "districts": "2 and 6 Application of Mohammad Alawneh to rezone property from O-I (Office-Institution) zoning district to C-1 (Local Commercial) zoning district to allow a personal services establishment/salon suite facility within an existing multi-tenant office building, at 3040 Briarcliff Road"
     }
    ]
-  },
-  {
-   "eventId": 4486,
-   "date": "2026-08-11",
-   "body": "Board of Commissioners",
-   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4486&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "itemCount": 85,
-   "topics": {
-    "appointment": 5,
-    "contract": 7
-   },
-   "matchedTerms": [
-    "appoint",
-    "contract",
-    "reappoint"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "APPOINTMENTS",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "Purchasing & Contracting",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [],
-   "dataCenterItems": [],
-   "landUseItems": []
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-07T22:41:02Z",
+  "generatedAt": "2026-12-11T02:21:56Z",
   "source": "Cobb County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Cobb County",
   "count": 25
@@ -15,16 +15,16 @@
   ],
   "lastActivity": "2027-01-13",
   "topicTotals": {
-   "variance": 10,
+   "variance": 11,
+   "contract": 11,
+   "rezoning": 7,
    "special-land-use": 7,
    "appointment": 7,
    "budget": 7,
-   "contract": 10,
    "local-taxes": 7,
    "alpr": 1,
    "annexation": 5,
    "data-center": 2,
-   "rezoning": 6,
    "development": 5
   },
   "dataCenterItems": [
@@ -53,12 +53,14 @@
    {
     "title": "BOC Zoning Hearing",
     "date": "2026-12-15",
-    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10391,plainText=false)",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10401,plainText=false)",
     "tags": [
-     "special-land-use"
+     "rezoning",
+     "special-land-use",
+     "variance"
     ],
-    "excerpt": "… 10. LUP-39-2026 District 4 - 76 Windy Hill Road 11. LUP-42-2026 District 2 - 690 Mitchell Drive 12. SLUP-11-2026 District 2 - 465 Big Shanty Road BOC REGULAR CASES AND NEW BUSINESS 13. Z-22-2026 District 3 - 2450 Lo …",
-    "excerptTerm": "slup"
+    "excerpt": "… COUNTY BOARD OF COMMISSIONERS ZONING HEARING CONSENT AGENDA December 15, 2026 Rezoning cases Z-54(2026) KIRKWOOD PRESBYTERIAN CHURCH, INC. (Kirkwood Presbyterian Church, Inc., Owner) req …",
+    "excerptTerm": "rezon"
    },
    {
     "title": "Board of Zoning Appeals Variance Hearing",
@@ -419,25 +421,50 @@
    "date": "2026-12-15",
    "body": "Board of Commissioners",
    "title": "BOC Zoning Hearing",
-   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10391,plainText=false)",
+   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10401,plainText=false)",
    "textSource": "agenda",
-   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10391,plainText=false)",
+   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10401,plainText=false)",
    "textMethod": "pdftotext",
-   "textChars": 2858,
-   "pdfSha256": "d2cf53b5d1ebbfc4b207421396eec15106814475ef81204793345b76dc72d0fd",
+   "textChars": 19523,
+   "pdfSha256": "5eac386f061bf2078ef81799b64a459903f5b071380a05b861f1fed807c234a9",
    "topics": {
-    "special-land-use": 1
+    "contract": 1,
+    "rezoning": 1,
+    "special-land-use": 1,
+    "variance": 1
    },
    "tags": [
-    "special-land-use"
+    "contract",
+    "rezoning",
+    "special-land-use",
+    "variance"
    ],
    "matchedTerms": [
-    "slup"
+    "contract",
+    "land use permit",
+    "rezon",
+    "slup",
+    "variance"
    ],
    "topicExcerpts": {
+    "contract": {
+     "term": "contract",
+     "excerpt": "… IRLEY (Frank Shirley, Owner) requests a Temporary Land Use Permit (renewal) to allow equipment storage for contractor business in Land Lot 22 of the 20th District. The property is located on the northwesterly …",
+     "context": "unknown"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… COUNTY BOARD OF COMMISSIONERS ZONING HEARING CONSENT AGENDA December 15, 2026 Rezoning cases Z-54(2026) KIRKWOOD PRESBYTERIAN CHURCH, INC. (Kirkwood Presbyterian Church, Inc., Owner) req …",
+     "context": "agenda-action"
+    },
     "special-land-use": {
      "term": "slup",
-     "excerpt": "… 10. LUP-39-2026 District 4 - 76 Windy Hill Road 11. LUP-42-2026 District 2 - 690 Mitchell Drive 12. SLUP-11-2026 District 2 - 465 Big Shanty Road BOC REGULAR CASES AND NEW BUSINESS 13. Z-22-2026 District 3 - 2450 Lo …",
+     "excerpt": "… mmission from the December 1, 2026 hearing until the February 2, 2027 PC hearing.) 2 SLUP-11-2026 GIP BIG SHANTY, LLC (Continued by staff from the November 3, 2026 and December 1, 2 …",
+     "context": "unknown"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… Zoning Division), with the District Commissioner approving minor modifications 2. Variances as stated in the Zoning Division comments and recommendations 3. Fire Department comments and recommendat …",
      "context": "agenda-action"
     }
    },

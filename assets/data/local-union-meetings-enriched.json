@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-07T22:41:12Z",
+  "generatedAt": "2026-12-11T02:26:12Z",
   "source": "Union County (civicplus agenda/minutes PDFs, poppler+OCR)",
   "place": "Union County",
   "count": 23
@@ -12,15 +12,15 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-19",
+  "lastActivity": "2026-12-10",
   "topicTotals": {
+   "budget": 1,
    "appointment": 10,
    "development": 2,
-   "local-taxes": 7,
-   "contract": 9,
+   "local-taxes": 6,
+   "contract": 8,
    "variance": 1,
-   "data-center": 1,
-   "budget": 1
+   "data-center": 1
   },
   "dataCenterItems": [
    {
@@ -109,25 +109,14 @@
      "special purpose local option",
      "splost"
     ]
-   },
-   {
-    "title": "Public Hearing",
-    "date": "2025-12-15",
-    "sourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12152025-133",
-    "terms": [
-     "ad valorem",
-     "hotel/motel tax",
-     "local option sales tax",
-     "splost"
-    ]
    }
   ],
-  "localTaxCitations": 7,
+  "localTaxCitations": 6,
   "budgetItems": [
    {
     "title": "Public Hearing",
-    "date": "2025-12-15",
-    "sourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12152025-133",
+    "date": "2026-12-10",
+    "sourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12102026-207",
     "terms": [
      "decision-then-budget"
     ]
@@ -139,6 +128,38 @@
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "207",
+   "date": "2026-12-10",
+   "body": "Sole Commissioner",
+   "title": "Public Hearing",
+   "sourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12102026-207",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12102026-207",
+   "textMethod": "pdftotext",
+   "textChars": 846,
+   "pdfSha256": "6b71812c1248a0234b141aac76f5f94232aee7ed993e1ca84d39ed1dfc803e8d",
+   "topics": {
+    "budget": 1
+   },
+   "tags": [
+    "budget"
+   ],
+   "matchedTerms": [
+    "decision-then-budget"
+   ],
+   "topicExcerpts": {
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… Harold Collins, Sole Commissioner 1. Information will be provided and questions will be answered regarding the Proposed FY2027 Budget for Union County. Adjourn Harold Collins, Sole Commissioner Individuals with disabilities who requ …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "206",
    "date": "2026-11-19",
@@ -824,58 +845,6 @@
     }
    },
    "flags": [
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "133",
-   "date": "2025-12-15",
-   "body": "Sole Commissioner",
-   "title": "Public Hearing",
-   "sourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12152025-133",
-   "textSource": "agenda",
-   "textSourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12152025-133",
-   "textMethod": "pdftotext",
-   "textChars": 163034,
-   "pdfSha256": "7afe5700dfde73f30373247d35abed527398bd24ae7ccb19caf0822bd09f363b",
-   "topics": {
-    "budget": 1,
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "budget",
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "ad valorem",
-    "contract",
-    "decision-then-budget",
-    "hotel/motel tax",
-    "local option sales tax",
-    "splost"
-   ],
-   "topicExcerpts": {
-    "budget": {
-     "term": "decision-then-budget",
-     "excerpt": "… County to make reasonable accommodations for those persons. 2026 Proposed (Preliminary) Budget Department Account Number Account Description 2026 Budget Amo …",
-     "context": "unknown"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… 523700 EDUCATION & TRAINING $ 10,000.00 100-1400-523850 CONTRACT LABOR $ 100.00 100-1400-531100 SUPPLIES & MATE …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "ad valorem",
-     "excerpt": "… PROPERTY TAXES - PRIOR YEAR $ (800,000.00) 100-311315 AD VALOREM TAX - MOTOR VEHICLE $ (65,000.00) 100-311320 MOBILE …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "budget",
     "local-taxes"
    ],
    "dataCenterItems": []
