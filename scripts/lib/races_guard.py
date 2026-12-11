@@ -185,6 +185,67 @@ def assert_only_race_changed(before, after, race_id, *, require_populated_phase=
 
 
 # --------------------------------------------------------------------------- #
+# legislative rebuild — build_legislative_races
+# --------------------------------------------------------------------------- #
+def assert_only_legislative_changed(before, after, is_legislative, *, allow_dropped=False):
+    """Only legislative races may differ; every other race is untouched and in place.
+
+    build_legislative_races rebuilds the state House and Senate races from the candidate
+    export and splices them back among the federal, statewide and judicial races. Its
+    candidate-count check cannot see the other half of the file, so a bad
+    `is_legislative()` or source parse could drop every non-legislative race and still
+    report success (tech-debt F25). The contract here:
+
+    - every non-legislative race is present, byte-identical, and in the same relative
+      order; none is added;
+    - top-level keys other than `races` and `updatedAt` are unchanged;
+    - legislative races may be rebuilt or added (a new district);
+    - a legislative race may be dropped only with `allow_dropped`, and never all of
+      them (the set of seats is fixed for a cycle, so a drop is usually a bad parse).
+
+    Returns {"added", "dropped", "changed"}: sorted legislative race ids, for the report.
+    """
+    top_b = {k: v for k, v in before.items() if k not in ("races", "updatedAt")}
+    top_a = {k: v for k, v in after.items() if k not in ("races", "updatedAt")}
+    if top_b != top_a:
+        differing = sorted({k for k in set(top_b) | set(top_a) if top_b.get(k) != top_a.get(k)})
+        raise RacesGuardError(f"top-level keys changed (other than races/updatedAt): {differing}")
+
+    other_b = [r for r in before.get("races", []) if not is_legislative(r["id"])]
+    other_a = [r for r in after.get("races", []) if not is_legislative(r["id"])]
+    ids_b, ids_a = [r["id"] for r in other_b], [r["id"] for r in other_a]
+    lost = sorted(set(ids_b) - set(ids_a))
+    if lost:
+        raise RacesGuardError(
+            f"{len(lost)} non-legislative race(s) dropped: {lost[:10]}")
+    new = sorted(set(ids_a) - set(ids_b))
+    if new:
+        raise RacesGuardError(
+            f"{len(new)} non-legislative race(s) added: {new[:10]}")
+    if ids_b != ids_a:
+        raise RacesGuardError("non-legislative races were reordered")
+    edited = [rb["id"] for rb, ra in zip(other_b, other_a) if rb != ra]
+    if edited:
+        raise RacesGuardError(
+            f"{len(edited)} non-legislative race(s) changed: {edited[:10]}")
+
+    leg_b = {r["id"]: r for r in before.get("races", []) if is_legislative(r["id"])}
+    leg_a = {r["id"]: r for r in after.get("races", []) if is_legislative(r["id"])}
+    dropped = sorted(set(leg_b) - set(leg_a))
+    if leg_b and not leg_a:
+        raise RacesGuardError(
+            f"every legislative race ({len(leg_b)}) was dropped: the source parse is empty")
+    if dropped and not allow_dropped:
+        raise RacesGuardError(
+            f"{len(dropped)} legislative race(s) dropped: {dropped[:10]}")
+    return {
+        "added": sorted(set(leg_a) - set(leg_b)),
+        "dropped": dropped,
+        "changed": sorted(rid for rid in set(leg_b) & set(leg_a) if leg_b[rid] != leg_a[rid]),
+    }
+
+
+# --------------------------------------------------------------------------- #
 # timestamp-only — stamp_races_updated_at
 # --------------------------------------------------------------------------- #
 def assert_equal_except(before, after, *ignore_keys):
