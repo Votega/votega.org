@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-11T04:59:47.816532+00:00",
+    "generatedAt": "2026-12-11T22:40:34.006858+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,36 +24,30 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 126,
+    "count": 134,
     "windowDays": 45,
-    "entityTagged": 80,
+    "entityTagged": 81,
     "topicCounts": {
-      "elections": 28,
-      "education": 12,
+      "surveillance": 1,
+      "healthcare": 19,
+      "education": 14,
+      "elections": 24,
       "courts": 11,
       "budget": 8,
-      "healthcare": 15,
-      "ethics": 5
+      "ethics": 4
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
-    "vg-ga-p-000335": {
-      "name": "Keisha Lance Bottoms",
+    "vg-ga-p-000261": {
+      "name": "Sanford D. Bishop",
       "url": null,
-      "candidateIds": [
-        "challenger-keisha-bottoms-gov-2026"
-      ]
+      "bioguideId": "B000490"
     },
-    "vg-ga-p-000254": {
-      "name": "Nikema Williams",
+    "vg-ga-p-000257": {
+      "name": "Barry Loudermilk",
       "url": null,
-      "bioguideId": "W000788"
-    },
-    "vg-ga-p-000262": {
-      "name": "Lucy McBath",
-      "url": null,
-      "bioguideId": "M001208"
+      "bioguideId": "L000583"
     },
     "vg-ga-p-000263": {
       "name": "Raphael G. Warnock",
@@ -64,6 +58,16 @@
       "name": "Jon Ossoff",
       "url": null,
       "bioguideId": "O000174"
+    },
+    "vg-ga-p-000262": {
+      "name": "Lucy McBath",
+      "url": null,
+      "bioguideId": "M001208"
+    },
+    "vg-ga-p-000254": {
+      "name": "Nikema Williams",
+      "url": null,
+      "bioguideId": "W000788"
     },
     "vg-ga-p-000244": {
       "name": "John Kennedy",
@@ -89,11 +93,6 @@
       "candidateIds": [
         "challenger-penny-brown-reynolds-sos-2026"
       ]
-    },
-    "vg-ga-p-000261": {
-      "name": "Sanford D. Bishop",
-      "url": null,
-      "bioguideId": "B000490"
     },
     "vg-ga-p-000039": {
       "name": "Chris Carr",
@@ -158,6 +157,13 @@
         "challenger-mike-collins-senate-2026"
       ]
     },
+    "vg-ga-p-000335": {
+      "name": "Keisha Lance Bottoms",
+      "url": null,
+      "candidateIds": [
+        "challenger-keisha-bottoms-gov-2026"
+      ]
+    },
     "vg-ga-p-000227": {
       "name": "Todd Jones",
       "url": null,
@@ -185,6 +191,157 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "5583e52f9403",
+      "title": "GPB evening headlines for December 11, 2026",
+      "url": "https://www.gpb.org/news/2026/12/11/gpb-evening-headlines-for-december-11-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-11T20:32:38+00:00",
+      "snippet": "The Essence Festival of Culture will move to Georgia next year, marking a shift after three decades in New Orleans.\nA Trump administration pause on visa processing is impacting thousands of people, in",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "5cf08c752933",
+      "title": "Savannah Police Department expands facial recognition use without formal policy",
+      "url": "https://thecurrentga.org/2026/12/11/savannah-police-department-expands-facial-recognition-use-without-formal-policy/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-11T20:30:39+00:00",
+      "snippet": "An investigation revealed that the Savannah Police Department expanded its use of Clearview AI facial recognition software and planned to increase its annual expenditure on the technology by 2027, des",
+      "entityIds": [],
+      "topics": [
+        "surveillance"
+      ]
+    },
+    {
+      "id": "90746b5f822b",
+      "title": "U.S. News & World Report lists 10 Georgia hospitals best for maternity care, access",
+      "url": "https://www.gpb.org/news/2026/12/11/us-news-world-report-lists-10-georgia-hospitals-best-for-maternity-care-access",
+      "source": "GPB News",
+      "publishedAt": "2026-12-11T18:18:00+00:00",
+      "snippet": "Ten Georgia hospitals are being recognized for providing quality maternity care. Fewer than 1,000 made the list nationwide.",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "2122281dd3ee",
+      "title": "Georgia Today: Measles deaths; Essence Festival; Visa halt",
+      "url": "https://www.gpb.org/news/2026/12/11/georgia-today-measles-deaths-essence-festival-visa-halt",
+      "source": "GPB News",
+      "publishedAt": "2026-12-11T17:05:51+00:00",
+      "snippet": "On the Dec. 11 edition: The CDC is acknowledging all the measles-related deaths reported by state health departments; the Essence Festival of Culture will come to Atlanta in 2027; and the Trump admini",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "25c2b466a0d8",
+      "title": "Zoo Atlanta announces PandaCam for daily watch of giant pandas Ping Ping and Fu Shuang",
+      "url": "https://www.gpb.org/news/2026/12/11/zoo-atlanta-announces-pandacam-for-daily-watch-of-giant-pandas-ping-ping-and-fu",
+      "source": "GPB News",
+      "publishedAt": "2026-12-11T16:59:00+00:00",
+      "snippet": "Zoo Atlanta announced that it will launch its new PandaCam to allow viewers to tune in watch giant pandas Ping Ping and Fu Shuang throughout their days in their Panda Grove.",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "1202721d6467",
+      "title": "Congressman Bishop Celebrates Passage of Bipartisan Bill with Key Wins for Families and Farmers",
+      "url": "https://bishop.house.gov/node/8491",
+      "source": "Rep. Sanford Bishop (GA-02, press)",
+      "publishedAt": "2026-12-11T16:45:49+00:00",
+      "snippet": "Congressman Bishop Celebrates Passage of Bipartisan Bill with Key Wins for Families and Farmers\n\n  \n    \n      Image or Video    \n                  \n\n  \n  \n  \n    \n      Image    \n                    ",
+      "entityIds": [
+        "vg-ga-p-000261"
+      ],
+      "topics": []
+    },
+    {
+      "id": "69194cb872e3",
+      "title": "Loudermilk Legislation Honoring Colonel Michael H. Boyce Passes Senate, Heads to President’s Desk",
+      "url": "https://loudermilk.house.gov/2026/12/11/loudermilk-legislation-honoring-colonel-michael-h-boyce-passes-senate-heads-to-presidents-desk/",
+      "source": "Rep. Barry Loudermilk (GA-11, press)",
+      "publishedAt": "2026-12-11T16:29:50+00:00",
+      "snippet": "Washington, D.C. (Friday, December 11, 2026) | Rep. Barry Loudermilk (GA-11) issued the following statement after the Senate passed his legislation (H.R. 5362) to name the Department of Veterans Affai",
+      "entityIds": [
+        "vg-ga-p-000257"
+      ],
+      "topics": []
+    },
+    {
+      "id": "7c27c8be9a30",
+      "title": "Georgia writer evokes spirit of James Agee in memoir",
+      "url": "https://www.gpb.org/news/2026/12/11/georgia-writer-evokes-spirit-of-james-agee-in-memoir",
+      "source": "GPB News",
+      "publishedAt": "2026-12-11T15:40:47+00:00",
+      "snippet": "In Stars at Noon, Atlanta artist and writer Donna Mintz follows James Agee from the Alabama setting of Let Us Now Praise Famous Men to a doorstep in Greenwich Village.",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "da321f21da9d",
+      "title": "Sens. Ossoff & Rev. Warnock Delivering Funding to Protect DeKalb County Families from Hazardous Substances",
+      "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-rev-warnock-delivering-funding-to-protect-dekalb-county-families-from-hazardous-substances/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-11T15:19:59+00:00",
+      "snippet": "Decatur, Ga. — U.S. Senators Jon Ossoff and Reverend Raphael Warnock are delivering bipartisan infrastructure law funding to protect DeKalb County families from hazardous contaminants and substances. ",
+      "entityIds": [
+        "vg-ga-p-000263",
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
+      "id": "6bbebf8deeb4",
+      "title": "Warnock-Led Bipartisan Bill to Expand HBCUs’ Access to Federal Funding Passes U.S. Senate",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-led-bipartisan-bill-to-expand-hbcus-access-to-federal-funding-passes-u-s-senate/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2026-12-11T15:03:14+00:00",
+      "snippet": "Yesterday, Senator Reverend Raphael Warnock’s bipartisan bill to expand access to federal grant funding for the nation’s Historically Black Colleges and Universities (HBCUs) passed the U.S. Senate and",
+      "entityIds": [
+        "vg-ga-p-000263"
+      ],
+      "topics": [
+        "education"
+      ]
+    },
+    {
+      "id": "0f9122beea86",
+      "title": "Essence Festival of Culture moves to Atlanta in 2027 after 30 years in New Orleans",
+      "url": "https://www.gpb.org/news/2026/12/11/essence-festival-of-culture-moves-atlanta-in-2027-after-30-years-in-new-orleans",
+      "source": "GPB News",
+      "publishedAt": "2026-12-11T15:00:13+00:00",
+      "snippet": "The Essence Festival of Culture will move to Atlanta next year, marking a shift after more than three decades in New Orleans.",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "7124160c4805",
+      "title": "U.S. visa processing halt affects thousands, including Georgia man",
+      "url": "https://www.gpb.org/news/2026/12/11/us-visa-processing-halt-affects-thousands-including-georgia-man",
+      "source": "GPB News",
+      "publishedAt": "2026-12-11T13:13:00+00:00",
+      "snippet": "Georgia College & State University college professor Adam Bilinski is trying to get his fiance to Georgia.  But a worldwide pause on U.S. visa applications is keeping the new couple separated.",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
+      "id": "3e30c7ed385a",
+      "title": "GPB morning headline for December 11, 2026",
+      "url": "https://www.gpb.org/news/2026/12/11/gpb-morning-headline-for-december-11-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-11T12:54:16+00:00",
+      "snippet": "U.S. House passes Ocmulgee Mounds national park bill; Trump administration visa processing pause affects Georgia immigrants; 10 Georgia hospitals recognized for quality maternity care; Essence Festiva",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
       "id": "a8024ebb97b5",
       "title": "DEA acts to control kratom, but observers see loophole",
       "url": "https://capitol-beat.org/2026/12/dea-acts-to-control-kratom-but-observers-see-loophole/?utm_source=rss&utm_medium=rss&utm_campaign=dea-acts-to-control-kratom-but-observers-see-loophole",
@@ -193,18 +350,6 @@
       "snippet": "ATLANTA — Some intoxicating products commonly found at gas stations have joined the same category of controlled substances as heroin and LSD under new U.S. Drug Enforcement Administration rules for kr",
       "entityIds": [],
       "topics": []
-    },
-    {
-      "id": "3da833d8baf5",
-      "title": "Georgia Today: The Carter Center election conference; Napier Heights; Georgia national park",
-      "url": "https://www.gpb.org/news/2026/12/10/georgia-today-the-carter-center-election-conference-napier-heights-georgia-national",
-      "source": "GPB News",
-      "publishedAt": "2026-12-10T21:11:38+00:00",
-      "snippet": "On the Dec. 10 edition: A conference at the Carter Center tomorrow takes stock of the midterm elections; Georgia could get its first national park this year; and Macon officials want to make sure curr",
-      "entityIds": [],
-      "topics": [
-        "elections"
-      ]
     },
     {
       "id": "95b760bccce1",
@@ -217,18 +362,16 @@
       "topics": []
     },
     {
-      "id": "2d2fa9b84e7d",
-      "title": "GPB evening headlines for December 10, 2026",
-      "url": "https://www.gpb.org/news/2026/12/10/gpb-evening-headlines-for-december-10-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-10T20:06:19+00:00",
-      "snippet": "Georgia consumers are now getting payments in a $240 million class action settlement against SunTrust Bank.\nWashington, D.C., leaders are asking Gov.-elect Keisha Lance Bottoms to withdraw Georgia's N",
+      "id": "06f5383b559c",
+      "title": "Daily Signal: Ocmulgee Mounds Bill Passes House, Heads to Senate for ‘National Park’ Designation",
+      "url": "https://mcbath.house.gov/2026/12/10/daily-signal-ocmulgee-mounds-bill-passes-house-heads-to-senate-for-national-park-designation/",
+      "source": "Rep. Lucy McBath (GA-06, press)",
+      "publishedAt": "2026-12-10T19:50:00+00:00",
+      "snippet": "By Rebecca Buis for the Daily Signal Summary The U.S. House of Representatives passed legislation to redesignate Ocmulgee Mounds National Historical Park as a national park. The bill would provide for",
       "entityIds": [
-        "vg-ga-p-000335"
+        "vg-ga-p-000262"
       ],
-      "topics": [
-        "elections"
-      ]
+      "topics": []
     },
     {
       "id": "66c245f0efa0",
@@ -241,6 +384,20 @@
         "vg-ga-p-000254"
       ],
       "topics": []
+    },
+    {
+      "id": "1ff5d2801f04",
+      "title": "McBath, Larsen Introduce Bill to Fight Child Hunger During Summer Months",
+      "url": "https://mcbath.house.gov/2026/12/10/mcbath-larsen-introduce-bill-to-fight-child-hunger-during-summer-months/",
+      "source": "Rep. Lucy McBath (GA-06, press)",
+      "publishedAt": "2026-12-10T18:13:00+00:00",
+      "snippet": "Washington, DC—Today, U.S. Representatives Lucy McBath (GA-06) and Rick Larsen (WA-02) reintroduced the Summer Meals Act of 2026 to fight childhood hunger by expanding access to healthy, nutritious me",
+      "entityIds": [
+        "vg-ga-p-000262"
+      ],
+      "topics": [
+        "healthcare"
+      ]
     },
     {
       "id": "599278868463",
@@ -318,16 +475,6 @@
       "entityIds": [
         "vg-ga-p-000263"
       ],
-      "topics": []
-    },
-    {
-      "id": "6bc7506ccac0",
-      "title": "Atlanta City Council considers further limits on short-term rentals",
-      "url": "https://www.gpb.org/news/2026/12/10/atlanta-city-council-considers-further-limits-on-short-term-rentals",
-      "source": "GPB News",
-      "publishedAt": "2026-12-10T15:30:00+00:00",
-      "snippet": "The proposal focuses on limiting the number of people operating short-term rentals in multi-family complexes.",
-      "entityIds": [],
       "topics": []
     },
     {
@@ -811,21 +958,6 @@
       "snippet": "Two weeks after arriving at the Folkston ICE facility after being detained in New Jersey and held in Louisiana, Luis Sandoval was dead. ICE’s description of how Sandoval’s journey from El Salvador end",
       "entityIds": [],
       "topics": []
-    },
-    {
-      "id": "ed575afb0681",
-      "title": "State commission files ethics complaint against incoming Georgia agricultural commission",
-      "url": "https://thecurrentga.org/2026/12/02/state-ethics-commission-files-ethics-complaint-against-incoming-georgia-agricultural-commission/",
-      "source": "The Current GA",
-      "publishedAt": "2026-12-02T23:43:39+00:00",
-      "snippet": "Agriculture Commissioner-elect Katherine Juhan-Arnold faces a complaint from the State Ethics Commission alleging she failed to submit a required 2026 financial disclosure statement.\nThe Current is an",
-      "entityIds": [
-        "vg-ga-p-000334"
-      ],
-      "topics": [
-        "elections",
-        "ethics"
-      ]
     },
     {
       "id": "980f3c3bc713",
@@ -1332,20 +1464,6 @@
       ]
     },
     {
-      "id": "583338e3de04",
-      "title": "Warnock Statement on Permitting Reform Bill",
-      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-statement-on-permitting-reform-bill/",
-      "source": "Sen. Raphael Warnock (press)",
-      "publishedAt": "2026-11-20T02:49:56+00:00",
-      "snippet": "Washington, D.C. – Today, U.S. Senator Reverend Raphael Warnock (D-GA) released the following statement on his decision to vote ‘NO’ on the Bipartisan American Affordability and Jobs Act (BAAJA) unles",
-      "entityIds": [
-        "vg-ga-p-000263"
-      ],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
       "id": "efeb2c3120cf",
       "title": "Board of Regents Elects New Chair and Vice Chair for 2027",
       "url": "https://www.usg.edu/news/release/board-of-regents-elects-new-chair-vice-chair-2027/",
@@ -1356,18 +1474,6 @@
       "topics": [
         "elections"
       ]
-    },
-    {
-      "id": "807c280b7495",
-      "title": "Sen. Ossoff Applauds House Committee Passage of Ocmulgee Mounds National Park Legislation",
-      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-applauds-house-committee-passage-of-ocmulgee-mounds-national-park-legislation/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-11-19T21:48:58+00:00",
-      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff released the following statement applauding passage of H.R. 9416, the Ocmulgee Mounds National Park Redesignation Act, out of the House Committee on Natural ",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": []
     },
     {
       "id": "e6f448b21a47",
@@ -1771,18 +1877,6 @@
       "snippet": "WASHINGTON, D.C. – Congresswoman Nikema Williams (GA-05) led 11 Congressional colleagues in a letter condemning President Trump’s October 7 memorandum establishing a “committee of inquiry” to investig",
       "entityIds": [
         "vg-ga-p-000254"
-      ],
-      "topics": []
-    },
-    {
-      "id": "6962c470b905",
-      "title": "Atlanta Journal-Constitution: Human Trafficking Bill Championed by Lucy McBath Signed into Law",
-      "url": "https://mcbath.house.gov/2026/10/27/atlanta-journal-constitution-human-trafficking-bill-championed-by-lucy-mcbath-signed-into-law/",
-      "source": "Rep. Lucy McBath (GA-06, press)",
-      "publishedAt": "2026-10-27T05:54:00+00:00",
-      "snippet": "Politically Georgia By Greg Bluestein, Tia Mitchell, Patricia Murphy and Adam Beam A bill championed by U.S. Rep. Lucy McBath aimed at curbing human trafficking was signed into law by President Donald",
-      "entityIds": [
-        "vg-ga-p-000262"
       ],
       "topics": []
     }
