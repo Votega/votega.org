@@ -14,7 +14,14 @@ forward from the committed file, so a normal run re-reads only the recent
 meetings. A quiet run rewrites nothing (the file keeps its generatedAt unless
 the meetings changed).
 
-    python scripts/generate_meeting_votes.py [--slug douglas] [--years 2]   (Legistar reads years*12 months, 12 by default)
+A portal that cannot be read (a Legistar 403, a site that is down) leaves that
+place's committed file as it is and is reported as a GitHub Actions warning; the
+run still exits 0. One upstream refusal is not a fault in this repo, and a portal
+that stays unreadable is caught by validate_place_meetings.py's staleness check,
+since the same portals feed the meetings files. --strict exits 1 instead. A crash
+(bad places.yml, a bug) still raises and fails the step.
+
+    python scripts/generate_meeting_votes.py [--slug douglas] [--years 2] [--strict]   (Legistar reads years*12 months, 12 by default)
 """
 
 import argparse
@@ -130,23 +137,33 @@ def build_iqm2(slug, previous):
     return records, extra
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--slug')
     ap.add_argument('--years', type=int, default=2)
-    args = ap.parse_args()
+    ap.add_argument('--strict', action='store_true',
+                    help='exit 1 when any portal could not be read (default: warn)')
+    args = ap.parse_args(argv)
     with open(REGISTRY, encoding='utf-8') as f:
         places = yaml.safe_load(f).get('places', [])
-    failed = 0
+    failed = []
     for p in places:
         cfg = (p.get('domains') or {}).get('meetings') or {}
         if cfg.get('platform') not in READER_PLATFORMS or (args.slug and p['slug'] != args.slug):
             continue
         if not build(p['slug'], cfg, args.years):
-            failed += 1
+            failed.append(p['slug'])
     write_index(places)
     if failed:
-        sys.exit(1)
+        msg = '%d place(s) could not be read and were left unchanged: %s' % (
+            len(failed), ', '.join(failed))
+        # An annotation, not a failure: the other places' votes still commit and
+        # the run stays green. validate_place_meetings.py is the hard guard.
+        print('::warning::%s' % msg)
+        print('WARNING: %s' % msg, file=sys.stderr)
+        if args.strict:
+            sys.exit('FAILED (strict): %s' % ', '.join(failed))
+    return failed
 
 
 def write_index(places):
