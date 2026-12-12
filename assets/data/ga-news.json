@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-11T22:40:34.006858+00:00",
+    "generatedAt": "2026-12-12T12:59:00.936044+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,21 +24,26 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 134,
+    "count": 131,
     "windowDays": 45,
-    "entityTagged": 81,
+    "entityTagged": 80,
     "topicCounts": {
-      "surveillance": 1,
-      "healthcare": 19,
       "education": 14,
+      "surveillance": 1,
+      "healthcare": 18,
       "elections": 24,
       "courts": 11,
-      "budget": 8,
+      "budget": 7,
       "ethics": 4
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000264": {
+      "name": "Jon Ossoff",
+      "url": null,
+      "bioguideId": "O000174"
+    },
     "vg-ga-p-000261": {
       "name": "Sanford D. Bishop",
       "url": null,
@@ -53,11 +58,6 @@
       "name": "Raphael G. Warnock",
       "url": null,
       "bioguideId": "W000790"
-    },
-    "vg-ga-p-000264": {
-      "name": "Jon Ossoff",
-      "url": null,
-      "bioguideId": "O000174"
     },
     "vg-ga-p-000262": {
       "name": "Lucy McBath",
@@ -191,6 +191,30 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "71de60b8763a",
+      "title": "Sen. Ossoff Statement on Islamic Dawah Center Shooting",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-statement-on-islamic-dawah-center-shooting/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-11T23:22:35+00:00",
+      "snippet": "“Tonight I express my deepest heartfelt sympathy and condolences to the victims of today’s horrific attack at the Islamic Dawah Center in Milwaukee. “Muslim Americans and all faith communities must be",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
+      "id": "86742aff79d3",
+      "title": "Perdue hands baton to Fanning, who envisions a blend of civic and technology education for all USG graduates",
+      "url": "https://capitol-beat.org/2026/12/perdue-hands-baton-to-fanning-who-envisions-a-blend-of-civic-and-technology-education-for-all-usg-graduates/?utm_source=rss&utm_medium=rss&utm_campaign=perdue-hands-baton-to-fanning-who-envisions-a-blend-of-civic-and-technology-education-for-all-usg-graduates",
+      "source": "Capitol Beat",
+      "publishedAt": "2026-12-11T23:03:26+00:00",
+      "snippet": "ATHENS — Georgia’s public higher education system is among its great assets, and its next leader has thoughts about how to transform it for an age of artificial intelligence. Thomas A. Fanning will co",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
       "id": "5583e52f9403",
       "title": "GPB evening headlines for December 11, 2026",
       "url": "https://www.gpb.org/news/2026/12/11/gpb-evening-headlines-for-december-11-2026",
@@ -305,40 +329,6 @@
       ],
       "topics": [
         "education"
-      ]
-    },
-    {
-      "id": "0f9122beea86",
-      "title": "Essence Festival of Culture moves to Atlanta in 2027 after 30 years in New Orleans",
-      "url": "https://www.gpb.org/news/2026/12/11/essence-festival-of-culture-moves-atlanta-in-2027-after-30-years-in-new-orleans",
-      "source": "GPB News",
-      "publishedAt": "2026-12-11T15:00:13+00:00",
-      "snippet": "The Essence Festival of Culture will move to Atlanta next year, marking a shift after more than three decades in New Orleans.",
-      "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "7124160c4805",
-      "title": "U.S. visa processing halt affects thousands, including Georgia man",
-      "url": "https://www.gpb.org/news/2026/12/11/us-visa-processing-halt-affects-thousands-including-georgia-man",
-      "source": "GPB News",
-      "publishedAt": "2026-12-11T13:13:00+00:00",
-      "snippet": "Georgia College & State University college professor Adam Bilinski is trying to get his fiance to Georgia.  But a worldwide pause on U.S. visa applications is keeping the new couple separated.",
-      "entityIds": [],
-      "topics": [
-        "education"
-      ]
-    },
-    {
-      "id": "3e30c7ed385a",
-      "title": "GPB morning headline for December 11, 2026",
-      "url": "https://www.gpb.org/news/2026/12/11/gpb-morning-headline-for-december-11-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-11T12:54:16+00:00",
-      "snippet": "U.S. House passes Ocmulgee Mounds national park bill; Trump administration visa processing pause affects Georgia immigrants; 10 Georgia hospitals recognized for quality maternity care; Essence Festiva",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
       ]
     },
     {
@@ -1134,20 +1124,6 @@
       ]
     },
     {
-      "id": "6ac601edef88",
-      "title": "Kemp extends gas tax suspension through Dec. 30",
-      "url": "https://capitol-beat.org/2026/11/kemp-extends-gas-tax-suspension-through-dec-30/?utm_source=rss&utm_medium=rss&utm_campaign=kemp-extends-gas-tax-suspension-through-dec-30",
-      "source": "Capitol Beat",
-      "publishedAt": "2026-11-30T22:54:04+00:00",
-      "snippet": "ATLANTA — Gov. Brian Kemp has again suspended the state’s excise tax on motor fuel, ensuring drivers will not pay the 33.3-cent-a-gallon gasoline tax during much of the coming holiday travel period. T",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
-      "topics": [
-        "budget"
-      ]
-    },
-    {
       "id": "0aabc1c150f0",
       "title": "Sen. Ossoff Working Across the Aisle to Help Georgians with Traumatic Brain Injuries",
       "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-working-across-the-aisle-to-help-georgians-with-traumatic-brain-injuries/",
@@ -1356,19 +1332,6 @@
       "publishedAt": "2026-11-24T00:00:00+00:00",
       "snippet": null,
       "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "c34456e98f51",
-      "title": "Sens. Ossoff & Rev. Warnock Delivering Nearly $50 Million to Upgrade Georgia’s Airports",
-      "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-rev-warnock-delivering-nearly-50-million-to-upgrade-georgias-airports/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-11-23T17:03:31+00:00",
-      "snippet": "Hartsfield–Jackson Atlanta International Airport to receive over $30 million Savannah/Hilton Head International Airport to receive over $12 million Washington, D.C. — U.S. Senators Jon Ossoff and Reve",
-      "entityIds": [
-        "vg-ga-p-000263",
-        "vg-ga-p-000264"
-      ],
       "topics": []
     },
     {
