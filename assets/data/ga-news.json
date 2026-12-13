@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-12T12:59:00.936044+00:00",
+    "generatedAt": "2026-12-13T05:46:24.577844+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,14 +24,14 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 131,
+    "count": 127,
     "windowDays": 45,
-    "entityTagged": 80,
+    "entityTagged": 79,
     "topicCounts": {
+      "elections": 25,
+      "healthcare": 16,
       "education": 14,
       "surveillance": 1,
-      "healthcare": 18,
-      "elections": 24,
       "courts": 11,
       "budget": 7,
       "ethics": 4
@@ -39,6 +39,11 @@
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000263": {
+      "name": "Raphael G. Warnock",
+      "url": null,
+      "bioguideId": "W000790"
+    },
     "vg-ga-p-000264": {
       "name": "Jon Ossoff",
       "url": null,
@@ -53,11 +58,6 @@
       "name": "Barry Loudermilk",
       "url": null,
       "bioguideId": "L000583"
-    },
-    "vg-ga-p-000263": {
-      "name": "Raphael G. Warnock",
-      "url": null,
-      "bioguideId": "W000790"
     },
     "vg-ga-p-000262": {
       "name": "Lucy McBath",
@@ -191,6 +191,64 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "b6fa6ed0e6f0",
+      "title": "Congress votes to make Ocmulgee site the 65th national park",
+      "url": "https://thecurrentga.org/2026/12/12/congress-votes-to-make-ocmulgee-site-the-65th-national-park/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-13T03:48:21+00:00",
+      "snippet": "The U.S. Senate passed the Ocmulgee Mounds National Park Redesignation Act, which will send the bill to President Donald Trump to potentially make Georgia's first national park.\nThe Current is an incl",
+      "entityIds": [],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "bf44b84660fb",
+      "title": "Georgia businesses, customers face ban on THC drinks, gummies",
+      "url": "https://thecurrentga.org/2026/12/12/georgia-businesses-customers-face-ban-on-thc-drinks-gummies/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-12T17:30:16+00:00",
+      "snippet": "A federal ban on hemp-derived THC products went into effect on December 11, closing a long-standing loophole and impacting Georgia businesses and consumers who used these products as alternatives to a",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "e44f97e778a7",
+      "title": "Golden Isles state lawmakers address new political realities in legislature",
+      "url": "https://thecurrentga.org/2026/12/12/golden-isles-state-lawmakers-address-new-political-realities-in-legislature/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-12T16:12:50+00:00",
+      "snippet": "Coastal Georgia Republicans met at the Jekyll Island Convention Center to discuss the challenges of a newly divided state government, healthcare reform, beach preservation, and the economic significan",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "84cde11e675c",
+      "title": "Warnock Legislation to Protect Military Benefits for Surviving Spouses Passes Senate",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-legislation-to-protect-military-benefits-for-surviving-spouses-passes-senate/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2026-12-12T15:56:20+00:00",
+      "snippet": "Senators Reverend Raphael Warnock and Jerry Moran’s bipartisan Love Lives On Act passed the U.S. Senate as part of the Major Richard Star Take Care of America’s Veterans Act The legislation would allo",
+      "entityIds": [
+        "vg-ga-p-000263"
+      ],
+      "topics": []
+    },
+    {
+      "id": "22a11b014dc2",
+      "title": "Sen. Ossoff Secures Passage of Ocmulgee Mounds National Park Legislation; Bill Heads to President’s Desk to Become Law",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-secures-passage-of-ocmulgee-mounds-national-park-legislation-bill-heads-to-presidents-desk-to-become-law/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-12T14:44:35+00:00",
+      "snippet": "Click here to watch Sen. Ossoff’s remarks on the U.S. Senate floor Bipartisan bill to create Georgia’s first-ever National Park Washington, D.C. — Last night, U.S. Senator Jon Ossoff secured Senate pa",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
       "id": "71de60b8763a",
       "title": "Sen. Ossoff Statement on Islamic Dawah Center Shooting",
       "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-statement-on-islamic-dawah-center-shooting/",
@@ -237,40 +295,6 @@
       ]
     },
     {
-      "id": "90746b5f822b",
-      "title": "U.S. News & World Report lists 10 Georgia hospitals best for maternity care, access",
-      "url": "https://www.gpb.org/news/2026/12/11/us-news-world-report-lists-10-georgia-hospitals-best-for-maternity-care-access",
-      "source": "GPB News",
-      "publishedAt": "2026-12-11T18:18:00+00:00",
-      "snippet": "Ten Georgia hospitals are being recognized for providing quality maternity care. Fewer than 1,000 made the list nationwide.",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
-      ]
-    },
-    {
-      "id": "2122281dd3ee",
-      "title": "Georgia Today: Measles deaths; Essence Festival; Visa halt",
-      "url": "https://www.gpb.org/news/2026/12/11/georgia-today-measles-deaths-essence-festival-visa-halt",
-      "source": "GPB News",
-      "publishedAt": "2026-12-11T17:05:51+00:00",
-      "snippet": "On the Dec. 11 edition: The CDC is acknowledging all the measles-related deaths reported by state health departments; the Essence Festival of Culture will come to Atlanta in 2027; and the Trump admini",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
-      ]
-    },
-    {
-      "id": "25c2b466a0d8",
-      "title": "Zoo Atlanta announces PandaCam for daily watch of giant pandas Ping Ping and Fu Shuang",
-      "url": "https://www.gpb.org/news/2026/12/11/zoo-atlanta-announces-pandacam-for-daily-watch-of-giant-pandas-ping-ping-and-fu",
-      "source": "GPB News",
-      "publishedAt": "2026-12-11T16:59:00+00:00",
-      "snippet": "Zoo Atlanta announced that it will launch its new PandaCam to allow viewers to tune in watch giant pandas Ping Ping and Fu Shuang throughout their days in their Panda Grove.",
-      "entityIds": [],
-      "topics": []
-    },
-    {
       "id": "1202721d6467",
       "title": "Congressman Bishop Celebrates Passage of Bipartisan Bill with Key Wins for Families and Farmers",
       "url": "https://bishop.house.gov/node/8491",
@@ -292,16 +316,6 @@
       "entityIds": [
         "vg-ga-p-000257"
       ],
-      "topics": []
-    },
-    {
-      "id": "7c27c8be9a30",
-      "title": "Georgia writer evokes spirit of James Agee in memoir",
-      "url": "https://www.gpb.org/news/2026/12/11/georgia-writer-evokes-spirit-of-james-agee-in-memoir",
-      "source": "GPB News",
-      "publishedAt": "2026-12-11T15:40:47+00:00",
-      "snippet": "In Stars at Noon, Atlanta artist and writer Donna Mintz follows James Agee from the Alabama setting of Let Us Now Praise Famous Men to a doorstep in Greenwich Village.",
-      "entityIds": [],
       "topics": []
     },
     {
@@ -778,28 +792,6 @@
       ]
     },
     {
-      "id": "9b2c4dd09499",
-      "title": "Georgia health department reports 48 deaths from flu so far this season, mostly older adults",
-      "url": "https://thecurrentga.org/2026/12/05/georgia-health-department-reports-48-deaths-from-flu-so-far-this-season-mostly-older-adults/",
-      "source": "The Current GA",
-      "publishedAt": "2026-12-05T16:14:33+00:00",
-      "snippet": "Georgia's state health department reported that 48 people have died from the flu this season, marking an increase in both hospitalizations and outpatient visits compared to last year.\nThe Current is a",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
-      ]
-    },
-    {
-      "id": "28e1a2a3ab88",
-      "title": "Report: Savannah River Site fire burned radioactive material — possibly a rare plutonium isotope",
-      "url": "https://thecurrentga.org/2026/12/05/report-savannah-river-site-fire-burned-radioactive-material-possibly-a-rare-plutonium-isotope/",
-      "source": "The Current GA",
-      "publishedAt": "2026-12-05T15:34:12+00:00",
-      "snippet": "A technician sustained minor injuries during a 45-minute fire fueled by radiological material while processing Mark-18A targets at the Savannah River National Laboratory in Aiken, South Carolina.\nThe ",
-      "entityIds": [],
-      "topics": []
-    },
-    {
       "id": "cc586d62dcc6",
       "title": "New UGA economic forecast: Uncertainty awaits in 2027 for Georgia, national economies",
       "url": "https://georgiarecorder.com/2026/12/05/new-uga-economic-forecast-uncertainty-awaits-in-2027-for-georgia-national-economies/",
@@ -870,18 +862,6 @@
       "sha256": "329682335b587953bb6da2215ce2313b714bf8128701663bda1e4dc2cfe9b04c",
       "entityIds": [
         "vg-ga-p-000024"
-      ],
-      "topics": []
-    },
-    {
-      "id": "e2e10f99eb8b",
-      "title": "“One Set of Rules for Billionaires, Another Set for Everybody Else”: Warnock Slams NVIDIA CEO Over Financial Contributions and Ties to Trump Administration",
-      "url": "https://www.warnock.senate.gov/newsroom/press-releases/one-set-of-rules-for-billionaires-another-set-for-everybody-else-warnock-slams-nvidia-ceo-over-financial-contributions-and-ties-to-trump-administration/",
-      "source": "Sen. Raphael Warnock (press)",
-      "publishedAt": "2026-12-03T20:31:40+00:00",
-      "snippet": "Senator Reverend Warnock pressed Nvidia CEO Jensen Huang over concerns that his financial contributions were made in exchange for personal favors from President Trump  Just days after Mr. Huang was di",
-      "entityIds": [
-        "vg-ga-p-000263"
       ],
       "topics": []
     },
@@ -1275,18 +1255,6 @@
       "topics": [
         "ethics"
       ]
-    },
-    {
-      "id": "9af6ae28c890",
-      "title": "Sen. Ossoff Cosponsoring Bipartisan Legislation to Expand Cancer Screenings for Women Across Georgia",
-      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-cosponsoring-bipartisan-legislation-to-expand-cancer-screenings-for-women-across-georgia/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-11-24T15:23:17+00:00",
-      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff is working across the aisle to expand cancer screenings for women across Georgia. Sen. Ossoff recently cosponsored the bipartisan Screening for Communities t",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": []
     },
     {
       "id": "b97ed1acb5a4",
@@ -1828,18 +1796,6 @@
       "sha256": "a7f6455b55ac6a3f84e027dd29155da8daea90150c501d5ccff86231483015a1",
       "entityIds": [
         "vg-ga-p-000024"
-      ],
-      "topics": []
-    },
-    {
-      "id": "a72532d93fa5",
-      "title": "Congresswoman Nikema Williams Condemns Trump’s Continued Effort to Remove Federal Reserve Governor Lisa Cook",
-      "url": "https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-condemns-trumps-continued-effort-to-remove-federal-reserve-governor-lisa-cook",
-      "source": "Rep. Nikema Williams (GA-05, press)",
-      "publishedAt": "2026-10-28T15:31:41+00:00",
-      "snippet": "WASHINGTON, D.C. – Congresswoman Nikema Williams (GA-05) led 11 Congressional colleagues in a letter condemning President Trump’s October 7 memorandum establishing a “committee of inquiry” to investig",
-      "entityIds": [
-        "vg-ga-p-000254"
       ],
       "topics": []
     }
