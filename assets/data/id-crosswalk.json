@@ -2,7 +2,7 @@
  "metadata": {
   "schemaVersion": 2,
   "schemaStability": "Stable field names and meanings. Additive since version 2: rosterId, executiveId (statewide executives, from ga-executive.json), ballotpediaId, and metadata.mergedVgIds (a retired vgId forwards to the surviving one; follow it); ocdPersonId is now ONLY an OCD person id or null (it used to carry the roster id, which can be legis-<id>). Changed in version 2: peachfileFilerEntityId and fecCandidateId became the lists peachfileFilerEntityIds / fecCandidateIds, because a person who files for two offices in one cycle has one filing per office; and a candidacies[] array was added. Records may carry vgId: null — see provenance.vgId for why.",
-  "generatedAt": "2026-12-06T17:49:45+00:00",
+  "generatedAt": "2026-12-14T00:47:12+00:00",
   "count": 782,
   "mergedVgIds": {
    "vg-ga-p-000299": "vg-ga-p-000062",
@@ -38,9 +38,9 @@
    "people": 782,
    "officeholders": 303,
    "candidateOnly": 479,
-   "withVgId": 702,
-   "unkeyed": 80,
-   "withAnyFiling": 649,
+   "withVgId": 701,
+   "unkeyed": 81,
+   "withAnyFiling": 648,
    "candidacies": 718,
    "ambiguous": []
   }
@@ -22051,63 +22051,6 @@
      "method": "district+surname",
      "confidence": "high",
      "source": "FEC candidate index"
-    }
-   }
-  },
-  {
-   "vgId": "vg-ga-p-000290",
-   "name": {
-    "full": "Clarence Blalock",
-    "first": null,
-    "last": null
-   },
-   "role": null,
-   "ids": {
-    "rosterId": null,
-    "executiveId": null,
-    "ocdPersonId": null,
-    "legisGaGovId": null,
-    "ballotpediaId": null,
-    "bioguideId": null,
-    "govtrackId": null,
-    "openSecretsId": null,
-    "fecCandidateIds": [],
-    "peachfileFilerEntityIds": [
-     "101360"
-    ],
-    "votegaCandidateIds": [
-     "challenger-clarence-blalock-laborcom-2026"
-    ]
-   },
-   "candidacies": [
-    {
-     "raceId": "ga-labor-commissioner-2026",
-     "candidateId": "challenger-clarence-blalock-laborcom-2026",
-     "cycle": 2026,
-     "level": "state-executive",
-     "office": "Labor Commissioner",
-     "district": null,
-     "party": "Democrat",
-     "phases": [
-      "primary"
-     ],
-     "isIncumbent": false,
-     "withdrawn": true,
-     "disqualified": false,
-     "peachfileFilerEntityId": "101360",
-     "fecCandidateId": null,
-     "filingProvenance": {
-      "method": "seat+surname",
-      "confidence": "high",
-      "source": "scripts/lib/ga_match.py"
-     }
-    }
-   ],
-   "provenance": {
-    "peachfileFilerEntityIds": {
-     "method": "seat+surname",
-     "confidence": "high",
-     "source": "scripts/lib/ga_match.py"
     }
    }
   },
@@ -46149,6 +46092,59 @@
      ],
      "isIncumbent": false,
      "withdrawn": false,
+     "disqualified": false,
+     "peachfileFilerEntityId": null,
+     "fecCandidateId": null,
+     "filingProvenance": {
+      "method": "seat+surname",
+      "confidence": "no-match"
+     }
+    }
+   ],
+   "provenance": {
+    "vgId": {
+     "method": "unkeyed",
+     "note": "no campaign filing to key on, and races.json candidate ids are positional row indices — see this script's header"
+    }
+   }
+  },
+  {
+   "vgId": null,
+   "name": {
+    "full": "Clarence Blalock",
+    "first": null,
+    "last": null
+   },
+   "role": null,
+   "ids": {
+    "rosterId": null,
+    "executiveId": null,
+    "ocdPersonId": null,
+    "legisGaGovId": null,
+    "ballotpediaId": null,
+    "bioguideId": null,
+    "govtrackId": null,
+    "openSecretsId": null,
+    "fecCandidateIds": [],
+    "peachfileFilerEntityIds": [],
+    "votegaCandidateIds": [
+     "challenger-clarence-blalock-laborcom-2026"
+    ]
+   },
+   "candidacies": [
+    {
+     "raceId": "ga-labor-commissioner-2026",
+     "candidateId": "challenger-clarence-blalock-laborcom-2026",
+     "cycle": 2026,
+     "level": "state-executive",
+     "office": "Labor Commissioner",
+     "district": null,
+     "party": "Democrat",
+     "phases": [
+      "primary"
+     ],
+     "isIncumbent": false,
+     "withdrawn": true,
      "disqualified": false,
      "peachfileFilerEntityId": null,
      "fecCandidateId": null,
