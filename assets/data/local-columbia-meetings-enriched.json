@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:23:21Z",
+  "generatedAt": "2026-12-15T06:21:20Z",
   "source": "Columbia County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Columbia County",
   "count": 25
@@ -12,15 +12,15 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-08",
+  "lastActivity": "2026-12-17",
   "topicTotals": {
-   "rezoning": 18,
+   "rezoning": 20,
    "variance": 20,
-   "contract": 11,
+   "appointment": 4,
+   "contract": 12,
+   "development": 5,
    "data-center": 1,
-   "development": 4,
    "special-land-use": 8,
-   "appointment": 3,
    "alpr": 1,
    "local-taxes": 2
   },
@@ -34,6 +34,29 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Planning Commission",
+    "date": "2026-12-17",
+    "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=14010,plainText=false)",
+    "tags": [
+     "rezoning",
+     "variance"
+    ],
+    "excerpt": "… sion District 4. Staff Assignment Danielle Montgomery. b. Public Hearing 1. (H1b1) RZ26-12-04, Rezoning from R-A (Residential Agricultural) and M-1 (Light Industrial) to PUD (Planned Unit Develop …",
+    "excerptTerm": "rezon"
+   },
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-12-15",
+    "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=14008,plainText=false)",
+    "tags": [
+     "development",
+     "rezoning",
+     "variance"
+    ],
+    "excerpt": "… Page 2 of 4 e. (I1e) Ordinance Number 26-04 Amending Chapter 74 Subdivision Sections 74-36 Generally, 74-37 Preliminary Plat, 74-39 Final Plat of Record and 74-118 Variances of …",
+    "excerptTerm": "subdivision"
+   },
    {
     "title": "Planning Commission",
     "date": "2026-12-03",
@@ -223,24 +246,6 @@
     ],
     "excerpt": "… Commissioner Melear 1. (I1a1) VA26-07-01, Variance to Section 90-53 List of lot and Structure Requirements, 618 Millstone Drive, Tax Map …",
     "excerptTerm": "variance"
-   },
-   {
-    "title": "Planning Commission",
-    "date": "2026-07-16",
-    "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13692,plainText=false)",
-    "tags": [
-     "development",
-     "rezoning",
-     "variance"
-    ]
-   },
-   {
-    "title": "Board of Commissioners Meeting",
-    "date": "2026-07-07",
-    "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13685,plainText=false)",
-    "tags": [
-     "variance"
-    ]
    }
   ],
   "landUseMeetings": 23,
@@ -286,6 +291,110 @@
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "2631",
+   "date": "2026-12-17",
+   "body": "Planning Commission",
+   "title": "Planning Commission",
+   "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=14010,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=14010,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 3528,
+   "pdfSha256": "fcb3f9ac7aeeef3140fc9f2fb2f26c0be6777b5e070cc49eeb751355734805e8",
+   "topics": {
+    "rezoning": 1,
+    "variance": 1
+   },
+   "tags": [
+    "rezoning",
+    "variance"
+   ],
+   "matchedTerms": [
+    "rezon",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… sion District 4. Staff Assignment Danielle Montgomery. b. Public Hearing 1. (H1b1) RZ26-12-04, Rezoning from R-A (Residential Agricultural) and M-1 (Light Industrial) to PUD (Planned Unit Develop …",
+     "context": "agenda-action"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… Industrial). Commission District 4. Staff Assignment Danielle Montgomery. 2. (H1b2) VA26-12-05, Variance to Section 90-147 (i)(3) Use Provisions, 2825 Knob Hill Farm Road, Tax Map 066 Parcel 009A, 2. …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "2591",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Meeting",
+   "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=14008,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=14008,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 15282,
+   "pdfSha256": "254d86b78a9945c03bafb02d20b96298b989c3cbf067882b1bfedca1e7b881a8",
+   "topics": {
+    "appointment": 1,
+    "contract": 1,
+    "development": 1,
+    "rezoning": 1,
+    "variance": 1
+   },
+   "tags": [
+    "appointment",
+    "contract",
+    "development",
+    "rezoning",
+    "variance"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "contract",
+    "rezon",
+    "subdivision",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… ervices Committee Commissioner Couch a. (H2a) Appointments to the Hospital Authority b. (H2b) Department of Natural Resources Landowner Affidavit c. (H2c …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… Jefferson Energy Cooperative for Columbia County Fire Rescue #13 l. (H2l) Independent Contractor Agreement with Augusta Chiller Services, Inc. for the HVAC Equipment and Controls Upgrades to E …",
+     "context": "agenda-action"
+    },
+    "development": {
+     "term": "subdivision",
+     "excerpt": "… Page 2 of 4 e. (I1e) Ordinance Number 26-04 Amending Chapter 74 Subdivision Sections 74-36 Generally, 74-37 Preliminary Plat, 74-39 Final Plat of Record and 74-118 Variances of …",
+     "context": "agenda-action"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… Chairman Duncan a. (I1a) RZ26-11-03, Rezoning from R-1 (Single Family Residential) to PUD (Planned Unit Development), 4761 & 4771 Herefo …",
+     "context": "agenda-action"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… Commissioner Melear a. (H3a) Ancillary Dwelling Variance, 1881 Champions Circle, Tax map 065 Parcel 293, 1.13 +/- acres, and zoned PUD (Planned Unit Develop …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "2564",
    "date": "2026-12-08",
@@ -1366,70 +1475,6 @@
    "flags": [
     "land-use",
     "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2602",
-   "date": "2026-07-02",
-   "body": "Planning Commission",
-   "title": "Planning Commission",
-   "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13672,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13672,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 4155,
-   "pdfSha256": "3a3e3365a7637b9783e5e1942a6843b015898d9dbbe93472be038e735e852d53",
-   "topics": {
-    "variance": 1
-   },
-   "tags": [
-    "variance"
-   ],
-   "matchedTerms": [
-    "variance"
-   ],
-   "topicExcerpts": {
-    "variance": {
-     "term": "variance",
-     "excerpt": "… Commission District 2. Staff Assignment Will Butler. b. Public Hearing 1. (H1b1) VA26-07-01, Variance to Section 90-53 List of lot and Structure Requirements, 618 Millstone Drive, Tax Map 077 Parc …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2601",
-   "date": "2026-06-18",
-   "body": "Planning Commission",
-   "title": "Planning Commission",
-   "sourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13644,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://columbiacoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13644,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 5052,
-   "pdfSha256": "412ab282ee04f30a92f4518c5135b1b2c3caa175aae091e4be7912b88fa23396",
-   "topics": {
-    "variance": 1
-   },
-   "tags": [
-    "variance"
-   ],
-   "matchedTerms": [
-    "variance"
-   ],
-   "topicExcerpts": {
-    "variance": {
-     "term": "variance",
-     "excerpt": "… . Postponed from June 4, 2026. 2. New Business a. Public Hearing 1. (H2a1) VA26-06-01, Variance to Section 90-135 Signs, 4015 Gateway Blvd, Tax Map 068 Parcel 1667, 1.71 +/- acres, and curre …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
    ],
    "dataCenterItems": []
   }

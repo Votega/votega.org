@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:26:11Z",
+  "generatedAt": "2026-12-15T06:22:40Z",
   "source": "Floyd County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Floyd County",
   "count": 25
@@ -13,15 +13,15 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-08",
+  "lastActivity": "2026-12-14",
   "topicTotals": {
-   "appointment": 11,
+   "appointment": 10,
    "budget": 7,
-   "contract": 21,
-   "local-taxes": 22,
-   "rezoning": 15,
+   "contract": 20,
+   "local-taxes": 21,
+   "rezoning": 14,
    "data-center": 2,
-   "development": 5,
+   "development": 4,
    "alpr": 2
   },
   "dataCenterItems": [
@@ -145,20 +145,9 @@
     "tags": [
      "rezoning"
     ]
-   },
-   {
-    "title": "Board of Commissioners",
-    "date": "2026-01-27",
-    "sourceUrl": "https://floydcountyga.granicus.com/AgendaViewer.php?view_id=1&clip_id=131",
-    "tags": [
-     "development",
-     "rezoning"
-    ],
-    "excerpt": "… XVIII. NEW BUSINESS 1. Consider request from Engineering to approve acceptance of roads in the Old Summerville Village subdivision onto county maintenance. The roads included are Cassina Way NW, Sweetspire Drive NW, and Silverbell Lane NW and an asso …",
-    "excerptTerm": "subdivision"
    }
   ],
-  "landUseMeetings": 17,
+  "landUseMeetings": 16,
   "alprItems": [
    {
     "title": "Board of Commissioners Meeting",
@@ -340,7 +329,7 @@
     ]
    }
   ],
-  "localTaxCitations": 22,
+  "localTaxCitations": 21,
   "budgetItems": [
    {
     "title": "Board of Commissioners Meeting",
@@ -400,11 +389,29 @@
    }
   ],
   "budgetCitations": 7,
-  "landUseCitations": 15,
+  "landUseCitations": 14,
   "alprCitations": 2,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "85",
+   "date": "2026-12-14",
+   "body": "Board of Commissioners",
+   "title": "Legislative Meeting",
+   "sourceUrl": "https://floydcountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8307,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://floydcountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8307,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 658,
+   "pdfSha256": "56db7d49a6a0f44e43334f1a5e11cb14b8d5f2c32166cb5de63218c6a941cef4",
+   "topics": {},
+   "tags": [],
+   "matchedTerms": [],
+   "topicExcerpts": {},
+   "flags": [],
+   "dataCenterItems": []
+  },
   {
    "id": "13",
    "date": "2026-12-08",
@@ -1662,71 +1669,6 @@
      "term": "rezon",
      "excerpt": "… 2-01, for the property at 4620 Alabama Hwy., Rome, GA 30165, Floyd County Tax Parcel F13Y151, requests to rezone from Suburban Residential (S-R) to Community Commercial (C-C). Staff recommended approval. Planning Comm …",
      "context": "unknown"
-    }
-   },
-   "flags": [
-    "land-use",
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "granicus:131",
-   "date": "2026-01-27",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners",
-   "sourceUrl": "https://floydcountyga.granicus.com/AgendaViewer.php?view_id=1&clip_id=131",
-   "textSource": "agenda",
-   "textSourceUrl": "https://floydcountyga.granicus.com/AgendaViewer.php?view_id=1&clip_id=131",
-   "textMethod": "html",
-   "textChars": 11133,
-   "pdfSha256": null,
-   "topics": {
-    "appointment": 1,
-    "contract": 1,
-    "development": 1,
-    "local-taxes": 1,
-    "rezoning": 1
-   },
-   "tags": [
-    "appointment",
-    "contract",
-    "development",
-    "local-taxes",
-    "rezoning"
-   ],
-   "matchedTerms": [
-    "appoint",
-    "contract",
-    "rezon",
-    "splost",
-    "subdivision"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… ion voted to approve by a vote of 7-0. X. PUBLIC HEARING XI. RESOLUTIONS XII. CHAIRMAN'S REPORT 1. Commission Committee Appointments I. Chair Rhonda Wallace Elected Chiefs Administrative Services - Chair Gordon-Floyd Development Authority Joint Se …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… This was included in the FY 2026 budget, so no budget change is needed. 5. Consider request from Purchasing to approve contract with TSW for architectural services for Etowah ball fields. The bid was approved at the January 13, 2026 meeting. 6. Co …",
-     "context": "agenda-action"
-    },
-    "development": {
-     "term": "subdivision",
-     "excerpt": "… XVIII. NEW BUSINESS 1. Consider request from Engineering to approve acceptance of roads in the Old Summerville Village subdivision onto county maintenance. The roads included are Cassina Way NW, Sweetspire Drive NW, and Silverbell Lane NW and an asso …",
-     "context": "agenda-action"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… r Administrative Services Committee - Alternate Joint Services Joint Oversight Committee Downtown Development Authority SPLOST - Alternate TPC III. Mike Burnes Alcohol Control Commission (Alternate) Airport Commission Solid Waste Planning Commiss …",
-     "context": "agenda-action"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… 0 Rockmart Highway as listed on the Parcel Viewer), Silver Creek, GA 30173, Floyd County Tax Parcel K17030, requests to rezone from Suburban Residential (S-R) to Community Commercial (C-C). Staff recommended denial. Planning Commission voted to …",
-     "context": "agenda-action"
     }
    },
    "flags": [

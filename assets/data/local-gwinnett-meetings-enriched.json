@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:21:37Z",
+  "generatedAt": "2026-12-15T06:21:11Z",
   "source": "Gwinnett County (gwinnett agenda/minutes PDFs, poppler+OCR)",
   "place": "Gwinnett County",
-  "count": 23
+  "count": 25
  },
  "summary": {
   "flags": [
@@ -12,19 +12,31 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-02",
+  "lastActivity": "2026-12-15",
   "topicTotals": {
+   "budget": 10,
+   "contract": 15,
+   "development": 2,
+   "rezoning": 4,
+   "variance": 4,
    "appointment": 11,
-   "budget": 9,
-   "contract": 14,
    "local-taxes": 14,
-   "development": 1,
-   "rezoning": 3,
-   "variance": 3,
    "alpr": 2
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Public Hearing",
+    "date": "2026-12-15",
+    "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261215/a_40958_2026.12.15___Public_Hearing_Agenda.pdf",
+    "tags": [
+     "development",
+     "rezoning",
+     "variance"
+    ],
+    "excerpt": "… Parcel Nos. R7017 008 and 289; 2076 and 2086 Rabbit Hill Circle; RA-200 to R-IF for a Single-Family Detached Subdivision; 5.41 acres; District 4/Holtkamp (Public hearing was not held)[Planning Department Recommendation …",
+    "excerptTerm": "subdivision"
+   },
    {
     "title": "Public Hearing",
     "date": "2026-11-17",
@@ -54,7 +66,7 @@
     ]
    }
   ],
-  "landUseMeetings": 3,
+  "landUseMeetings": 4,
   "alprItems": [
    {
     "title": "Business Session",
@@ -191,6 +203,18 @@
   "localTaxCitations": 14,
   "budgetItems": [
    {
+    "title": "Special Meeting",
+    "date": "2026-12-15",
+    "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261215/a_80765_2026.12.15___Agenda_FY_2027_Chairwoman_s_Proposed_Budget.pdf",
+    "terms": [
+     "budget presentation",
+     "decision-then-budget",
+     "proposed budget"
+    ],
+    "excerpt": "… y, December 15, 2026 – 6:00 PM I. Call To Order II. Opening Remarks by Chairwoman III. Approval of Agenda IV. 2027 Proposed Budget Presentation V. Public Hearing on 2027 Proposed Budget VI. Adjournment",
+    "excerptTerm": "decision-then-budget"
+   },
+   {
     "title": "Business Session",
     "date": "2026-12-01",
     "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261201/a_64213_2026.12.01___Business_Session_Agenda.pdf",
@@ -283,12 +307,102 @@
     "excerptTerm": "budget amendment"
    }
   ],
-  "budgetCitations": 9,
-  "landUseCitations": 3,
+  "budgetCitations": 10,
+  "landUseCitations": 4,
   "alprCitations": 2,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "80765",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "Special Meeting",
+   "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261215/a_80765_2026.12.15___Agenda_FY_2027_Chairwoman_s_Proposed_Budget.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261215/a_80765_2026.12.15___Agenda_FY_2027_Chairwoman_s_Proposed_Budget.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 297,
+   "pdfSha256": "384ea254f55a468de641957b835ed8688ed80900a0e3f8e7567559d2f2c21006",
+   "topics": {
+    "budget": 1
+   },
+   "tags": [
+    "budget"
+   ],
+   "matchedTerms": [
+    "budget presentation",
+    "decision-then-budget",
+    "proposed budget"
+   ],
+   "topicExcerpts": {
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… y, December 15, 2026 – 6:00 PM I. Call To Order II. Opening Remarks by Chairwoman III. Approval of Agenda IV. 2027 Proposed Budget Presentation V. Public Hearing on 2027 Proposed Budget VI. Adjournment",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "40958",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "Public Hearing",
+   "sourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261215/a_40958_2026.12.15___Public_Hearing_Agenda.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.gwinnettcounty.com/static/upload/bac/52/20261215/a_40958_2026.12.15___Public_Hearing_Agenda.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 6821,
+   "pdfSha256": "db5078378facebb3f64631f9aefdf0802d0814b5a66f9d24e3e6e40132c0d777",
+   "topics": {
+    "contract": 1,
+    "development": 1,
+    "rezoning": 1,
+    "variance": 1
+   },
+   "tags": [
+    "contract",
+    "development",
+    "rezoning",
+    "variance"
+   ],
+   "matchedTerms": [
+    "contract",
+    "rezon",
+    "subdivision",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "contract": {
+     "term": "contract",
+     "excerpt": "… ces/Russell Royal 2026-1570 Award RP036-26, provision of purchasing card services on a multi- year contract, to Wells Fargo Bank, N.A. The initial term of this contract shall be January 1, 2027 through December 31, 20 …",
+     "context": "unknown"
+    },
+    "development": {
+     "term": "subdivision",
+     "excerpt": "… Parcel Nos. R7017 008 and 289; 2076 and 2086 Rabbit Hill Circle; RA-200 to R-IF for a Single-Family Detached Subdivision; 5.41 acres; District 4/Holtkamp (Public hearing was not held)[Planning Department Recommendation …",
+     "context": "agenda-action"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… 026-1372 REZ2026-00028, Applicant: Hasnain Lakhani c/o Mahaffey Pickens Tucker, LLP; Owner: Hasnain Lakhani; Rezoning with Concurrent Variances of Tax Parcel Nos. R7074 013, 087, and 098; 1587, 1694, and 1702 Herrington Roa …",
+     "context": "unknown"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… pplicant: Hasnain Lakhani c/o Mahaffey Pickens Tucker, LLP; Owner: Hasnain Lakhani; Rezoning with Concurrent Variances of Tax Parcel Nos. R7074 013, 087, and 098; 1587, 1694, and 1702 Herrington Road; R- 100 to R-TH …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "60165",
    "date": "2026-12-02",

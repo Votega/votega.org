@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:21:37Z",
+  "generatedAt": "2026-12-15T06:21:10Z",
   "source": "Forsyth County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Forsyth County",
   "count": 25
@@ -12,21 +12,32 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-08",
+  "lastActivity": "2026-12-17",
   "topicTotals": {
+   "appointment": 8,
    "budget": 21,
    "contract": 25,
    "local-taxes": 15,
+   "rezoning": 20,
+   "variance": 14,
    "development": 13,
-   "rezoning": 19,
-   "special-land-use": 9,
-   "variance": 13,
-   "appointment": 8,
+   "special-land-use": 8,
    "alpr": 2,
    "comprehensive-plan": 6
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Board of Commissioners Regular Meeting",
+    "date": "2026-12-17",
+    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5473,plainText=false)",
+    "tags": [
+     "rezoning",
+     "variance"
+    ],
+    "excerpt": "… ent of Building and Licensing (2) Public Hearing and possible vote regarding the County-Initiated request to rezone from Single Family Residential District (RES3) to Single Family Residential District (RES1 …",
+    "excerptTerm": "rezon"
+   },
    {
     "title": "Board of Commissioners Regular Meeting",
     "date": "2026-12-03",
@@ -224,14 +235,6 @@
     ],
     "excerpt": "… t of Planning and Community Development (4) Public Hearing and possible vote regarding the County-Initiated Conditional Use Permit to operate a private school on property zoned Agricultural District (A1) with cond …",
     "excerptTerm": "conditional use"
-   },
-   {
-    "title": "Board of Commissioners Work Session",
-    "date": "2026-06-23",
-    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5188,plainText=false)",
-    "tags": [
-     "special-land-use"
-    ]
    }
   ],
   "landUseMeetings": 22,
@@ -255,6 +258,14 @@
   ],
   "alprMeetings": 2,
   "localTaxItems": [
+   {
+    "title": "Board of Commissioners Regular Meeting",
+    "date": "2026-12-17",
+    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5473,plainText=false)",
+    "terms": [
+     "splost"
+    ]
+   },
    {
     "title": "December 8, 2026 Agenda BOC Work Session",
     "date": "2026-12-08",
@@ -368,18 +379,21 @@
     "terms": [
      "splost"
     ]
-   },
-   {
-    "title": "Board of Commissioners Work Session",
-    "date": "2026-06-09",
-    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5154,plainText=false)",
-    "terms": [
-     "splost"
-    ]
    }
   ],
   "localTaxCitations": 15,
   "budgetItems": [
+   {
+    "title": "Board of Commissioners Regular Meeting",
+    "date": "2026-12-17",
+    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5473,plainText=false)",
+    "terms": [
+     "budget resolution",
+     "decision-then-budget"
+    ],
+    "excerpt": "… an”) in the amount of $197,331.00 to perform PSAP Non-Emergency Call Automation with approval of a Budget Resolution - Director, Emergency Management Agency (Q) Board approval of salary supplement …",
+    "excerptTerm": "budget resolution"
+   },
    {
     "title": "December 8, 2026 Agenda BOC Work Session",
     "date": "2026-12-08",
@@ -577,16 +591,6 @@
     ],
     "excerpt": "… (WISP) for Forsyth County – CIO, Department of IS&T (8) Board consideration and approval of a Budget Resolution in the amount of $197,500.00 to implement business process improvements and enhanced security …",
     "excerptTerm": "budget resolution"
-   },
-   {
-    "title": "Board of Commissioners Regular Meeting",
-    "date": "2026-06-18",
-    "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5174,plainText=false)",
-    "terms": [
-     "budget resolution"
-    ],
-    "excerpt": "… held on June 9, 2026 (as anticipated by Board Rule 1.07.01): (A) Board approval of a Budget Resolution for the replacement of a total loss for Unit #372 - Chief of Staff of Business Operations, Sheriff …",
-    "excerptTerm": "budget resolution"
    }
   ],
   "budgetCitations": 21,
@@ -595,6 +599,83 @@
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "464",
+   "date": "2026-12-17",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Regular Meeting",
+   "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5473,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5473,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 30064,
+   "pdfSha256": "a01e60ba9a21218e97333a3d66f919107ded3590476ac319204b13410410b9d0",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "local-taxes": 1,
+    "rezoning": 1,
+    "variance": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "local-taxes",
+    "rezoning",
+    "variance"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "budget resolution",
+    "contract",
+    "decision-then-budget",
+    "procurement",
+    "rezon",
+    "splost",
+    "task order",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… August 6, 2026, October 15, 2026 and December 3, 2026 Agendas) XI. New Business (1) Board appointment of Jennifer Kocerha to the Parks and Recreation Board for a 2- year term effective January 1, 2027 th …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "budget resolution",
+     "excerpt": "… an”) in the amount of $197,331.00 to perform PSAP Non-Emergency Call Automation with approval of a Budget Resolution - Director, Emergency Management Agency (Q) Board approval of salary supplement …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "procurement",
+     "excerpt": "… Page 2 December 17, 2026 as presented - Director, Department of Procurement (F) Board approval of a Task Order with STV in the amount of $66,550.00 for Sett …",
+     "context": "unknown"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… Board approval of Commitment Change Order #001 to agreement RFP 26- 64-1514, Design Services for SPLOST IX Bundle 6 Projects (effective June 18, 2026) with Holt Consulting Company, LLC in the amount of …",
+     "context": "unknown"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… ent of Building and Licensing (2) Public Hearing and possible vote regarding the County-Initiated request to rezone from Single Family Residential District (RES3) to Single Family Residential District (RES1 …",
+     "context": "agenda-action"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… sideration and possible vote regarding an Alternate Design for Red Oak Sanitation, LLC with the following variance to: 1. Increase the maximum number of parking spaces from 104 to 150 (UDC 17-2.7) - Parcel 009-075 - AD26 …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "470",
    "date": "2026-12-08",
@@ -2254,74 +2335,6 @@
     "variance": {
      "term": "variance",
      "excerpt": "… c Hearing and possible vote regarding an Alternate Design for Red Oak Sanitation, LLC with the following variance to: 1. Increase the maximum number of parking spaces from 104 to 150 (UDC 17-2.7) - Parcel 009-075 - AD2 …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "land-use",
-    "budget",
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "430",
-   "date": "2026-06-09",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners Work Session",
-   "sourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5154,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://forsythcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5154,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 10536,
-   "pdfSha256": "be4bb01aad8fb0e19bac7f6aa980612776339571a0209e48059c4f1ba4f0b439",
-   "topics": {
-    "appointment": 1,
-    "budget": 1,
-    "contract": 1,
-    "local-taxes": 1,
-    "special-land-use": 1
-   },
-   "tags": [
-    "appointment",
-    "budget",
-    "contract",
-    "local-taxes",
-    "special-land-use"
-   ],
-   "matchedTerms": [
-    "appoint",
-    "budget resolution",
-    "conditional use",
-    "contract",
-    "reappoint",
-    "splost",
-    "task order"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… 2 - Chief of Staff of Business Operations, Sheriff's Office (2) Board consideration and possible appointment of Justin Suggs as the County- Appointed Representative to serve on the North Georgia Region 2 EMS Ad …",
-     "context": "unknown"
-    },
-    "budget": {
-     "term": "budget resolution",
-     "excerpt": "… Reports V. Items for Consideration and Discussion (1) Board consideration and approval of a Budget Resolution for the replacement of a total loss for Unit #372 - Chief of Staff of Business Operations, Sheriff's Offi …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… greement – Director, Department of Public Facilities (16) Board consideration and approval of a contract with Generac Power Systems, Inc. and Energy Systems Southeast, LLC under the Sourcewell 092222-GNR Electr …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… Engineers and Consultants Inc. in the amount of $2,418,406.99 to provide design services for SPLOST IX Bundle 3 Projects - Director, Department of Capital Projects (10) Board consideration and approval of a Pr …",
-     "context": "unknown"
-    },
-    "special-land-use": {
-     "term": "conditional use",
-     "excerpt": "… l Officer, Department of Finance (18) Board consideration and possible direction regarding a County-Initiated Conditional Use Permit (CUP) to operate a private school on property zoned Agricultural District (A1) - Parcel 192-071 - …",
      "context": "unknown"
     }
    },

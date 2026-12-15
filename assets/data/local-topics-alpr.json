@@ -25,12 +25,6 @@
    "region": "South Georgia"
   },
   {
-   "placeId": "baldwin",
-   "placeName": "Baldwin County",
-   "placeType": "county",
-   "region": "Middle Georgia"
-  },
-  {
    "placeId": "banks",
    "placeName": "Banks County",
    "placeType": "county",
@@ -59,12 +53,6 @@
    "placeName": "Carroll County",
    "placeType": "county",
    "region": "West Georgia"
-  },
-  {
-   "placeId": "catoosa",
-   "placeName": "Catoosa County",
-   "placeType": "county",
-   "region": "Northwest Georgia"
   },
   {
    "placeId": "dalton",
@@ -107,6 +95,12 @@
    "placeName": "Effingham County",
    "placeType": "county",
    "region": "Coastal Georgia"
+  },
+  {
+   "placeId": "fulton",
+   "placeName": "Fulton County",
+   "placeType": "county",
+   "region": "Metro Atlanta"
   },
   {
    "placeId": "gordon",
@@ -243,6 +237,48 @@
  ],
  "mentions": [
   {
+   "body": "Board of Commissioners",
+   "confidence": "medium",
+   "context": null,
+   "date": "2026-12-15",
+   "docType": "agenda",
+   "excerpt": null,
+   "excerptTerm": null,
+   "fips": "13089",
+   "placeId": "dekalb",
+   "placeName": "DeKalb County",
+   "placeType": "county",
+   "region": "Metro Atlanta",
+   "sourceType": "legistar",
+   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4501&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+   "tags": [],
+   "terms": [
+    "axon enterprise"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-15",
+   "docType": "agenda",
+   "excerpt": "… 2027-28 Catoosa County, GA Cancer Policy Premium Summary.xlsx 7.11 Proposed Approval of Purchase Request for Body-Worn Cameras, In- Car Computers, and Protective Vests for Code Enforcement Officers - (Clint Underwood, Director …",
+   "excerptTerm": "body-worn",
+   "fips": "13047",
+   "placeId": "catoosa",
+   "placeName": "Catoosa County",
+   "placeType": "county",
+   "region": "Northwest Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=287",
+   "tags": [],
+   "terms": [
+    "body-worn"
+   ],
+   "vendors": []
+  },
+  {
    "body": "Board of County Commissioners",
    "confidence": "high",
    "context": "agenda-action",
@@ -261,6 +297,51 @@
    "terms": [
     "body-worn",
     "dash cam"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
+   "context": "agenda-action",
+   "date": "2026-12-15",
+   "docType": "agenda",
+   "excerpt": "… Enterprises, Inc. for equipment used in the Baldwin County Sherriff's Office - Interim County Manager. 10. Flock Resolution R-2026-95 - a resolution to authorize an agreement with Flock Group, Inc. for equipment used by t …",
+   "excerptTerm": "flock",
+   "fips": "13009",
+   "placeId": "baldwin",
+   "placeName": "Baldwin County",
+   "placeType": "county",
+   "region": "Middle Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-5084c21407ab4ad68e603c38de05cb05.pdf",
+   "tags": [],
+   "terms": [
+    "axon enterprise",
+    "flock"
+   ],
+   "vendors": [
+    "Flock Safety"
+   ]
+  },
+  {
+   "body": "City Council",
+   "confidence": "high",
+   "context": "unknown",
+   "date": "2026-12-14",
+   "docType": "agenda",
+   "excerpt": "… for road resurfacing on various City roads (Huhn) 10. Recommendation to renew a contract for the Axon body-worn camera system (Huhn) 11. Recommendation to retire a police firearm (Huhn) • City Manager’s Report …",
+   "excerptTerm": "body-worn",
+   "fips": null,
+   "placeId": "fort-oglethorpe",
+   "placeName": "City of Fort Oglethorpe",
+   "placeType": "city",
+   "region": "Northwest Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://fortogov.com/wp-content/uploads/2020/07/26-AGENDA-Preliminary-December-14.pdf",
+   "tags": [],
+   "terms": [
+    "body-worn"
    ],
    "vendors": []
   },
@@ -678,6 +759,28 @@
    "tags": [],
    "terms": [
     "in-car camera"
+   ],
+   "vendors": []
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "medium",
+   "context": null,
+   "date": "2026-11-06",
+   "docType": "agenda",
+   "excerpt": null,
+   "excerptTerm": null,
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1750&Inline=True",
+   "tags": [],
+   "terms": [
+    "axon enterprise",
+    "surveillance camera"
    ],
    "vendors": []
   },
@@ -1644,27 +1747,6 @@
   },
   {
    "body": "Board of Commissioners",
-   "confidence": "medium",
-   "context": null,
-   "date": "2026-07-31",
-   "docType": "agenda",
-   "excerpt": null,
-   "excerptTerm": null,
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1741&Inline=True",
-   "tags": [],
-   "terms": [
-    "axon enterprise"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
    "confidence": "high",
    "context": "public-comment",
    "date": "2026-07-28",
@@ -2055,27 +2137,6 @@
   },
   {
    "body": "Board of Commissioners",
-   "confidence": "medium",
-   "context": null,
-   "date": "2026-04-15",
-   "docType": "agenda",
-   "excerpt": null,
-   "excerptTerm": null,
-   "fips": "13121",
-   "placeId": "fulton",
-   "placeName": "Fulton County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "legistar",
-   "sourceUrl": "https://fulton.legistar.com/MeetingDetail.aspx?LEGID=6382&GID=817&G=197058BF-F352-4423-BE44-04DFABBD8188",
-   "tags": [],
-   "terms": [
-    "surveillance camera"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
    "confidence": "high",
    "context": null,
    "date": "2026-04-13",
@@ -2145,23 +2206,20 @@
    "body": "Board of Commissioners",
    "confidence": "medium",
    "context": null,
-   "date": "2026-03-18",
+   "date": "2026-03-13",
    "docType": "agenda",
    "excerpt": null,
    "excerptTerm": null,
-   "fips": "13021",
-   "followThrough": "not-in-minutes",
-   "meetingId": "2401",
-   "outcomes": [],
-   "placeId": "bibb",
-   "placeName": "Macon-Bibb County",
-   "placeType": "consolidated",
-   "region": "Middle Georgia",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
    "sourceType": "ocr",
-   "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3430,plainText=false)",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1732&Inline=True",
    "tags": [],
    "terms": [
-    "surveillance equipment"
+    "axon enterprise"
    ],
    "vendors": []
   },
@@ -2211,6 +2269,29 @@
   {
    "body": "Board of Commissioners",
    "confidence": "high",
+   "context": "unknown",
+   "date": "2026-01-09",
+   "docType": "agenda",
+   "excerpt": "… p, unserviceable equipment and vehicles that cannot be economically repaired H. Annual renewal Police Flock Group, Inc. $60,000 Restricted Court of the lease DBA Flock Safety, …",
+   "excerptTerm": "flock",
+   "fips": "13051",
+   "placeId": "chatham",
+   "placeName": "Chatham County",
+   "placeType": "county",
+   "region": "Coastal Georgia",
+   "sourceType": "ocr",
+   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1727&Inline=True",
+   "tags": [],
+   "terms": [
+    "flock"
+   ],
+   "vendors": [
+    "Flock Safety"
+   ]
+  },
+  {
+   "body": "Board of Commissioners",
+   "confidence": "high",
    "context": null,
    "date": "2026-01-06",
    "docType": "agenda",
@@ -2230,27 +2311,6 @@
    "vendors": [
     "Flock Safety"
    ]
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "medium",
-   "context": null,
-   "date": "2025-12-19",
-   "docType": "agenda",
-   "excerpt": null,
-   "excerptTerm": null,
-   "fips": "13051",
-   "placeId": "chatham",
-   "placeName": "Chatham County",
-   "placeType": "county",
-   "region": "Coastal Georgia",
-   "sourceType": "ocr",
-   "sourceUrl": "https://chathamcountyga.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=1725&Inline=True",
-   "tags": [],
-   "terms": [
-    "axon enterprise"
-   ],
-   "vendors": []
   }
  ],
  "metadata": {
@@ -2258,11 +2318,11 @@
   "consolidatedScanned": 4,
   "countiesScanned": 59,
   "emoji": "📷",
-  "generatedAt": "2026-12-11T02:57:00Z",
+  "generatedAt": "2026-12-15T06:55:07Z",
   "label": "ALPR / surveillance",
   "mentionsWithOutcomes": 4,
   "placesScanned": 73,
-  "placesWithMentions": 33,
+  "placesWithMentions": 34,
   "topic": "alpr",
   "universeCities": 537,
   "universeConsolidated": 9,

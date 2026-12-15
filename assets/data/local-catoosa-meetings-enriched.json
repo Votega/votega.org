@@ -1,29 +1,39 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:34:15Z",
+  "generatedAt": "2026-12-15T06:30:45Z",
   "source": "Catoosa County (granicus agenda HTML)",
   "place": "Catoosa County",
   "count": 25
  },
  "summary": {
   "flags": [
+   "alpr",
    "budget",
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-01",
+  "lastActivity": "2026-12-15",
   "topicTotals": {
+   "alpr": 1,
+   "local-taxes": 3,
+   "rezoning": 13,
    "annexation": 1,
-   "rezoning": 12,
    "variance": 4,
-   "contract": 9,
+   "contract": 8,
    "development": 3,
    "budget": 6,
-   "local-taxes": 3,
    "appointment": 2
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Board of Commissioners",
+    "date": "2026-12-15",
+    "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=287",
+    "tags": [
+     "rezoning"
+    ]
+   },
    {
     "title": "Board of Commissioners",
     "date": "2026-12-01",
@@ -168,10 +178,30 @@
     ]
    }
   ],
-  "landUseMeetings": 15,
-  "alprItems": [],
-  "alprMeetings": 0,
+  "landUseMeetings": 16,
+  "alprItems": [
+   {
+    "title": "Board of Commissioners",
+    "date": "2026-12-15",
+    "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=287",
+    "terms": [
+     "body-worn"
+    ],
+    "excerpt": "… 2027-28 Catoosa County, GA Cancer Policy Premium Summary.xlsx 7.11 Proposed Approval of Purchase Request for Body-Worn Cameras, In- Car Computers, and Protective Vests for Code Enforcement Officers - (Clint Underwood, Director …",
+    "excerptTerm": "body-worn"
+   }
+  ],
+  "alprMeetings": 1,
   "localTaxItems": [
+   {
+    "title": "Board of Commissioners",
+    "date": "2026-12-15",
+    "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=287",
+    "terms": [
+     "local option sales tax",
+     "splost"
+    ]
+   },
    {
     "title": "Board of Commissioners",
     "date": "2026-08-18",
@@ -191,17 +221,6 @@
      "millage",
      "referendum"
     ]
-   },
-   {
-    "title": "Board of Commissioners",
-    "date": "2026-06-02",
-    "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&clip_id=210",
-    "terms": [
-     "lhost",
-     "referendum"
-    ],
-    "excerpt": "… olution Requesting Local Legislative Delegation to introduce Local Legislation Authorizing the Imposition of LHOST and calling for Referendum - (Chad Young, County Attorney) LHOST Request.Resolution.pdf 11. Commissioner …",
-    "excerptTerm": "lhost"
    }
   ],
   "localTaxCitations": 3,
@@ -263,11 +282,62 @@
    }
   ],
   "budgetCitations": 6,
-  "landUseCitations": 15,
-  "alprCitations": 0,
+  "landUseCitations": 16,
+  "alprCitations": 1,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "287",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners",
+   "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=287",
+   "textSource": "agenda",
+   "textSourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&event_id=287",
+   "textMethod": "pdftotext",
+   "textChars": 6441,
+   "contentSha256": "7627a91163b06289fb3d9cda51c5d6d6ff0ef692c68d2bc2195c089aaa3ecc14",
+   "topics": {
+    "alpr": 1,
+    "local-taxes": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "alpr",
+    "local-taxes",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "body-worn",
+    "local option sales tax",
+    "rezon",
+    "splost"
+   ],
+   "topicExcerpts": {
+    "alpr": {
+     "term": "body-worn",
+     "excerpt": "… 2027-28 Catoosa County, GA Cancer Policy Premium Summary.xlsx 7.11 Proposed Approval of Purchase Request for Body-Worn Cameras, In- Car Computers, and Protective Vests for Code Enforcement Officers - (Clint Underwood, Director …",
+     "context": "agenda-action"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… aniel Walston, Fire Chief) Auto Aid Agreement Whitfield County 2026.pdf 7.5 Proposed Approval of 2024 SPLOST funds for Sheriff's Office Vehicles - (Sheriff Gary Sisk) Bid Tabulation Summary 2026-23.pdf Prater …",
+     "context": "unknown"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… Financial Reports at BOC Meeting 12.15.26.pdf 9. Old Business 10. New Business 10.1 Zoning Case #1683-26, Rezoning of Tax Map 20D Parcel 238 and Tax Map 21B Parcel 84 (382 Foster …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use",
+    "alpr",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "268",
    "date": "2026-12-01",
@@ -1131,47 +1201,6 @@
    "matchedTerms": [],
    "topicExcerpts": {},
    "flags": [],
-   "dataCenterItems": []
-  },
-  {
-   "id": "210",
-   "date": "2026-06-02",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners",
-   "sourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&clip_id=210",
-   "textSource": "agenda",
-   "textSourceUrl": "https://catoosaga.granicus.com/AgendaViewer.php?view_id=1&clip_id=210",
-   "textMethod": "pdftotext",
-   "textChars": 2911,
-   "contentSha256": "cf89739368198f28bcd368f7e15bedd50662b5617c803d920a4657b8bef1701c",
-   "topics": {
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "lhost",
-    "referendum",
-    "task order"
-   ],
-   "topicExcerpts": {
-    "contract": {
-     "term": "task order",
-     "excerpt": "… Tyler Cybersecurity Quote for Catoosa County, GA Cyber Bundle May 2026 Updated (1).pdf 7.2 Proposed Approval of Task Order No. CC26-05 CTI Engineers - (Alex Wooten, Projects Supervisor) CTI Task Order CC26-05.pdf CTI Tas …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "lhost",
-     "excerpt": "… olution Requesting Local Legislative Delegation to introduce Local Legislation Authorizing the Imposition of LHOST and calling for Referendum - (Chad Young, County Attorney) LHOST Request.Resolution.pdf 11. Commissioner …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "local-taxes"
-   ],
    "dataCenterItems": []
   }
  ]

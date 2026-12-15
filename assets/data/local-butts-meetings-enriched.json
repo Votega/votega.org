@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:23:20Z",
+  "generatedAt": "2026-12-15T06:21:20Z",
   "source": "Butts County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Butts County",
-  "count": 19
+  "count": 20
  },
  "summary": {
   "flags": [
@@ -11,20 +11,30 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-09",
+  "lastActivity": "2026-12-14",
   "topicTotals": {
+   "appointment": 9,
+   "budget": 2,
+   "comprehensive-plan": 3,
    "contract": 10,
-   "comprehensive-plan": 2,
    "rezoning": 3,
    "local-taxes": 11,
-   "appointment": 8,
-   "budget": 1,
    "development": 5,
    "special-land-use": 1,
    "variance": 1
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-12-14",
+    "sourceUrl": "https://buttsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1093,plainText=false)",
+    "tags": [
+     "comprehensive-plan"
+    ],
+    "excerpt": "… 6-12-006 *Public Hearing Case# 08-04-2026 SU Foster Rd. Brad Vaughan ◻ 2026-12-007 Public Hearing | Comprehensive Plan Update Brad Vaughan ◻ 2026-12-008 Reports | Finance Tina Lunsford ◻ …",
+    "excerptTerm": "comprehensive plan"
+   },
    {
     "title": "Board of Commissioners Meeting",
     "date": "2026-10-26",
@@ -84,7 +94,7 @@
     ]
    }
   ],
-  "landUseMeetings": 6,
+  "landUseMeetings": 7,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -193,6 +203,15 @@
   "budgetItems": [
    {
     "title": "Board of Commissioners Meeting",
+    "date": "2026-12-14",
+    "sourceUrl": "https://buttsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1093,plainText=false)",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Meeting",
     "date": "2026-06-18",
     "sourceUrl": "https://buttsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1050,plainText=false)",
     "terms": [
@@ -203,12 +222,62 @@
     "excerptTerm": "budget presentation"
    }
   ],
-  "budgetCitations": 1,
-  "landUseCitations": 6,
+  "budgetCitations": 2,
+  "landUseCitations": 7,
   "alprCitations": 0,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "177",
+   "date": "2026-12-14",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Meeting",
+   "sourceUrl": "https://buttsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1093,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://buttsco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1093,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 2244,
+   "pdfSha256": "13f44e1796ebcbfe0354a412559f514ff50dfe344e840c7d98d7e8c4bf32de27",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "comprehensive-plan": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "comprehensive-plan"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "budget amendment",
+    "budget-then-decision",
+    "comprehensive plan"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… CR202612063 | Fixing CY2027 Calendar Michael Brewer ◻ WS (E) CR202612064 | Year End Board Appointments Michael Brewer ◻ WS (F) CR202612065 | Butts County Ambulance Fees Wesley Johnston …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… G) CR202612066 | 2027 LMIG Approval Joey Lowe ◻ WS (H) CR202612067 | FY2026 Budget Amendments Tina Lunsford ◻ WS (I) CR202612068 | Approval of AT&T User Agreement Sonia Sands SECT …",
+     "context": "unknown"
+    },
+    "comprehensive-plan": {
+     "term": "comprehensive plan",
+     "excerpt": "… 6-12-006 *Public Hearing Case# 08-04-2026 SU Foster Rd. Brad Vaughan ◻ 2026-12-007 Public Hearing | Comprehensive Plan Update Brad Vaughan ◻ 2026-12-008 Reports | Finance Tina Lunsford ◻ …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "176",
    "date": "2026-11-09",

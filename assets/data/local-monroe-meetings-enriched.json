@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:26:12Z",
+  "generatedAt": "2026-12-15T06:22:41Z",
   "source": "Monroe County (wpmedia agenda/minutes PDFs, poppler+OCR)",
   "place": "Monroe County",
   "count": 25
@@ -12,13 +12,13 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-01",
+  "lastActivity": "2026-12-15",
   "topicTotals": {
-   "budget": 3,
+   "budget": 4,
+   "local-taxes": 5,
    "comprehensive-plan": 5,
    "appointment": 7,
    "variance": 3,
-   "local-taxes": 4,
    "development": 3,
    "contract": 1,
    "data-center": 3
@@ -118,6 +118,14 @@
   "alprMeetings": 0,
   "localTaxItems": [
    {
+    "title": "Board of Commissioners 2026-12-15",
+    "date": "2026-12-15",
+    "sourceUrl": "https://www.monroecoga.org/wp-content/uploads/2026/12/A.-12-15-2026-Agenda.pdf",
+    "terms": [
+     "flost"
+    ]
+   },
+   {
     "title": "08-27-2026 Called Meeting",
     "date": "2026-08-27",
     "sourceUrl": "https://www.monroecoga.org/wp-content/uploads/2026/08/08-27-2026-Agenda-Called-Meeting.pdf",
@@ -152,8 +160,17 @@
     "excerptTerm": "flost"
    }
   ],
-  "localTaxCitations": 4,
+  "localTaxCitations": 5,
   "budgetItems": [
+   {
+    "title": "Board of Commissioners 2026-12-15",
+    "date": "2026-12-15",
+    "sourceUrl": "https://www.monroecoga.org/wp-content/uploads/2026/12/A.-12-15-2026-Agenda.pdf",
+    "terms": [
+     "decision-then-budget",
+     "proposed budget"
+    ]
+   },
    {
     "title": "Board of Commissioners 2026-12-01",
     "date": "2026-12-01",
@@ -183,12 +200,54 @@
     ]
    }
   ],
-  "budgetCitations": 3,
+  "budgetCitations": 4,
   "landUseCitations": 7,
   "alprCitations": 0,
   "dataCenterCitations": 3
  },
  "meetings": [
+  {
+   "id": "2026-12-15",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners 2026-12-15",
+   "sourceUrl": "https://www.monroecoga.org/wp-content/uploads/2026/12/A.-12-15-2026-Agenda.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.monroecoga.org/wp-content/uploads/2026/12/A.-12-15-2026-Agenda.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 2547,
+   "pdfSha256": "25a1b9cbfc81f7d24e280c492584c4f5b4607e02fccf0f2e808d3e8ee07983e4",
+   "topics": {
+    "budget": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "budget",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "decision-then-budget",
+    "flost",
+    "proposed budget"
+   ],
+   "topicExcerpts": {
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… . Boys & Girls Club of North Central Georgia (BGCNCG) Bob Mackey D. 2027 Proposed Budget Angie Sorrow E. FLOST IGA between City of …",
+     "context": "unknown"
+    },
+    "local-taxes": {
+     "term": "flost",
+     "excerpt": "… D. 2027 Proposed Budget Angie Sorrow E. FLOST IGA between City of Forsyth and County Lorri Byrd Public Comment …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "budget",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "2026-12-01",
    "date": "2026-12-01",
@@ -967,24 +1026,6 @@
      "context": "unknown"
     }
    },
-   "flags": [],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2025-12-17",
-   "date": "2025-12-17",
-   "body": "Board of Commissioners",
-   "title": "12-17-2025 Joint City-County Called Meeting Approved",
-   "sourceUrl": "https://www.monroecoga.org/wp-content/uploads/2025/12/12-17-2025-Agenda.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://www.monroecoga.org/wp-content/uploads/2025/12/12-17-2025-Agenda.pdf",
-   "textMethod": "pdftotext",
-   "textChars": 1507,
-   "pdfSha256": "7be0e4704d94a7c80f9c693a35b6d38cee3c12f8cb4368aeb06bef470f7935fa",
-   "topics": {},
-   "tags": [],
-   "matchedTerms": [],
-   "topicExcerpts": {},
    "flags": [],
    "dataCenterItems": []
   }

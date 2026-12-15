@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:24:41Z",
+  "generatedAt": "2026-12-15T06:22:39Z",
   "source": "City of Dalton (teammunicode agenda/minutes PDFs, poppler+OCR)",
   "place": "City of Dalton",
   "count": 7
@@ -11,14 +11,15 @@
    "data-center",
    "land-use"
   ],
-  "lastActivity": "2026-12-07",
+  "lastActivity": "2026-12-14",
   "topicTotals": {
+   "annexation": 1,
+   "rezoning": 1,
    "budget": 4,
-   "contract": 6,
+   "contract": 5,
    "appointment": 2,
    "data-center": 1,
-   "development": 1,
-   "rezoning": 1
+   "development": 1
   },
   "dataCenterItems": [
    {
@@ -31,22 +32,23 @@
   ],
   "landUseItems": [
    {
+    "title": "Mayor and Council Meeting",
+    "date": "2026-12-14",
+    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-c79de0d7fe1a4e5b8c681995a51f450b.pdf",
+    "tags": [
+     "annexation",
+     "rezoning"
+    ],
+    "excerpt": "… l Code Of Georgia Annotated; To Consolidate Ordinance 26-17 Into This Ordinance; To Provide For The Zoning Of The Annexed Property; To Provide An Effective Date; And For Other Purposes. 5. First Reading Ordinance 26-18 To hear the …",
+    "excerptTerm": "annexed"
+   },
+   {
     "title": "Historic Preservation Commission Meeting",
     "date": "2026-11-12",
     "sourceUrl": "https://legacydaltonga.teammunicode.com/sites/default/files/fileattachments/historic_preservation_commission/meeting/packets/14833/11-12-26_hpc_agenda_packet.pdf",
     "tags": [
      "development"
     ]
-   },
-   {
-    "title": "Mayor and Council Meeting",
-    "date": "2026-10-05",
-    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-49ea12bb7866432e83d0f9fa39fa5fcd.pdf",
-    "tags": [
-     "rezoning"
-    ],
-    "excerpt": "… idential (R-4). Parcel (12-146-02-000). 7. Second Reading Ordinance 26-18 To hear the request of BC Managing LLC to rezone from Low Density Single Family Residential (R-2) to Zero Lot Line Residential (R-4) a tract of land totali …",
-    "excerptTerm": "rezon"
    }
   ],
   "landUseMeetings": 3,
@@ -114,6 +116,46 @@
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "181",
+   "date": "2026-12-14",
+   "body": "Mayor and Council",
+   "title": "Mayor and Council Meeting",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-c79de0d7fe1a4e5b8c681995a51f450b.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-c79de0d7fe1a4e5b8c681995a51f450b.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 2786,
+   "pdfSha256": "72041531e18ed95ccdc2057cb95e168d1b4cc78d9962e22926fb29689c70d90e",
+   "topics": {
+    "annexation": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "annexation",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "annexed",
+    "rezon"
+   ],
+   "topicExcerpts": {
+    "annexation": {
+     "term": "annexed",
+     "excerpt": "… l Code Of Georgia Annotated; To Consolidate Ordinance 26-17 Into This Ordinance; To Provide For The Zoning Of The Annexed Property; To Provide An Effective Date; And For Other Purposes. 5. First Reading Ordinance 26-18 To hear the …",
+     "context": "agenda-action"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… tive Date; And For Other Purposes. 5. First Reading Ordinance 26-18 To hear the request of BC Managing LLC to rezone from Low Density Single Family Residential (R-2) to Zero Lot Line Residential (R-4) a tract of land totali …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "170",
    "date": "2026-12-07",
@@ -371,46 +413,6 @@
     }
    },
    "flags": [],
-   "dataCenterItems": []
-  },
-  {
-   "id": "169",
-   "date": "2026-10-05",
-   "body": "Mayor and Council",
-   "title": "Mayor and Council Meeting",
-   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-49ea12bb7866432e83d0f9fa39fa5fcd.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/daltga-pubu/MEET-Agenda-49ea12bb7866432e83d0f9fa39fa5fcd.pdf",
-   "textMethod": "pdftotext",
-   "textChars": 2286,
-   "pdfSha256": "a3f07466af87ff723b03df71f4de8173d74536355d05d9da7c460930ed80bc40",
-   "topics": {
-    "contract": 1,
-    "rezoning": 1
-   },
-   "tags": [
-    "contract",
-    "rezoning"
-   ],
-   "matchedTerms": [
-    "contract",
-    "rezon"
-   ],
-   "topicExcerpts": {
-    "contract": {
-     "term": "contract",
-     "excerpt": "… Review of Two (2) Alcohol Violation Recommendations by the Public Safety Commission 9. Concession Point of Sale Contract with Square Page 1 of 2 MAYOR AND COUNCIL MEETING AGENDA OCTOBER 05, 202 …",
-     "context": "unknown"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… idential (R-4). Parcel (12-146-02-000). 7. Second Reading Ordinance 26-18 To hear the request of BC Managing LLC to rezone from Low Density Single Family Residential (R-2) to Zero Lot Line Residential (R-4) a tract of land totali …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
-   ],
    "dataCenterItems": []
   }
  ]

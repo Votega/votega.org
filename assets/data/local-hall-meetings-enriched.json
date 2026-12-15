@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:23:23Z",
+  "generatedAt": "2026-12-15T06:21:37Z",
   "source": "Hall County (agendapub agenda/minutes PDFs, poppler+OCR)",
   "place": "Hall County",
   "count": 16
@@ -9,17 +9,28 @@
   "flags": [
    "land-use"
   ],
-  "lastActivity": "2026-12-10",
+  "lastActivity": "2026-12-21",
   "topicTotals": {
-   "appointment": 8,
-   "contract": 7,
    "development": 9,
    "rezoning": 8,
    "variance": 9,
-   "special-land-use": 1
+   "appointment": 7,
+   "contract": 6
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Planning Commission Meeting",
+    "date": "2026-12-21",
+    "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-364-vm-20261214192305677287.pdf",
+    "tags": [
+     "development",
+     "rezoning",
+     "variance"
+    ],
+    "excerpt": "… mals | * Commission District 3 | Rob Rausch, applicant 3 (A) 3486 Cook Road | Special Use | for a minor subdivision | on a 4.99± acre tract located on the west side of Cook Road approximately 0.57 miles south of its i …",
+    "excerptTerm": "subdivision"
+   },
    {
     "title": "Voting Meeting",
     "date": "2026-12-10",
@@ -123,19 +134,6 @@
     ],
     "excerpt": "… Commission District 2 | Maja (Maya) Radovic Radovic Permits 1, Inc, applicant 13 4510 Browns Bridge Road | Variance to Section 6.2 | to GCOD standards | on a 1.384± acre tract located on the north side of Browns Bridge Road …",
     "excerptTerm": "variance"
-   },
-   {
-    "title": "Voting Meeting",
-    "date": "2026-10-08",
-    "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-332-vm-20261008125536200202.pdf",
-    "tags": [
-     "development",
-     "rezoning",
-     "special-land-use",
-     "variance"
-    ],
-    "excerpt": "… ted annual cost is $184,924.00. Public Hearing to amend Hall County's Zoning Map as follows: 25 2632 Sardis Road | Rezone | from Residential 1 (R-1) and Suburban Shopping (S-S) to Highway Business (H-B) | on a 25.90± acre tract loca …",
-    "excerptTerm": "rezon"
    }
   ],
   "landUseMeetings": 10,
@@ -150,6 +148,54 @@
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "2174",
+   "date": "2026-12-21",
+   "body": "Board of Commissioners",
+   "title": "Planning Commission Meeting",
+   "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-364-vm-20261214192305677287.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-364-vm-20261214192305677287.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 4783,
+   "pdfSha256": "b9d078eb8842556057cf08bb8308f800270759082482b3c84bc810f07237ea91",
+   "topics": {
+    "development": 1,
+    "rezoning": 1,
+    "variance": 1
+   },
+   "tags": [
+    "development",
+    "rezoning",
+    "variance"
+   ],
+   "matchedTerms": [
+    "rezon",
+    "subdivision",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "development": {
+     "term": "subdivision",
+     "excerpt": "… mals | * Commission District 3 | Rob Rausch, applicant 3 (A) 3486 Cook Road | Special Use | for a minor subdivision | on a 4.99± acre tract located on the west side of Cook Road approximately 0.57 miles south of its i …",
+     "context": "agenda-action"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… subdivision | ** Commission District 3 | Waters Engineering, LLC, applicant 7 3622 Cagle Road | Rezone | from Agricultural Residential 1 (AR-1) to Residential Two-Family (R-TF) | on a combined 6.01± acre tract …",
+     "context": "agenda-action"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… Approve the December 8, 2026 Planning Commission Meeting Minutes New Business 2 2968 Old Cornelia Highway | Variance to Section 7.7 | to reduce the required setbacks | on a 5.50± acre tract located on the southeast side of Old …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "2168",
    "date": "2026-12-10",
@@ -760,79 +806,6 @@
     "variance": {
      "term": "variance",
      "excerpt": "… Commission District 2 | Maja (Maya) Radovic Radovic Permits 1, Inc, applicant 13 4510 Browns Bridge Road | Variance to Section 6.2 | to GCOD standards | on a 1.384± acre tract located on the north side of Browns Bridge Road …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1959",
-   "date": "2026-10-08",
-   "body": "Board of Commissioners",
-   "title": "Voting Meeting",
-   "sourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-332-vm-20261008125536200202.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/agenda-list-MG-332-vm-20261008125536200202.pdf",
-   "textMethod": "pdftotext",
-   "textChars": 11742,
-   "pdfSha256": "8f636c17f92e2efb1b996277fde58bac3bc1fecf1da61e7168e2c4afc3084b3b",
-   "topics": {
-    "appointment": 1,
-    "contract": 1,
-    "development": 1,
-    "rezoning": 1,
-    "special-land-use": 1,
-    "variance": 1
-   },
-   "tags": [
-    "appointment",
-    "contract",
-    "development",
-    "rezoning",
-    "special-land-use",
-    "variance"
-   ],
-   "matchedTerms": [
-    "appoint",
-    "award of",
-    "conditional use",
-    "contract",
-    "rezon",
-    "subdivision",
-    "variance"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… ct Attorney's Office to provide direct support to crime victims in the amount of $87,310.00, and, if awarded, appoint the Grants Manager as the Program Designee and authorize the Chairman to execute all related application and award …",
-     "context": "unknown"
-    },
-    "contract": {
-     "term": "award of",
-     "excerpt": "… 2026 Voting Meeting Minutes. 8 Approve the September 22, 2026 Executive Session Minutes. 9 Approve the award of RFQ/P #47-012 New Water Lines at River Forks Park and Campground for Parks & Leisure Services to Kytle Backhoe …",
-     "context": "unknown"
-    },
-    "development": {
-     "term": "subdivision",
-     "excerpt": "… formance/Maintenance Agreement for streets, stormwater management facilities and sidewalks in Ridgewood Subdivision. Commission District 2. 23 Approve the release of a $503,767.00 Guaranty Performance/Maintenance Agreement …",
-     "context": "unknown"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… ted annual cost is $184,924.00. Public Hearing to amend Hall County's Zoning Map as follows: 25 2632 Sardis Road | Rezone | from Residential 1 (R-1) and Suburban Shopping (S-S) to Highway Business (H-B) | on a 25.90± acre tract loca …",
-     "context": "agenda-action"
-    },
-    "special-land-use": {
-     "term": "conditional use",
-     "excerpt": "… : 3-lot subdivision | Commission District 1 | Hudson Land Holdings, LLC, applicant 33 1322 Ralston Street | Conditional Use | to expand a non-conforming use | on a 0.147± acre tract located on the west side of Ralston Street approximately …",
-     "context": "agenda-action"
-    },
-    "variance": {
-     "term": "variance",
-     "excerpt": "… Proposed Use: Accessory dwelling unit | Commission District 4 | Sergio Felix, applicant 34 1322 Ralston Street | Variance to Section 5.3 | to reduce the minimum yards | on a 0.147 ± acre tract located on the west side of Ralston Street …",
      "context": "agenda-action"
     }
    },

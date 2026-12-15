@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:23:25Z",
+  "generatedAt": "2026-12-15T06:22:31Z",
   "source": "City of Fort Oglethorpe (wpdatatables agenda/minutes PDFs, poppler+OCR)",
   "place": "City of Fort Oglethorpe",
   "count": 25
@@ -12,18 +12,18 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-09",
+  "lastActivity": "2026-12-14",
   "topicTotals": {
-   "alpr": 3,
-   "contract": 14,
-   "rezoning": 23,
+   "alpr": 4,
+   "contract": 15,
+   "rezoning": 22,
    "variance": 9,
-   "special-land-use": 18,
+   "special-land-use": 17,
    "local-taxes": 3,
    "appointment": 4,
-   "development": 12,
+   "development": 11,
    "budget": 3,
-   "annexation": 2
+   "annexation": 1
   },
   "dataCenterItems": [],
   "landUseItems": [
@@ -250,8 +250,16 @@
     ]
    }
   ],
-  "landUseMeetings": 23,
+  "landUseMeetings": 22,
   "alprItems": [
+   {
+    "title": "December 14,2026 - Council Meeting",
+    "date": "2026-12-14",
+    "sourceUrl": "https://fortogov.com/wp-content/uploads/2020/07/26-AGENDA-Preliminary-December-14.pdf",
+    "terms": [
+     "body-worn"
+    ]
+   },
    {
     "title": "November 9, 2026 ~ Council Meeting",
     "date": "2026-11-09",
@@ -278,7 +286,7 @@
     ]
    }
   ],
-  "alprMeetings": 3,
+  "alprMeetings": 4,
   "localTaxItems": [
    {
     "title": "September 14, 2026 ~ Council Meeting",
@@ -347,11 +355,51 @@
    }
   ],
   "budgetCitations": 3,
-  "landUseCitations": 23,
-  "alprCitations": 3,
+  "landUseCitations": 22,
+  "alprCitations": 4,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "22-119",
+   "date": "2026-12-14",
+   "body": "City Council",
+   "title": "December 14,2026 - Council Meeting",
+   "sourceUrl": "https://fortogov.com/wp-content/uploads/2020/07/26-AGENDA-Preliminary-December-14.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://fortogov.com/wp-content/uploads/2020/07/26-AGENDA-Preliminary-December-14.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 2561,
+   "pdfSha256": "b93ee2811d1fb3b66c2bb806bf6babd3e400494bef9b4b5eb2ef00db968c0685",
+   "topics": {
+    "alpr": 1,
+    "contract": 1
+   },
+   "tags": [
+    "alpr",
+    "contract"
+   ],
+   "matchedTerms": [
+    "body-worn",
+    "contract"
+   ],
+   "topicExcerpts": {
+    "alpr": {
+     "term": "body-worn",
+     "excerpt": "… for road resurfacing on various City roads (Huhn) 10. Recommendation to renew a contract for the Axon body-worn camera system (Huhn) 11. Recommendation to retire a police firearm (Huhn) • City Manager’s Report …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… • New Business 1. Recommendation to renew a telecommunications and right-of-way management contract (Stultz) 2. Recommendation to renew a contract for Municipal Court Solicitor services (Huhn) …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "alpr"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "22-118",
    "date": "2026-11-09",
@@ -1528,63 +1576,6 @@
     "townhome"
    ],
    "topicExcerpts": {},
-   "flags": [
-    "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "22-95",
-   "date": "2026-02-05",
-   "body": "Planning Advisory Board",
-   "title": "February 5, 2026 Planning Advisory Board Meeting",
-   "sourceUrl": "https://fortogov.com/wp-content/uploads/2020/07/2026.1.16.-Agenda.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://fortogov.com/wp-content/uploads/2020/07/2026.1.16.-Agenda.pdf",
-   "textMethod": "pdftotext",
-   "textChars": 3239,
-   "pdfSha256": "ef060709e185d9700502b6595cc36ba4a5ebe6b61eb35ef3800af217bfbd65ff",
-   "topics": {
-    "annexation": 1,
-    "development": 1,
-    "rezoning": 1,
-    "special-land-use": 1
-   },
-   "tags": [
-    "annexation",
-    "development",
-    "rezoning",
-    "special-land-use"
-   ],
-   "matchedTerms": [
-    "annexation",
-    "mixed use",
-    "rezon",
-    "special exception",
-    "townhome"
-   ],
-   "topicExcerpts": {
-    "annexation": {
-     "term": "annexation",
-     "excerpt": "… y of Fort Oglethorpe R-5 for the construction of townhomes. 2. Gateway Sales LLC requests annexation of 72 Lillian Drive, Rossville, GA, Paula Muina 30741 (tax parcel #0011A092) from …",
-     "context": "unknown"
-    },
-    "development": {
-     "term": "townhome",
-     "excerpt": "… rezoned from Catoosa William Mashburn County R-1 to City of Fort Oglethorpe R-5 for the construction of townhomes. 2. Gateway Sales LLC requests annexation of 72 Lillian Drive, Rossville, GA, Paula …",
-     "context": "unknown"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… ning amendment for 72 Lillian Drive, Rossville, GA, 30741 (tax parcel #0011A092) to be rezoned from Catoosa William Mashburn County R-1 to City of Fort Oglethorpe R-5 for the construction of townh …",
-     "context": "unknown"
-    },
-    "special-land-use": {
-     "term": "special exception",
-     "excerpt": "… e, GA 30742 (tax parcel #0003A101) to be rezoned from C-2 to C-2 Director with a Special Exception for a used car dealership. ---- 5. GRK Investments requests a land subdivide for 100 Thomas Ro …",
-     "context": "unknown"
-    }
-   },
    "flags": [
     "land-use"
    ],

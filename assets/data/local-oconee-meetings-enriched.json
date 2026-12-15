@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:24:39Z",
+  "generatedAt": "2026-12-15T06:22:37Z",
   "source": "Oconee County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Oconee County",
   "count": 25
@@ -11,18 +11,28 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-01",
+  "lastActivity": "2026-12-14",
   "topicTotals": {
-   "appointment": 4,
-   "budget": 16,
-   "contract": 18,
-   "variance": 10,
    "rezoning": 11,
+   "appointment": 4,
+   "budget": 15,
+   "contract": 17,
+   "variance": 9,
    "local-taxes": 3,
-   "development": 2
+   "development": 1
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Planning Commission Meeting",
+    "date": "2026-12-14",
+    "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4352,plainText=false)",
+    "tags": [
+     "rezoning"
+    ],
+    "excerpt": "… cale church; 9.07 acres; 2030, 2050, 2052, & 2060 Hog Mountain Rd; Commercial. 3. Rezone #P26-0245 New Life Apostolic Church of Watkinsville, Inc; Rezone from AR to OIP; 1.963 acres; 2050 …",
+    "excerptTerm": "rezon"
+   },
    {
     "title": "Board of Commissioners Regular Meeting",
     "date": "2026-12-01",
@@ -152,16 +162,6 @@
     ],
     "excerpt": "… Regular Meeting APPROVAL OF MINUTES: 1. 1-20-2026 OLD BUSINESS: NEW BUSINESS: 1. Rezone #P25-0224 Living Faith Fellowship, Inc.; Rezone from OIP to R-1; 1.51 acres; 8780 Macon Highway; C …",
     "excerptTerm": "rezon"
-   },
-   {
-    "title": "Board of Commissioners Regular Meeting",
-    "date": "2026-02-03",
-    "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4093,plainText=false)",
-    "tags": [
-     "development",
-     "rezoning",
-     "variance"
-    ]
    }
   ],
   "landUseMeetings": 15,
@@ -344,23 +344,46 @@
     ],
     "excerpt": "… 6:00 PM PUBLIC HEARING - 6:00 PM 1. Public Hearing on the FY27 Budget BOARD OF COMMISSIONERS MEETING (Immediatel …",
     "excerptTerm": "decision-then-budget"
-   },
-   {
-    "title": "Board of Commissioners Regular Meeting",
-    "date": "2026-02-03",
-    "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4093,plainText=false)",
-    "terms": [
-     "budget amendment",
-     "budget-then-decision"
-    ]
    }
   ],
-  "budgetCitations": 16,
+  "budgetCitations": 15,
   "landUseCitations": 15,
   "alprCitations": 0,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "1933",
+   "date": "2026-12-14",
+   "body": "Planning Commission Meeting",
+   "title": "Planning Commission Meeting",
+   "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4352,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4352,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 1369,
+   "pdfSha256": "db1bdfe7635129b004a7e03f2d2360f30a31f1482a97a41edadfebd367e01868",
+   "topics": {
+    "rezoning": 1
+   },
+   "tags": [
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "rezon"
+   ],
+   "topicExcerpts": {
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… cale church; 9.07 acres; 2030, 2050, 2052, & 2060 Hog Mountain Rd; Commercial. 3. Rezone #P26-0245 New Life Apostolic Church of Watkinsville, Inc; Rezone from AR to OIP; 1.963 acres; 2050 …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1809",
    "date": "2026-12-01",
@@ -1425,72 +1448,6 @@
    },
    "flags": [
     "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1799",
-   "date": "2026-02-03",
-   "body": "Board of Commissioners Meeting",
-   "title": "Board of Commissioners Regular Meeting",
-   "sourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4093,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://oconeecountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4093,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 4278,
-   "pdfSha256": "d76c6a83e205b510a145a6d9d0f1e02b4430bac03f4a4d9aa94b9d20b030a119",
-   "topics": {
-    "budget": 1,
-    "contract": 1,
-    "development": 1,
-    "rezoning": 1,
-    "variance": 1
-   },
-   "tags": [
-    "budget",
-    "contract",
-    "development",
-    "rezoning",
-    "variance"
-   ],
-   "matchedTerms": [
-    "budget amendment",
-    "budget-then-decision",
-    "contract",
-    "rezon",
-    "variance",
-    "warehouse"
-   ],
-   "topicExcerpts": {
-    "budget": {
-     "term": "budget amendment",
-     "excerpt": "… 6:00 PM 7. Budget Items 1) Discuss and Consider FY26 Mid-Year Budget Amendments 8. Consent Items 1) Discuss Changes to Oconee County 457(b) Plan to Allow Conversion from Pre-ta …",
-     "context": "unknown"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… l. 3) Special Use #P25-0228 Oconee Medical Properties LLC; Special Use Approval for a Contractor’s Office/Showroom/Warehouse/Corporate Area with limited outdoor storage within privacy-fenced area; …",
-     "context": "unknown"
-    },
-    "development": {
-     "term": "warehouse",
-     "excerpt": "… Use #P25-0228 Oconee Medical Properties LLC; Special Use Approval for a Contractor’s Office/Showroom/Warehouse/Corporate Area with limited outdoor storage within privacy-fenced area; 5.014 acres; 1691 Jimmy Danie …",
-     "context": "unknown"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… Hearings and Actions on Zoning Matters, Special Use Permits, Street Light Tax Districts, Etc 1) Rezone #P25-0273 LCN Oconee, LLC; Modify the conditions of an existing rezone #5397; 8.13 acres; 2100 Danie …",
-     "context": "unknown"
-    },
-    "variance": {
-     "term": "variance",
-     "excerpt": "… acres; 2100 Daniells Bridge Road; Commercial. Applicant has requested withdrawal. 2) Variance #P25-0274 LCN Oconee, LLC; Allow loading areas to be located facing a street on a double-frontage lot …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "land-use",
-    "budget"
    ],
    "dataCenterItems": []
   }

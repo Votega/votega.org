@@ -1,20 +1,22 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:21:36Z",
+  "generatedAt": "2026-12-15T06:21:09Z",
   "source": "Baldwin County (teammunicode agenda/minutes PDFs, poppler+OCR)",
   "place": "Baldwin County",
   "count": 25
  },
  "summary": {
   "flags": [
+   "alpr",
    "budget",
    "land-use",
    "local-taxes"
   ],
   "lastActivity": "2026-12-15",
   "topicTotals": {
-   "appointment": 2,
-   "budget": 5,
+   "alpr": 1,
+   "appointment": 3,
+   "budget": 6,
    "local-taxes": 6,
    "contract": 3,
    "variance": 1
@@ -33,8 +35,20 @@
    }
   ],
   "landUseMeetings": 1,
-  "alprItems": [],
-  "alprMeetings": 0,
+  "alprItems": [
+   {
+    "title": "Regular Meeting",
+    "date": "2026-12-15",
+    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-5084c21407ab4ad68e603c38de05cb05.pdf",
+    "terms": [
+     "axon enterprise",
+     "flock"
+    ],
+    "excerpt": "… Enterprises, Inc. for equipment used in the Baldwin County Sherriff's Office - Interim County Manager. 10. Flock Resolution R-2026-95 - a resolution to authorize an agreement with Flock Group, Inc. for equipment used by t …",
+    "excerptTerm": "flock"
+   }
+  ],
+  "alprMeetings": 1,
   "localTaxItems": [
    {
     "title": "Millage Rate Public Hearing",
@@ -99,6 +113,17 @@
   "budgetItems": [
    {
     "title": "Regular Meeting",
+    "date": "2026-12-15",
+    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-5084c21407ab4ad68e603c38de05cb05.pdf",
+    "terms": [
+     "budget resolution",
+     "decision-then-budget"
+    ],
+    "excerpt": "… executive session minutes. PRESENTATIONS 2. SHINE Program - Angela Primus ADMINISTRATIVE/FISCAL MATTERS 3. Budget Resolution R-2026-87 - a resolution to adopt the 2027 Annual Operation Budget - Interim County Manager. 4. Short Term Rent …",
+    "excerptTerm": "budget resolution"
+   },
+   {
+    "title": "Regular Meeting",
     "date": "2026-12-01",
     "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-e5e04bfbbd7e46cf888981650f894bf4.pdf",
     "terms": [
@@ -149,9 +174,9 @@
     "excerptTerm": "budget public hearing"
    }
   ],
-  "budgetCitations": 5,
+  "budgetCitations": 6,
   "landUseCitations": 1,
-  "alprCitations": 0,
+  "alprCitations": 1,
   "dataCenterCitations": 0
  },
  "meetings": [
@@ -171,6 +196,58 @@
    "matchedTerms": [],
    "topicExcerpts": {},
    "flags": [],
+   "dataCenterItems": []
+  },
+  {
+   "id": "120",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "Regular Meeting",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-5084c21407ab4ad68e603c38de05cb05.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-5084c21407ab4ad68e603c38de05cb05.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 2980,
+   "pdfSha256": "d7b095946eb7ccf500f016435ac391892e3ec1463de4dd229a8842de64e6d85a",
+   "topics": {
+    "alpr": 1,
+    "appointment": 1,
+    "budget": 1
+   },
+   "tags": [
+    "alpr",
+    "appointment",
+    "budget"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "axon enterprise",
+    "budget resolution",
+    "decision-then-budget",
+    "flock",
+    "reappoint"
+   ],
+   "topicExcerpts": {
+    "alpr": {
+     "term": "flock",
+     "excerpt": "… Enterprises, Inc. for equipment used in the Baldwin County Sherriff's Office - Interim County Manager. 10. Flock Resolution R-2026-95 - a resolution to authorize an agreement with Flock Group, Inc. for equipment used by t …",
+     "context": "agenda-action"
+    },
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… n Plan Resolution R-2026-97 - Adopt the 2026 Local Emergency Operation Plan - Interim County Manager. 13. Appointments Reappoint Edward Walker to the Milledgeville-Baldwin County Development Authority. Reappiont Dereck Wi …",
+     "context": "agenda-action"
+    },
+    "budget": {
+     "term": "budget resolution",
+     "excerpt": "… executive session minutes. PRESENTATIONS 2. SHINE Program - Angela Primus ADMINISTRATIVE/FISCAL MATTERS 3. Budget Resolution R-2026-87 - a resolution to adopt the 2027 Annual Operation Budget - Interim County Manager. 4. Short Term Rent …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "budget",
+    "alpr"
+   ],
    "dataCenterItems": []
   },
   {
@@ -808,24 +885,6 @@
    "textMethod": "pdftotext",
    "textChars": 2378,
    "pdfSha256": "ad71f9dc0b068d9493b3c8cf4bf5898a9aa4f5c4b67c7ac16f478d4007ad1ada",
-   "topics": {},
-   "tags": [],
-   "matchedTerms": [],
-   "topicExcerpts": {},
-   "flags": [],
-   "dataCenterItems": []
-  },
-  {
-   "id": "113",
-   "date": "2026-08-04",
-   "body": "Board of Commissioners",
-   "title": "Regular Meeting",
-   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-9283255e3aa84dadbcfd3acd91f01db6.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-9283255e3aa84dadbcfd3acd91f01db6.pdf",
-   "textMethod": "pdftotext",
-   "textChars": 1184,
-   "pdfSha256": "8498256dfcf8e093cb76bf8b77b6cbbca9e864f3011f3f86175824a74fa31ac2",
    "topics": {},
    "tags": [],
    "matchedTerms": [],

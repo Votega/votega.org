@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:26:11Z",
+  "generatedAt": "2026-12-15T06:22:41Z",
   "source": "Jackson County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Jackson County",
   "count": 25
@@ -12,18 +12,18 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-07",
+  "lastActivity": "2026-12-17",
   "topicTotals": {
-   "appointment": 12,
+   "comprehensive-plan": 12,
+   "development": 7,
+   "rezoning": 14,
+   "appointment": 11,
    "budget": 6,
    "contract": 8,
    "data-center": 1,
-   "comprehensive-plan": 11,
-   "development": 6,
-   "rezoning": 13,
    "annexation": 4,
    "special-land-use": 3,
-   "local-taxes": 4,
+   "local-taxes": 3,
    "variance": 1
   },
   "dataCenterItems": [
@@ -34,6 +34,18 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Planning Commission Meeting",
+    "date": "2026-12-17",
+    "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1974,plainText=false)",
+    "tags": [
+     "comprehensive-plan",
+     "development",
+     "rezoning"
+    ],
+    "excerpt": "… Carter, 1001 B Whitfield Road, Jefferson; 5.2 acres (Map 056/Parcel 002G) Request to rezone from A-2 (Agricultural Rural Farm District) to MH (Manufactured Housing District) in order to subdivi …",
+    "excerptTerm": "rezon"
+   },
    {
     "title": "Planning Commission Meeting",
     "date": "2026-11-19",
@@ -204,7 +216,7 @@
     "excerptTerm": "rezon"
    }
   ],
-  "landUseMeetings": 16,
+  "landUseMeetings": 17,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -236,17 +248,9 @@
     ],
     "excerpt": "… all to Order 2. New Business A. Public Hearing - Adopt Fiscal Year 2027 Budget & 2026 Adopt County Millage Rates To request approval of the FY2027 budget and 2026 Millage Rates as …",
     "excerptTerm": "millage"
-   },
-   {
-    "title": "Board of Commissioners Meeting",
-    "date": "2026-06-01",
-    "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1886,plainText=false)",
-    "terms": [
-     "splost"
-    ]
    }
   ],
-  "localTaxCitations": 4,
+  "localTaxCitations": 3,
   "budgetItems": [
    {
     "title": "Board of Commissioners Meeting",
@@ -304,11 +308,59 @@
    }
   ],
   "budgetCitations": 6,
-  "landUseCitations": 15,
+  "landUseCitations": 16,
   "alprCitations": 0,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "952",
+   "date": "2026-12-17",
+   "body": "Planning Commission",
+   "title": "Planning Commission Meeting",
+   "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1974,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1974,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 4558,
+   "pdfSha256": "4a1da0abb232cf571afd3a286957a3f82729af43c6dea37c0af3f1f911af4756",
+   "topics": {
+    "comprehensive-plan": 1,
+    "development": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "comprehensive-plan",
+    "development",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "future land use",
+    "rezon",
+    "warehouse"
+   ],
+   "topicExcerpts": {
+    "comprehensive-plan": {
+     "term": "future land use",
+     "excerpt": "… 024) Request to change the Character Area Map from \"Rural\" to \"Suburban\" and keep the Future Land Use Map as \"Residential\" C. RZ-26-0334 : William Diehl, 4191 Highway 332, Hoschton; 2.89 acres (Map …",
+     "context": "unknown"
+    },
+    "development": {
+     "term": "warehouse",
+     "excerpt": "… from A-2 (Agricultural Rural Farm District) to G-I (General Industrial District) in order to develop a warehouse K. RZ-26-0355 : David Ellison, 493 Stockton Farm Road, Pendergrass; 10 acres (Map 090/Pa …",
+     "context": "unknown"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… Carter, 1001 B Whitfield Road, Jefferson; 5.2 acres (Map 056/Parcel 002G) Request to rezone from A-2 (Agricultural Rural Farm District) to MH (Manufactured Housing District) in order to subdivi …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "919",
    "date": "2026-12-07",
@@ -1416,46 +1468,6 @@
    },
    "flags": [
     "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "925",
-   "date": "2026-06-01",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners Meeting",
-   "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1886,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1886,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 3789,
-   "pdfSha256": "7567ecb704e205c0e82ac2ed559ab79e26ffbc192f92070efacbfb2a8455ee7a",
-   "topics": {
-    "appointment": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "appointment",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "appoint",
-    "splost"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… (4) minutes to address the board on any item that is not listed on this agenda. 6. Reports 7. Recognitions, Appointments, and Special Items A. Jackson County Department of Family & Children Services - 5 Year Term: …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… • Demaris Gurley - Term expires June 30, 2026 8. New Business A. Request Approval of use of SPLOST VII Funding - Sheriff's Office - Mobile Command Unit Request approval for the use of SPLOST VII …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "local-taxes"
    ],
    "dataCenterItems": []
   }

@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:23:25Z",
+  "generatedAt": "2026-12-15T06:22:31Z",
   "source": "Morgan County (civicplus agenda/minutes PDFs, poppler+OCR)",
   "place": "Morgan County",
   "count": 25
@@ -13,18 +13,18 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-01",
+  "lastActivity": "2026-12-15",
   "topicTotals": {
    "appointment": 5,
    "comprehensive-plan": 4,
-   "contract": 14,
+   "contract": 13,
    "data-center": 9,
    "development": 9,
-   "local-taxes": 16,
+   "local-taxes": 15,
    "rezoning": 6,
    "special-land-use": 12,
    "variance": 11,
-   "budget": 11,
+   "budget": 10,
    "alpr": 1,
    "annexation": 1
   },
@@ -323,17 +323,9 @@
     "terms": [
      "splost"
     ]
-   },
-   {
-    "title": "6-2-2026 BOC Public Hearing",
-    "date": "2026-06-02",
-    "sourceUrl": "https://www.morgancountyga.gov/AgendaCenter/ViewFile/Agenda/_06022026-855",
-    "terms": [
-     "splost"
-    ]
    }
   ],
-  "localTaxCitations": 16,
+  "localTaxCitations": 15,
   "budgetItems": [
    {
     "title": "11-2-2026 BOC Meeting",
@@ -456,25 +448,32 @@
      "decision-then-budget",
      "proposed budget"
     ]
-   },
-   {
-    "title": "6-2-2026 BOC Public Hearing",
-    "date": "2026-06-02",
-    "sourceUrl": "https://www.morgancountyga.gov/AgendaCenter/ViewFile/Agenda/_06022026-855",
-    "terms": [
-     "decision-then-budget",
-     "proposed budget"
-    ],
-    "excerpt": "… East Washington Street, Madison, GA 2nd Floor Board Room PUBLIC HEARING 1. FY 2027 Proposed Budget 1 …",
-    "excerptTerm": "decision-then-budget"
    }
   ],
-  "budgetCitations": 11,
+  "budgetCitations": 10,
   "landUseCitations": 6,
   "alprCitations": 1,
   "dataCenterCitations": 9
  },
  "meetings": [
+  {
+   "id": "892",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "12-15-2026 BOC Meeting",
+   "sourceUrl": "https://www.morgancountyga.gov/AgendaCenter/ViewFile/Agenda/_12152026-892",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.morgancountyga.gov/AgendaCenter/ViewFile/Agenda/_12152026-892",
+   "textMethod": "pdftotext",
+   "textChars": 318,
+   "pdfSha256": "026138323c5bc402c58a71161bc7497c7a29a924cacd6947923dfa9ec5cdf0d0",
+   "topics": {},
+   "tags": [],
+   "matchedTerms": [],
+   "topicExcerpts": {},
+   "flags": [],
+   "dataCenterItems": []
+  },
   {
    "id": "890",
    "date": "2026-12-01",
@@ -1970,57 +1969,6 @@
    },
    "flags": [
     "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "855",
-   "date": "2026-06-02",
-   "body": "Board of Commissioners",
-   "title": "6-2-2026 BOC Public Hearing",
-   "sourceUrl": "https://www.morgancountyga.gov/AgendaCenter/ViewFile/Agenda/_06022026-855",
-   "textSource": "agenda",
-   "textSourceUrl": "https://www.morgancountyga.gov/AgendaCenter/ViewFile/Agenda/_06022026-855",
-   "textMethod": "pdftotext",
-   "textChars": 190085,
-   "pdfSha256": "d248131056e2d8867f2ed25676f519c289d05142512e895fbec32cc85fcc03e3",
-   "topics": {
-    "budget": 1,
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "budget",
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "contract",
-    "decision-then-budget",
-    "procurement",
-    "proposed budget",
-    "splost"
-   ],
-   "topicExcerpts": {
-    "budget": {
-     "term": "decision-then-budget",
-     "excerpt": "… East Washington Street, Madison, GA 2nd Floor Board Room PUBLIC HEARING 1. FY 2027 Proposed Budget 1 …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "procurement",
-     "excerpt": "… 274,454 1510 Financial Administration 517,069 561,033 1517 Procurement 1,500 - 1530 Law …",
-     "context": "agenda-action"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… l Grants Fund - Ocmulgee Judicial $ - $ 745,000 Capital Projects Funds SPLOST $ 6,110,814 $ 9,778,960 TSPLOST 1 …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "budget",
-    "local-taxes"
    ],
    "dataCenterItems": []
   }

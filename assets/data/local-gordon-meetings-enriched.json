@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:24:35Z",
+  "generatedAt": "2026-12-15T06:22:37Z",
   "source": "Gordon County (civicplus agenda/minutes PDFs, poppler+OCR)",
   "place": "Gordon County",
   "count": 25
@@ -12,14 +12,14 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-14",
+  "lastActivity": "2026-12-15",
   "topicTotals": {
-   "comprehensive-plan": 8,
-   "development": 8,
+   "appointment": 5,
+   "contract": 10,
    "rezoning": 14,
-   "variance": 9,
-   "appointment": 4,
-   "contract": 9,
+   "comprehensive-plan": 7,
+   "development": 7,
+   "variance": 8,
    "local-taxes": 11,
    "special-land-use": 9,
    "budget": 7,
@@ -41,6 +41,16 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-12-15",
+    "sourceUrl": "https://www.gordoncountyga.gov/AgendaCenter/ViewFile/Agenda/_12152026-1140",
+    "tags": [
+     "rezoning"
+    ],
+    "excerpt": "… s Report VIII.​ First Reading IX.​ Public Hearing 1.​ Application RZ-26-73 requesting rezoning from Agricultural (A-1) to Highway Commercial (C-H) located at 2523 Red Bud Road, Calhoun, GA …",
+    "excerptTerm": "rezon"
+   },
    {
     "title": "December 14 Planning commission Agenda",
     "date": "2026-12-14",
@@ -186,17 +196,6 @@
      "comprehensive-plan",
      "development",
      "special-land-use",
-     "variance"
-    ]
-   },
-   {
-    "title": "May 11, 2026 Agenda and Report for Planning Commission",
-    "date": "2026-05-11",
-    "sourceUrl": "https://www.gordoncountyga.gov/AgendaCenter/ViewFile/Agenda/_05112026-1090",
-    "tags": [
-     "comprehensive-plan",
-     "development",
-     "rezoning",
      "variance"
     ]
    }
@@ -381,6 +380,55 @@
   "dataCenterCitations": 2
  },
  "meetings": [
+  {
+   "id": "1140",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Meeting",
+   "sourceUrl": "https://www.gordoncountyga.gov/AgendaCenter/ViewFile/Agenda/_12152026-1140",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.gordoncountyga.gov/AgendaCenter/ViewFile/Agenda/_12152026-1140",
+   "textMethod": "pdftotext",
+   "textChars": 10721,
+   "pdfSha256": "883e4eb1de946b0a538723b0c2db592d0da68940f5627fc0530b69bd18e66510",
+   "topics": {
+    "appointment": 1,
+    "contract": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "appointment",
+    "contract",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "reappoint",
+    "rezon",
+    "task order"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… Agenda | 1 X.​ Unfinished Business XI.​ New Business 1.​ Consideration of appointment or reappointment of Bo Nicholson to the Northwest Georgia Regional Commission. This will be a one-year term …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "task order",
+     "excerpt": "… attorneys to County-funded attorneys for FY27. 10.​ Consideration of request from Public Works to approve Task Order #8 with EXP US Services, Inc for a hydrology study for The Landing at Miller’s Ferry not to exceed $1 …",
+     "context": "unknown"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… s Report VIII.​ First Reading IX.​ Public Hearing 1.​ Application RZ-26-73 requesting rezoning from Agricultural (A-1) to Highway Commercial (C-H) located at 2523 Red Bud Road, Calhoun, GA …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1134",
    "date": "2026-12-14",
@@ -1515,46 +1563,6 @@
      "excerptTerm": "data center"
     }
    ]
-  },
-  {
-   "id": "1090",
-   "date": "2026-05-11",
-   "body": "Planning Commission",
-   "title": "May 11, 2026 Agenda and Report for Planning Commission",
-   "sourceUrl": "https://www.gordoncountyga.gov/AgendaCenter/ViewFile/Agenda/_05112026-1090",
-   "textSource": "agenda",
-   "textSourceUrl": "https://www.gordoncountyga.gov/AgendaCenter/ViewFile/Agenda/_05112026-1090",
-   "textMethod": "ocr",
-   "textChars": 40506,
-   "pdfSha256": "a7dcd28c5bc8d328c455d7d6757ccadc3d95baa69bee2480e9f4a0e418f94472",
-   "topics": {
-    "comprehensive-plan": 1,
-    "development": 1,
-    "rezoning": 1,
-    "variance": 1
-   },
-   "tags": [
-    "comprehensive-plan",
-    "development",
-    "rezoning",
-    "variance"
-   ],
-   "matchedTerms": [
-    "comprehensive plan",
-    "future land use",
-    "mixed use",
-    "mixed-use",
-    "multifamily",
-    "rezon",
-    "subdivision",
-    "variance",
-    "warehouse"
-   ],
-   "topicExcerpts": {},
-   "flags": [
-    "land-use"
-   ],
-   "dataCenterItems": []
   }
  ]
 }

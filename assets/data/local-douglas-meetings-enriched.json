@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-11T02:21:56Z",
+  "generatedAt": "2026-12-15T06:21:12Z",
   "source": "Douglas County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Douglas County",
   "count": 25
@@ -17,12 +17,12 @@
   "topicTotals": {
    "special-land-use": 2,
    "variance": 7,
+   "appointment": 5,
+   "budget": 9,
+   "contract": 15,
    "annexation": 6,
-   "budget": 8,
-   "contract": 14,
    "rezoning": 6,
-   "appointment": 4,
-   "local-taxes": 15,
+   "local-taxes": 14,
    "development": 5,
    "comprehensive-plan": 2,
    "data-center": 2,
@@ -346,20 +346,18 @@
     ],
     "excerpt": "… August 3, 2026. FINANCIAL REPORT 4. Approval of the Financial Report for the month of July 2026. () PUBLIC HEARING 5. Millage Rate (Dominic Ochei) NEW BUSINESS 6. Resolution to adopt the Douglas County Board of Education's 2026 Millage Rate. 7. …",
     "excerptTerm": "millage"
-   },
-   {
-    "title": "Public Hearing Millage Rate SCM 08-18-26",
-    "date": "2026-08-18",
-    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7482,plainText=false)",
-    "terms": [
-     "millage"
-    ],
-    "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) RECESS",
-    "excerptTerm": "millage"
    }
   ],
-  "localTaxCitations": 15,
+  "localTaxCitations": 14,
   "budgetItems": [
+   {
+    "title": "BOC Work Session",
+    "date": "2026-12-14",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7752,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ]
+   },
    {
     "title": "BOC Commission Meeting",
     "date": "2026-12-01",
@@ -452,7 +450,7 @@
     "excerptTerm": "amend the budget"
    }
   ],
-  "budgetCitations": 8,
+  "budgetCitations": 9,
   "landUseCitations": 14,
   "alprCitations": 2,
   "dataCenterCitations": 2
@@ -495,6 +493,54 @@
    },
    "flags": [
     "land-use"
+   ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "1212",
+   "date": "2026-12-14",
+   "body": "Board of Commissioners",
+   "title": "BOC Work Session",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7752,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7752,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 15735,
+   "pdfSha256": "ecfc885f5fc9915c2d1eac7f7d5acc255efeb63d9a75630b0ce95d5383f76789",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "contract",
+    "decision-then-budget"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… per year and authorize the Chairman to sign all related documents pending final legal review. (L'Erin Wiggins) 43. Appointment of Myesha Good to the Board of Elections and authorize the Chairman to sign all related documents pending final …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… authorize the Chairman to sign all related documents pending final legal review. (Chadwick Griffin) 37. Approval to amend the 2027 Animal Services Department’s budget with a rollover of funds from their 2026 budget in the amount of $10,012.22 from insurance proceeds related to …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… Paula Magee) Work Session 2 December 14, 2026 8. Approval of a contract renewal with Intercontinental Commercial Services, Inc. for janitorial services at the Old Courthouse for January 1, …",
+     "context": "public-comment"
+    }
+   },
+   "flags": [
+    "budget"
    ],
    "dataCenterItems": []
   },
@@ -1678,38 +1724,6 @@
      "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7495,plainText=false)"
     }
    ]
-  },
-  {
-   "id": "1314",
-   "date": "2026-08-18",
-   "body": "Board of Commissioners",
-   "title": "Public Hearing Millage Rate SCM 08-18-26",
-   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7482,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7482,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 280,
-   "pdfSha256": "c5fab05b9876170fef9d71c86783acae356e33d74ee6693dbec38af437b8f174",
-   "topics": {
-    "local-taxes": 1
-   },
-   "tags": [
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "millage"
-   ],
-   "topicExcerpts": {
-    "local-taxes": {
-     "term": "millage",
-     "excerpt": "… 10:00 AM -- CITIZENS HALL SPECIAL CALLED MEETING CALL TO ORDER PUBLIC HEARING Millage Rate (Dominic Ochei) RECESS",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "local-taxes"
-   ],
-   "dataCenterItems": []
   }
  ]
 }
