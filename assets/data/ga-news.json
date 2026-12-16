@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-16T16:29:51.625265+00:00",
+    "generatedAt": "2026-12-16T23:39:23.422776+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,20 +24,38 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 133,
+    "count": 127,
     "windowDays": 45,
     "entityTagged": 81,
     "topicCounts": {
+      "budget": 8,
+      "healthcare": 16,
       "elections": 28,
-      "healthcare": 19,
-      "budget": 6,
-      "courts": 12,
-      "education": 13,
-      "ethics": 4
+      "courts": 13,
+      "ethics": 4,
+      "education": 13
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000264": {
+      "name": "Jon Ossoff",
+      "url": null,
+      "bioguideId": "O000174"
+    },
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
+    },
+    "vg-ga-p-000039": {
+      "name": "Chris Carr",
+      "url": null,
+      "rosterId": "ocd-person/57002bfc-2ba0-48cd-85d4-94673c5bf75a",
+      "candidateIds": [
+        "challenger-chris-carr-gov-2026"
+      ]
+    },
     "vg-ga-p-000211": {
       "name": "Soo Hong",
       "url": null,
@@ -53,11 +71,6 @@
       "candidateIds": [
         "ga-house-103-2026-d-1"
       ]
-    },
-    "vg-ga-p-000264": {
-      "name": "Jon Ossoff",
-      "url": null,
-      "bioguideId": "O000174"
     },
     "vg-ga-p-000262": {
       "name": "Lucy McBath",
@@ -111,24 +124,11 @@
         "challenger-john-kennedy-ltgov-2026"
       ]
     },
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
-      "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
-    },
     "vg-ga-p-000361": {
       "name": "Penny Brown Reynolds",
       "url": null,
       "candidateIds": [
         "challenger-penny-brown-reynolds-sos-2026"
-      ]
-    },
-    "vg-ga-p-000039": {
-      "name": "Chris Carr",
-      "url": null,
-      "rosterId": "ocd-person/57002bfc-2ba0-48cd-85d4-94673c5bf75a",
-      "candidateIds": [
-        "challenger-chris-carr-gov-2026"
       ]
     },
     "vg-ga-p-000255": {
@@ -213,27 +213,72 @@
   "mergedEntities": {},
   "items": [
     {
-      "id": "9fa33fb64f16",
-      "title": "Columbus Mayor Skip Henderson honored during his last council meeting",
-      "url": "https://www.gpb.org/news/2026/12/16/columbus-mayor-skip-henderson-honored-during-his-last-council-meeting",
-      "source": "GPB News",
-      "publishedAt": "2026-12-16T16:22:00+00:00",
-      "snippet": "Henderson’s service as an elected official began with his 1997 election as the District 10 citywide councilor. “It’s been an incredible privilege to serve the city I was born in,” Henderson said in th",
+      "id": "cc45140c8341",
+      "title": "Taxes, 911 system among top concerns for county leaders",
+      "url": "https://thecurrentga.org/2026/12/16/taxes-911-system-among-top-concerns-for-county-leaders/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-16T17:59:05+00:00",
+      "snippet": "The Association County Commissioners of Georgia will ask lawmakers to fund upgrades to the state's outdated 911 system and address discrepancies regarding local option sales taxes and utility franchis",
       "entityIds": [],
+      "topics": [
+        "budget"
+      ]
+    },
+    {
+      "id": "48cda127e6b3",
+      "title": "Sen. Ossoff Secures Expanded Transportation Options for Georgia Veterans to Access Health Care",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-secures-expanded-transportation-options-for-georgia-veterans-to-access-health-care/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-16T16:17:37+00:00",
+      "snippet": "As top Democrat on VA Appropriations Subcommittee, Sen. Ossoff secures expansion of VA rural transportation grant program According to the VA, roughly 3 in 10 veterans in Georgia live in rural areas W",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": [
+        "budget",
+        "healthcare"
+      ]
+    },
+    {
+      "id": "b81fc346597e",
+      "title": "Gov. Kemp: Board Approves $4 Billion Investment by Audi",
+      "url": "https://gov.georgia.gov/press-releases/2026-12-16/gov-kemp-board-approves-4-billion-investment-audi",
+      "source": "Gov. Brian Kemp (press)",
+      "publishedAt": "2026-12-16T12:00:00+00:00",
+      "snippet": "ATLANTA – On the heels of a unanimous vote on December 7, Governor Brian P. Kemp welcomed the announcement that parent company Volkswagen Group’s supervisory board has unanimously approved the plans f",
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
       "topics": [
         "elections"
       ]
     },
     {
-      "id": "5a9aaa2a5e9c",
-      "title": "GPB morning headlines for December 16, 2026",
-      "url": "https://www.gpb.org/news/2026/12/16/gpb-morning-headlines-for-december-16-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-16T13:21:27+00:00",
-      "snippet": "Georgia officials in charge of the state’s Medicaid program say that the state will delay the enforcement of new federal work requirements for six months; Leaders from Georgia’s natural gas industry s",
-      "entityIds": [],
+      "id": "715e692aa6bc",
+      "title": "Carr Secures Major Win in Fight Against Illegal Robocalls",
+      "url": "https://law.georgia.gov/press-releases/2026-12-16/carr-secures-major-win-fight-against-illegal-robocalls",
+      "source": "Attorney General Chris Carr (press)",
+      "publishedAt": "2026-12-16T12:00:00+00:00",
+      "snippet": "ATLANTA, GA – Georgia Attorney General Chris Carr and the Anti-Robocall Multistate Litigation Task Force have secured commitments from four of the country’s largest voice service providers — Bandwidth",
+      "entityIds": [
+        "vg-ga-p-000039"
+      ],
       "topics": [
-        "healthcare"
+        "courts"
+      ]
+    },
+    {
+      "id": "778b1541fba0",
+      "title": "Carr’s Gang Prosecution Unit Secures New Indictment in Troup County",
+      "url": "https://law.georgia.gov/press-releases/2026-12-16/carrs-gang-prosecution-unit-secures-new-indictment-troup-county",
+      "source": "Attorney General Chris Carr (press)",
+      "publishedAt": "2026-12-16T12:00:00+00:00",
+      "snippet": "TROUP COUNTY, GA – Georgia Attorney General Chris Carr today announced that his Gang Prosecution Unit has secured the indictment of Tray Holt, 16, of Columbus, in connection with the Feb. 3, 2026, sho",
+      "entityIds": [
+        "vg-ga-p-000039"
+      ],
+      "topics": [
+        "ethics"
       ]
     },
     {
@@ -272,48 +317,6 @@
       "topics": [
         "elections",
         "courts"
-      ]
-    },
-    {
-      "id": "15cb09980d22",
-      "title": "Georgia's conservative Public Service Commission members hear from natural gas industry figures",
-      "url": "https://www.gpb.org/news/2026/12/15/georgias-conservative-public-service-commission-members-hear-natural-gas-industry",
-      "source": "GPB News",
-      "publishedAt": "2026-12-15T20:47:00+00:00",
-      "snippet": "Leaders from Georgia’s natural gas industry, who say they need to expand infrastructure to meet rising demand, addressed the state Public Service Commission at the request of an outgoing commissioner.",
-      "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "9dbc127b75dd",
-      "title": "GPB evening headlines for December 15, 2026",
-      "url": "https://www.gpb.org/news/2026/12/15/gpb-evening-headlines-for-december-15-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-15T20:38:14+00:00",
-      "snippet": "An outgoing member of Georgia's Public Service Commission got the panel to hear from state natural gas industry leaders.\nGeorgia's outgoing agriculture commissioner won't enforce new federal rules, wh",
-      "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "4d39effda277",
-      "title": "Atlanta Super Bowl 62 plans include securing NFL contracts for local businesses",
-      "url": "https://www.gpb.org/news/2026/12/15/atlanta-super-bowl-62-plans-include-securing-nfl-contracts-for-local-businesses",
-      "source": "GPB News",
-      "publishedAt": "2026-12-15T20:36:00+00:00",
-      "snippet": "Leaders with the city of Atlanta, the Atlanta Falcons, and the NFL discussed an opportunity for small business owners to help execute the Super Bowl.",
-      "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "1d9f8f739674",
-      "title": "This respiratory illness season, a new tool tracks disease spread among Atlanta kids",
-      "url": "https://www.gpb.org/news/2026/12/15/respiratory-illness-season-new-tool-tracks-disease-spread-among-atlanta-kids",
-      "source": "GPB News",
-      "publishedAt": "2026-12-15T18:16:00+00:00",
-      "snippet": "The dashboard from Emory and Children's Healthcare will be updated weekly.",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
       ]
     },
     {
@@ -522,18 +525,6 @@
       "snippet": "A federal ban on hemp-derived THC products went into effect on December 11, closing a long-standing loophole and impacting Georgia businesses and consumers who used these products as alternatives to a",
       "entityIds": [],
       "topics": []
-    },
-    {
-      "id": "e44f97e778a7",
-      "title": "Golden Isles state lawmakers address new political realities in legislature",
-      "url": "https://thecurrentga.org/2026/12/12/golden-isles-state-lawmakers-address-new-political-realities-in-legislature/",
-      "source": "The Current GA",
-      "publishedAt": "2026-12-12T16:12:50+00:00",
-      "snippet": "Coastal Georgia Republicans met at the Jekyll Island Convention Center to discuss the challenges of a newly divided state government, healthcare reform, beach preservation, and the economic significan",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
-      ]
     },
     {
       "id": "84cde11e675c",
@@ -923,18 +914,6 @@
       "topics": [
         "courts"
       ]
-    },
-    {
-      "id": "12a8727ba29b",
-      "title": "Sen. Ossoff Working Across the Aisle to Help Solve Georgia Mail Delays, Hold USPS Leadership Accountable for Poor Performance",
-      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-working-across-the-aisle-to-help-solve-georgia-mail-delays-hold-usps-leadership-accountable-for-poor-performance/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-08T16:06:27+00:00",
-      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff is backing a bipartisan bill to hold U.S. Postal Service leadership accountable for poor performance. Sen. Ossoff recently cosponsored the bipartisan No Bonu",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": []
     },
     {
       "id": "603a34d6d0d9",
@@ -1510,33 +1489,6 @@
       ]
     },
     {
-      "id": "18acb698d1eb",
-      "title": "Carr’s Human Trafficking Prosecution Unit Recovers Missing Child in Fulton County",
-      "url": "https://law.georgia.gov/press-releases/2026-11-20/carrs-human-trafficking-prosecution-unit-recovers-missing-child-fulton",
-      "source": "Attorney General Chris Carr (press)",
-      "publishedAt": "2026-11-20T12:00:00+00:00",
-      "snippet": "ATLANTA, GA – Georgia Attorney General Chris Carr’s Human Trafficking Prosecution Unit has recovered a missing 16-year-old female in Fulton County. The child was located on Thursday, Nov. 19, 2026, an",
-      "entityIds": [
-        "vg-ga-p-000039"
-      ],
-      "topics": []
-    },
-    {
-      "id": "0e8ee613c99a",
-      "title": "Carr: McDonough Woman Indicted for $283k Medicaid Fraud",
-      "url": "https://law.georgia.gov/press-releases/2026-11-20/carr-mcdonough-woman-indicted-283k-medicaid-fraud",
-      "source": "Attorney General Chris Carr (press)",
-      "publishedAt": "2026-11-20T12:00:00+00:00",
-      "snippet": "HENRY COUNTY, GA – Georgia Attorney General Chris Carr today announced that his Medicaid Fraud and Patient Protection Division has secured an indictment in Henry County charging Shalunda Wimes, 51, of",
-      "entityIds": [
-        "vg-ga-p-000039"
-      ],
-      "topics": [
-        "ethics",
-        "healthcare"
-      ]
-    },
-    {
       "id": "96af41b336e0",
       "title": "Runoff in southwest Georgia becomes high-stakes battle after House Democrats claim narrow majority",
       "url": "https://georgiarecorder.com/2026/11/20/runoff-in-southwest-georgia-becomes-high-stakes-battle-after-house-democrats-claim-narrow-majority/",
@@ -1706,18 +1658,6 @@
       "topics": [
         "elections"
       ]
-    },
-    {
-      "id": "0b12fa9b69f0",
-      "title": "Gov. Kemp Leads Mission to Austria and Germany",
-      "url": "https://gov.georgia.gov/press-releases/2026-11-16/gov-kemp-leads-mission-austria-and-germany",
-      "source": "Gov. Brian Kemp (press)",
-      "publishedAt": "2026-11-16T12:00:00+00:00",
-      "snippet": "ATLANTA – Governor Brian P. Kemp today announced that he and First Lady Marty Kemp will lead an international economic development mission this week to Austria and Germany. In addition to direct talks",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
-      "topics": []
     },
     {
       "id": "9a33e3c2685e",
