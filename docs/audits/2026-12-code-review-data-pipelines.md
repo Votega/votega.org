@@ -52,7 +52,7 @@ It follows up on [`2026-10-13-data-pipeline-audit.md`](2026-10-13-data-pipeline-
 | Nothing runs the tests | `run-script-tests.yml` runs all 212 suites |
 | Bills producer not incremental | Fixed: only the active session is fetched, with `FULL_REFRESH` as an escape hatch |
 | Hand-pinned validator floors (finance, EO, search corpus, finance history) | Replaced by tier-1 and tier-2 validators |
-| Unchanged-output commits | `only_keys_changed.py` used in 11 workflows; sibling PUT skips identical blobs (`sibling_publish.py:442`) |
+| Unchanged-output commits | `only_keys_changed.py` used in 11 workflows; sibling PUT skips identical blobs (`sibling_publish.py:445`) |
 | No SHA pinning, no Dependabot | **Still open** (finding 6) |
 | `publish-*` `on: push` cannot fire for bot commits | **Still open.** Worked around with inline publishes (finding 5) |
 | News cadence 8×/day | **Still open** (`update-ga-news.yml`, `0 */3 * * *`) |
