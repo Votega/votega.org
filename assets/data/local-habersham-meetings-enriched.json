@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-15T06:22:41Z",
+  "generatedAt": "2026-12-17T16:08:30Z",
   "source": "Habersham County (pdflinks agenda/minutes PDFs, poppler+OCR)",
   "place": "Habersham County",
-  "count": 18
+  "count": 19
  },
  "summary": {
   "flags": [
@@ -11,19 +11,29 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-11-16",
+  "lastActivity": "2026-12-21",
   "topicTotals": {
+   "appointment": 10,
+   "budget": 3,
+   "special-land-use": 5,
    "annexation": 4,
-   "appointment": 9,
    "contract": 7,
    "rezoning": 5,
    "local-taxes": 5,
-   "special-land-use": 4,
-   "budget": 2,
    "development": 2
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Download File",
+    "date": "2026-12-21",
+    "sourceUrl": "https://www.habershamga.com/files/Meeting5224_00%20Agenda%20for%2012.21.26%20BOC%20Meeting.pdf",
+    "tags": [
+     "special-land-use"
+    ],
+    "excerpt": "… e originally allotted ten (10) minutes. a. Reconsideration of CU-26-02: Conditional Use Application by Applicant William Gary Seeking Conditional Use of Map Parcel 043 055A (8.0 Acres) Located on Can …",
+    "excerptTerm": "conditional use"
+   },
    {
     "title": "Download File",
     "date": "2026-11-16",
@@ -121,7 +131,7 @@
     "excerptTerm": "conditional use"
    }
   ],
-  "landUseMeetings": 9,
+  "landUseMeetings": 10,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -182,6 +192,17 @@
   "budgetItems": [
    {
     "title": "Download File",
+    "date": "2026-12-21",
+    "sourceUrl": "https://www.habershamga.com/files/Meeting5224_00%20Agenda%20for%2012.21.26%20BOC%20Meeting.pdf",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision"
+    ],
+    "excerpt": "… 00,000 for the Habersham County E911/Emergency Operations Center b. Consider/Approve FY 2027 Quarter 1 Budget Amendments ADDITIONAL COMMENTS EXECUTIVE SESSION (IF NEEDED) ADJOURN Posted on December 16, 2026 As set forth in the American …",
+    "excerptTerm": "budget amendment"
+   },
+   {
+    "title": "Download File",
     "date": "2026-06-29",
     "sourceUrl": "https://www.habershamga.com/files/Meeting5491_Agenda%2006.29.26%20BOC%20Special%20Called%20Meeting.pdf",
     "terms": [
@@ -203,12 +224,62 @@
     "excerptTerm": "decision-then-budget"
    }
   ],
-  "budgetCitations": 2,
-  "landUseCitations": 9,
+  "budgetCitations": 3,
+  "landUseCitations": 10,
   "alprCitations": 0,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "2026-12-21",
+   "date": "2026-12-21",
+   "body": "Board of Commissioners",
+   "title": "Download File",
+   "sourceUrl": "https://www.habershamga.com/files/Meeting5224_00%20Agenda%20for%2012.21.26%20BOC%20Meeting.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.habershamga.com/files/Meeting5224_00%20Agenda%20for%2012.21.26%20BOC%20Meeting.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 7107,
+   "pdfSha256": "abd22837ec61aa0205c96ca3cb6b64de620b804347aa398ae07718ca6275cd3c",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "special-land-use": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "special-land-use"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "budget amendment",
+    "budget-then-decision",
+    "conditional use"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… Malt Beverage and Wine Package Sales REPORTS: a. County Manager’s Report: Tim Sims, County Manager APPOINTMENTS: None NEW BUSINESS: a. Consider/Approve Acceptance of Congressionally Directed Spending (FEMA) Grant Fun …",
+     "context": "agenda-action"
+    },
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… 00,000 for the Habersham County E911/Emergency Operations Center b. Consider/Approve FY 2027 Quarter 1 Budget Amendments ADDITIONAL COMMENTS EXECUTIVE SESSION (IF NEEDED) ADJOURN Posted on December 16, 2026 As set forth in the American …",
+     "context": "agenda-action"
+    },
+    "special-land-use": {
+     "term": "conditional use",
+     "excerpt": "… e originally allotted ten (10) minutes. a. Reconsideration of CU-26-02: Conditional Use Application by Applicant William Gary Seeking Conditional Use of Map Parcel 043 055A (8.0 Acres) Located on Can …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use",
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "2026-11-16",
    "date": "2026-11-16",

@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-15T06:21:12Z",
+  "generatedAt": "2026-12-17T16:08:07Z",
   "source": "City of Covington (corecode agenda/minutes PDFs, poppler+OCR)",
   "place": "City of Covington",
-  "count": 19
+  "count": 21
  },
  "summary": {
   "flags": [
@@ -13,15 +13,15 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-10-19",
+  "lastActivity": "2026-11-16",
   "topicTotals": {
+   "contract": 13,
+   "alpr": 4,
    "development": 6,
    "variance": 1,
    "appointment": 12,
-   "alpr": 3,
    "budget": 5,
    "comprehensive-plan": 4,
-   "contract": 11,
    "local-taxes": 3,
    "rezoning": 6,
    "annexation": 2,
@@ -97,6 +97,14 @@
   "alprItems": [
    {
     "title": "City Council Meeting",
+    "date": "2026-11-02",
+    "sourceUrl": "https://cityofcovington.org/ckeditorfiles/files/2026_CityCouncil_1102_Minutes.pdf",
+    "terms": [
+     "flock"
+    ]
+   },
+   {
+    "title": "City Council Meeting",
     "date": "2026-09-21",
     "sourceUrl": "https://cityofcovington.org/ckeditorfiles/files/2026_CityCouncil_0921_Minutes.pdf",
     "terms": [
@@ -129,7 +137,7 @@
     "excerptTerm": "flock"
    }
   ],
-  "alprMeetings": 3,
+  "alprMeetings": 4,
   "localTaxItems": [
    {
     "title": "City Council Meeting",
@@ -220,10 +228,80 @@
   ],
   "budgetCitations": 5,
   "landUseCitations": 5,
-  "alprCitations": 3,
+  "alprCitations": 4,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "20261116",
+   "date": "2026-11-16",
+   "body": "City Council",
+   "title": "City Council Meeting",
+   "sourceUrl": "https://cityofcovington.org/ckeditorfiles/files/2026_CityCouncil_1116_Minutes.pdf",
+   "textSource": "minutes",
+   "textSourceUrl": "https://cityofcovington.org/ckeditorfiles/files/2026_CityCouncil_1116_Minutes.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 13200,
+   "pdfSha256": "85ead267de67ef9440b9a39c2a94f7a431d2d5fba24700173f993ede505984ec",
+   "topics": {
+    "contract": 1
+   },
+   "tags": [
+    "contract"
+   ],
+   "matchedTerms": [
+    "procurement"
+   ],
+   "topicExcerpts": {
+    "contract": {
+     "term": "procurement",
+     "excerpt": "… prove request to adopt and acknowledge the Georgia Department of Transportation (GDOT) requirements for the procurement, management, and administration of engineering and design related consultant services as required for the City's …",
+     "context": "unknown"
+    }
+   },
+   "flags": [],
+   "dataCenterItems": []
+  },
+  {
+   "id": "20261102",
+   "date": "2026-11-02",
+   "body": "City Council",
+   "title": "City Council Meeting",
+   "sourceUrl": "https://cityofcovington.org/ckeditorfiles/files/2026_CityCouncil_1102_Minutes.pdf",
+   "textSource": "minutes",
+   "textSourceUrl": "https://cityofcovington.org/ckeditorfiles/files/2026_CityCouncil_1102_Minutes.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 14801,
+   "pdfSha256": "48fff0eae873ae22e0c324fc8fb4c383b9a9d5d13c143742a41874cfd39b5969",
+   "topics": {
+    "alpr": 1,
+    "contract": 1
+   },
+   "tags": [
+    "alpr",
+    "contract"
+   ],
+   "matchedTerms": [
+    "contract",
+    "flock"
+   ],
+   "topicExcerpts": {
+    "alpr": {
+     "term": "flock",
+     "excerpt": "… Council. ****** Tres Thomas informed council that on Halloween, the CPD had 20 officers supported by Flock cameras and drones on the square to enforce the teen curfew. Contact was made with 36 individuals, and four …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… Member Johnson, seconded by Council Member Henderson to approve the Engineering Departments request to award the contract for the Pace Street Floodplain Restoration Project #2026-20 to the sole bidder, McLeroy Inc, in the amount of $53 …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "alpr"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "20261019",
    "date": "2026-10-19",

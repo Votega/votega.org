@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-15T06:21:12Z",
+  "generatedAt": "2026-12-17T16:08:08Z",
   "source": "Douglas County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Douglas County",
   "count": 25
@@ -13,19 +13,19 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-14",
+  "lastActivity": "2026-12-15",
   "topicTotals": {
-   "special-land-use": 2,
-   "variance": 7,
    "appointment": 5,
    "budget": 9,
    "contract": 15,
-   "annexation": 6,
-   "rezoning": 6,
    "local-taxes": 14,
+   "special-land-use": 2,
+   "variance": 7,
+   "annexation": 5,
+   "rezoning": 6,
    "development": 5,
    "comprehensive-plan": 2,
-   "data-center": 2,
+   "data-center": 1,
    "alpr": 2
   },
   "dataCenterItems": [
@@ -33,11 +33,6 @@
     "title": "BOC Commission Meeting",
     "date": "2026-09-15",
     "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7551,plainText=false)"
-   },
-   {
-    "title": "BOC Commission Meeting 08-18-26.",
-    "date": "2026-08-18",
-    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7495,plainText=false)"
    }
   ],
   "landUseItems": [
@@ -184,7 +179,7 @@
     "excerptTerm": "rezon"
    }
   ],
-  "landUseMeetings": 16,
+  "landUseMeetings": 15,
   "alprItems": [
    {
     "title": "BOC Commission Meeting",
@@ -209,6 +204,14 @@
   ],
   "alprMeetings": 2,
   "localTaxItems": [
+   {
+    "title": "BOC Commission Meeting",
+    "date": "2026-12-15",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7763,plainText=false)",
+    "terms": [
+     "tax allocation district"
+    ]
+   },
    {
     "title": "BOC Commission Meeting",
     "date": "2026-11-17",
@@ -335,21 +338,18 @@
      "millage",
      "splost"
     ]
-   },
-   {
-    "title": "BOC Commission Meeting 08-18-26.",
-    "date": "2026-08-18",
-    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7495,plainText=false)",
-    "terms": [
-     "millage",
-     "splost"
-    ],
-    "excerpt": "… August 3, 2026. FINANCIAL REPORT 4. Approval of the Financial Report for the month of July 2026. () PUBLIC HEARING 5. Millage Rate (Dominic Ochei) NEW BUSINESS 6. Resolution to adopt the Douglas County Board of Education's 2026 Millage Rate. 7. …",
-    "excerptTerm": "millage"
    }
   ],
   "localTaxCitations": 14,
   "budgetItems": [
+   {
+    "title": "BOC Commission Meeting",
+    "date": "2026-12-15",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7763,plainText=false)",
+    "terms": [
+     "decision-then-budget"
+    ]
+   },
    {
     "title": "BOC Work Session",
     "date": "2026-12-14",
@@ -437,25 +437,71 @@
     ],
     "excerpt": "… the amount of $22,500 from GaDOE and GSAN from Building Opportunities in Out of School Time (BOOST) Grant Program, amend the budget and authorize the Chairman to sign all related documents pending final legal review. (Chadwick Griffin) BUSINESS I …",
     "excerptTerm": "amend the budget"
-   },
-   {
-    "title": "BOC Commission Meeting 08-18-26.",
-    "date": "2026-08-18",
-    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7495,plainText=false)",
-    "terms": [
-     "amend the budget",
-     "decision-then-budget"
-    ],
-    "excerpt": "… Memorial Justice Assistance . Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. 13 Authorization to submit a …",
-    "excerptTerm": "amend the budget"
    }
   ],
   "budgetCitations": 9,
   "landUseCitations": 14,
   "alprCitations": 2,
-  "dataCenterCitations": 2
+  "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "1181",
+   "date": "2026-12-15",
+   "body": "Board of Commissioners",
+   "title": "BOC Commission Meeting",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7763,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7763,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 19802,
+   "pdfSha256": "01bbb3d5d7e7c3624977cbbbb4a97de1f8f743372f7fda7168b23fc9a936db23",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "contract",
+    "decision-then-budget",
+    "tax allocation district"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… per year and authorize the Chairman to sign all related documents pending final legal review. (L'Erin Wiggins) 44. Appointment of Myesha Good to the Board of Elections and authorize the Chairman to sign all related documents pending final …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "decision-then-budget",
+     "excerpt": "… authorize the Chairman to sign all related documents pending final legal review. (Chadwick Griffin) 38. Approval to amend the 2027 Animal Services Department’s budget with a rollover of funds from their 2026 budget in the amount of $10,012.22 from insurance proceeds related to …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… ommission Meeting 2 December 15, 2026 7. Approval of a Juvenile Court Contracted Counsel Attorney Agreement with Daysha Scott for the 2027 contract term, to be funded by the Juvenile Public Defen …",
+     "context": "agenda-action"
+    },
+    "local-taxes": {
+     "term": "tax allocation district",
+     "excerpt": "… final legal review. (Sherri Mathis) 45. Authorization to appoint Vice-Chairman Mark Alcarez to the City of Douglasville Tax Allocation District Advisory Committee. (Tiffany Stewart-Stanley) 46. Approval of the 2027 Agreement with Douglas County Travel and Tourism …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "budget",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1383",
    "date": "2026-12-14",
@@ -1641,89 +1687,6 @@
     "local-taxes"
    ],
    "dataCenterItems": []
-  },
-  {
-   "id": "1315",
-   "date": "2026-08-18",
-   "body": "Board of Commissioners",
-   "title": "BOC Commission Meeting 08-18-26.",
-   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7495,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7495,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 11482,
-   "pdfSha256": "820362c5f3680e2a8e5943428e18fb5a9f126afa0fbb51015c72704a234d2dd4",
-   "topics": {
-    "annexation": 1,
-    "appointment": 1,
-    "budget": 1,
-    "contract": 1,
-    "data-center": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "annexation",
-    "appointment",
-    "budget",
-    "contract",
-    "data-center",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "amend the budget",
-    "annexation",
-    "appoint",
-    "contract",
-    "data center",
-    "decision-then-budget",
-    "millage",
-    "splost"
-   ],
-   "topicExcerpts": {
-    "annexation": {
-     "term": "annexation",
-     "excerpt": "… 2 August 18, 2026 9. Decision on whether to raise an objection for annexation of 1.52 acres from unincorporated Douglas County to the City of Douglasville at the south-west corner of Lee Road …",
-     "context": "agenda-action"
-    },
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… man to sign all related documents pending final legal review. 11 Motion to proceed as discussed in Executive Session appointing Tiffany Stewart- . Stanley as interim County Administrator as of September 9, 2026 and approve an amendment to he …",
-     "context": "agenda-action"
-    },
-    "budget": {
-     "term": "amend the budget",
-     "excerpt": "… Memorial Justice Assistance . Grant (JAG) (15PBJA-25-GG-02974-JAGX) in the amount of $19,072 with no match required, amend the budget and authorize the Chairman to sign all related documents subject to final legal review. 13 Authorization to submit a …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… Commission District #2. 10 Motion to proceed as discussed in Executive Session accepting the resignation of . Terminus Contract and authorize the Chairman to sign all related documents pending final legal review. 11 Motion to proceed as discuss …",
-     "context": "agenda-action"
-    },
-    "data-center": {
-     "term": "data center",
-     "excerpt": "… create a legacy of awareness, prevention, and hope for future generations. Commissioner Henry Mitchell III will host “Data Centers and Douglas County: Separating Fact from Fiction” on Wednesday, August 26, from 6 p.m. to 8 p.m. in Citizens Hall. The …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "millage",
-     "excerpt": "… August 3, 2026. FINANCIAL REPORT 4. Approval of the Financial Report for the month of July 2026. () PUBLIC HEARING 5. Millage Rate (Dominic Ochei) NEW BUSINESS 6. Resolution to adopt the Douglas County Board of Education's 2026 Millage Rate. 7. …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use",
-    "data-center",
-    "budget",
-    "local-taxes"
-   ],
-   "dataCenterItems": [
-    {
-     "title": "BOC Commission Meeting 08-18-26.",
-     "date": "2026-08-18",
-     "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7495,plainText=false)"
-    }
-   ]
   }
  ]
 }

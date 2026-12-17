@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-15T06:22:41Z",
+  "generatedAt": "2026-12-17T16:08:31Z",
   "source": "Union County (civicplus agenda/minutes PDFs, poppler+OCR)",
   "place": "Union County",
-  "count": 22
+  "count": 24
  },
  "summary": {
   "flags": [
@@ -12,14 +12,14 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-10",
+  "lastActivity": "2026-12-17",
   "topicTotals": {
+   "contract": 8,
+   "variance": 2,
    "budget": 1,
    "appointment": 9,
    "development": 2,
    "local-taxes": 5,
-   "contract": 7,
-   "variance": 1,
    "data-center": 1
   },
   "dataCenterItems": [
@@ -30,6 +30,16 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Public Hearing",
+    "date": "2026-12-15",
+    "sourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12152026-208",
+    "tags": [
+     "variance"
+    ],
+    "excerpt": "… Order Harold Collins, Sole Commissioner 1. Discussion related to an application for a Special Use Permit and Variance by Skyway Towers, LLC for a proposed telecommunications tower on property located at 5467 Trackrock Gap Road, Blairsvil …",
+    "excerptTerm": "variance"
+   },
    {
     "title": "County Commission Meeting",
     "date": "2026-11-19",
@@ -48,7 +58,7 @@
     ]
    }
   ],
-  "landUseMeetings": 3,
+  "landUseMeetings": 4,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -113,11 +123,73 @@
    }
   ],
   "budgetCitations": 1,
-  "landUseCitations": 2,
+  "landUseCitations": 3,
   "alprCitations": 0,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "209",
+   "date": "2026-12-17",
+   "body": "Sole Commissioner",
+   "title": "County Commission Meeting",
+   "sourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12172026-209",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12172026-209",
+   "textMethod": "pdftotext",
+   "textChars": 5295,
+   "pdfSha256": "dc71f34272a27b9e2c49b23623dc97ad30cbbc51f18581c86a9e739c21aa2c49",
+   "topics": {
+    "contract": 1
+   },
+   "tags": [
+    "contract"
+   ],
+   "matchedTerms": [
+    "contract"
+   ],
+   "topicExcerpts": {
+    "contract": {
+     "term": "contract",
+     "excerpt": "… ot to exceed 5% at the start of each renewal year during the agreement. 5. Contract Contract renewal between Southern Disaster …",
+     "context": "unknown"
+    }
+   },
+   "flags": [],
+   "dataCenterItems": []
+  },
+  {
+   "id": "208",
+   "date": "2026-12-15",
+   "body": "Sole Commissioner",
+   "title": "Public Hearing",
+   "sourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12152026-208",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.unioncountyga.gov/AgendaCenter/ViewFile/Agenda/_12152026-208",
+   "textMethod": "pdftotext",
+   "textChars": 985,
+   "pdfSha256": "52b1e5e91904921bae672673d4df99ff562f0b489e7cbe06ea8f8aa0a83bfdba",
+   "topics": {
+    "variance": 1
+   },
+   "tags": [
+    "variance"
+   ],
+   "matchedTerms": [
+    "variance"
+   ],
+   "topicExcerpts": {
+    "variance": {
+     "term": "variance",
+     "excerpt": "… Order Harold Collins, Sole Commissioner 1. Discussion related to an application for a Special Use Permit and Variance by Skyway Towers, LLC for a proposed telecommunications tower on property located at 5467 Trackrock Gap Road, Blairsvil …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "207",
    "date": "2026-12-10",

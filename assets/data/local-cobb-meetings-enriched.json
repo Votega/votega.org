@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-15T06:21:13Z",
+  "generatedAt": "2026-12-17T16:08:22Z",
   "source": "Cobb County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Cobb County",
   "count": 25
@@ -16,18 +16,23 @@
   "lastActivity": "2027-02-02",
   "topicTotals": {
    "variance": 11,
+   "alpr": 2,
+   "annexation": 6,
+   "data-center": 3,
+   "local-taxes": 8,
    "contract": 11,
    "rezoning": 7,
    "special-land-use": 7,
    "appointment": 7,
    "budget": 7,
-   "local-taxes": 7,
-   "alpr": 1,
-   "annexation": 5,
-   "data-center": 2,
    "development": 5
   },
   "dataCenterItems": [
+   {
+    "title": "December 16, 2026 Annual Legislative Forum",
+    "date": "2026-12-16",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10409,plainText=false)"
+   },
    {
     "title": "Legislative Breakfast @ 10:00 a.m.",
     "date": "2026-12-04",
@@ -201,8 +206,19 @@
     "excerptTerm": "annexation"
    }
   ],
-  "landUseMeetings": 17,
+  "landUseMeetings": 18,
   "alprItems": [
+   {
+    "title": "December 16, 2026 Annual Legislative Forum",
+    "date": "2026-12-16",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10409,plainText=false)",
+    "terms": [
+     "automated license plate",
+     "flock",
+     "license plate reader",
+     "plate reader"
+    ]
+   },
    {
     "title": "Legislative Breakfast @ 10:00 a.m.",
     "date": "2026-12-04",
@@ -215,8 +231,19 @@
     ]
    }
   ],
-  "alprMeetings": 1,
+  "alprMeetings": 2,
   "localTaxItems": [
+   {
+    "title": "December 16, 2026 Annual Legislative Forum",
+    "date": "2026-12-16",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10409,plainText=false)",
+    "terms": [
+     "homestead exemption",
+     "millage",
+     "property tax increase",
+     "referendum"
+    ]
+   },
    {
     "title": "BOC Regular Meeting",
     "date": "2026-12-08",
@@ -292,7 +319,7 @@
     "excerptTerm": "splost"
    }
   ],
-  "localTaxCitations": 7,
+  "localTaxCitations": 8,
   "budgetItems": [
    {
     "title": "BOC Regular Meeting",
@@ -380,8 +407,8 @@
   ],
   "budgetCitations": 7,
   "landUseCitations": 15,
-  "alprCitations": 1,
-  "dataCenterCitations": 2
+  "alprCitations": 2,
+  "dataCenterCitations": 3
  },
  "meetings": [
   {
@@ -433,6 +460,56 @@
     "land-use"
    ],
    "dataCenterItems": []
+  },
+  {
+   "id": "1388",
+   "date": "2026-12-16",
+   "body": "Board of Commissioners",
+   "title": "December 16, 2026 Annual Legislative Forum",
+   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10409,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10409,plainText=false)",
+   "textMethod": "ocr",
+   "textChars": 9453,
+   "pdfSha256": "ed8da5afe4d8ccd0c0112db9bd49561edd86ae8cc9849e29e7b3a4848e27ab34",
+   "topics": {
+    "alpr": 1,
+    "annexation": 1,
+    "data-center": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "alpr",
+    "annexation",
+    "data-center",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "annexation",
+    "automated license plate",
+    "data center",
+    "flock",
+    "homestead exemption",
+    "license plate reader",
+    "millage",
+    "plate reader",
+    "property tax increase",
+    "referendum"
+   ],
+   "topicExcerpts": {},
+   "flags": [
+    "land-use",
+    "data-center",
+    "alpr",
+    "local-taxes"
+   ],
+   "dataCenterItems": [
+    {
+     "title": "December 16, 2026 Annual Legislative Forum",
+     "date": "2026-12-16",
+     "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10409,plainText=false)"
+    }
+   ]
   },
   {
    "id": "1278",
@@ -1547,24 +1624,6 @@
     "land-use",
     "budget"
    ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1322",
-   "date": "2026-09-02",
-   "body": "Board of Commissioners",
-   "title": "Delegation Meeting with Jinju City, South Korea",
-   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10200,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10200,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 409,
-   "pdfSha256": "16b4af1b56be995916c419825fa8e360600b92a1f8861a09f7b176a5b1715c51",
-   "topics": {},
-   "tags": [],
-   "matchedTerms": [],
-   "topicExcerpts": {},
-   "flags": [],
    "dataCenterItems": []
   }
  ]

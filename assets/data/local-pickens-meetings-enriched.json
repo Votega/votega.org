@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-15T06:22:31Z",
+  "generatedAt": "2026-12-17T16:08:25Z",
   "source": "Pickens County (civicplus agenda/minutes PDFs, poppler+OCR)",
   "place": "Pickens County",
   "count": 25
@@ -11,17 +11,25 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-14",
+  "lastActivity": "2026-12-21",
   "topicTotals": {
-   "budget": 2,
+   "appointment": 5,
    "rezoning": 16,
-   "appointment": 4,
+   "budget": 2,
    "local-taxes": 6,
    "contract": 1,
-   "special-land-use": 2
+   "special-land-use": 1
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Commissioners Work Session and Regular Meeting Agenda",
+    "date": "2026-12-21",
+    "sourceUrl": "https://www.pickenscountyga.gov/AgendaCenter/ViewFile/Agenda/_12212026-203",
+    "tags": [
+     "rezoning"
+    ]
+   },
    {
     "title": "Commissioners Work Session and Regular Meeting Agenda",
     "date": "2026-11-16",
@@ -156,17 +164,6 @@
     "tags": [
      "rezoning"
     ]
-   },
-   {
-    "title": "Planning Commission Meeting Agenda",
-    "date": "2026-04-13",
-    "sourceUrl": "https://www.pickenscountyga.gov/AgendaCenter/ViewFile/Agenda/_04132026-178",
-    "tags": [
-     "rezoning",
-     "special-land-use"
-    ],
-    "excerpt": "… READING AND APPROVAL OF PREVIOUS MINUTES III. OLD BUSINESS: IV. NEW BUSINESS: A. Rezones and Conditional Uses: RZ – 191131 Bill Roland 315 Liberty Lane …",
-    "excerptTerm": "rezon"
    }
   ],
   "landUseMeetings": 16,
@@ -251,6 +248,46 @@
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "203",
+   "date": "2026-12-21",
+   "body": "Board of Commissioners",
+   "title": "Commissioners Work Session and Regular Meeting Agenda",
+   "sourceUrl": "https://www.pickenscountyga.gov/AgendaCenter/ViewFile/Agenda/_12212026-203",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.pickenscountyga.gov/AgendaCenter/ViewFile/Agenda/_12212026-203",
+   "textMethod": "pdftotext",
+   "textChars": 4833,
+   "pdfSha256": "79c68e1ede37f039a99306f87a7df503a3bde494a1b51f3b2ae7c83a9aa1a8e1",
+   "topics": {
+    "appointment": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "appointment",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "rezon"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… 28.08-acre tract UR to ER Parcel #018 001 016 C. Resolution to Appoint Carolyn Childers to the Board of Elections 14. Public Comments 15. Adjourn",
+     "context": "agenda-action"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… • Called Meeting – December 7, 2026 • Executive Session – December 7, 2026 B. Rezones: • RZ-191238 – Kelly & Lisa Teal 78 Biguns Blvd, Talking Rock …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "201",
    "date": "2026-12-14",
@@ -1024,46 +1061,6 @@
    "flags": [
     "land-use",
     "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "178",
-   "date": "2026-04-13",
-   "body": "Planning Commission",
-   "title": "Planning Commission Meeting Agenda",
-   "sourceUrl": "https://www.pickenscountyga.gov/AgendaCenter/ViewFile/Agenda/_04132026-178",
-   "textSource": "agenda",
-   "textSourceUrl": "https://www.pickenscountyga.gov/AgendaCenter/ViewFile/Agenda/_04132026-178",
-   "textMethod": "pdftotext",
-   "textChars": 946,
-   "pdfSha256": "499073f0460d768cdea6be47eccba6fe71d613cd613adcdecbcb0ee39ba417d6",
-   "topics": {
-    "rezoning": 1,
-    "special-land-use": 1
-   },
-   "tags": [
-    "rezoning",
-    "special-land-use"
-   ],
-   "matchedTerms": [
-    "conditional use",
-    "rezon"
-   ],
-   "topicExcerpts": {
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… READING AND APPROVAL OF PREVIOUS MINUTES III. OLD BUSINESS: IV. NEW BUSINESS: A. Rezones and Conditional Uses: RZ – 191131 Bill Roland 315 Liberty Lane …",
-     "context": "agenda-action"
-    },
-    "special-land-use": {
-     "term": "conditional use",
-     "excerpt": "… G AND APPROVAL OF PREVIOUS MINUTES III. OLD BUSINESS: IV. NEW BUSINESS: A. Rezones and Conditional Uses: RZ – 191131 Bill Roland 315 Liberty Lane …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
    ],
    "dataCenterItems": []
   }

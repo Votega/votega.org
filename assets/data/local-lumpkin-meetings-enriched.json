@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-15T06:21:38Z",
+  "generatedAt": "2026-12-17T16:08:24Z",
   "source": "Lumpkin County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Lumpkin County",
   "count": 25
@@ -11,13 +11,13 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-15",
+  "lastActivity": "2027-01-04",
   "topicTotals": {
    "appointment": 6,
    "contract": 9,
    "local-taxes": 10,
    "variance": 3,
-   "development": 8,
+   "development": 7,
    "budget": 5
   },
   "dataCenterItems": [],
@@ -95,17 +95,9 @@
     ],
     "excerpt": "… arcel Number: 048-060 Character Area: Commerce Corridor Case 194 is a request for a Final Plat of a Class VII subdivision entitled The Oaks at Auraria (Phase 2) (12 lots) Per Sec 26-66 & 26-164 3. Location: 1049 BEN HIGGINS ROAD; DAH …",
     "excerptTerm": "subdivision"
-   },
-   {
-    "title": "Land Use & Development Regulations Review Committee Meeting",
-    "date": "2026-10-05",
-    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4355,plainText=false)",
-    "tags": [
-     "development"
-    ]
    }
   ],
-  "landUseMeetings": 9,
+  "landUseMeetings": 8,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -243,11 +235,29 @@
    }
   ],
   "budgetCitations": 5,
-  "landUseCitations": 9,
+  "landUseCitations": 8,
   "alprCitations": 0,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "1431",
+   "date": "2027-01-04",
+   "body": "Land Use & Development Regulations Review Committee",
+   "title": "Land Use & Development Regulations Review Committee Meeting",
+   "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4595,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4595,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 696,
+   "pdfSha256": "59eea44141f96b2debc6b67e5409187f104367ab14a272874506d4ddd8d8521e",
+   "topics": {},
+   "tags": [],
+   "matchedTerms": [],
+   "topicExcerpts": {},
+   "flags": [],
+   "dataCenterItems": []
+  },
   {
    "id": "1123",
    "date": "2026-12-15",
@@ -1125,39 +1135,6 @@
    },
    "flags": [
     "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1313",
-   "date": "2026-10-05",
-   "body": "Land Use & Development Regulations Review Committee",
-   "title": "Land Use & Development Regulations Review Committee Meeting",
-   "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4355,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4355,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 752,
-   "pdfSha256": "dd403aac0025e25bc809e539e5eac595cae73265e4d8c67af93d8e4b1af8277f",
-   "topics": {
-    "development": 1
-   },
-   "tags": [
-    "development"
-   ],
-   "matchedTerms": [
-    "multi-family",
-    "subdivision"
-   ],
-   "topicExcerpts": {
-    "development": {
-     "term": "subdivision",
-     "excerpt": "… R ITEMS 1. Approval of September 21, 2026, Land Use & Development Regulations Committee Minutes 2. Class VI Subdivision class in Chapter 26 Land Development 3. Review Multi-Family Housing Chapter 26 — Article XXI • PUBLIC COMMENTS …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "land-use"
    ],
    "dataCenterItems": []
   }
