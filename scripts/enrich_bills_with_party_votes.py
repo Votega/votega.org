@@ -52,6 +52,35 @@ def resolve_vote_id(candidates, tally_for):
     return candidates[0] if all(t == tallies[0] for t in tallies[1:]) else None
 
 
+def sessions_to_tally(bills_data):
+    """The session tags whose tallies may be recomputed this run, or None for all.
+
+    Only sessions the bills producer fetched live this run (metadata.fetchedSessions)
+    are re-tallied. A preserved session's partyTally was computed while its roster was
+    current; re-tallying it against today's ga-members.json would silently drop members
+    who have since left and move party switchers (finding 2 in
+    docs/audits/2026-12-code-review-data-pipelines.md). A file without the field
+    predates multi-session support, so every bill is tallied as before."""
+    fetched = (bills_data.get('metadata') or {}).get('fetchedSessions')
+    return set(fetched) if isinstance(fetched, list) else None
+
+
+def tally_exceeds_official(pv):
+    """Describe a partyTally that counts more yeas or nays than the official total.
+
+    A short tally is expected (unresolved voters, vacant seats) and is reported through
+    partyTallyCoverage. A LONG one can only come from the wrong roster or a member
+    counted twice, so the file must not ship."""
+    tally = pv.get('partyTally') or {}
+    problems = []
+    for side in ('yea', 'nay'):
+        counted = sum((c or {}).get(side, 0) for c in tally.values())
+        official = pv.get(side) or 0
+        if counted > official:
+            problems.append(f"{counted} party {side}s > official {official}")
+    return "; ".join(problems)
+
+
 def main():
     if len(sys.argv) < 4:
         print("Usage: enrich_bills_with_party_votes.py <ga-bills.json> <ga-member-votes.json> <ga-members.json>")
@@ -117,9 +146,18 @@ def main():
     matched = 0
     unmatched = 0
     ambiguous = 0
+    kept = 0
+    overcounts = []
+
+    retally = sessions_to_tally(bills_data)
+    if retally is not None:
+        print(f"Re-tallying sessions {sorted(retally)}; keeping existing tallies elsewhere")
 
     for bill in bills_data.get('bills', []):
         identifier = bill.get('identifier', '')
+        if retally is not None and bill.get('session') not in retally:
+            kept += len(bill.get('passageVotes') or [])
+            continue
         for pv in bill.get('passageVotes', []):
             key = _rollcall_key(identifier, pv.get('date', ''), pv.get('yea'), pv.get('nay'),
                                 pv.get('motionText', ''))
@@ -171,6 +209,20 @@ def main():
             pv['partyTallyOfficial'] = official_total
             matched += 1
 
+    # Gate every tally in the file, kept or new, before anything is written.
+    for bill in bills_data.get('bills', []):
+        for pv in bill.get('passageVotes', []):
+            problem = tally_exceeds_official(pv)
+            if problem:
+                overcounts.append(f"{bill.get('session')} {bill.get('identifier')} "
+                                  f"{(pv.get('date') or '')[:10]} {pv.get('motionText', '')!r}: {problem}")
+    if overcounts:
+        print(f"FAIL: {len(overcounts)} party tallies count more votes than the official "
+              f"roll call; refusing to write {bills_path}:", file=sys.stderr)
+        for line in overcounts[:20]:
+            print(f"  - {line}", file=sys.stderr)
+        sys.exit(1)
+
     # Update metadata timestamp
     if 'metadata' in bills_data:
         bills_data['metadata']['partyTallyEnrichedAt'] = datetime.now(timezone.utc).isoformat()
@@ -183,7 +235,7 @@ def main():
     write_json_atomic(bills_path, bills_data, separators=(',', ':'))
 
     print(f"Done — {matched} passageVotes enriched, {unmatched} unmatched, "
-          f"{ambiguous} skipped as ambiguous")
+          f"{ambiguous} skipped as ambiguous, {kept} kept from preserved sessions")
     print(f"Written: {bills_path}")
 
 

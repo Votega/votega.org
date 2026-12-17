@@ -108,3 +108,10 @@ jobs:
           path: assets/data/ga-legis-sessions.json
           if-no-files-found: ignore
           retention-days: 14
+
+      # After everything else, so the day's data still commits. Goes red when
+      # legis.ga.gov publishes a regular session newer than SESSION_NAMES in
+      # scripts/lib/ga_sessions.py: the daily job would otherwise keep fetching
+      # the closed session and stay green while no new bills appear.
+      - name: Check ACTIVE_SESSION against the published session table
+        run: python scripts/check_active_session.py assets/data/ga-legis-sessions.json
