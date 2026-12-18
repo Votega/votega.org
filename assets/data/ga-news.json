@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-17T19:28:50.412968+00:00",
+    "generatedAt": "2026-12-18T00:02:27.880331+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,34 +24,37 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 121,
+    "count": 123,
     "windowDays": 45,
-    "entityTagged": 73,
+    "entityTagged": 74,
     "topicCounts": {
-      "elections": 27,
-      "budget": 8,
       "healthcare": 11,
-      "courts": 13,
-      "ethics": 4,
-      "education": 11
+      "elections": 29,
+      "courts": 15,
+      "budget": 9,
+      "surveillance": 1,
+      "education": 10,
+      "ethics": 4
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
-    "vg-ga-p-000263": {
-      "name": "Raphael G. Warnock",
-      "url": null,
-      "bioguideId": "W000790"
-    },
     "vg-ga-p-000264": {
       "name": "Jon Ossoff",
       "url": null,
       "bioguideId": "O000174"
     },
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
+    "vg-ga-p-000335": {
+      "name": "Keisha Lance Bottoms",
       "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
+      "candidateIds": [
+        "challenger-keisha-bottoms-gov-2026"
+      ]
+    },
+    "vg-ga-p-000263": {
+      "name": "Raphael G. Warnock",
+      "url": null,
+      "bioguideId": "W000790"
     },
     "vg-ga-p-000039": {
       "name": "Chris Carr",
@@ -60,6 +63,11 @@
       "candidateIds": [
         "challenger-chris-carr-gov-2026"
       ]
+    },
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000211": {
       "name": "Soo Hong",
@@ -82,13 +90,6 @@
       "url": null,
       "bioguideId": "M001208"
     },
-    "vg-ga-p-000335": {
-      "name": "Keisha Lance Bottoms",
-      "url": null,
-      "candidateIds": [
-        "challenger-keisha-bottoms-gov-2026"
-      ]
-    },
     "vg-ga-p-000319": {
       "name": "James \"Jim\" Kingston",
       "url": null,
@@ -105,19 +106,6 @@
       "name": "Barry Loudermilk",
       "url": null,
       "bioguideId": "L000583"
-    },
-    "vg-ga-p-000244": {
-      "name": "John Kennedy",
-      "url": null,
-      "ocdPersonId": "ocd-person/ffa17688-2ca9-40ba-9eb3-3991f930bf53",
-      "rosterId": "ocd-person/ffa17688-2ca9-40ba-9eb3-3991f930bf53"
-    },
-    "vg-ga-p-000325": {
-      "name": "John Flanders Kennedy",
-      "url": null,
-      "candidateIds": [
-        "challenger-john-kennedy-ltgov-2026"
-      ]
     },
     "vg-ga-p-000361": {
       "name": "Penny Brown Reynolds",
@@ -208,6 +196,108 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "e3b7338aa1da",
+      "title": "Georgia’s approach to Medicaid will soon grow more expensive",
+      "url": "https://capitol-beat.org/2026/12/georgias-approach-to-medicaid-will-soon-grow-more-expensive/?utm_source=rss&utm_medium=rss&utm_campaign=georgias-approach-to-medicaid-will-soon-grow-more-expensive",
+      "source": "Capitol Beat",
+      "publishedAt": "2026-12-17T23:14:08+00:00",
+      "snippet": "ATLANTA — Outgoing Republican Gov. Brian Kemp’s limited alternative to Medicaid expansion will grow more expensive next year because of new federal requirements. The Georgia Pathways to Coverage progr",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "3c27ab748a0b",
+      "title": "Georgia Supreme Court affirms Fulton County’s right to reject election board appointments",
+      "url": "https://georgiarecorder.com/2026/12/17/georgia-supreme-court-affirms-fulton-countys-right-to-reject-election-board-appointments/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-17T22:49:46+00:00",
+      "snippet": "The Supreme Court of Georgia has sided with the Fulton County Commission, ruling that its members did not have to seat two conservative election activists that they rejected last year over concerns ab",
+      "entityIds": [],
+      "topics": [
+        "elections",
+        "courts"
+      ]
+    },
+    {
+      "id": "55c8478bb33c",
+      "title": "Lawmakers say 'Big Beautiful Bill' will cost Georgia hundreds of millions of dollars",
+      "url": "https://www.gpb.org/news/2026/12/17/lawmakers-say-big-beautiful-bill-will-cost-georgia-hundreds-of-millions-of-dollars",
+      "source": "GPB News",
+      "publishedAt": "2026-12-17T22:05:00+00:00",
+      "snippet": "The state House and Senate appropriations committees held their final meeting this year as the Legislature prepares for new leadership in January.",
+      "entityIds": [],
+      "topics": [
+        "budget"
+      ]
+    },
+    {
+      "id": "92af928d64dc",
+      "title": "Sens. Ossoff, Kelly Introduce Bill to Ban Stock Trading by Members of Congress, President & Vice President, & Supreme Court Justices",
+      "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-kelly-introduce-bill-to-ban-stock-trading-by-members-of-congress-president-vice-president-supreme-court-justices/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-17T21:58:46+00:00",
+      "snippet": "Legislation builds on Sens. Ossoff & Kelly’s years of work to ban congressional stock trading Bill mirrors House effort led by Reps. Magaziner, Jaypal Washington, D.C. — U.S. Senator Jon Ossoff is int",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": [
+        "courts"
+      ]
+    },
+    {
+      "id": "fa463dfa2a69",
+      "title": "GPB evening headlines for December 17, 2026",
+      "url": "https://www.gpb.org/news/2026/12/17/gpb-evening-headlines-for-december-17-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-17T20:50:37+00:00",
+      "snippet": "Environmental groups are cheering a promise by governor-elect Keisha Lance Bottoms to impose a moratorium on the construction of data centers in Georgia.\nA government watchdog says the Veterans Affair",
+      "entityIds": [
+        "vg-ga-p-000335"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "c799e10984e3",
+      "title": "Georgia Today: Flock misuse firing; Shaq Christmas; GHSA Championship",
+      "url": "https://www.gpb.org/news/2026/12/17/georgia-today-flock-misuse-firing-shaq-christmas-ghsa-championship",
+      "source": "GPB News",
+      "publishedAt": "2026-12-17T19:53:55+00:00",
+      "snippet": "On the Dec. 17 edition: A Georgia lieutenant is fired for misusing Flock cameras; Atlanta is ranked the best place to celebrate Christmas; and Carrollton High School won its first football championshi",
+      "entityIds": [],
+      "topics": [
+        "surveillance",
+        "education"
+      ]
+    },
+    {
+      "id": "74744938d1a8",
+      "title": "Warnock Rebukes Commerce Secretary for Failing to Curb Nvidia Chip Smuggling Scheme",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-rebukes-commerce-secretary-for-failing-to-curb-nvidia-chip-smuggling-scheme/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2026-12-17T19:45:26+00:00",
+      "snippet": "Senator Reverend Warnock took Commerce Secretary Howard Lutnick to task for holding up actions to block Nvidia chip smuggling to China, raising concerns about the implications for American national se",
+      "entityIds": [
+        "vg-ga-p-000263"
+      ],
+      "topics": []
+    },
+    {
+      "id": "9c8e40f34948",
+      "title": "Sen. Ossoff Secures Expansion of Veterans’ Dental Care Pilot Program",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-secures-expansion-of-veterans-dental-care-pilot-program/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-17T19:11:58+00:00",
+      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff has secured an expansion of dental care for veterans through the Department of Veterans Affairs (VA). As the top Democrat on the Senate Military Construction",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
       "id": "93ddb53621be",
       "title": "Google chips in $1.5M to the state's timber industry, down $3B since mill closures",
       "url": "https://www.gpb.org/news/2026/12/17/google-chips-in-15m-the-states-timber-industry-down-3b-mill-closures",
@@ -230,23 +320,15 @@
       "topics": []
     },
     {
-      "id": "3ae1a91b5a4f",
-      "title": "State lawmakers consider the impact of AI on Georgia's film industry",
-      "url": "https://www.gpb.org/news/2026/12/17/state-lawmakers-consider-the-impact-of-ai-on-georgias-film-industry",
-      "source": "GPB News",
-      "publishedAt": "2026-12-17T15:15:00+00:00",
-      "snippet": "A committee of state lawmakers is considering how artificial intelligence may be affecting the film industry in Georgia.",
-      "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "95ec968e5502",
-      "title": "GPB morning headlines for December 17, 2026",
-      "url": "https://www.gpb.org/news/2026/12/17/gpb-morning-headlines-for-december-17-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-17T13:40:29+00:00",
-      "snippet": "The supervisory board of German automaker Volkswagen has approved plans by its subsidiary Audi to build a $4 billion manufacturing facility in middle Georgia; Amid a series of plans for new data cente",
-      "entityIds": [],
+      "id": "ada6d5b2bfb4",
+      "title": "Carr: Atlanta Man Arrested for Trafficking of 16-Year-Old in Fulton County",
+      "url": "https://law.georgia.gov/press-releases/2026-12-17/carr-atlanta-man-arrested-trafficking-16-year-old-fulton-county",
+      "source": "Attorney General Chris Carr (press)",
+      "publishedAt": "2026-12-17T12:00:00+00:00",
+      "snippet": "ATLANTA, GA – Georgia Attorney General Chris Carr today announced the arrest of Charles Harris, 43, of Atlanta, for the trafficking of a 16-year-old female in Fulton County. The victim was previously ",
+      "entityIds": [
+        "vg-ga-p-000039"
+      ],
       "topics": []
     },
     {
@@ -260,6 +342,16 @@
       "topics": [
         "elections"
       ]
+    },
+    {
+      "id": "cc1a82677f50",
+      "title": "VW board approves $4 billion Audi auto plant in Georgia",
+      "url": "https://capitol-beat.org/2026/12/vw-board-approves-4-billion-audi-auto-plant-in-georgia/?utm_source=rss&utm_medium=rss&utm_campaign=vw-board-approves-4-billion-audi-auto-plant-in-georgia",
+      "source": "Capitol Beat",
+      "publishedAt": "2026-12-16T21:43:40+00:00",
+      "snippet": "ATLANTA — The supervisory board of German automaker Volkswagen AG announced Wednesday that it had approved subsidiary Audi AG’s plan to build its first U.S. plant in Georgia, opening the spigot for an",
+      "entityIds": [],
+      "topics": []
     },
     {
       "id": "cc45140c8341",
@@ -576,18 +668,6 @@
       "topics": []
     },
     {
-      "id": "84cde11e675c",
-      "title": "Warnock Legislation to Protect Military Benefits for Surviving Spouses Passes Senate",
-      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-legislation-to-protect-military-benefits-for-surviving-spouses-passes-senate/",
-      "source": "Sen. Raphael Warnock (press)",
-      "publishedAt": "2026-12-12T15:56:20+00:00",
-      "snippet": "Senators Reverend Raphael Warnock and Jerry Moran’s bipartisan Love Lives On Act passed the U.S. Senate as part of the Major Richard Star Take Care of America’s Veterans Act The legislation would allo",
-      "entityIds": [
-        "vg-ga-p-000263"
-      ],
-      "topics": []
-    },
-    {
       "id": "22a11b014dc2",
       "title": "Sen. Ossoff Secures Passage of Ocmulgee Mounds National Park Legislation; Bill Heads to President’s Desk to Become Law",
       "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-secures-passage-of-ocmulgee-mounds-national-park-legislation-bill-heads-to-presidents-desk-to-become-law/",
@@ -746,20 +826,6 @@
       "topics": []
     },
     {
-      "id": "d637abb3d56b",
-      "title": "Sens. Ossoff, Wicker, Kennedy Introduce Bipartisan Legislation to Strengthen Federal Disaster Assistance",
-      "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-wicker-kennedy-introduce-bipartisan-legislation-to-strengthen-federal-disaster-assistance/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-10T16:16:22+00:00",
-      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff is introducing bipartisan legislation to strengthen Federal disaster assistance. Sens. Ossoff, Roger Wicker (R-MS), and John Kennedy (R-LA) introduced the bi",
-      "entityIds": [
-        "vg-ga-p-000244",
-        "vg-ga-p-000325",
-        "vg-ga-p-000264"
-      ],
-      "topics": []
-    },
-    {
       "id": "b200d954499d",
       "title": "Seven months later, Georgia Supreme Court affirms judge-elect’s election",
       "url": "https://capitol-beat.org/2026/12/seven-months-later-georgia-supreme-court-affirms-judge-elects-election/?utm_source=rss&utm_medium=rss&utm_campaign=seven-months-later-georgia-supreme-court-affirms-judge-elects-election",
@@ -847,20 +913,6 @@
         "vg-ga-p-000262"
       ],
       "topics": []
-    },
-    {
-      "id": "99d370726add",
-      "title": "Federal Investigation Spearheaded by Sen. Ossoff Uncovers Nearly Half of “Natural Deaths” in Prisons Involved Deficient Health Care",
-      "url": "https://www.ossoff.senate.gov/press-releases/federal-investigation-spearheaded-by-sen-ossoff-uncovers-nearly-half-of-natural-deaths-in-prisons-involved-deficient-health-care/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-09T16:09:49+00:00",
-      "snippet": "Washington, D.C. — A Federal watchdog investigation spearheaded by U.S. Senator Jon Ossoff has uncovered nearly half of “natural deaths” in prison involved deficient health care. The Government Accoun",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": [
-        "healthcare"
-      ]
     },
     {
       "id": "6ef8e7efaf6d",
@@ -955,18 +1007,6 @@
       ]
     },
     {
-      "id": "58354d3197aa",
-      "title": "UGA forecast: recession risk falls but remains high as economy leans on AI and wealthier consumers",
-      "url": "https://capitol-beat.org/2026/12/uga-forecast-recession-risk-falls-but-remains-high-as-economy-leans-on-ai-and-wealthier-consumers/?utm_source=rss&utm_medium=rss&utm_campaign=uga-forecast-recession-risk-falls-but-remains-high-as-economy-leans-on-ai-and-wealthier-consumers",
-      "source": "Capitol Beat",
-      "publishedAt": "2026-12-07T13:51:34+00:00",
-      "snippet": "ATLANTA — The chance of a recession hitting Georgia next year is more than double that of an average year, but the state has pulled back from the precipice, according to economists at the University o",
-      "entityIds": [],
-      "topics": [
-        "education"
-      ]
-    },
-    {
       "id": "646824c6867e",
       "title": "Carr Indicts Three in Cobb County for Retail Theft Scheme Targeting Harbor Freight",
       "url": "https://law.georgia.gov/press-releases/2026-12-07/carr-indicts-three-cobb-county-retail-theft-scheme-targeting-harbor",
@@ -1003,18 +1043,6 @@
       "source": "Georgia Recorder",
       "publishedAt": "2026-12-05T09:00:07+00:00",
       "snippet": "Georgia’s economy is set to slightly outpace the U.S. economy in 2027, but that’s about where the economic good news ends. That’s according to Santanu Chatterjee, who is the dean of the Terry College ",
-      "entityIds": [],
-      "topics": [
-        "education"
-      ]
-    },
-    {
-      "id": "9ad6e3f02f2e",
-      "title": "Scores on new English tests show about half of Georgia students ready for next grade",
-      "url": "https://capitol-beat.org/2026/12/scores-on-new-english-tests-show-about-half-of-georgia-students-ready-for-next-grade/?utm_source=rss&utm_medium=rss&utm_campaign=scores-on-new-english-tests-show-about-half-of-georgia-students-ready-for-next-grade",
-      "source": "Capitol Beat",
-      "publishedAt": "2026-12-04T15:12:54+00:00",
-      "snippet": "ATLANTA — About half of the students who took Georgia’s newly designed annual public school test for English scored well enough to indicate they were fully prepared for the next grade. Between 46% and",
       "entityIds": [],
       "topics": [
         "education"
@@ -1439,18 +1467,6 @@
       "source": "Attorney General Chris Carr (press)",
       "publishedAt": "2026-11-23T12:00:00+00:00",
       "snippet": "ATHENS, GA – Georgia Attorney General Chris Carr today announced that Keanthony Sorrells, 17, has been sentenced to life in prison with the possibility of parole, plus 90 years, for his involvement in",
-      "entityIds": [
-        "vg-ga-p-000039"
-      ],
-      "topics": []
-    },
-    {
-      "id": "75dc4795f733",
-      "title": "Carr: New Crypto Theft Case Results in $151k Returned to Columbia County Victim",
-      "url": "https://law.georgia.gov/press-releases/2026-11-23/carr-new-crypto-theft-case-results-151k-returned-columbia-county-victim",
-      "source": "Attorney General Chris Carr (press)",
-      "publishedAt": "2026-11-23T12:00:00+00:00",
-      "snippet": "COLUMBIA COUNTY, GA – Georgia Attorney General Chris Carr today announced the seizure and return of stolen cryptocurrency to an investment fraud victim in Columbia County.",
       "entityIds": [
         "vg-ga-p-000039"
       ],
