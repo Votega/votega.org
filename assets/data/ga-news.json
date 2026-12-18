@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-18T15:37:57.991084+00:00",
+    "generatedAt": "2026-12-18T21:26:46.444546+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,16 +24,16 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 118,
+    "count": 124,
     "windowDays": 45,
-    "entityTagged": 73,
+    "entityTagged": 74,
     "topicCounts": {
-      "elections": 28,
+      "elections": 33,
+      "ethics": 5,
+      "education": 10,
+      "courts": 18,
       "healthcare": 9,
-      "courts": 15,
-      "budget": 8,
-      "ethics": 4,
-      "education": 9
+      "budget": 8
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
@@ -47,15 +47,20 @@
         "ga-house-3-2026-r-1"
       ]
     },
-    "vg-ga-p-000264": {
-      "name": "Jon Ossoff",
+    "vg-ga-p-000262": {
+      "name": "Lucy McBath",
       "url": null,
-      "bioguideId": "O000174"
+      "bioguideId": "M001208"
     },
     "vg-ga-p-000263": {
       "name": "Raphael G. Warnock",
       "url": null,
       "bioguideId": "W000790"
+    },
+    "vg-ga-p-000264": {
+      "name": "Jon Ossoff",
+      "url": null,
+      "bioguideId": "O000174"
     },
     "vg-ga-p-000039": {
       "name": "Chris Carr",
@@ -85,11 +90,6 @@
       "candidateIds": [
         "ga-house-103-2026-d-1"
       ]
-    },
-    "vg-ga-p-000262": {
-      "name": "Lucy McBath",
-      "url": null,
-      "bioguideId": "M001208"
     },
     "vg-ga-p-000335": {
       "name": "Keisha Lance Bottoms",
@@ -190,19 +190,150 @@
       "name": "Rick W. Allen",
       "url": null,
       "bioguideId": "A000372"
-    },
-    "vg-ga-p-000035": {
-      "name": "Carolyn Hugley",
-      "url": null,
-      "ocdPersonId": "ocd-person/0f5a9273-2fc6-458f-af59-b75070a1dc76",
-      "rosterId": "ocd-person/0f5a9273-2fc6-458f-af59-b75070a1dc76",
-      "candidateIds": [
-        "ga-house-141-2026-d-1"
-      ]
     }
   },
   "mergedEntities": {},
   "items": [
+    {
+      "id": "8c07ae936736",
+      "title": "North Georgia lawmaker fined after blaming AI tool for errors on campaign finance filings",
+      "url": "https://thecurrentga.org/2026/12/18/north-georgia-lawmaker-fined-after-blaming-ai-tool-for-errors-on-campaign-finance-filings/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-18T21:00:13+00:00",
+      "snippet": "The Georgia State Ethics Commission fined State Rep. Mitchell Horner $2,500 for campaign finance violations involving unreported contributions and expenditure errors, some of which the lawmaker attrib",
+      "entityIds": [
+        "vg-ga-p-000163"
+      ],
+      "topics": [
+        "elections",
+        "ethics"
+      ]
+    },
+    {
+      "id": "a578a468a3f1",
+      "title": "McBath, House Colleagues Urge Comprehensive Timeline to Reform School Meal Standards",
+      "url": "https://mcbath.house.gov/2026/12/18/mcbath-house-colleagues-urge-comprehensive-timeline-to-reform-school-meal-standards/",
+      "source": "Rep. Lucy McBath (GA-06, press)",
+      "publishedAt": "2026-12-18T20:36:26+00:00",
+      "snippet": "Atlanta, GA – Representative Lucy McBath (GA-06) is leading Democratic Members of the Education and Workforce Committee in urging Secretary of Agriculture Brooke Rollins to extend the window for famil",
+      "entityIds": [
+        "vg-ga-p-000262"
+      ],
+      "topics": [
+        "education"
+      ]
+    },
+    {
+      "id": "1ced68835409",
+      "title": "Georgia Today: Fulton County election dispute; Weather affects peach crop; UGA coach investigation",
+      "url": "https://www.gpb.org/news/2026/12/18/georgia-today-fulton-county-election-dispute-weather-affects-peach-crop-uga-coach",
+      "source": "GPB News",
+      "publishedAt": "2026-12-18T19:32:00+00:00",
+      "snippet": "On the Dec. 18 edition: The Georgia Supreme Court settles a Fulton County election dispute; recent weather may spell trouble for next year's peach crop; and an investigation by The Athletic raises que",
+      "entityIds": [],
+      "topics": [
+        "elections",
+        "courts"
+      ]
+    },
+    {
+      "id": "a59d312faaee",
+      "title": "Frustration over cuts to autism treatment intensifies ahead of Georgia’s 2027 legislative session",
+      "url": "https://georgiarecorder.com/2026/12/18/frustration-over-cuts-to-autism-treatment-intensifies-ahead-of-georgias-2027-legislative-session/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-18T19:22:17+00:00",
+      "snippet": "Georgia lawmakers let loose Thursday in their comments on the state Medicaid system’s breakdown in funding a critical but expensive therapy for children with autism. The disruption in funding has espe",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "2f16e0322372",
+      "title": "GPB evening headlines for December 18, 2026",
+      "url": "https://www.gpb.org/news/2026/12/18/gpb-evening-headlines-for-december-18-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-18T19:09:23+00:00",
+      "snippet": "Lack of peach \"chill\" hours may harm next year's crop. The State Supreme Court settles a Fulton County election dispute.",
+      "entityIds": [],
+      "topics": [
+        "elections",
+        "courts"
+      ]
+    },
+    {
+      "id": "fd34ae6efdbf",
+      "title": "A possible pause on new data centers encourages Georgia environmental groups",
+      "url": "https://www.gpb.org/news/2026/12/18/possible-pause-on-new-data-centers-encourages-georgia-environmental-groups",
+      "source": "GPB News",
+      "publishedAt": "2026-12-18T17:46:00+00:00",
+      "snippet": "Bottoms said she's committed to the moratorium without giving a time frame for it yet.",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "878c1312f56e",
+      "title": "Georgia Supreme Court sides with Fulton County in election board dispute with GOP",
+      "url": "https://capitol-beat.org/2026/12/georgia-supreme-court-sides-with-fulton-county-in-election-board-dispute-with-gop/?utm_source=rss&utm_medium=rss&utm_campaign=georgia-supreme-court-sides-with-fulton-county-in-election-board-dispute-with-gop",
+      "source": "Capitol Beat",
+      "publishedAt": "2026-12-18T17:00:06+00:00",
+      "snippet": "ATLANTA — Fulton County’s law requiring commissioners to appoint political party nominees to the local election board conflicts with the state constitution, according to the Georgia Supreme Court, in ",
+      "entityIds": [],
+      "topics": [
+        "elections",
+        "courts"
+      ]
+    },
+    {
+      "id": "a5a082caba90",
+      "title": "Warnock Votes to Pass 2026 Bipartisan Farm Bill",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-votes-to-pass-2026-bipartisan-farm-bill/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2026-12-18T15:50:04+00:00",
+      "snippet": "As the only Southern Democrat on the Senate Agriculture Committee, Senator Reverend Raphael Warnock helped secure the first bipartisan Farm Bill in nearly a decade, delivering critical wins for Georgi",
+      "entityIds": [
+        "vg-ga-p-000263"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "fb3851d27c88",
+      "title": "Meet Atlanta's breakout rockers Penelope Road and catch up with Eddie 9V and Tyler Lyle",
+      "url": "https://www.gpb.org/news/2026/12/18/meet-atlantas-breakout-rockers-penelope-road-and-catch-eddie-9v-and-tyler-lyle",
+      "source": "GPB News",
+      "publishedAt": "2026-12-18T15:31:00+00:00",
+      "snippet": "Atlanta has a new rock identity, and it's a mirror of Georgia's melting pot of music history.",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "00e957c4d88f",
+      "title": "Sens. Ossoff & Rev. Warnock Delivering Over $32 Million Through Bipartisan Infrastructure Law to Reduce Car Accidents",
+      "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-rev-warnock-delivering-over-32-million-through-bipartisan-infrastructure-law-to-reduce-car-accidents/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-18T15:24:48+00:00",
+      "snippet": "Sens. Ossoff, Rev. Warnock delivering Federal funding to Acworth, Albany, Forsyth County, Greene County, Henry County, Oconee County, Sumter County Washington, D.C. — U.S. Senators Jon Ossoff and Reve",
+      "entityIds": [
+        "vg-ga-p-000263",
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
+      "id": "8dda5f969ef3",
+      "title": "GPB morning headlines for December 18, 2026",
+      "url": "https://www.gpb.org/news/2026/12/18/gpb-morning-headlines-for-december-18-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-18T13:14:26+00:00",
+      "snippet": "The Georgia Supreme Court has ruled against the Fulton County Republican Party in a long-running case involving appointments to the county's elections board; Environmental groups are cheering a promis",
+      "entityIds": [],
+      "topics": [
+        "elections",
+        "courts"
+      ]
+    },
     {
       "id": "c24b032cfe1f",
       "title": "North Georgia lawmaker is fined after blaming AI tool for errors on campaign finance filings",
@@ -594,21 +725,6 @@
       ]
     },
     {
-      "id": "e33545da513e",
-      "title": "Warnock Offers ‘Full Support” to Gov-Elect Bottoms to Expand Medicaid",
-      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-offers-full-support-to-gov-elect-bottoms-to-expand-medicaid/",
-      "source": "Sen. Raphael Warnock (press)",
-      "publishedAt": "2026-12-14T11:20:48+00:00",
-      "snippet": "Senator Reverend Warnock offered Governor-Elect Bottoms ‘full support as U.S. Senator’ in the effort to expand Medicaid in 2027 In 2021, Senator Warnock secured as much as $2 billion in federal funds ",
-      "entityIds": [
-        "vg-ga-p-000263"
-      ],
-      "topics": [
-        "elections",
-        "healthcare"
-      ]
-    },
-    {
       "id": "9e69cb108930",
       "title": "Feds move to shutter 10 organ donation groups, including one in Georgia",
       "url": "https://georgiarecorder.com/2026/12/14/repub/feds-move-to-shutter-10-organ-donation-groups/",
@@ -629,16 +745,6 @@
       "topics": [
         "elections"
       ]
-    },
-    {
-      "id": "bf44b84660fb",
-      "title": "Georgia businesses, customers face ban on THC drinks, gummies",
-      "url": "https://thecurrentga.org/2026/12/12/georgia-businesses-customers-face-ban-on-thc-drinks-gummies/",
-      "source": "The Current GA",
-      "publishedAt": "2026-12-12T17:30:16+00:00",
-      "snippet": "A federal ban on hemp-derived THC products went into effect on December 11, closing a long-standing loophole and impacting Georgia businesses and consumers who used these products as alternatives to a",
-      "entityIds": [],
-      "topics": []
     },
     {
       "id": "22a11b014dc2",
@@ -786,19 +892,6 @@
       ]
     },
     {
-      "id": "3d782494e9e8",
-      "title": "Sens. Ossoff, Rev. Warnock Applaud House Passage of Ocmulgee Mounds National Park Legislation",
-      "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-rev-warnock-applaud-house-passage-of-ocmulgee-mounds-national-park-legislation/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-10T16:18:38+00:00",
-      "snippet": "Washington, D.C. — U.S. Senators Jon Ossoff and Reverend Raphael Warnock released the following statements applauding passage of H.R. 9416, the Ocmulgee Mounds National Park Redesignation Act, through",
-      "entityIds": [
-        "vg-ga-p-000263",
-        "vg-ga-p-000264"
-      ],
-      "topics": []
-    },
-    {
       "id": "b200d954499d",
       "title": "Seven months later, Georgia Supreme Court affirms judge-elect’s election",
       "url": "https://capitol-beat.org/2026/12/seven-months-later-georgia-supreme-court-affirms-judge-elects-election/?utm_source=rss&utm_medium=rss&utm_campaign=seven-months-later-georgia-supreme-court-affirms-judge-elects-election",
@@ -862,18 +955,6 @@
         "vg-ga-p-000261"
       ],
       "topics": []
-    },
-    {
-      "id": "cce4d30892ad",
-      "title": "Georgia Supreme Court to hear child abuse cases against Archdiocese of Atlanta",
-      "url": "https://capitol-beat.org/2026/12/georgia-supreme-court-to-hear-child-abuse-cases-against-archdiocese-of-atlanta/?utm_source=rss&utm_medium=rss&utm_campaign=georgia-supreme-court-to-hear-child-abuse-cases-against-archdiocese-of-atlanta",
-      "source": "Capitol Beat",
-      "publishedAt": "2026-12-09T21:53:17+00:00",
-      "snippet": "ATLANTA — The Georgia Supreme Court has decided to hear appeals in a dozen lawsuits against the Archdiocese of Atlanta alleging the church concealed evidence of child sexual abuse by priests decades a",
-      "entityIds": [],
-      "topics": [
-        "courts"
-      ]
     },
     {
       "id": "ae2a09d1528d",
@@ -1652,18 +1733,6 @@
       "snippet": "Originally Published in FOX54 News\nBy: Daniel Matesevac\n\nAUGUSTA, Ga. (WFXG) – Friday morning, local, state and national leaders came together to break ground on the site for the Georgia Memorial Vete",
       "entityIds": [
         "vg-ga-p-000256"
-      ],
-      "topics": []
-    },
-    {
-      "id": "10591ab378dc",
-      "title": "Hugley is officially nominated as Georgia House speaker as Democrats choose their leaders",
-      "url": "https://georgiarecorder.com/2026/11/12/hugley-is-officially-nominated-as-georgia-house-speaker-as-democrats-choose-their-leaders/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-11-12T22:51:55+00:00",
-      "snippet": "Georgia House Democrats unveiled their picks to lead the chamber Thursday after winning a majority for the first time in two decades, officially naming Rep. Carolyn Hugley as their nominee for House s",
-      "entityIds": [
-        "vg-ga-p-000035"
       ],
       "topics": []
     },
