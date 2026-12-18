@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-18T09:00:24.548999+00:00",
+    "generatedAt": "2026-12-18T15:37:57.991084+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,32 +24,33 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 122,
+    "count": 118,
     "windowDays": 45,
     "entityTagged": 73,
     "topicCounts": {
-      "healthcare": 10,
-      "elections": 29,
+      "elections": 28,
+      "healthcare": 9,
       "courts": 15,
-      "budget": 9,
-      "surveillance": 1,
-      "education": 10,
-      "ethics": 4
+      "budget": 8,
+      "ethics": 4,
+      "education": 9
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000163": {
+      "name": "Mitchell Horner",
+      "url": null,
+      "ocdPersonId": "ocd-person/c4c6c741-0cb4-4179-b46d-9983421b8fdd",
+      "rosterId": "ocd-person/c4c6c741-0cb4-4179-b46d-9983421b8fdd",
+      "candidateIds": [
+        "ga-house-3-2026-r-1"
+      ]
+    },
     "vg-ga-p-000264": {
       "name": "Jon Ossoff",
       "url": null,
       "bioguideId": "O000174"
-    },
-    "vg-ga-p-000335": {
-      "name": "Keisha Lance Bottoms",
-      "url": null,
-      "candidateIds": [
-        "challenger-keisha-bottoms-gov-2026"
-      ]
     },
     "vg-ga-p-000263": {
       "name": "Raphael G. Warnock",
@@ -89,6 +90,13 @@
       "name": "Lucy McBath",
       "url": null,
       "bioguideId": "M001208"
+    },
+    "vg-ga-p-000335": {
+      "name": "Keisha Lance Bottoms",
+      "url": null,
+      "candidateIds": [
+        "challenger-keisha-bottoms-gov-2026"
+      ]
     },
     "vg-ga-p-000319": {
       "name": "James \"Jim\" Kingston",
@@ -196,6 +204,20 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "c24b032cfe1f",
+      "title": "North Georgia lawmaker is fined after blaming AI tool for errors on campaign finance filings",
+      "url": "https://georgiarecorder.com/2026/12/18/north-georgia-lawmaker-is-fined-after-blaming-ai-tool-for-errors-on-campaign-finance-filings/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-18T09:00:50+00:00",
+      "snippet": "Campaign finance violations partly related to a lawmaker’s use of an artificial intelligence tool resulted in a $2,500 fine. State Rep. Mitchell Horner, a Ringgold Republican, previously said that an ",
+      "entityIds": [
+        "vg-ga-p-000163"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
       "id": "e3b7338aa1da",
       "title": "Georgia’s approach to Medicaid will soon grow more expensive",
       "url": "https://capitol-beat.org/2026/12/georgias-approach-to-medicaid-will-soon-grow-more-expensive/?utm_source=rss&utm_medium=rss&utm_campaign=georgias-approach-to-medicaid-will-soon-grow-more-expensive",
@@ -221,18 +243,6 @@
       ]
     },
     {
-      "id": "55c8478bb33c",
-      "title": "Lawmakers say 'Big Beautiful Bill' will cost Georgia hundreds of millions of dollars",
-      "url": "https://www.gpb.org/news/2026/12/17/lawmakers-say-big-beautiful-bill-will-cost-georgia-hundreds-of-millions-of-dollars",
-      "source": "GPB News",
-      "publishedAt": "2026-12-17T22:05:00+00:00",
-      "snippet": "The state House and Senate appropriations committees held their final meeting this year as the Legislature prepares for new leadership in January.",
-      "entityIds": [],
-      "topics": [
-        "budget"
-      ]
-    },
-    {
       "id": "92af928d64dc",
       "title": "Sens. Ossoff, Kelly Introduce Bill to Ban Stock Trading by Members of Congress, President & Vice President, & Supreme Court Justices",
       "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-kelly-introduce-bill-to-ban-stock-trading-by-members-of-congress-president-vice-president-supreme-court-justices/",
@@ -244,33 +254,6 @@
       ],
       "topics": [
         "courts"
-      ]
-    },
-    {
-      "id": "fa463dfa2a69",
-      "title": "GPB evening headlines for December 17, 2026",
-      "url": "https://www.gpb.org/news/2026/12/17/gpb-evening-headlines-for-december-17-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-17T20:50:37+00:00",
-      "snippet": "Environmental groups are cheering a promise by governor-elect Keisha Lance Bottoms to impose a moratorium on the construction of data centers in Georgia.\nA government watchdog says the Veterans Affair",
-      "entityIds": [
-        "vg-ga-p-000335"
-      ],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
-      "id": "c799e10984e3",
-      "title": "Georgia Today: Flock misuse firing; Shaq Christmas; GHSA Championship",
-      "url": "https://www.gpb.org/news/2026/12/17/georgia-today-flock-misuse-firing-shaq-christmas-ghsa-championship",
-      "source": "GPB News",
-      "publishedAt": "2026-12-17T19:53:55+00:00",
-      "snippet": "On the Dec. 17 edition: A Georgia lieutenant is fired for misusing Flock cameras; Atlanta is ranked the best place to celebrate Christmas; and Carrollton High School won its first football championshi",
-      "entityIds": [],
-      "topics": [
-        "surveillance",
-        "education"
       ]
     },
     {
@@ -295,16 +278,6 @@
       "entityIds": [
         "vg-ga-p-000264"
       ],
-      "topics": []
-    },
-    {
-      "id": "93ddb53621be",
-      "title": "Google chips in $1.5M to the state's timber industry, down $3B since mill closures",
-      "url": "https://www.gpb.org/news/2026/12/17/google-chips-in-15m-the-states-timber-industry-down-3b-mill-closures",
-      "source": "GPB News",
-      "publishedAt": "2026-12-17T16:15:54+00:00",
-      "snippet": "Google says it will do its part and use Georgia wood in its data centers.",
-      "entityIds": [],
       "topics": []
     },
     {
@@ -1693,19 +1666,6 @@
         "vg-ga-p-000035"
       ],
       "topics": []
-    },
-    {
-      "id": "d850331c197a",
-      "title": "Commentary: Will we finally expand Medicaid in Georgia?",
-      "url": "https://georgiarecorder.com/2026/11/12/will-we-finally-expand-medicaid-in-georgia/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-11-12T20:35:56+00:00",
-      "snippet": "“Medicaid still remains a top priority in this state… It continues to be a priority and will be a day-one priority for me to prepare our state agencies for that expansion.”- Gov.-elect Keisha Lance Bo",
-      "entityIds": [],
-      "topics": [
-        "elections",
-        "healthcare"
-      ]
     },
     {
       "id": "eb83dc206b02",
