@@ -15,7 +15,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from enrich_bills_with_party_votes import _rollcall_key, resolve_vote_id  # noqa: E402
+from enrich_bills_with_party_votes import (  # noqa: E402
+    _rollcall_key, resolve_vote_id, sessions_to_tally, tally_exceeds_official)
 
 failures = []
 
@@ -33,6 +34,21 @@ check("caption case/space insensitive",
 check("bill spacing normalized", _rollcall_key("SB76", "2026-04-02", 168, 2, "PASSAGE"), a)
 check("date trimmed to day", _rollcall_key("SB 76", "2026-04-02T23:59:59", 168, 2, "PASSAGE"), a)
 check("missing caption tolerated", _rollcall_key("SB 76", "2026-04-02", 168, 2, None)[-1], "")
+
+# Only sessions fetched live this run are re-tallied (preserved ones keep their tallies).
+check("fetchedSessions scopes the re-tally",
+      sessions_to_tally({"metadata": {"fetchedSessions": ["2026_ss"]}}), {"2026_ss"})
+check("no fetchedSessions tallies everything", sessions_to_tally({"metadata": {}}), None)
+check("no metadata tallies everything", sessions_to_tally({}), None)
+
+# A tally may fall short of the official count, never exceed it.
+pv = {"yea": 100, "nay": 50,
+      "partyTally": {"Republican": {"yea": 90, "nay": 0, "other": 1},
+                     "Democratic": {"yea": 8, "nay": 50, "other": 0}}}
+check("a short tally passes", tally_exceeds_official(pv), "")
+pv["partyTally"]["Democratic"]["nay"] = 51
+check("an overcount is caught", tally_exceeds_official(pv), "51 party nays > official 50")
+check("no tally passes", tally_exceeds_official({"yea": 1, "nay": 0}), "")
 
 tallies = {"v1": {"R": 1}, "v2": {"R": 1}, "v3": {"R": 2}}
 check("no candidates", resolve_vote_id([], tallies.get), None)
