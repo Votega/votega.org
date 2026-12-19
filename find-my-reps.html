@@ -206,8 +206,10 @@ css:
   // Linking straight to these skips the legacy member.html?bioguideId= shell, whose
   // client-side location.replace() to the clean URL was a second navigation the user
   // saw as a blank flash before the profile populated.
-  var FED_URLS = {{ site.data.entity_urls['us-congress'] | jsonify }};
-  var GA_URLS  = {{ site.data.entity_urls['ga-legislator'] | jsonify }};
+  // _data/entity_urls.json is generated at deploy time (build_entity_pages.py); when it
+  // is absent the maps render as `null`, so default to {} and use the legacy shells.
+  var FED_URLS = {{ site.data.entity_urls['us-congress'] | jsonify }} || {};
+  var GA_URLS  = {{ site.data.entity_urls['ga-legislator'] | jsonify }} || {};
 
   function basePath() {
     return '/';
@@ -304,7 +306,10 @@ css:
         // Outcome only — never the address, coordinates, or resolved districts.
         window.vgTrack && window.vgTrack('reps_lookup', { method: method, outcome: 'success' });
       }).catch(function (err) {
-        status.textContent = (err && err.message) || 'Something went wrong. Try browsing by category below.';
+        // Never show err.message: it is developer text ("Cannot read properties of null").
+        if (window.console) console.error('Find My Reps lookup failed:', err);
+        status.textContent = 'Sorry, we couldn’t look up your representatives just now. ' +
+          'Try again, or pick your county instead.';
         status.className = 'fmr-status err';
         window.vgTrack && window.vgTrack('reps_lookup', { method: method, outcome: 'error' });
       }).finally(function () {

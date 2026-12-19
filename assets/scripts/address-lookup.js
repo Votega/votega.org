@@ -60,6 +60,24 @@
    *   subject        — 'your district' or 'your districts'
    *   fallbackPhrase — names this page's own fallback control
    */
+  /**
+   * The text a voter may see for a failed lookup. The geocoder rejects with copy
+   * written for voters ("That address does not appear to be in Georgia."), so that
+   * is shown as is. A programming error -- a TypeError such as "Cannot read
+   * properties of null (reading 'O000174')" -- is developer text: it goes to the
+   * console and the voter gets the page's own fallback copy instead.
+   */
+  function userMessage(err, fallback) {
+    var bug = typeof TypeError !== 'undefined' && (err instanceof TypeError
+      || err instanceof ReferenceError || err instanceof SyntaxError
+      || err instanceof RangeError);
+    if (bug) {
+      if (typeof console !== 'undefined' && console.error) console.error('Address lookup failed:', err);
+      return fallback;
+    }
+    return (err && err.message) || fallback;
+  }
+
   function messages(opts) {
     var subject = (opts && opts.subject) || 'your districts';
     var fallback = (opts && opts.fallbackPhrase) || '';
@@ -208,7 +226,7 @@
         .catch(function (err) {
           if (typeof cfg.onReject === 'function') cfg.onReject(err);
           function giveUp() {
-            cfg.setStatus((err && err.message) || msg.failed, true);
+            cfg.setStatus(userMessage(err, msg.failed), true);
             return 'error';
           }
           // The geocoder itself is down or slow (err.transient, set by
@@ -250,6 +268,7 @@
     trailingZip: trailingZip,
     createAddressLookup: createAddressLookup,
     messages: messages,
+    userMessage: userMessage,
     ZIP_RE: ZIP_RE,
   };
 
