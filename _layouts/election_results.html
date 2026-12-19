@@ -327,13 +327,13 @@ Front-matter contract
   open-data repository.</p>
 {%- endif %}
 
-<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/results-contest.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/html-escape.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/results-contest.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/results-contest.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- if page.district_lookup %}
-<script src="{{ '/assets/scripts/voter-location.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/voter-location.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/voter-location.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/address-lookup.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/zip-districts.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/sample-ballot.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- endif %}
 <script>
 // `|| []` guards the case where the keyed results file didn't build: Liquid's
@@ -862,4 +862,4 @@ if (CFG.districtLookup && window.AddressLookup && document.getElementById('looku
 }); // buildCandidateIndex().then(...)
 </script>
 
-<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/a11y-tabs.js'] | default: site.data.asset_hashes._build }}" defer></script>

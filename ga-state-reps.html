@@ -238,13 +238,13 @@ share-description: "Directory of Georgia General Assembly members, State Senator
 </section>
 {%- endif %}
 
-<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/ga-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/data-stamp.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/ga-districts.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/ga-districts.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%} Address -> districts via the Census geocoder, the shared lookup chrome, and the bare-ZIP table. {%- endcomment -%}
-<script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/party-donut.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/ga.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/sample-ballot.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/address-lookup.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/zip-districts.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/party-donut.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/party-donut.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/ga.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/ga.js'] | default: site.data.asset_hashes._build }}"></script>
 
-<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/a11y-tabs.js'] | default: site.data.asset_hashes._build }}" defer></script>

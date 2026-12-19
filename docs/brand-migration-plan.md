@@ -88,7 +88,7 @@ These move most of the site because the theme is driven by a handful of values.
 
 Leave alone: `bootstrap-social.css` (273 hex, social-button vendor colors) and `pygment_highlights.css` (code highlighting).
 
-New first-party CSS and JS tags need the `?v={{ site.time | date: '%s' }}` suffix (see CLAUDE.md, Coding Patterns). Page CSS added through `css:` front matter is not cache-busted today (`index.html` has the same gap); decide whether to fix that in `head.html` as part of this phase.
+New first-party CSS and JS tags need the `?v={{ site.data.asset_hashes['<path>'] | default: site.data.asset_hashes._build }}` suffix (see CLAUDE.md, Coding Patterns). Page CSS added through `css:` front matter is not cache-busted today (`index.html` has the same gap); decide whether to fix that in `head.html` as part of this phase.
 
 ## 3. Phase 1: verify-only pages
 

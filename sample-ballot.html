@@ -84,15 +84,15 @@ share-description: "Enter any Georgia ZIP code, address or county to preview the
   .ballot-handoff strong { display: block; margin-bottom: 0.3rem; }
 </style>
 
-<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/ga-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/voter-location.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/html-escape.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/ga-districts.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/ga-districts.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/voter-location.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/voter-location.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%} ZIP table load/expansion and wording, shared with Find My Reps and the candidate finder. {%- endcomment -%}
-<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/data-stamp.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/zip-districts.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%} Shared chrome around the geocoder; see assets/scripts/address-lookup.js. {%- endcomment -%}
-<script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/address-lookup.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/sample-ballot.js'] | default: site.data.asset_hashes._build }}"></script>
 <script>
 (function () {
   'use strict';

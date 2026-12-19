@@ -430,16 +430,16 @@
 
 <p id="dataStamp" class="data-stamp"></p>
 
-<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<link rel="stylesheet" href="{{ '/assets/css/votes-table.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<script src="{{ '/assets/scripts/votega-votes-table.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/departure-label.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/ga-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/campaign-finance.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/entity-news.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/entity-legislator-common.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/entity-url-maps.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/entity/ga-legislator.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/html-escape.js'] | default: site.data.asset_hashes._build }}"></script>
+<link rel="stylesheet" href="{{ '/assets/css/votes-table.css' | relative_url }}?v={{ site.data.asset_hashes['/assets/css/votes-table.css'] | default: site.data.asset_hashes._build }}">
+<script src="{{ '/assets/scripts/votega-votes-table.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/votega-votes-table.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/data-stamp.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/departure-label.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/departure-label.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/ga-districts.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/ga-districts.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/campaign-finance.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/campaign-finance.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/entity-news.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/entity-news.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/entity-legislator-common.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/entity-legislator-common.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/entity-url-maps.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/entity-url-maps.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/entity/ga-legislator.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/entity/ga-legislator.js'] | default: site.data.asset_hashes._build }}"></script>
 
-<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/a11y-tabs.js'] | default: site.data.asset_hashes._build }}" defer></script>

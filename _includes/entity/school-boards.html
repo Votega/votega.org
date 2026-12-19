@@ -261,5 +261,5 @@
     .sb-summary::before { transition: none; }
   }
 </style>
-<script src="{{ '/assets/scripts/school-board-meetings.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/school-board-meetings.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/school-board-meetings.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- endif -%}

@@ -184,6 +184,14 @@ jobs:
           fi
           exit 0
 
+      # Content hashes for the ?v= on every first-party CSS/JS link, so a deploy that
+      # does not change a file does not make returning visitors download it again
+      # (the old ?v= was the build time). Last before the build, so generated
+      # assets such as entity-url-maps.js are hashed too. Fatal on purpose: without this file every
+      # ?v= renders empty, and browsers would keep last deploy's CSS and JS.
+      - name: Build asset content hashes
+        run: python3 scripts/build_asset_hashes.py
+
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
