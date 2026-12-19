@@ -91,6 +91,14 @@ jobs:
           fi
           exit 0
 
+      # Georgia's 16 members of Congress, sliced from current-members.json for Find My
+      # Reps and the Sample Ballot (~150 KB instead of ~1.5 MB). Non-fatal: both pages
+      # fall back to the full file when this one is missing.
+      - name: Build Georgia-only federal roster
+        run: |
+          python3 scripts/build_ga_federal_members.py \
+            || echo "::warning title=GA federal roster not built::pages fall back to current-members.json"
+
       # Persist per-entity last-modified state so an entity page's lastmod only
       # advances when its content actually changes (not on every deploy). Unique
       # key always saves a fresh copy; restore-keys pulls the most recent prior.

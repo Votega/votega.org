@@ -448,7 +448,7 @@ breadcrumb:
   real bill list underneath worth keeping when the fetch fails.
 {%- endcomment -%}
 {%- assign r = site.data.rendered.ga_bills -%}
-<div id="billsLoading" class="bills-loading" data-fallback="{% if r and r.rows %}1{% else %}0{% endif %}">
+<div id="billsLoading" class="bills-loading" data-fallback="{% if r and r.rows %}1{% else %}0{% endif %}"{% unless r and r.rows %} style="min-height:100vh"{% endunless %}>
   {%- if r and r.rows -%}
     {% include data-freshness.html data=r noun="bills" dataset="ga-bills" %}
     <ul style="list-style:none;padding:0;margin:0;text-align:left;">
@@ -1879,8 +1879,11 @@ breadcrumb:
       });
   }
 
-  Promise.all([linkDataReady, summariesReady]).then(loadLive)
-    .then(function (res) {
+  // All three downloads start at once. The index (the big one) used to wait for the
+  // roster and summaries to finish first, a full extra round trip before it began.
+  Promise.all([loadLive(), linkDataReady, summariesReady])
+    .then(function (all) {
+      const res = all[0];
       const data = res.data;
       liveData = prepare(data, res.full);
       liveBiennium = (data.metadata || {}).biennium || '';

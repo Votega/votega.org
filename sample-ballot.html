@@ -355,7 +355,10 @@ share-description: "Enter any Georgia ZIP code, address or county to preview the
   // the "Incumbent" fallback in place.
   async function loadMemberNames() {
     try {
-      const res = await fetch(basePath + 'assets/data/current-members.json');
+      // Georgia's members only (~150 KB, built at deploy time); every race here is in
+      // Georgia. The full Congress file (~1.5 MB) is the fallback.
+      let res = await fetch(basePath + 'assets/data/ga-federal-members.json');
+      if (!res.ok) res = await fetch(basePath + 'assets/data/current-members.json');
       if (res.ok) (await res.json()).members?.forEach(m => {
         if (m.bioguideId) MEMBER_NAMES.congress[m.bioguideId] = m.name;
       });
