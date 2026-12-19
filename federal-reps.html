@@ -189,21 +189,21 @@ Select a Chamber (House or Senate), search your address, ZIP code, or select a c
 
 
 <!-- ga-districts.js supplies the full GA seat list so vacant districts still render -->
-<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/ga-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/data-stamp.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/ga-districts.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/ga-districts.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%}
   Reuses the tested Census geocoder from the sample-ballot module (address ->
   county + district, via JSONP). It defines no DOM handlers of its own, so it is
   safe to load on a page that has no ballot UI. voter-location.js carries a
   location resolved elsewhere this visit (e.g. on find-my-reps) into this page.
 {%- endcomment -%}
-<script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/voter-location.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/sample-ballot.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/voter-location.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/voter-location.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%} ZIP table load/expansion and provenance, shared with Find My Reps, the candidate finder and the sample ballot. {%- endcomment -%}
-<script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/zip-districts.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%} Shared chrome around the geocoder: ZIP guard, busy latch, outcome events. {%- endcomment -%}
-<script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/congress.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/address-lookup.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/congress.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/congress.js'] | default: site.data.asset_hashes._build }}"></script>
 
 <script>
 (function () {
@@ -319,4 +319,4 @@ Select a Chamber (House or Senate), search your address, ZIP code, or select a c
 })();
 </script>
 
-<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/a11y-tabs.js'] | default: site.data.asset_hashes._build }}" defer></script>

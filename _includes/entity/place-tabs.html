@@ -194,5 +194,5 @@
     }
   })();
 </script>
-<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/a11y-tabs.js'] | default: site.data.asset_hashes._build }}" defer></script>
 {%- endif -%}

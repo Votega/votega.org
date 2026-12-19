@@ -197,7 +197,7 @@ breadcrumb:
 
 <p style="margin-top:1.5rem;font-size:0.8rem;color:var(--color-text-muted);" id="dataSource"></p>
 
-<script src="{{ '/assets/scripts/party-donut.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/party-donut.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/party-donut.js'] | default: site.data.asset_hashes._build }}"></script>
 <script>
   const DATA_URL = 'assets/data/ga-executive.json';
   // Facts about an office (e.g. the Lt. Governor presides over the Senate) live on its seat,
@@ -340,4 +340,4 @@ breadcrumb:
   loadExecutiveOfficials();
 </script>
 
-<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/data-stamp.js'] | default: site.data.asset_hashes._build }}"></script>

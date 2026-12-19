@@ -184,7 +184,7 @@
   <p style="color:var(--color-text-muted);font-size:0.9rem;">Loading...</p>
 </div>
 
-<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/html-escape.js'] | default: site.data.asset_hashes._build }}"></script>
 <script>
   const COURT_URL     = 'assets/data/supreme-court.json';
   const DECISIONS_URL = 'assets/data/scotus-decisions.json';
@@ -438,4 +438,4 @@
   })();
 </script>
 
-<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/scripts/a11y-tabs.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/a11y-tabs.js'] | default: site.data.asset_hashes._build }}" defer></script>

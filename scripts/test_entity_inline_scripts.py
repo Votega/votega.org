@@ -74,10 +74,10 @@ for name in MOVED:
     check(f"{name}: largest inline script {biggest} B <= {INLINE_LIMIT}", biggest <= INLINE_LIMIT,
           "move it into assets/scripts/entity/%s.js" % name)
     check(f"{name}: loads the URL maps with ?v=",
-          re.search(r"assets/scripts/entity-url-maps\.js' \| relative_url \}\}\?v=\{\{ site\.time", html)
+          re.search(r"assets/scripts/entity-url-maps\.js' \| relative_url \}\}\?v=\{\{ site\.data\.asset_hashes\[", html)
           is not None)
     check(f"{name}: loads its page script with ?v=",
-          re.search(r"assets/scripts/entity/%s\.js' \| relative_url \}\}\?v=\{\{ site\.time" % re.escape(name), html)
+          re.search(r"assets/scripts/entity/%s\.js' \| relative_url \}\}\?v=\{\{ site\.data\.asset_hashes\[" % re.escape(name), html)
           is not None)
     js = os.path.join(ROOT, "assets", "scripts", "entity", name + ".js")
     check(f"{name}: assets/scripts/entity/{name}.js exists", os.path.isfile(js))

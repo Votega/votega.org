@@ -561,11 +561,11 @@
 
 {% include report-correction.html place_slug=e.slug kind="place" %}
 
-<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/local-subjects.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/meeting-outcome.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/local-meetings.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/html-escape.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/data-stamp.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/local-subjects.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/local-subjects.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/meeting-outcome.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/meeting-outcome.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/local-meetings.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/local-meetings.js'] | default: site.data.asset_hashes._build }}"></script>
 <script>
   // window.VOTEGA_PLACE is emitted by build_entity_pages.py above this include.
   if (window.VOTEGA_PLACE) {

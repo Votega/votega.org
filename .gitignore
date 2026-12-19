@@ -163,3 +163,9 @@ mcp/bench-data/
 assets/data/mcp/
 docs/congress-committee-register-spec-2026-11.md
 docs/superpowers/specs/2026-11-25-senate-nomination-filter-design.md
+# Georgia-only slice of current-members.json, built at deploy time by
+# scripts/build_ga_federal_members.py
+assets/data/ga-federal-members.json
+# Content hashes for ?v= cache-busting, built at deploy time by
+# scripts/build_asset_hashes.py
+_data/asset_hashes.json

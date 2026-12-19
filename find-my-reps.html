@@ -169,28 +169,31 @@ css:
 <!-- Reuses the tested Census geocoder from the sample-ballot module (address ->
      county + US House + state House + state Senate districts, via JSONP). No
      boundary files needed: Census resolves these districts server-side. -->
-<script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/sample-ballot.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/sample-ballot.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%} County → district maps (COUNTY_US_HOUSE_DISTRICTS, COUNTY_SENATE_DISTRICTS, COUNTY_HOUSE_DISTRICTS) for the county fallback. {%- endcomment -%}
-<script src="{{ '/assets/scripts/ga-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/ga-districts.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/ga-districts.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%} Per-tab carry-over of a location resolved on another page this visit. {%- endcomment -%}
-<script src="{{ '/assets/scripts/voter-location.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/voter-location.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/voter-location.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%}
   html-escape.js first: find-my-reps-view.js calls VoteGA.escapeHtml. The page
   used to escape by round-tripping through a detached element, which covers
   & < > but not quotes — and its output goes into href="…" and src="…".
 {%- endcomment -%}
-<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/html-escape.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/html-escape.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%} ZIP table load/expansion and share wording, shared with the candidate finder. Tested in tests/js/zip-districts.test.js. {%- endcomment -%}
-<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/data-stamp.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/data-stamp.js'] | default: site.data.asset_hashes._build }}"></script>
+<script src="{{ '/assets/scripts/zip-districts.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/zip-districts.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%} County expansion, member matching and the results markup. Tested in tests/js/find-my-reps-view.test.js. {%- endcomment -%}
-<script src="{{ '/assets/scripts/find-my-reps-view.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/find-my-reps-view.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/find-my-reps-view.js'] | default: site.data.asset_hashes._build }}"></script>
 {%- comment -%} Shared chrome around the geocoder; see assets/scripts/address-lookup.js. {%- endcomment -%}
-<script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/scripts/address-lookup.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/address-lookup.js'] | default: site.data.asset_hashes._build }}"></script>
 <script>
 (function () {
   'use strict';
-  var FED_URL = 'assets/data/current-members.json';
+  // Georgia's members only (built at deploy time, ~150 KB); the full Congress file
+  // (~1.5 MB) is the fallback when it is missing. See build_ga_federal_members.py.
+  var FED_URL      = 'assets/data/ga-federal-members.json';
+  var FED_URL_FULL = 'assets/data/current-members.json';
   var GA_URL  = 'assets/data/ga-members.json';
 
   var input     = document.getElementById('fmrAddress');
@@ -231,6 +234,10 @@ css:
   // page keeps the DOM wiring and the URL maps only.
   var View = window.FindMyRepsView;
   var esc  = VoteGA.escapeHtml;
+
+  function loadFed() {
+    return loadJson(FED_URL).catch(function () { return loadJson(FED_URL_FULL); });
+  }
 
   function loadJson(rel) {
     return fetch(basePath() + rel).then(function (r) {
@@ -300,7 +307,7 @@ css:
     status.textContent = working || 'Looking up your districts…';
     status.className = 'fmr-status';
 
-    Promise.all([locPromise, loadJson(FED_URL), loadJson(GA_URL)])
+    Promise.all([locPromise, loadFed(), loadJson(GA_URL)])
       .then(function (r) {
         render(r[0], r[1], r[2]);
         // Outcome only — never the address, coordinates, or resolved districts.
@@ -349,7 +356,7 @@ css:
       // keeps only the derived districts, which is the promise the privacy note
       // above makes. render() works in arrays, hence normalizeAddressLoc.
       hideCarry();
-      return Promise.all([loadJson(FED_URL), loadJson(GA_URL)]).then(function (r) {
+      return Promise.all([loadFed(), loadJson(GA_URL)]).then(function (r) {
         render(View.normalizeAddressLoc(loc), r[0], r[1]);
       });
     },
@@ -380,7 +387,7 @@ css:
         zipNote('ZIP ' + zip + ' is a PO box ZIP, which doesn’t map to any district.', true);
         return 'zip_no_districts';
       }
-      return Promise.all([loadJson(FED_URL), loadJson(GA_URL)]).then(function (r) {
+      return Promise.all([loadFed(), loadJson(GA_URL)]).then(function (r) {
         render(loc, r[0], r[1]);
         return 'zip';
       });
