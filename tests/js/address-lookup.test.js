@@ -139,6 +139,21 @@ test("a geocoder failure surfaces the geocoder's own message", async () => {
   assert.equal(calls.saved.length, 0, 'nothing to carry over from a failure');
 });
 
+test('a programming error never reaches the voter as developer text', async () => {
+  // Reproduces the Find My Reps report: a null URL map threw inside the ZIP render.
+  const { lookup, input, calls } = harness({
+    onZip: async () => { const m = null; return m['O000174']; },
+  });
+  const quiet = console.error; console.error = () => {};
+  try {
+    input.value = '30303';
+    assert.equal(await lookup.run(), 'error');
+  } finally { console.error = quiet; }
+  assert.doesNotMatch(lastStatus(calls)[0], /Cannot read properties|null/);
+  assert.equal(lastStatus(calls)[0], messages({ subject: 'your district', fallbackPhrase: 'pick your county below' }).failed);
+  assert.equal(lastStatus(calls)[1], true);
+});
+
 test('a failure with no message falls back to page-aware copy', async () => {
   const { lookup, input, calls } = harness({ geocode: async () => { throw new Error(''); } });
   input.value = '123 Peachtree St NE';
