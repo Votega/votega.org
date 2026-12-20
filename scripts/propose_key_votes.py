@@ -106,6 +106,7 @@ from datetime import date, datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from lib.atomic_io import write_json_atomic  # noqa: E402
+from lib import federal_vote_text  # noqa: E402
 from lib.ga_passage import LOCAL_CALENDAR, native_is_passage, normalize_bill  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -142,7 +143,7 @@ FED_BILL_TYPES = ("hr", "s", "hjres", "sjres")
 FED_FINAL_MOTION = re.compile(
     r"^(on passage|passage|on motion to suspend the rules and (pass|agree|concur)|"
     r"on motion to concur in the senate amendment|on the (joint )?resolution$)", re.IGNORECASE)
-FED_OVERRIDE = re.compile(r"objections of the president", re.IGNORECASE)
+FED_OVERRIDE = federal_vote_text.OVERRIDE
 
 FED_LABEL = {"hr": "H.R.", "s": "S.", "hjres": "H.J.Res.", "sjres": "S.J.Res."}
 FED_SLUG = {"hr": "house-bill", "s": "senate-bill",

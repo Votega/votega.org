@@ -412,3 +412,28 @@ test('a panel without Type reports only Search and Vote', () => {
   assert.deepStrictEqual(calls, [{ q: '', vote: 'yea' }]);
   delete win.document;
 });
+
+// ── Veto overrides ────────────────────────────────────────────────────────────
+const OVERRIDES = {
+  house:  { bill: 'H.R. 185', title: 'Example Act', motionText: 'Passage, Objections of the President To The Contrary Notwithstanding', result: 'Pass' },
+  senate: { bill: 'H.R. 185', title: 'Example Act', motionText: 'On Overriding the Veto', result: 'Veto Overridden' },
+  stood:  { bill: 'H.R. 504', title: 'Other Act', motionText: 'Passage, Objections of the President To The Contrary Notwithstanding', result: 'Fail' },
+  passed: { bill: 'H.R. 185', title: 'Example Act', motionText: 'On Passage', result: 'Pass' },
+};
+const OVERRIDE_ENTRIES = Object.keys(OVERRIDES).map(voteId => ({ voteId, vote: 'Yea' }));
+
+test('an override says whether the veto was overridden, and other votes say nothing', () => {
+  assert.deepStrictEqual(Object.values(OVERRIDES).map(VT.vetoOutcome),
+    ['Veto overridden', 'Veto overridden', 'Veto sustained', '']);
+});
+
+test('searching "veto" finds the House wording too, but not an ordinary passage vote', () => {
+  const hits = OVERRIDE_ENTRIES.filter(VT.makeMatcher({ q: 'veto' }, OVERRIDES)).map(e => e.voteId);
+  assert.deepStrictEqual(hits, ['house', 'senate', 'stood']);
+});
+
+test('a row without a Motion column still says it was a veto override', () => {
+  const html = VT.rowsHtml(OVERRIDE_ENTRIES, OVERRIDES, { showMotion: false });
+  assert.strictEqual((html.match(/override the President’s veto/g) || []).length, 3);
+  assert.strictEqual((html.match(/Veto sustained/g) || []).length, 1);
+});

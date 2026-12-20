@@ -65,6 +65,7 @@ from datetime import date, datetime, timezone
 from lib.atomic_io import write_json_atomic
 from lib.http import fetch_bytes
 from lib import voteview, senate_drop, senate_nominations
+from lib import federal_vote_text
 from lib.congress_session import congress_ordinal, current_congress, congress_years
 from lib import federal_turnover
 
@@ -269,9 +270,9 @@ def normalize_date(raw):
 #: contains "sustained", so a pass-first test reads the chair being OVERRULED as
 #: the chair being upheld - the exact inversion, on the exact votes where it is
 #: most load-bearing.
-FAIL_FIRST = ("not sustained", "not agreed", "not well taken", "not passed",
+FAIL_FIRST = ("veto sustained", "not sustained", "not agreed", "not well taken", "not passed",
               "not adopted", "not confirmed", "not approved")
-PASS_WORDS = ("pass", "agreed", "adopted", "confirmed", "approved",
+PASS_WORDS = ("pass", "veto overridden", "agreed", "adopted", "confirmed", "approved",
               "sustained", "well taken")
 FAIL_WORDS = ("fail", "reject", "defeat", "lost", "overruled", "tabled")
 
@@ -623,9 +624,20 @@ def main():
     ap.add_argument("--full-refresh", action="store_true",
                     help="re-fetch every roll call instead of reusing the committed "
                          "file's records (slow: ~1,600 fetches)")
+    ap.add_argument("--polish-only", action="store_true",
+                    help="no network: re-apply lib/federal_vote_text.py to the committed file "
+                         "(after changing its rules), then rebuild the slices")
     args = ap.parse_args()
 
     out_file, members_file = args.output, args.members
+
+    if args.polish_only:
+        with open(out_file, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        results, titles = federal_vote_text.polish(doc["votes"])
+        write_json_atomic(out_file, doc, separators=(",", ":"))
+        print(f"{out_file}: {results} override result(s) and {titles} Senate title(s) changed")
+        return
 
     # The first run of a new Congress (Sunday 3 January 2027 09:00 UTC is one) replaces the
     # committed file, the slices and the scorecard with the new Congress's, and the daily
@@ -842,6 +854,10 @@ def main():
                   "the walk may be truncated", file=sys.stderr)
         print(f"  {year}: {found} roll calls (walk stopped after "
               f"{misses} consecutive absences at roll {number})")
+
+    # Held roll calls included: they are never re-fetched, so this is where a rule reaches them.
+    results, titles = federal_vote_text.polish(votes_meta)
+    print(f"  Wording: {results} veto-override result(s), {titles} generic Senate title(s) replaced")
 
     # Reconcile vote records against the sitting delegation so a real drop is
     # visible in metadata rather than blending into the benign stale case.

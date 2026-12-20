@@ -36,7 +36,7 @@ INLINE_LIMIT = 4096  # bytes of inline script per include; real logic goes in as
 
 # Largest inline <script> body (bytes) in each include not yet moved. Ratchet: only down.
 LEGACY_INLINE = {
-    "federal-executive": 26400,
+    "federal-executive": 21400,
     "justice": 11100,
     "millage": 0,
     "place-tabs": 2900,

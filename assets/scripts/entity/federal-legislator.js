@@ -253,6 +253,7 @@
     return {
       plNumber: pl,
       isPrivate,
+      overVeto: law.enactedOverVeto === true,
       signedDate: law.signingDate || law.lawDateIssued || null,
       officialPdfUrl: (law.gpoAuthenticated && law.officialPdfUrl) ? law.officialPdfUrl : null,
     };
@@ -886,9 +887,12 @@
 
       // Party breakdown: prefer the roll call's partyTally; fall back to the
       // overall Yea/Nay line when a tally isn't present yet (pre-regeneration).
-      let tallyHtml = buildTallyBar(voteMeta && voteMeta.partyTally, { result: voteMeta && voteMeta.result });
+      // "Passed" would not say that this was the vote on a veto.
+      const veto   = voteMeta && window.VotegaVotesTable.vetoOutcome(voteMeta);
+      const result = voteMeta && (veto || voteMeta.result);
+      let tallyHtml = buildTallyBar(voteMeta && voteMeta.partyTally, { result });
       if (!tallyHtml && voteMeta && (voteMeta.yea || voteMeta.nay)) {
-        tallyHtml = `<span class="kv-tally"><strong>${voteMeta.yea}</strong> Yea · <strong>${voteMeta.nay}</strong> Nay · ${escHtml(voteMeta.result || '')}</span>`;
+        tallyHtml = `<span class="kv-tally"><strong>${voteMeta.yea}</strong> Yea · <strong>${voteMeta.nay}</strong> Nay · ${escHtml(result || '')}</span>`;
       }
 
       // Full text: enacted key votes -> the GPO-authenticated law PDF (via the
@@ -1063,8 +1067,9 @@
       let badge = '', metaTail;
       if (conn) {
         const label = `Became ${conn.isPrivate ? 'Private' : 'Public'} Law${conn.plNumber ? ` ${conn.plNumber}` : ''}`;
-        badge = `<span class="law-became-badge" title="Signed into law &mdash; text authenticated by the U.S. Government Publishing Office">&#10003; ${escHtml(label)}</span>`;
-        const signed = conn.signedDate ? `signed into law ${escHtml(fmtDate(conn.signedDate))}` : 'signed into law';
+        badge = `<span class="law-became-badge" title="${conn.overVeto ? 'Enacted over the President&rsquo;s veto' : 'Signed into law'} &mdash; text authenticated by the U.S. Government Publishing Office">&#10003; ${escHtml(label)}</span>`;
+        const how = conn.overVeto ? 'enacted over the President’s veto' : 'signed into law';
+        const signed = conn.signedDate ? `${how} ${escHtml(fmtDate(conn.signedDate))}` : how;
         const link = conn.officialPdfUrl
           ? ` &middot; <a class="law-official-link" href="${escHtml(conn.officialPdfUrl)}" target="_blank" rel="noopener">Read the authenticated law (GPO PDF)</a>`
           : '';

@@ -47,6 +47,11 @@ jobs:
         env:
           GOVINFO_API_KEY: ${{ secrets.GOVINFO_API_KEY }}
 
+      # Congress.gov gives a law enacted over a veto the same action text as a signed
+      # one. The committed roll calls tell them apart (no network).
+      - name: Mark laws enacted over a veto
+        run: python scripts/mark_veto_overrides.py assets/data/presidential-laws.json
+
       # Tier 1 gates on the file contradicting itself (count, term start, one
       # Congress, no duplicates, GovInfo fields complete). The one baseline gate
       # is the loss check: signed laws are immutable and the file is rebuilt
