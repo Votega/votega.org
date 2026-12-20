@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "note": "Statewide offices as SEATS. A seat is the office, with a stable id; ga-executive.json holds the PEOPLE and each official's `officeId` points here. Facts about the office (presidesOver) live on the seat, so they do not have to be copied to the next holder; ga-executive.html reads presidesOver from here. `holders` is newest first. History is NOT backfilled: no source of prior holders has been chosen or reviewed, so every `start` is null and a null is not a claim. History is recorded forward from the January 2027 turnover: on 2026-11-20 the outgoing holders' `end` / `endedBy` were staged from the unofficial 2026 general results (each with `endBasis`, `note` and `source`). The incoming winners are staged as `provisional: true` holders (newest first, so holders[0]); their execIds are reserved here and the people join ga-executive.json at the swearing-in. The current holder is the first holder that is not provisional. Hand-maintained; see docs/seat-history-design.md.",
+    "note": "Statewide offices as SEATS. A seat is the office, with a stable id; ga-executive.json holds the PEOPLE and each official's `officeId` points here. Facts about the office (presidesOver) live on the seat, so they do not have to be copied to the next holder; ga-executive.html reads presidesOver from here. `holders` is newest first. History is NOT backfilled: no source of prior holders has been chosen or reviewed, so every `start` is null and a null is not a claim. History is recorded forward from the January 2027 turnover: on 2026-11-20 the outgoing holders' `end` / `endedBy` were staged from the 2026 general results (certified the same day) (each with `endBasis`, `note` and `source`). The incoming winners are staged as `provisional: true` holders (newest first, so holders[0]); their execIds are reserved here and their full records wait in ga-executive.json `incoming` until scripts/promote_executives.py seats them. The current holder is the first holder that is not provisional. Hand-maintained; see docs/seat-history-design.md.",
     "historyStatus": "not-backfilled",
     "seatCount": 13
   },
@@ -20,8 +20,8 @@
           "provisional": true,
           "vgId": "vg-ga-p-000335",
           "candidateId": "challenger-keisha-bottoms-gov-2026",
-          "note": "Projected winner (54.3%); results not yet certified. Stub until the swearing-in: then add this person to ga-executive.json under this execId and drop `provisional`, `name`, `party`.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "note": "Won the certified 2026 general election (54.3%). Staged until the swearing-in; scripts/promote_executives.py seats them.",
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         },
         {
           "execId": "exec:ga-kemp-brian",
@@ -30,7 +30,7 @@
           "endedBy": "term-limited",
           "endBasis": "reported",
           "note": "Term-limited. Won by Keisha Lance Bottoms (D), 54.3%. Successor takes office at the inauguration on the day the General Assembly convenes, reported as 2027-01-11; confirm at the swearing-in.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         }
       ]
     },
@@ -52,8 +52,8 @@
           "candidateId": "challenger-josh-mclaurin-ltgov-2026",
           "legisGaGovId": 4942,
           "legacyRosterId": "ocd-person/b83b0486-773f-4979-a1ce-e2f7f3e6d7e1",
-          "note": "Projected winner (56.0%); results not yet certified. Stub until the swearing-in: then add this person to ga-executive.json under this execId and drop `provisional`, `name`, `party`. Carry legacyRosterId into ga-executive.json: it is the key that reaches this person's existing legislator vgId.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "note": "Won the certified 2026 general election (56.0%). Staged until the swearing-in; scripts/promote_executives.py seats them.",
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         },
         {
           "execId": "exec:ga-jones-burt",
@@ -62,7 +62,7 @@
           "endedBy": "did-not-run",
           "endBasis": "reported",
           "note": "Did not seek re-election. Won by Josh McLaurin (D), 56.0%. Successor takes office at the inauguration on the day the General Assembly convenes, reported as 2027-01-11; confirm at the swearing-in.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         }
       ]
     },
@@ -81,8 +81,8 @@
           "provisional": true,
           "vgId": "vg-ga-p-000361",
           "candidateId": "challenger-penny-brown-reynolds-sos-2026",
-          "note": "Projected winner (55.7%); results not yet certified. Stub until the swearing-in: then add this person to ga-executive.json under this execId and drop `provisional`, `name`, `party`.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "note": "Won the certified 2026 general election (55.7%). Staged until the swearing-in; scripts/promote_executives.py seats them.",
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         },
         {
           "execId": "exec:ga-raffensperger-brad",
@@ -91,7 +91,7 @@
           "endedBy": "did-not-run",
           "endBasis": "reported",
           "note": "Did not seek re-election. Won by Penny Brown Reynolds (D), 55.7%. Successor takes office at the inauguration on the day the General Assembly convenes, reported as 2027-01-11; confirm at the swearing-in.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         }
       ]
     },
@@ -112,8 +112,8 @@
           "candidateId": "challenger-tanya-miller-ag-2026",
           "legisGaGovId": 5029,
           "legacyRosterId": "ocd-person/6e5432a3-09ed-4813-b11d-e97222bb7e4d",
-          "note": "Projected winner (55.6%); results not yet certified. Stub until the swearing-in: then add this person to ga-executive.json under this execId and drop `provisional`, `name`, `party`. Her AG-candidate vgId (vg-ga-p-000376) was merged into her legislator vgId on 2026-11-20 (sameAs on peachfile:102716; the ledger forwards 000376 -> 000222). Carry legacyRosterId into ga-executive.json: it is the key that reaches this person's existing legislator vgId.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "note": "Won the certified 2026 general election (55.6%). Staged until the swearing-in; scripts/promote_executives.py seats them.",
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         },
         {
           "execId": "exec:ga-carr-chris",
@@ -122,7 +122,7 @@
           "endedBy": "did-not-run",
           "endBasis": "reported",
           "note": "Did not seek re-election. Won by Tanya Miller (D), 55.6%. Successor takes office at the inauguration on the day the General Assembly convenes, reported as 2027-01-11; confirm at the swearing-in.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         }
       ]
     },
@@ -141,8 +141,8 @@
           "provisional": true,
           "vgId": "vg-ga-p-000344",
           "candidateId": "challenger-lydia-powell-super-2026",
-          "note": "Projected winner (54.6%); results not yet certified. Stub until the swearing-in: then add this person to ga-executive.json under this execId and drop `provisional`, `name`, `party`.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "note": "Won the certified 2026 general election (54.6%). Staged until the swearing-in; scripts/promote_executives.py seats them.",
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         },
         {
           "execId": "exec:ga-woods-richard",
@@ -151,7 +151,7 @@
           "endedBy": "lost",
           "endBasis": "reported",
           "note": "Lost to Lydia Powell (D), 54.6% to 45.4%. Successor takes office at the inauguration on the day the General Assembly convenes, reported as 2027-01-11; confirm at the swearing-in.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         }
       ]
     },
@@ -170,8 +170,8 @@
           "provisional": true,
           "vgId": "vg-ga-p-000334",
           "candidateId": "challenger-katherine-juhan-arnold-agcom-2026",
-          "note": "Projected winner (53.8%); results not yet certified. Stub until the swearing-in: then add this person to ga-executive.json under this execId and drop `provisional`, `name`, `party`.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "note": "Won the certified 2026 general election (53.8%). Staged until the swearing-in; scripts/promote_executives.py seats them.",
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         },
         {
           "execId": "exec:ga-harper-tyler",
@@ -180,7 +180,7 @@
           "endedBy": "lost",
           "endBasis": "reported",
           "note": "Lost to Katherine E. Juhan-Arnold (D), 53.8% to 46.2%. Successor takes office at the inauguration on the day the General Assembly convenes, reported as 2027-01-11; confirm at the swearing-in.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         }
       ]
     },
@@ -199,8 +199,8 @@
           "provisional": true,
           "vgId": "vg-ga-p-000355",
           "candidateId": "challenger-nikki-porcher-laborcom-2026",
-          "note": "Projected winner (54.6%); results not yet certified. Stub until the swearing-in: then add this person to ga-executive.json under this execId and drop `provisional`, `name`, `party`.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "note": "Won the certified 2026 general election (54.6%). Staged until the swearing-in; scripts/promote_executives.py seats them.",
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         },
         {
           "execId": "exec:ga-rivera-holmes-barbara",
@@ -209,7 +209,7 @@
           "endedBy": "lost",
           "endBasis": "reported",
           "note": "Lost to Nikki Porcher (D), 54.6% to 45.4%. Successor takes office at the inauguration on the day the General Assembly convenes, reported as 2027-01-11; confirm at the swearing-in.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         }
       ]
     },
@@ -228,8 +228,8 @@
           "provisional": true,
           "vgId": "vg-ga-p-000336",
           "candidateId": "challenger-keisha-waites-inscom-2026",
-          "note": "Projected winner (54.3%); results not yet certified. Stub until the swearing-in: then add this person to ga-executive.json under this execId and drop `provisional`, `name`, `party`.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "note": "Won the certified 2026 general election (54.3%). Staged until the swearing-in; scripts/promote_executives.py seats them.",
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         },
         {
           "execId": "exec:ga-king-john",
@@ -238,7 +238,7 @@
           "endedBy": "lost",
           "endBasis": "reported",
           "note": "Lost to Keisha Sean Waites (D), 54.3% to 45.7%. Successor takes office at the inauguration on the day the General Assembly convenes, reported as 2027-01-11; confirm at the swearing-in.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         }
       ]
     },
@@ -305,8 +305,8 @@
           "provisional": true,
           "vgId": "vg-ga-p-000373",
           "candidateId": "challenger-shelia-edwards-psc5-2026",
-          "note": "Projected winner (55.3%); results not yet certified. Stub until the swearing-in: then add this person to ga-executive.json under this execId and drop `provisional`, `name`, `party`.",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "note": "Won the certified 2026 general election (55.3%). Staged until the swearing-in; scripts/promote_executives.py seats them.",
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         },
         {
           "execId": "exec:ga-pridemore-tricia",
@@ -315,7 +315,7 @@
           "endedBy": "did-not-run",
           "endBasis": "term-rule",
           "note": "Not on the ballot. Won by Shelia Edwards (D), 55.3%. PSC terms begin 1 January after the election (O.C.G.A. 46-2-1).",
-          "source": "2026 general election results (_data/election_results/ga-general-2026-results.json, unofficial as of 2026-11-18)"
+          "source": "Certified 2026 general election results (_data/election_results/ga-general-2026-results.json, certified 2026-11-20)"
         }
       ]
     }

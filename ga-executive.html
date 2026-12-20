@@ -44,6 +44,9 @@ breadcrumb:
     border-radius: 6px;
     display: block;
   }
+  .exec-photo [hidden] {
+    display: none;
+  }
   .exec-photo-placeholder {
     width: 100px;
     height: 120px;
@@ -82,6 +85,12 @@ breadcrumb:
   }
   .exec-meta-item {
     color: var(--color-text);
+  }
+  .exec-incoming-heading {
+    margin-top: 2.5rem;
+  }
+  .exec-incoming-intro {
+    color: var(--color-text-secondary);
   }
   .exec-presides {
     font-size: 0.9rem;
@@ -195,6 +204,26 @@ breadcrumb:
   {%- endif -%}
 </div>
 
+{%- comment -%}
+  Winners waiting to be sworn in (ga-executive.json `incoming`). Gone once
+  scripts/promote_executives.py has seated them all.
+{%- endcomment -%}
+{%- if r.incoming and r.incoming.size > 0 %}
+<section id="incoming" aria-labelledby="incomingHeading">
+  <h2 id="incomingHeading" class="exec-incoming-heading">Incoming officials</h2>
+  <p class="exec-incoming-intro">These winners of the November 2026 election have not taken office yet. The officials above serve until then.</p>
+  <div class="exec-grid" id="incomingGrid">
+    <ul style="list-style:none;padding:0;margin:0;">
+      {%- for o in r.incoming -%}
+      <li style="padding:.4rem 0;border-bottom:1px solid var(--color-border-subtle);">
+        <strong>{{ o.title | escape }}</strong> — {{ o.name | escape }} <span style="color:var(--color-text-muted);">({{ o.party | escape }})</span>. Term begins {{ o.start }}.{% if o.succeeds %} Succeeds {{ o.succeeds | escape }}.{% endif %}
+      </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
 <p style="margin-top:1.5rem;font-size:0.8rem;color:var(--color-text-muted);" id="dataSource"></p>
 
 <script src="{{ '/assets/scripts/party-donut.js' | relative_url }}?v={{ site.data.asset_hashes['/assets/scripts/party-donut.js'] | default: site.data.asset_hashes._build }}"></script>
@@ -218,6 +247,16 @@ breadcrumb:
     return '';
   }
 
+  // The placeholder also covers a photo link that stops working. VotegaPortraits swaps a
+  // government portrait for our cached copy.
+  function photo(person) {
+    const none = '<div class="exec-photo-placeholder">No photo</div>';
+    if (!person.imageUrl) return none;
+    const src = window.VotegaPortraits ? VotegaPortraits.src(person.imageUrl) : person.imageUrl;
+    return `<img src="${src}" alt="${person.name}" loading="lazy" decoding="async"
+      onerror="this.hidden=true;this.nextElementSibling.hidden=false">${none.replace('<div', '<div hidden')}`;
+  }
+
   async function loadSeats() {
     try {
       const res = await fetch(getBasePath() + SEATS_URL);
@@ -237,11 +276,9 @@ breadcrumb:
       ? `<div class="exec-presides"><i class="fa-solid fa-gavel" aria-hidden="true"></i> Presides over the ${seat.presidesOver}</div>`
       : '';
 
-    const photoHtml = official.imageUrl
-      ? `<img src="${official.imageUrl}" alt="${official.name}" loading="lazy" decoding="async">`
-      : `<div class="exec-photo-placeholder">No photo</div>`;
+    const photoHtml = photo(official);
 
-    const yearsInOffice = official.termStartYear
+    const yearsInOffice = currentYear > official.termStartYear
       ? `${currentYear - official.termStartYear} yrs in office`
       : '';
 
@@ -309,11 +346,40 @@ breadcrumb:
     `;
   }
 
+  function renderIncomingCard(person, seats, officials) {
+    const holders = (seats[person.officeId] || {}).holders || [];
+    const start = (holders.find(h => h.execId === person.id) || {}).start;
+    const predecessor = officials.find(o => o.officeId === person.officeId);
+    const todayInGeorgia = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    // A passed date is not proof of an oath: say so until a person confirms it.
+    const when = start
+      ? `${todayInGeorgia < start ? 'Takes office' : 'Term was due to begin'} ${VoteGA.formatDate(start)}`
+      : '';
+    const profileUrl = VoteGA.entityUrls.get('candidate', person.candidateProfileId,
+      `${getBasePath()}candidate.html?id=${encodeURIComponent(person.candidateProfileId)}`);
+    return `
+      <div class="exec-card">
+        <div class="exec-photo">${photo(person)}</div>
+        <div class="exec-info">
+          <div class="exec-title">${person.electTitle}</div>
+          <div class="exec-name">${person.name}</div>
+          <div class="exec-meta">
+            <span class="exec-meta-item party-label">${partyIconHtml(person.party)} ${person.party}</span>
+            ${when ? `<span class="exec-meta-item"><i class="fa-regular fa-calendar" aria-hidden="true"></i> ${when}</span>` : ''}
+          </div>
+          ${predecessor ? `<div class="exec-presides">Succeeds ${predecessor.name}</div>` : ''}
+          <a class="exec-reelection" href="${profileUrl}">View candidate profile →</a>
+        </div>
+      </div>
+    `;
+  }
+
   async function loadExecutiveOfficials() {
     const grid = document.getElementById('execGrid');
     try {
       await VoteGA.entityUrls.load(getBasePath());
-      const [res, seats] = await Promise.all([fetch(DATA_URL), loadSeats()]);
+      const [res, seats] = await Promise.all([fetch(DATA_URL), loadSeats(),
+        window.VotegaPortraits ? VotegaPortraits.load(getBasePath()) : null]);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
 
@@ -322,6 +388,11 @@ breadcrumb:
 
       VoteGA.partyDonut.render(officials, 'partyChart', 'chartLegend');
       grid.innerHTML = officials.map(o => renderCard(o, seats)).join('');
+
+      const incomingGrid = document.getElementById('incomingGrid');
+      if (incomingGrid && (data.incoming || []).length) {
+        incomingGrid.innerHTML = data.incoming.map(p => renderIncomingCard(p, seats, officials)).join('');
+      }
 
       const src = document.getElementById('dataSource');
       // No "last updated" stamp on purpose: this roster is hand-maintained and only

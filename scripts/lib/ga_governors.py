@@ -52,7 +52,8 @@ def timeline(seats=None, people=None):
     """[{execId, name, start, end}] in order. start and end are dates (end None = serving)."""
     seats = _load(SEATS) if seats is None else seats
     people = _load(PEOPLE) if people is None else people
-    names = {p.get("id"): p.get("name") for p in (people or {}).get("officials") or []}
+    names = {p.get("id"): p.get("name") for k in ("former", "officials")
+             for p in (people or {}).get(k) or []}
     fixed = {f["execId"]: f for f in FIXED if f["execId"]}
     out = [dict(f) for f in FIXED if not f["execId"]]
     seat = next((s for s in (seats or {}).get("seats") or [] if s.get("id") == SEAT_ID), None)

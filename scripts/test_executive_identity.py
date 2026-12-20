@@ -33,7 +33,7 @@ except ImportError:
 
 import build_id_crosswalk as B  # noqa: E402
 import generate_ga_news as N  # noqa: E402
-from lib.ga_identity import executive_keys  # noqa: E402
+from lib.ga_identity import executive_keys, executives_on_file  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 failures = []
@@ -82,11 +82,13 @@ with tempfile.TemporaryDirectory() as d:
     check("asking again mints nothing", (led.id_for_any(new), led.next_seq), (first, 701))
 
 # --- the committed data ----------------------------------------------------------------------
-officials = load("assets/data/ga-executive.json")["officials"]
+exec_doc = load("assets/data/ga-executive.json")
+officials = exec_doc["officials"]
+on_file = executives_on_file(exec_doc)      # plus everyone who has left (never deleted)
 ledger = load("assets/data/id-crosswalk-ledger.json")["assign"]
 roster = {m["id"]: m for m in load("assets/data/ga-members.json")["members"]
           if m.get("chamber") == "executive"}
-ids = [o.get("id") for o in officials]
+ids = [o.get("id") for o in on_file]
 check("every official has a unique executive id",
       len(ids) == len(set(ids)) and all(i for i in ids), True)
 check("executive ids are lower-case slugs",
@@ -119,9 +121,12 @@ check("presidesOver lives on the Lt. Governor seat only, never on a person",
       ({s["id"]: s["presidesOver"] for s in seats if s.get("presidesOver")},
        any("presidesOver" in o for o in officials)),
       ({"ga-lt-governor": "Senate"}, False))
-check("history is declared not backfilled, so empty start dates are not a claim",
+check("every past holder is still on file, so seat history and the crosswalk can name them",
+      {h["execId"] for s in seats for h in s["holders"] if not h.get("provisional")} - set(ids), set())
+check("history is declared not backfilled; a start is recorded only from January 2027 on",
       (load("assets/data/ga-executive-seats.json")["metadata"]["historyStatus"],
-       all(h["start"] is None for s in seats for h in s["holders"] if not h.get("provisional"))),
+       all(h["start"] is None or h["start"] >= "2027-01-01"
+           for s in seats for h in s["holders"] if not h.get("provisional"))),
       ("not-backfilled", True))
 # docs/seat-history-design.md "Date semantics": why THIS hold ended; outcomes elsewhere are
 # derived from later holds, never stored. (redistricted is omitted: no executive seat has a map.)
@@ -134,24 +139,24 @@ check("a holder with no end has no reason either",
       all(h.get("endedBy") is None for s in seats for h in s["holders"] if h["end"] is None),
       True)
 check("the roster's executive rows are each claimed by an official",
-      set(roster) <= {o.get("legacyRosterId") for o in officials}, True)
+      set(roster) <= {o.get("legacyRosterId") for o in on_file}, True)
 
 vg = {}
-for o in officials:
+for o in on_file:
     keys = executive_keys(o.get("legacyRosterId"), o.get("legisGaGovId"), o["id"])
     vals = {ledger[k] for k in keys if k in ledger}
     check(f"{o['name']}: ledger resolves to exactly one vgId", len(vals), 1)
     check(f"{o['name']}: every key is in the ledger", all(k in ledger for k in keys), True)
     vg[o["name"]] = next(iter(vals)) if vals else None
-check("all 13 executives have distinct vgIds", len(set(vg.values())), 13)
+check("all executives have distinct vgIds", len(set(vg.values())), len(on_file))
 for name, want in ORIGINAL.items():
     check(f"{name} keeps {want}", vg.get(name), want)
 
 people = load("assets/data/id-crosswalk.json")["people"]
 by_exec = {p["ids"].get("executiveId"): p for p in people if p["ids"].get("executiveId")}
-check("the crosswalk publishes all 13 executives", len(by_exec), 13)
+check("the crosswalk publishes every executive, past and present", set(by_exec), set(ids))
 check("each published executive record carries its ledger vgId",
-      all(by_exec[o["id"]]["vgId"] == vg[o["name"]] for o in officials), True)
+      all(by_exec[o["id"]]["vgId"] == vg[o["name"]] for o in on_file), True)
 mcd = by_exec["exec:ga-mcdonald-lauren"]["vgId"]
 house_mcd = [p["vgId"] for p in people if p["ids"].get("legisGaGovId") == 4992]
 check("the PSC commissioner is not the House 26 member of the same name",
@@ -160,16 +165,16 @@ check("the PSC commissioner is not the House 26 member of the same name",
 # --- the validator knows executives that are no longer in the roster ---------------------
 import validate_id_crosswalk as V  # noqa: E402
 
-jones_official = next(o for o in officials if o["name"] == "Burt Jones")
+jones_official = next(o for o in on_file if o["name"] == "Burt Jones")
 check("a carried OCD id is known through ga-executive.json when the roster lacks the row",
-      jones_official["ocdPersonId"] in V.known_ocd_ids([], officials), True)
+      jones_official["ocdPersonId"] in V.known_ocd_ids([], on_file), True)
 check("...and is not invented when no executive carries it",
       jones_official["ocdPersonId"] in V.known_ocd_ids([], []), False)
 
 # --- a roster executive nobody claims stops the build ------------------------------------
 try:
     B.officeholder_inputs([{"id": "ocd-person/orphan", "chamber": "executive", "name": "X"}],
-                          officials)
+                          on_file)
     check("an unclaimed roster executive stops the build", "no error", "SystemExit")
 except SystemExit:
     check("an unclaimed roster executive stops the build", "SystemExit", "SystemExit")
@@ -182,12 +187,12 @@ except SystemExit:
 # --- the roster no longer carries executives: everything must still resolve ----------------
 from lib.ga_match import member_scope  # noqa: E402
 
-no_rows = B.officeholder_inputs([], officials)
-check("with no roster rows all 13 officials still come through", len(no_rows), 13)
+no_rows = B.officeholder_inputs([], on_file)
+check("with no roster rows every executive still comes through", len(no_rows), len(on_file))
 by_name = {o["name"]: m for m, o in no_rows}
 check("the four keep their legacy roster id as the member id",
       {n: by_name[n]["id"] for n in ORIGINAL},
-      {o["name"]: o["legacyRosterId"] for o in officials if o["name"] in ORIGINAL})
+      {o["name"]: o["legacyRosterId"] for o in on_file if o["name"] in ORIGINAL})
 check("a new official's member id is its executive id",
       by_name["Richard Woods"]["id"], "exec:ga-woods-richard")
 jones = by_name["Burt Jones"]
@@ -200,8 +205,9 @@ check("finance scope: the four still map to their office",
       {n: member_scope(by_name[n])[0] for n in ORIGINAL},
       {"Brad Raffensperger": "Secretary of State", "Brian Kemp": "Governor",
        "Burt Jones": "Lieutenant Governor", "Chris Carr": "Attorney General"})
-check("finance scope: the nine others map to no office (matching stays off)",
-      sorted({member_scope(m)[0] for m, o in no_rows if o["name"] not in ORIGINAL}), [None])
+check("finance scope: the minor offices map to no office (matching stays off)",
+      sorted({member_scope(m)[0] for m, o in no_rows
+              if o["title"] not in N.BARE_EXECUTIVE_TITLES}), [None])
 
 # --- news: only the four constitutional offices are bare-surname eligible -------------------
 def person(vgid, first, last, title):
