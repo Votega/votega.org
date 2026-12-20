@@ -16,11 +16,17 @@ on:
   push:
     paths:
       - 'assets/scripts/**'
+      - '*.html'
+      - '_includes/**'
+      - '_layouts/**'
       - 'tests/**'
       - '.github/workflows/test-js.yml'
   pull_request:
     paths:
       - 'assets/scripts/**'
+      - '*.html'
+      - '_includes/**'
+      - '_layouts/**'
       - 'tests/**'
       - '.github/workflows/test-js.yml'
   workflow_dispatch:

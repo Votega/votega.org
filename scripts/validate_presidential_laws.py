@@ -125,6 +125,11 @@ def collapse(new, old):
         return []
     if (new.get("metadata") or {}).get("congress") != (old.get("metadata") or {}).get("congress"):
         return []          # a new Congress legitimately starts empty
+    flagged = {key(x) for x in old.get("laws") or [] if x.get("enactedOverVeto")}
+    unflagged = sorted(key(x) for x in new.get("laws") or [] if key(x) in flagged and not x.get("enactedOverVeto"))
+    if unflagged:
+        return [f"{', '.join(unflagged[:5])} was enacted over a veto at HEAD and would now read as "
+                "signed -- run mark_veto_overrides.py, and check federal-member-votes.json"]
     gone = sorted(set(map(key, old.get("laws") or [])) - set(map(key, new.get("laws") or [])))
     if not gone:
         return []

@@ -350,7 +350,7 @@ breadcrumb:
     const holders = (seats[person.officeId] || {}).holders || [];
     const start = (holders.find(h => h.execId === person.id) || {}).start;
     const predecessor = officials.find(o => o.officeId === person.officeId);
-    const todayInGeorgia = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    const todayInGeorgia = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
     // A passed date is not proof of an oath: say so until a person confirms it.
     const when = start
       ? `${todayInGeorgia < start ? 'Takes office' : 'Term was due to begin'} ${VoteGA.formatDate(start)}`

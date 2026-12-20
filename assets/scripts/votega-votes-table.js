@@ -102,6 +102,21 @@ window.VotegaVotesTable = (function () {
     return true;
   }
 
+  // A vote on whether to override the President's veto. The House words it "Passage,
+  // Objections of the President To The Contrary Notwithstanding". Same rule as
+  // OVERRIDE in scripts/lib/federal_vote_text.py.
+  function isVetoOverride(meta) {
+    return /objections of the president|overriding the veto/i.test((meta && meta.motionText) || '');
+  }
+
+  // Plain words for an override's outcome, or '' for any other vote.
+  function vetoOutcome(meta) {
+    if (!isVetoOverride(meta)) return '';
+    if (/^(pass|veto overridden)$/i.test(meta.result || '')) return 'Veto overridden';
+    if (/^(fail|veto sustained)$/i.test(meta.result || '')) return 'Veto sustained';
+    return 'Veto override vote';
+  }
+
   // Row predicate for the filter controls. `q` is matched against the bill
   // number, title and motion text together, all normalized the same way.
   // opts.extraMatch(entry, normalizedQuery) lets a page search text the row does
@@ -118,7 +133,8 @@ window.VotegaVotesTable = (function () {
       var meta = index[entry.voteId] || {};
       if (type !== 'all' && !typeMatches(type, meta.category)) return false;
       if (!q) return true;
-      var hay = (meta.bill || '') + ' ' + (meta.title || '') + ' ' + (meta.motionText || '');
+      var hay = (meta.bill || '') + ' ' + (meta.title || '') + ' ' + (meta.motionText || '')
+        + (isVetoOverride(meta) ? ' veto override' : '');
       return normalizeQuery(hay).indexOf(q) !== -1 || !!(extra && extra(entry, q));
     };
   }
@@ -166,7 +182,12 @@ window.VotegaVotesTable = (function () {
         : '';
       var billCell = (meta.title
         ? billLink + extra + '<br><span style="font-size:0.75rem;color:var(--color-text-secondary);font-weight:normal;">' + esc(meta.title) + '</span>'
-        : billLink + extra) + after;
+        : billLink + extra)
+        + (isVetoOverride(meta)
+          ? '<br><span style="font-size:0.75rem;color:var(--color-text);font-weight:600;"><i class="fa-solid fa-gavel" aria-hidden="true"></i> Vote to override the President’s veto'
+            + (vetoOutcome(meta) === 'Veto override vote' ? '' : ' · ' + vetoOutcome(meta)) + '</span>'
+          : '')
+        + after;
       var motionCell = showMotion ? '<td>' + esc(meta.motionText || '—') + '</td>' : '';
       return '<tr>\n'
         + '          <td>' + fmtDate(meta.date) + '</td>\n'
@@ -380,6 +401,8 @@ window.VotegaVotesTable = (function () {
     voteClass: voteClass,
     fmtDate: fmtDate,
     sortByDate: sortByDate,
+    isVetoOverride: isVetoOverride,
+    vetoOutcome: vetoOutcome,
     makeMatcher: makeMatcher,
     typeMatches: typeMatches,
     isFiltered: isFiltered,
