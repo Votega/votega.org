@@ -1,0 +1,61 @@
+name: Watch for vetoes and overrides (twice daily, 14:10 & 22:40 UTC)
+
+# Opens and updates one issue per veto (label: veto-watch), compares the site with the
+# Senate's official veto list, and starts the votes and laws jobs when an override is
+# newer than our data. Design: docs/superpowers/specs/2026-12-20-veto-watch-design.md
+
+permissions:
+  contents: write   # docs/veto-watch.json, only when the list changes
+  issues: write
+  actions: write    # starts update-federal-votes.yml / update-presidential-laws.yml
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 14 * * *'
+    - cron: '40 22 * * *'   # before the 23:00 UTC deploy
+
+concurrency:
+  group: watch-vetoes
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04  # pinned through the 2026 general — see RECURRING-TASKS.md
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check for vetoes and update their issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          python scripts/watch_vetoes.py --apply | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the veto list if it changed
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f docs/veto-watch.json ]; then git add docs/veto-watch.json; fi
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git commit -m "Veto watch: the federal veto list changed"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            echo "Push attempt $attempt failed, retrying..."
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::error::Push failed after 3 attempts - docs/veto-watch.json was NOT committed"
+          exit 1
