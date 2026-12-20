@@ -325,36 +325,54 @@ def render(path, sections):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("path")
+    ap.add_argument("paths", nargs="+", metavar="path",
+                    help="one or more year files; every one must pass before anything is committed")
     ap.add_argument("--baseline-ref", default="HEAD")
     ap.add_argument("--report-out")
     ap.add_argument("--today", help="ISO date to treat as today (testing the January state)")
     args = ap.parse_args()
-    year = file_year(args.path)
-    old = baseline(args.path, args.baseline_ref)
+    reports = []
+    for path in args.paths:
+        code, report, needs_look = check_file(path, args)
+        if code:
+            return code
+        reports.append((report, needs_look))
+    # The workflow reads one report and opens an issue unless it says it is routine, so a
+    # quiet year must not speak for one that needs a look. Every report is printed above.
+    shown = [r for r, needs_look in reports if needs_look] or [r for r, _ in reports]
+    if args.report_out:
+        with open(args.report_out, "w", encoding="utf-8") as f:
+            f.write("\n".join(shown))
+    return 0
 
-    if not os.path.exists(args.path):
+
+def check_file(path, args):
+    """(exit code, report, whether a person should look) for one year file."""
+    year = file_year(path)
+    old = baseline(path, args.baseline_ref)
+
+    if not os.path.exists(path):
         if old is not None:
-            print(f"FAIL: {args.path} is committed but was not generated", file=sys.stderr)
-            return 1
+            print(f"FAIL: {path} is committed but was not generated", file=sys.stderr)
+            return 1, None, True
         # Never committed and not produced: a new calendar year before the first
         # order. The fetch only writes a file once it has an order to put in it.
         new = {"metadata": {"year": year}, "orders": []}
         errors = []
     else:
         try:
-            new = load(args.path)
+            new = load(path)
         except json.JSONDecodeError as exc:
-            print(f"FAIL: {args.path} is not valid JSON: {exc}", file=sys.stderr)
-            return 1
+            print(f"FAIL: {path} is not valid JSON: {exc}", file=sys.stderr)
+            return 1, None, True
         errors = tier1(new, year)
     if errors:
         print("TIER 1 FAILED - the file contradicts itself, refusing to commit:\n", file=sys.stderr)
         for e in errors:
             print(f"  - {e}", file=sys.stderr)
         print("\nThis is a producer bug, not a change in the data.", file=sys.stderr)
-        return 1
-    print(f"Tier 1 passed: {len(new.get('orders') or [])} orders in {os.path.basename(args.path)}.")
+        return 1, None, True
+    print(f"Tier 1 passed: {len(new.get('orders') or [])} orders in {os.path.basename(path)}.")
 
     held = held_for_person(new)
     if held:
@@ -367,18 +385,15 @@ def main():
               "each PDF, then add it to assets/data/ga-eo-issuers.json as\n"
               '  "orders": {"<number>": {"execId": "exec:...", "_note": "how it was verified"}}\n'
               "and re-run the workflow.", file=sys.stderr)
-        return 1
+        return 1, None, True
 
     sections = issuer_sections(new, year) + tier2(new, old, today=_parse_date(args.today), year=year)
-    report = render(args.path, sections)
-    if args.report_out:
-        with open(args.report_out, "w", encoding="utf-8") as f:
-            f.write(report)
+    report = render(path, sections)
     print()
     print(report)
     if sections:
         print(f"{sum(len(l) for _, l in sections)} line(s) - reported, not gated.")
-    return 0
+    return 0, report, not all(h.startswith(INFORMATIONAL) for h, _ in sections)
 
 
 if __name__ == "__main__":

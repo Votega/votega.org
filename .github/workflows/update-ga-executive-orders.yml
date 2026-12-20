@@ -39,7 +39,13 @@ jobs:
       - name: Install PDF text + OCR tooling
         run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
 
-      - name: Fetch current year executive orders
+      # This year's file and, through January, last year's: orders signed in late
+      # December are often posted after New Year. One rule (active_years() in the
+      # fetch script) decides for every step below.
+      - name: Choose the years to cover
+        run: echo "EO_YEARS=$(python scripts/fetch_ga_executive_orders.py --years)" >> "$GITHUB_ENV"
+
+      - name: Fetch executive orders
         run: python scripts/fetch_ga_executive_orders.py
 
       # `id: generate` is on THIS step, not the fetch above, because the artifact
@@ -85,26 +91,28 @@ jobs:
       - name: Validate output
         id: validate
         run: |
-          YEAR=$(date +%Y)
-          python scripts/validate_ga_executive_orders.py             assets/data/ga-executive-orders-${YEAR}.json             --baseline-ref HEAD             --report-out "$RUNNER_TEMP/ga-executive-orders-changes.md"
+          files=()
+          for y in $EO_YEARS; do files+=("assets/data/ga-executive-orders-${y}.json"); done
+          python scripts/validate_ga_executive_orders.py "${files[@]}"             --baseline-ref HEAD             --report-out "$RUNNER_TEMP/ga-executive-orders-changes.md"
 
       - name: Commit if changed
         run: |
           set -e
-          YEAR=$(date +%Y)
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           mkdir -p assets/data/eo-text
           # A brand-new year has no file until its first order, and `git add` of a
           # missing path is fatal -- so only add the year file when it exists.
-          if [ -f assets/data/ga-executive-orders-${YEAR}.json ]; then
-            git add assets/data/ga-executive-orders-${YEAR}.json
-          fi
+          for y in $EO_YEARS; do
+            if [ -f "assets/data/ga-executive-orders-${y}.json" ]; then
+              git add "assets/data/ga-executive-orders-${y}.json"
+            fi
+          done
           git add assets/data/eo-text
           if git diff --cached --quiet; then
             echo "No new executive orders"
           else
-            git commit -m "Update GA executive orders ${YEAR} ($(date -u '+%Y-%m-%d'))"
+            git commit -m "Update GA executive orders ${EO_YEARS// /, } ($(date -u '+%Y-%m-%d'))"
             pushed=0
             for attempt in 1 2 3; do
               if git pull --rebase origin main && git push; then pushed=1; break; fi

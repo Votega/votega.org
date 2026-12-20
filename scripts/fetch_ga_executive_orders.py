@@ -18,7 +18,7 @@ import sys
 import time
 import urllib.request
 import urllib.error
-from datetime import datetime
+from datetime import datetime, timezone
 
 from lib.http import fetch_bytes
 from lib import ga_governors
@@ -26,7 +26,6 @@ from html.parser import HTMLParser
 
 BASE_URL   = "https://gov.georgia.gov"
 OUTPUT_DIR = "assets/data"
-YEAR       = datetime.now().year
 
 _MAX_TITLE = 300   # titles longer than this are scraper noise, not real text
 
@@ -445,7 +444,8 @@ def fetch_year(year, strict=True):
         return False
 
     data['_note']    = (f"Sourced from {source_url}. "
-                        f"The current year is auto-updated daily; prior years are static.")
+                        f"The current year is auto-updated daily, and the previous year "
+                        f"through January; earlier years are static.")
     data['metadata'] = {
         'year':      year,
         'governor':  governor_for_year(year),
@@ -461,14 +461,22 @@ def fetch_year(year, strict=True):
     return True
 
 
-def parse_years(args):
+def active_years(today=None):
+    """The years the scheduled job covers: the current one and, through January, last
+    year's too. Orders signed in late December are often posted after New Year, and each
+    year has its own file, so a current-year-only job would never see them."""
+    today = today or datetime.now(timezone.utc).date()
+    return [today.year - 1, today.year] if today.month == 1 else [today.year]
+
+
+def parse_years(args, today=None):
     """Turn CLI args into a sorted, de-duplicated list of years.
 
     Accepts individual years ("2020") and inclusive ranges ("2016-2022").
-    With no args, defaults to the current year (the daily-job behaviour).
+    With no args, defaults to active_years() (the daily-job behaviour).
     """
     if not args:
-        return [YEAR]
+        return active_years(today)
     years = set()
     for a in args:
         if '-' in a:
@@ -479,20 +487,23 @@ def parse_years(args):
     return sorted(years)
 
 
-def main(argv=None):
+def main(argv=None, today=None):
     argv = sys.argv[1:] if argv is None else argv
-    years = parse_years(argv)
+    if argv == ['--years']:          # the workflow's later steps follow the same rule
+        print(*active_years(today))
+        return
+    years = parse_years(argv, today)
 
-    # A single implicit current-year run keeps the strict contract the daily
-    # workflow relies on. An explicit multi-year backfill is lenient per year.
-    strict = (argv == [] or argv is None) and len(years) == 1
+    # The scheduled run (no arguments) keeps the strict contract the daily workflow
+    # relies on, for every year it covers. An explicit backfill is lenient per year.
+    strict = not argv
 
     wrote_any = False
     for year in years:
         if fetch_year(year, strict=strict):
             wrote_any = True
 
-    if len(years) > 1:
+    if argv and len(years) > 1:
         print(f"\nBackfill complete for {years[0]}–{years[-1]}; "
               f"{'files written' if wrote_any else 'no files changed'}.")
 
