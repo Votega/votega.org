@@ -73,7 +73,7 @@ from datetime import datetime, timezone
 
 from lib.ga_match import CHAMBER_TO_PEACHFILE, find_filers, member_scope, toks
 from lib.atomic_io import write_json_atomic, atomic_write
-from lib.ga_identity import (is_ocd_id, ledger_keys, executive_keys, SLOTS as IDENTITY_SLOTS, ambiguities,
+from lib.ga_identity import (is_ocd_id, ledger_keys, executive_keys, executives_on_file, SLOTS as IDENTITY_SLOTS, ambiguities,
                              pin_patch, apply_slot_pins, KIND_LABELS, out_of_scope)
 from lib.ga_members_elect import _same_surname, proposed_name
 from lib.federal_pages import FROZEN_ROOT, chamber_of, former_records, load_frozen
@@ -668,6 +668,9 @@ def executive_member(official, roster_exec):
     if base.get("legisGaGovId") is None and official.get("legisGaGovId") is not None:
         base["legisGaGovId"] = official["legisGaGovId"]
         base["_legisIdFromExecutiveFile"] = True
+    base["status"] = official.get("status") or base.get("status")
+    # Stamped from the certified win, so the vgId the candidacy published becomes theirs.
+    base["electedCandidateId"] = official.get("electedCandidateId")
     return base
 
 
@@ -702,11 +705,11 @@ def main():
     xwalk_overrides = {k: v for k, v in load(XWALK_OVERRIDES_FILE, {}).items()
                        if not k.startswith("_")}
 
-    officeholders_in = officeholder_inputs(members, load(EXECUTIVE_FILE)["officials"])
+    officeholders_in = officeholder_inputs(members, executives_on_file(load(EXECUTIVE_FILE)))
 
     ledger      = Ledger(LEDGER_FILE)
     candidacies = collect_candidacies(races)
-    elected     = link_elected([m for m, official in officeholders_in if not official],
+    elected     = link_elected([m for m, _ in officeholders_in],
                                candidacies, finance, overrides, fec)
     georgians   = [x for x in federal if x.get("state") == "Georgia"]
     winners     = link_winners(georgians, races, candidacies, finance, overrides, fec)
@@ -736,7 +739,7 @@ def main():
             keys = ledger_keys(m.get("legisGaGovId"), m["id"])
         # A newcomer is looked up under their candidacy's filing too, AFTER their own keys,
         # so the vgId the candidacy published becomes theirs.
-        link = None if exec_official else elected.get(m["id"])
+        link = elected.get(m["id"])
         own_key = natural = None
         if link and link["filingId"]:
             own_key = f"{link['kind']}:{link['filingId']}"
@@ -779,9 +782,11 @@ def main():
         if link:
             provenance["votegaCandidateIds"] = {
                 "method": "authoritative", "confidence": "high",
-                "candidateId": link["candidateId"], "source": MEMBERS_FILE,
-                "note": "electedCandidateId, stamped at the biennium rollover from the "
-                        "certified winner of this seat"}
+                "candidateId": link["candidateId"],
+                "source": EXECUTIVE_FILE if exec_official else MEMBERS_FILE,
+                "note": ("electedCandidateId, the certified winner of this office" if exec_official
+                         else "electedCandidateId, stamped at the biennium rollover from the "
+                              "certified winner of this seat")}
         if conflict:
             provenance["vgId"] = {
                 "method": "seat+surname", "confidence": "ambiguous", "candidates": [conflict],
@@ -899,7 +904,7 @@ def main():
             owner = None
             for vg, p in people.items():
                 if cand["memberId"] in (p["ids"]["rosterId"], p["ids"]["ocdPersonId"],
-                                        p["ids"]["bioguideId"]):
+                                        p["ids"]["bioguideId"], p["ids"]["executiveId"]):
                     owner = vg
                     break
             if owner:

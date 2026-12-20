@@ -319,13 +319,14 @@ def executive_cases():
     doc, seats = B.load(B.OUTPUT_FILE), B.load(B.SEATS_FILE)
     ex = [h for h in doc["holds"] if "executiveId" in h["ids"]]
     exec_seats = {s["id"] for s in seats["seats"] if s["body"] == "ga-executive"}
-    check("22 executive holds on the 13 statewide seats (13 current + 9 staged)",
-          (len(ex), {h["seatId"] for h in ex} == exec_seats), (22, True))
+    holders = [h for s in B.load(B.EXEC_SEATS_FILE)["seats"] for h in s["holders"]]
+    check("one hold per recorded holder, on the 13 statewide seats",
+          (len(ex), len(exec_seats), {h["seatId"] for h in ex} == exec_seats), (len(holders), 13, True))
     prov = [h for h in ex if h.get("provisional")]
-    check("9 provisional holds, each open, named, starting the day the outgoing hold ends",
+    check("each staged holder is a provisional hold, open, named, starting the day the outgoing hold ends",
           (len(prov), all(h["end"] is None and h["name"] for h in prov),
            all(any(o["seatId"] == h["seatId"] and o["end"] == h["start"] for o in ex) for h in prov)),
-          (9, True, True))
+          (sum(1 for h in holders if h.get("provisional")), True, True))
     check("history starts 2023-01-09 for executives", doc["metadata"]["historyFrom"]["ga-executive"], "2023-01-09")
     kemp = next(h for h in ex if h["ids"]["executiveId"] == "exec:ga-kemp-brian")
     check("Kemp: before-history start, ended term-limited 2027-01-11, Republican",
@@ -334,14 +335,16 @@ def executive_cases():
     hub = next(h for h in ex if h["ids"]["executiveId"] == "exec:ga-hubbard-peter")
     check("a 2026 winner's start is unknown, not before-history (no source for the predecessor)",
           (hub["start"], hub["startBasis"]), (None, "unknown"))
-    ids = [h["vgId"] for h in ex if not h.get("provisional")]
-    check("each sitting executive has a distinct vgId", len(set(ids)), 13)
+    settled = [h for h in ex if not h.get("provisional")]
+    check("each executive has a distinct vgId", len({h["vgId"] for h in settled}),
+          len({h["ids"]["executiveId"] for h in settled}))
     mc = [h for h in doc["holds"] if h["vgId"] == "vg-ga-p-000115"]
-    check("McLaurin's staged Lt. Governor hold may sit beside his open SD 14 hold",
-          sorted(h["seatId"] for h in mc if h["end"] is None), ["ga-lt-governor", "ga-senate-14@2021"])
+    if any(h.get("provisional") for h in mc):
+        check("McLaurin's staged Lt. Governor hold may sit beside his open SD 14 hold",
+              sorted(h["seatId"] for h in mc if h["end"] is None), ["ga-lt-governor", "ga-senate-14@2021"])
     broken = lambda f: holds_errors((lambda d: (f(d["holds"]), d)[1])(copy.deepcopy(doc)), seats)  # noqa: E731
     check("a provisional hold with an end is rejected", any("provisional" in e for e in broken(
-        lambda hs: next(h for h in hs if h.get("provisional")).update(end="2028-01-01", endBasis="reported", endedBy="lost"))), True)
+        lambda hs: next(h for h in hs if h["end"] is None).update(provisional=True, end="2028-01-01", endBasis="reported", endedBy="lost"))), True)
     check("an executive hold ended 'redistricted' is rejected", any("redistricted" in e for e in broken(
         lambda hs: next(h for h in hs if h["ids"].get("executiveId") == "exec:ga-kemp-brian").update(endedBy="redistricted"))), True)
 

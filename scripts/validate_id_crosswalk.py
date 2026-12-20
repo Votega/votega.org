@@ -42,7 +42,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib.federal_pages import FROZEN_ROOT, load_frozen  # noqa: E402
-from lib.ga_identity import (SLOTS, is_ocd_id, ledger_keys, executive_keys, ambiguities, pin_patch,  # noqa: E402
+from lib.ga_identity import (SLOTS, is_ocd_id, ledger_keys, executive_keys, executives_on_file, ambiguities, pin_patch,  # noqa: E402
                              REMEDIES, KIND_LABELS, PINS_FIELD)
 
 CROSSWALK_FILE = "assets/data/id-crosswalk.json"
@@ -492,7 +492,7 @@ def main():
     fec     = load(FEC_FILE)
     races   = load(RACES_FILE)
 
-    ocd_ids  = known_ocd_ids(members, load(EXECUTIVE_FILE)["officials"])
+    ocd_ids  = known_ocd_ids(members, executives_on_file(load(EXECUTIVE_FILE)))
     bio_ids  = known_bio_ids(federal, load_frozen(os.path.join(REPO_ROOT, FROZEN_ROOT)))
     filer_ids = set(filers)
     fec_ids  = set(fec.get("candidates", {}))

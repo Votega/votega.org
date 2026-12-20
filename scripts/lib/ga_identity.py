@@ -74,6 +74,12 @@ def ledger_keys(legis_id, roster_id):
     return keys
 
 
+def executives_on_file(doc):
+    """Everyone ga-executive.json holds as a past or present official: `officials`, then
+    `former` with status "former". `incoming` (elected, not sworn in) is left out."""
+    return list(doc["officials"]) + [{**o, "status": "former"} for o in doc.get("former") or []]
+
+
 def executive_keys(legacy_roster_id, legis_id, exec_id):
     """Ledger keys for a statewide executive, in RESOLUTION ORDER.
 

@@ -30,7 +30,7 @@ import copy
 
 from lib.atomic_io import write_json_atomic  # noqa: E402
 from lib.ga_roster import EDITORIAL_STATUS_FIELDS, apply_member_overrides  # noqa: E402
-from lib.ga_identity import executive_keys, ledger_keys  # noqa: E402
+from lib.ga_identity import executive_keys, executives_on_file, ledger_keys  # noqa: E402
 from lib.seat_holds import (bienniums, derive_executive_holds, derive_holds, derive_vacancy_notes, holds_errors,  # noqa: E402
                              overrides_errors, report, vacancy_note_errors, vacancy_report)
 import glob  # noqa: E402
@@ -115,7 +115,7 @@ def build(snapshot, seats_doc, roster_members, overrides_doc, ledger, specials_d
     holds = derive_holds(snapshot, seats_doc, roster, overrides_doc.get("holds", []),
                          vgid_resolver(ledger), specials=specials_doc.get("specials", []))
     exec_seats_doc = exec_seats_doc if exec_seats_doc is not None else load(EXEC_SEATS_FILE)
-    officials = officials if officials is not None else load(EXEC_FILE)["officials"]
+    officials = officials if officials is not None else executives_on_file(load(EXEC_FILE))
     assign, merged = ledger.get("assign", {}), ledger.get("merged", {})
 
     def exec_vgid(o):

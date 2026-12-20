@@ -224,7 +224,8 @@ def derive_executive_holds(exec_seats_doc, officials, vgid_for):
     would otherwise sit beside. Provisional holders keep their reserved vgId and carry
     `provisional`, `name` and `candidateId`.
 
-    vgid_for(exec_record) -> vgId or None, for people already in ga-executive.json."""
+    officials: everyone on file there, past and present (ga_identity.executives_on_file).
+    vgid_for(exec_record) -> vgId or None."""
     by_id = {o["id"]: o for o in officials}
     holds = []
     for seat in exec_seats_doc["seats"]:
@@ -473,6 +474,9 @@ def holds_errors(doc, seats_doc, merged=None, previous=None, corrections=()):
     if previous:
         now = {(h["vgId"], h["seatId"], h["start"]): h for h in holds}
         allowed = {(c["legisGaGovId"], c["seatId"], c["field"]): (c["from"], c["to"]) for c in corrections}
+        # An end staged ahead of a swearing-in (its successor still provisional) is a
+        # forecast, not a closed hold: the actual oath date may correct it.
+        staged = {(h["seatId"], h["start"]) for h in previous.get("holds", []) if h.get("provisional")}
         for old in previous.get("holds", []):
             if old.get("end") is None:
                 continue
@@ -482,7 +486,8 @@ def holds_errors(doc, seats_doc, merged=None, previous=None, corrections=()):
                             "(closed holds are append-only)")
                 continue
             for k in ("end", "endBasis", "endedBy"):
-                if new.get(k) == old.get(k):
+                if new.get(k) == old.get(k) or (k != "endedBy" and new.get(k)
+                                                and (old["seatId"], old["end"]) in staged):
                     continue
                 gid = (old.get("ids") or {}).get("legisGaGovId")
                 if allowed.get((gid, old["seatId"], k)) == (old.get(k), new.get(k)):

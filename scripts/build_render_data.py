@@ -285,11 +285,30 @@ def rows_from_bymember_trades(data, list_key, fields, cap):
     return rows[:cap], total
 
 
+def build_ga_executive(data, cfg):
+    """The officials now, plus `incoming`: winners waiting to be sworn in. Their start date
+    and predecessor are read from the seat, the same source the page's script uses."""
+    rows, total = rows_from_list(data, cfg["list"], cfg["fields"], cfg["cap"])
+    with open(os.path.join(SRC_DIR, "ga-executive-seats.json"), encoding="utf-8") as fh:
+        seats = {s["id"]: s for s in json.load(fh)["seats"]}
+    names = {o["id"]: o["name"] for o in data["officials"]}
+    incoming = []
+    for p in data.get("incoming") or []:
+        new, old = seats[p["officeId"]]["holders"][:2]
+        human, iso = _fmt_date(new["start"])
+        incoming.append({"title": p["electTitle"], "name": p["name"], "party": p["party"],
+                         "start": human, "startISO": iso, "succeeds": names.get(old["execId"])})
+    human, iso = _fmt_date(_get(data, cfg["date"]))
+    return {"updated": human, "updatedISO": iso, "count": total, "shown": len(rows),
+            "source": _get(data, "metadata.source"), "rows": rows, "incoming": incoming}
+
+
 # name -> config. `transform` defaults to rows_from_list.
 CONFIG = {
     "ga_executive": {
         "src": "ga-executive.json", "date": "metadata.updatedAt", "list": "officials",
         "fields": ["title", "name", "party", "termNote"], "cap": 25,
+        "builder": build_ga_executive,
     },
     "supreme_court": {
         "src": "supreme-court.json", "date": "metadata.generatedAt", "list": "justices",
