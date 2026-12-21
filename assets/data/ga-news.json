@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-21T09:54:35.785394+00:00",
+    "generatedAt": "2026-12-21T20:35:57.760058+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -28,16 +28,26 @@
     "windowDays": 45,
     "entityTagged": 76,
     "topicCounts": {
+      "healthcare": 12,
       "elections": 31,
       "courts": 18,
-      "healthcare": 12,
       "ethics": 5,
       "education": 10,
-      "budget": 7
+      "budget": 6
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000264": {
+      "name": "Jon Ossoff",
+      "url": null,
+      "bioguideId": "O000174"
+    },
+    "vg-ga-p-000263": {
+      "name": "Raphael G. Warnock",
+      "url": null,
+      "bioguideId": "W000790"
+    },
     "vg-ga-p-000335": {
       "name": "Keisha Lance Bottoms",
       "url": null,
@@ -76,16 +86,6 @@
       "candidateIds": [
         "ga-house-3-2026-r-1"
       ]
-    },
-    "vg-ga-p-000264": {
-      "name": "Jon Ossoff",
-      "url": null,
-      "bioguideId": "O000174"
-    },
-    "vg-ga-p-000263": {
-      "name": "Raphael G. Warnock",
-      "url": null,
-      "bioguideId": "W000790"
     },
     "vg-ga-p-000024": {
       "name": "Brian Kemp",
@@ -205,6 +205,56 @@
   },
   "mergedEntities": {},
   "items": [
+    {
+      "id": "75da8313d11d",
+      "title": "Sen. Ossoff Working with Republicans & Democrats to Fight the Opioid Epidemic in Rural Communities",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-working-with-republicans-democrats-to-fight-the-opioid-epidemic-in-rural-communities/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-21T16:25:05+00:00",
+      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff is working with Republicans and Democrats to fight the opioid epidemic.  Sen. Ossoff cosponsored the Rural Communities Opioid Response Program (RCORP) Author",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
+      "id": "56c2adc23086",
+      "title": "Sen. Ossoff Demands HHS Secretary Kennedy Rehire CDC Staff Amid Worst Measles Outbreak in Decades",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-demands-hhs-secretary-kennedy-rehire-cdc-staff-amid-worst-measles-outbreak-in-decades/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-21T15:24:40+00:00",
+      "snippet": "Washington, D.C. — Amidst the ongoing measles outbreak, U.S. Senator Jon Ossoff is pressing HHS Secretary Robert F. Kennedy, Jr. to immediately rehire CDC staff who work to prevent measles outbreaks. ",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
+      "id": "b68d549b9253",
+      "title": "Warnock-Led Bipartisan Bill to Level the Playing Field for American Shrimpers Heads to President’s Desk",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-led-bipartisan-bill-to-level-the-playing-field-for-american-shrimpers-heads-to-presidents-desk/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2026-12-21T15:00:30+00:00",
+      "snippet": "The U.S. Congress overwhelmingly passed Senator Warnock’s bipartisan Save Our Shrimpers Act, legislation that protects American shrimpers and businesses against unfair foreign trade practices by oppos",
+      "entityIds": [
+        "vg-ga-p-000263"
+      ],
+      "topics": []
+    },
+    {
+      "id": "ea6314a06760",
+      "title": "Sen. Ossoff Working to Improve Maternal Health in Rural Georgia",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-working-to-improve-maternal-health-in-rural-georgia/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-21T14:04:00+00:00",
+      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff is working to improve maternal health in rural Georgia.  Sen. Ossoff is cosponsoring the Newborn Essentials Supply Toolkit (NEST) Act to help expand access t",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": [
+        "healthcare"
+      ]
+    },
     {
       "id": "8647b456a4a7",
       "title": "Bottoms reaffirms pledge to pause data centers as Georgia advocates press for action",
@@ -395,6 +445,20 @@
       "topics": [
         "elections",
         "courts"
+      ]
+    },
+    {
+      "id": "364d86fa1df5",
+      "title": "Sen. Ossoff Backs Bipartisan Bill to Improve Health Care for Veterans with Service-Related Injuries",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-backs-bipartisan-bill-to-improve-health-care-for-veterans-with-service-related-injuries/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-18T17:00:00+00:00",
+      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff is backing a bipartisan bill to help improve health care for veterans with service-related injuries.  Sen. Ossoff recently cosponsored the bipartisan Blast O",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": [
+        "healthcare"
       ]
     },
     {
@@ -590,21 +654,6 @@
       ]
     },
     {
-      "id": "48cda127e6b3",
-      "title": "Sen. Ossoff Secures Expanded Transportation Options for Georgia Veterans to Access Health Care",
-      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-secures-expanded-transportation-options-for-georgia-veterans-to-access-health-care/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-16T16:17:37+00:00",
-      "snippet": "As top Democrat on VA Appropriations Subcommittee, Sen. Ossoff secures expansion of VA rural transportation grant program According to the VA, roughly 3 in 10 veterans in Georgia live in rural areas W",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": [
-        "budget",
-        "healthcare"
-      ]
-    },
-    {
       "id": "b81fc346597e",
       "title": "Gov. Kemp: Board Approves $4 Billion Investment by Audi",
       "url": "https://gov.georgia.gov/press-releases/2026-12-16/gov-kemp-board-approves-4-billion-investment-audi",
@@ -685,30 +734,6 @@
       ]
     },
     {
-      "id": "008ece5790fb",
-      "title": "Sen. Ossoff Backing Bipartisan Legislation to Support Veteran-Owned Family Farms",
-      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-backing-bipartisan-legislation-to-support-veteran-owned-family-farms/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-15T20:17:44+00:00",
-      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff is backing bipartisan legislation to support veteran-owned family farms across Georgia.  Sen. Ossoff is cosponsoring the bipartisan Colonel Gary LaGrange AgV",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": []
-    },
-    {
-      "id": "1ff03ba3daaf",
-      "title": "NEWS: U.S. House Passes Sen. Ossoff’s Bipartisan Bill to Help Solve Civil Rights Cold Cases; Bill Now Heads to President’s Desk",
-      "url": "https://www.ossoff.senate.gov/press-releases/news-u-s-house-passes-sen-ossoffs-bipartisan-bill-to-help-solve-civil-rights-cold-cases-bill-now-heads-to-presidents-desk/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-15T16:45:11+00:00",
-      "snippet": "Sen. Ossoff spoke on the Senate floor to secure Senate passage of bipartisan bill last year In 2022, Sens. Ossoff & Cruz passed into law bipartisan bill that had extended the Review Board’s term throu",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": []
-    },
-    {
       "id": "0691fa8c11a1",
       "title": "TGV: McBath, Larsen Introduce Bill to Fight Child Hunger During Summer Months",
       "url": "https://mcbath.house.gov/2026/12/15/tgv-mcbath-larsen-introduce-bill-to-fight-child-hunger-during-summer-months/",
@@ -743,18 +768,6 @@
       "snippet": "Fidelity WASHINGTON–(BUSINESS WIRE)– At today’s congressional hearing titled “The Power of Employee Ownership,” employee owners shared compelling stories in their testimony about how ESOPs are a life-",
       "entityIds": [
         "vg-ga-p-000262"
-      ],
-      "topics": []
-    },
-    {
-      "id": "6074ce7350bc",
-      "title": "Sen. Ossoff’s 10-Month Investigation Uncovers Credible Reports of Torture, Severe Human Rights Abuses at Former “Alligator Alcatraz” Detention Facility",
-      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoffs-10-month-investigation-uncovers-credible-reports-of-torture-severe-human-rights-abuses-at-former-alligator-alcatraz-detention-facility/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-15T15:13:32+00:00",
-      "snippet": "Click here to read Sen. Ossoff’s report Washington, D.C. — U.S. Senator Jon Ossoff’s 10-month investigation has uncovered credible reports of torture and severe human rights abuses at the former “Alli",
-      "entityIds": [
-        "vg-ga-p-000264"
       ],
       "topics": []
     },
@@ -803,20 +816,6 @@
         "vg-ga-p-000263"
       ],
       "topics": []
-    },
-    {
-      "id": "4ed11700c969",
-      "title": "Warnock Applauds Georgia’s Pause of Ineffective Medicaid Work Reporting Requirements Enforcement",
-      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-applauds-georgias-pause-of-ineffective-medicaid-work-reporting-requirements-enforcement/",
-      "source": "Sen. Raphael Warnock (press)",
-      "publishedAt": "2026-12-14T17:00:30+00:00",
-      "snippet": "According to Bloomberg Law, Georgia is pausing Medicaid work reporting requirements for six months Senator Reverend Warnock: “Dr. King said, ‘The time is always right to do what’s right.’ In that spir",
-      "entityIds": [
-        "vg-ga-p-000263"
-      ],
-      "topics": [
-        "healthcare"
-      ]
     },
     {
       "id": "9e69cb108930",
