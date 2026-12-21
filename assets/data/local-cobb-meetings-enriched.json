@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-17T16:08:22Z",
+  "generatedAt": "2026-12-21T19:01:58Z",
   "source": "Cobb County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Cobb County",
   "count": 25
@@ -13,18 +13,18 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2027-02-02",
+  "lastActivity": "2027-02-10",
   "topicTotals": {
-   "variance": 11,
+   "variance": 12,
    "alpr": 2,
-   "annexation": 6,
+   "annexation": 5,
    "data-center": 3,
    "local-taxes": 8,
-   "contract": 11,
+   "contract": 10,
    "rezoning": 7,
    "special-land-use": 7,
    "appointment": 7,
-   "budget": 7,
+   "budget": 6,
    "development": 5
   },
   "dataCenterItems": [
@@ -47,6 +47,14 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Board of Zoning Appeals Variance Hearing",
+    "date": "2027-02-10",
+    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10411,plainText=false)",
+    "tags": [
+     "variance"
+    ]
+   },
    {
     "title": "Board of Zoning Appeals Variance Hearing",
     "date": "2027-01-13",
@@ -194,16 +202,6 @@
     "tags": [
      "variance"
     ]
-   },
-   {
-    "title": "BOC Regular Meeting",
-    "date": "2026-09-08",
-    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10216,plainText=false)",
-    "tags": [
-     "annexation"
-    ],
-    "excerpt": "… y's Hazard Mitigation Plan. Withdrawn from the Agenda. Community Development 25. To approve the annexation notice of Non-Objection per HB 489 Intergovernmental Agreement and HB 2 regarding a petition for the annex …",
-    "excerptTerm": "annexation"
    }
   ],
   "landUseMeetings": 18,
@@ -391,26 +389,46 @@
     ],
     "excerpt": "… and Mable House Historic Property Insurance coverage effective October 1, 2026. Finance 16. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. 17. To approve the carry forward of previousl …",
     "excerptTerm": "decision-then-budget"
-   },
-   {
-    "title": "BOC Regular Meeting",
-    "date": "2026-09-08",
-    "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10216,plainText=false)",
-    "terms": [
-     "budget amendment",
-     "budget-then-decision",
-     "decision-then-budget"
-    ],
-    "excerpt": "… nt 26. To adopt the resolution and approve the Economic Development Strategic Plan. Finance 27. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. CobbWorks 28. To approve the updates to the …",
-    "excerptTerm": "decision-then-budget"
    }
   ],
-  "budgetCitations": 7,
+  "budgetCitations": 6,
   "landUseCitations": 15,
   "alprCitations": 2,
   "dataCenterCitations": 3
  },
  "meetings": [
+  {
+   "id": "1350",
+   "date": "2027-02-10",
+   "body": "Board of Zoning Appeals",
+   "title": "Board of Zoning Appeals Variance Hearing",
+   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10411,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10411,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 1577,
+   "pdfSha256": "339a7b95fadd38ef381c0f235ed6c7635eb08bb98682beafe0b64cbcb120d720",
+   "topics": {
+    "variance": 1
+   },
+   "tags": [
+    "variance"
+   ],
+   "matchedTerms": [
+    "variance"
+   ],
+   "topicExcerpts": {
+    "variance": {
+     "term": "variance",
+     "excerpt": "COBB COUNTY BOARD OF ZONING APPEALS VARIANCE HEARING AGENDA February 10, 2027 AGENDA AND MINUTES HELD AND CONTINUED CASES REGULAR CASES …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1361",
    "date": "2027-02-02",
@@ -1572,57 +1590,6 @@
    },
    "flags": [
     "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1190",
-   "date": "2026-09-08",
-   "body": "Board of Commissioners",
-   "title": "BOC Regular Meeting",
-   "sourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10216,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://cobbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=10216,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 10233,
-   "pdfSha256": "b7c4d2b9042dad003d78604a46200f8e967f0cee3535d368f2a90bbbd8bd1d63",
-   "topics": {
-    "annexation": 1,
-    "budget": 1,
-    "contract": 1
-   },
-   "tags": [
-    "annexation",
-    "budget",
-    "contract"
-   ],
-   "matchedTerms": [
-    "annexation",
-    "budget amendment",
-    "budget-then-decision",
-    "contract",
-    "decision-then-budget"
-   ],
-   "topicExcerpts": {
-    "annexation": {
-     "term": "annexation",
-     "excerpt": "… y's Hazard Mitigation Plan. Withdrawn from the Agenda. Community Development 25. To approve the annexation notice of Non-Objection per HB 489 Intergovernmental Agreement and HB 2 regarding a petition for the annex …",
-     "context": "agenda-action"
-    },
-    "budget": {
-     "term": "decision-then-budget",
-     "excerpt": "… nt 26. To adopt the resolution and approve the Economic Development Strategic Plan. Finance 27. To adopt a resolution adopting all budget amendments set forth in agenda items on this date. CobbWorks 28. To approve the updates to the …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… 5. To approve additional funding for the work order under the FY24 Stormwater Management Unit Price Contract with Ray Campbell Contracting Company, Inc. for 56 Old Fuller Mill Road, Program No. SW2095. 6. T …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use",
-    "budget"
    ],
    "dataCenterItems": []
   }

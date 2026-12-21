@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-17T16:08:03Z",
+  "generatedAt": "2026-12-21T19:01:58Z",
   "source": "Baldwin County (teammunicode agenda/minutes PDFs, poppler+OCR)",
   "place": "Baldwin County",
   "count": 25
@@ -12,11 +12,11 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-15",
+  "lastActivity": "2026-12-23",
   "topicTotals": {
+   "budget": 7,
    "alpr": 1,
    "appointment": 3,
-   "budget": 6,
    "local-taxes": 6,
    "contract": 3,
    "variance": 1
@@ -112,6 +112,16 @@
   "localTaxCitations": 6,
   "budgetItems": [
    {
+    "title": "Called Meeting",
+    "date": "2026-12-23",
+    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-314bc628d2b64ecba24936cda65fce00.pdf",
+    "terms": [
+     "budget amendment",
+     "budget-then-decision",
+     "decision-then-budget"
+    ]
+   },
+   {
     "title": "Regular Meeting",
     "date": "2026-12-15",
     "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-5084c21407ab4ad68e603c38de05cb05.pdf",
@@ -174,12 +184,46 @@
     "excerptTerm": "budget public hearing"
    }
   ],
-  "budgetCitations": 6,
+  "budgetCitations": 7,
   "landUseCitations": 1,
   "alprCitations": 1,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "60",
+   "date": "2026-12-23",
+   "body": "Board of Commissioners",
+   "title": "Called Meeting",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-314bc628d2b64ecba24936cda65fce00.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-314bc628d2b64ecba24936cda65fce00.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 692,
+   "pdfSha256": "1acfc9c9fe8413fbf09dfe9bd6647e1aa68ff0db44ecad485e2d28199bfb8b05",
+   "topics": {
+    "budget": 1
+   },
+   "tags": [
+    "budget"
+   ],
+   "matchedTerms": [
+    "budget amendment",
+    "budget-then-decision",
+    "decision-then-budget"
+   ],
+   "topicExcerpts": {
+    "budget": {
+     "term": "budget amendment",
+     "excerpt": "… 1:00 PM AGENDA CALL TO ORDER ADMINISTRATIVE / FISCAL MATTERS 1. Budget Amendment Amend the 2027 budget to fund the position of Assistant County Manager. 2. RAISE Grant/MGRC Upda …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "budget"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "14",
    "date": "2026-12-15",
@@ -872,24 +916,6 @@
    "flags": [
     "land-use"
    ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "114",
-   "date": "2026-08-18",
-   "body": "Board of Commissioners",
-   "title": "Regular Meeting",
-   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-234b782c4d824008bc26fce271d98f77.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/baldwincga-pubu/MEET-Agenda-234b782c4d824008bc26fce271d98f77.pdf",
-   "textMethod": "pdftotext",
-   "textChars": 2378,
-   "pdfSha256": "ad71f9dc0b068d9493b3c8cf4bf5898a9aa4f5c4b67c7ac16f478d4007ad1ada",
-   "topics": {},
-   "tags": [],
-   "matchedTerms": [],
-   "topicExcerpts": {},
-   "flags": [],
    "dataCenterItems": []
   }
  ]

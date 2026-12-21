@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-17T16:08:30Z",
+  "generatedAt": "2026-12-21T19:02:05Z",
   "source": "Jackson County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Jackson County",
   "count": 25
@@ -12,25 +12,24 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-17",
+  "lastActivity": "2026-12-21",
   "topicTotals": {
-   "comprehensive-plan": 12,
-   "development": 7,
-   "rezoning": 14,
    "appointment": 11,
-   "budget": 6,
-   "contract": 8,
-   "data-center": 1,
+   "budget": 7,
+   "comprehensive-plan": 12,
+   "contract": 9,
+   "data-center": 2,
+   "development": 8,
+   "rezoning": 14,
    "annexation": 4,
-   "special-land-use": 3,
-   "local-taxes": 3,
-   "variance": 1
+   "special-land-use": 2,
+   "local-taxes": 3
   },
   "dataCenterItems": [
    {
     "title": "Board of Commissioners Meeting",
-    "date": "2026-12-07",
-    "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1973,plainText=false)"
+    "date": "2026-12-21",
+    "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1990,plainText=false)"
    }
   ],
   "landUseItems": [
@@ -201,19 +200,6 @@
     ],
     "excerpt": "… h, Jr., 749 Bolton-Gordon Road, Commerce; 5.137 acres (Map 012/Parcel 015) Request to rezone from A-2 (Agricultural Rural Farm District) to AR (Agricultural Residential District) to subdivide in …",
     "excerptTerm": "rezon"
-   },
-   {
-    "title": "Board of Commissioners Meeting",
-    "date": "2026-06-15",
-    "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1900,plainText=false)",
-    "tags": [
-     "comprehensive-plan",
-     "rezoning",
-     "special-land-use",
-     "variance"
-    ],
-    "excerpt": "… Allan Johnston, 1141 Bolton-Gordon Road, Commerce; 1.5 acres (Map 012/Parcel 025F) Request to rezone from A-2 (Agricultural Rural Farm District) to MH (Manufactured Housing District) to facilitate a propert …",
-    "excerptTerm": "rezon"
    }
   ],
   "landUseMeetings": 17,
@@ -252,6 +238,17 @@
   ],
   "localTaxCitations": 3,
   "budgetItems": [
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2026-12-21",
+    "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1990,plainText=false)",
+    "terms": [
+     "budget calendar",
+     "budget-then-decision",
+     "decision-then-budget",
+     "operating budget"
+    ]
+   },
    {
     "title": "Board of Commissioners Meeting",
     "date": "2026-12-07",
@@ -307,12 +304,105 @@
     ]
    }
   ],
-  "budgetCitations": 6,
-  "landUseCitations": 16,
+  "budgetCitations": 7,
+  "landUseCitations": 15,
   "alprCitations": 0,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "944",
+   "date": "2026-12-21",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Meeting",
+   "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1990,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1990,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 16109,
+   "pdfSha256": "915886478e873f3fd6147f67e7a953a4e0f9c535e4290d6bb47038fa0f49658c",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "comprehensive-plan": 1,
+    "contract": 1,
+    "data-center": 1,
+    "development": 1,
+    "rezoning": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "comprehensive-plan",
+    "contract",
+    "data-center",
+    "development",
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "award of",
+    "budget calendar",
+    "budget-then-decision",
+    "contract",
+    "data center",
+    "decision-then-budget",
+    "future land use",
+    "operating budget",
+    "procurement",
+    "rezon",
+    "warehouse"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… to address the board on any item that is not listed on this agenda. 6. Reports 7. Recognitions, Appointments, and Special Items A. Dedicate the Training Room at EMS Station 2 To recognize and …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "budget calendar",
+     "excerpt": "… stently to support organizational business and decision-making. B. Jackson County FY2028 Budget Calendar The purpose of this agenda item is to request approval from the Board of Commissioner …",
+     "context": "unknown"
+    },
+    "comprehensive-plan": {
+     "term": "future land use",
+     "excerpt": "… 8) Request to change the Character Area Map from “Suburban” to “Urban” and change the Future Land Use Map from “Residential” to “Commercial” 2. RZ-26-0343 : Stanton Porter, Highway 332, Hoschton; 39.34 acres …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… for the development, review, and adoption of the County's FY2028 budget. C. Approval for Contract Award of RFP 260010 CI Work Release Transportation Bid Review to approve recommendation of contract aw …",
+     "context": "unknown"
+    },
+    "data-center": {
+     "term": "data center",
+     "excerpt": "… enance expenses associated with the consolidated agreement. O. Courthouse and Jail / 911 Data Center UPS Replacement The Department of Information Technology (DoIT) requests approval to replace …",
+     "context": "unknown"
+    },
+    "development": {
+     "term": "warehouse",
+     "excerpt": "… to rezone from A-2 (Agricultural Rural Farm District) to GI (General Industrial District) to develop a warehouse and distribution facility 10. RZ-26-0348 : Rockefeller Acquisitions, 3323 Wayne Poultry Road, Pendergrass; …",
+     "context": "unknown"
+    },
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… : Stanton Porter, Highway 332, Hoschton; 39.34 acres (Map 104/Parcel 019) Request to rezone from A-2 (Agricultural Rural Farm District) to CRC (Community Retail Commercial District) to develop …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use",
+    "data-center",
+    "budget"
+   ],
+   "dataCenterItems": [
+    {
+     "title": "Board of Commissioners Meeting",
+     "date": "2026-12-21",
+     "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1990,plainText=false)"
+    }
+   ]
+  },
   {
    "id": "952",
    "date": "2026-12-17",
@@ -1399,71 +1489,6 @@
      "term": "rezon",
      "excerpt": "… h, Jr., 749 Bolton-Gordon Road, Commerce; 5.137 acres (Map 012/Parcel 015) Request to rezone from A-2 (Agricultural Rural Farm District) to AR (Agricultural Residential District) to subdivide in …",
      "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "938",
-   "date": "2026-06-15",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners Meeting",
-   "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1900,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1900,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 10724,
-   "pdfSha256": "c8479ae236bc1b0ec18f9b0ab42db3dd3c84e65fff0552ba71e53ef225055dfe",
-   "topics": {
-    "appointment": 1,
-    "comprehensive-plan": 1,
-    "rezoning": 1,
-    "special-land-use": 1,
-    "variance": 1
-   },
-   "tags": [
-    "appointment",
-    "comprehensive-plan",
-    "rezoning",
-    "special-land-use",
-    "variance"
-   ],
-   "matchedTerms": [
-    "appoint",
-    "comprehensive plan",
-    "future land use",
-    "rezon",
-    "special exception",
-    "variance"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… (4) minutes to address the board on any item that is not listed on this agenda. 6. Reports 7. Recognitions, Appointments, and Special Items A. Jackson County Board of Library Trustees To appoint an individual to th …",
-     "context": "unknown"
-    },
-    "comprehensive-plan": {
-     "term": "future land use",
-     "excerpt": "… Parcel 009E) Request to change the Character Area Map from \"Suburban\" to \"Urban\" and keep the Future Land Use Map as \"Commercial\" B. New Business 1. SU-26-0096 : Jakob Sullins, US Highway 441 / Roy Howington …",
-     "context": "unknown"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… Allan Johnston, 1141 Bolton-Gordon Road, Commerce; 1.5 acres (Map 012/Parcel 025F) Request to rezone from A-2 (Agricultural Rural Farm District) to MH (Manufactured Housing District) to facilitate a propert …",
-     "context": "agenda-action"
-    },
-    "special-land-use": {
-     "term": "special exception",
-     "excerpt": "… for comprehensive plan amendments, rezonings, special uses, variances, administrative variances, and special exceptions, and to correct minor inconsistencies in the existing code BOC Agenda - June 15, 2026 …",
-     "context": "unknown"
-    },
-    "variance": {
-     "term": "variance",
-     "excerpt": "… cture and standardize application requirements for comprehensive plan amendments, rezonings, special uses, variances, administrative variances, and special exceptions, and to correct minor inconsistencies in t …",
-     "context": "unknown"
     }
    },
    "flags": [

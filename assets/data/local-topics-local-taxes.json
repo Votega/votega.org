@@ -68,7 +68,7 @@
    "placeType": "county",
    "region": "Coastal Georgia",
    "sourceType": "granicus",
-   "sourceUrl": "https://glynncounty.granicus.com/AgendaViewer.php?view_id=1&event_id=681",
+   "sourceUrl": "https://glynncounty.granicus.com/AgendaViewer.php?view_id=1&clip_id=1047",
    "tags": [],
    "terms": [
     "splost"
@@ -84,6 +84,9 @@
    "excerpt": "… Board approval of Commitment Change Order #001 to agreement RFP 26- 64-1514, Design Services for SPLOST IX Bundle 6 Projects (effective June 18, 2026) with Holt Consulting Company, LLC in the amount of …",
    "excerptTerm": "splost",
    "fips": "13117",
+   "followThrough": "not-in-minutes",
+   "meetingId": "464",
+   "outcomes": [],
    "placeId": "forsyth",
    "placeName": "Forsyth County",
    "placeType": "county",
@@ -442,9 +445,36 @@
    "excerpt": "… Installation Of Lighting Equipment At Theron Ussery Park, In The Amount Of $663,042.00, To Be Paid From 2025 SPLOST Funds; And For Other Lawful Purposes. (Sponsored by: Lester M. Miller, Mayor, Valerie Wynn, Mayor P …",
    "excerptTerm": "splost",
    "fips": "13021",
-   "followThrough": "no-results",
+   "followThrough": "recorded",
    "meetingId": "2607",
-   "outcomes": [],
+   "outcomes": [
+    {
+     "motions": [
+      {
+       "motion": "Approve",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 9
+      }
+     ],
+     "name": "A Resolution Of The Macon-Bibb County Commission Authorizing The Mayor To Execute An Agreement With Middle Georgia Outdoor Lighting, Inc. For The Purchase And Installation Of Lighting Equipment At Theron Ussery Park, In The Amount Of $663,042.00, To Be Paid From 2025 SPLOST Funds; And For Other…",
+     "outline": "d.",
+     "reference": null
+    },
+    {
+     "motions": [
+      {
+       "motion": "Approve",
+       "result": "passed",
+       "resultText": "Passed",
+       "yes": 9
+      }
+     ],
+     "name": "An Ordinance Of The Macon-Bibb County Commission To Amend Article Xii Of Chapter 26 Of The Macon-Bibb County Code Of Ordinances, Relating To The Community Redevelopment Tax Incentive (“Blight Tax”) Program, For The Purpose Of Amending The Ad Valorem Tax Multiplier And Remediation Discount Applied…",
+     "outline": "a.",
+     "reference": null
+    }
+   ],
    "placeId": "bibb",
    "placeName": "Macon-Bibb County",
    "placeType": "consolidated",
@@ -9433,27 +9463,6 @@
    "context": "agenda-action",
    "date": "2026-08-03",
    "docType": "agenda",
-   "excerpt": "… Justice, LLC Contract for Indigent Defense for Juveniles. Nunc Pro Tunc 8. Discuss Resolution and Referendum for Marshal's Office. 9. Discuss Southern Natural Gas Rights of Way Easement at Dundee Lake Road. V. ADJ …",
-   "excerptTerm": "referendum",
-   "fips": "13255",
-   "placeId": "spalding",
-   "placeName": "Spalding County",
-   "placeType": "county",
-   "region": "Metro Atlanta",
-   "sourceType": "ocr",
-   "sourceUrl": "https://spaldingcounty.granicus.com/AgendaViewer.php?view_id=1&event_id=918",
-   "tags": [],
-   "terms": [
-    "referendum"
-   ],
-   "vendors": []
-  },
-  {
-   "body": "Board of Commissioners",
-   "confidence": "high",
-   "context": "agenda-action",
-   "date": "2026-08-03",
-   "docType": "agenda",
    "excerpt": "Request for the Board of Commissioners to approve a Resolution requesting the Call for a Ballot Referendum to approve the imposition of a Transportation Special Purpose Local Option Sales Tax (TSPLOST); for approval of an Inte …",
    "excerptTerm": "referendum",
    "fips": "13121",
@@ -14488,9 +14497,9 @@
   "consolidatedScanned": 4,
   "countiesScanned": 59,
   "emoji": "🗳️",
-  "generatedAt": "2026-12-17T16:45:17Z",
+  "generatedAt": "2026-12-21T19:36:59Z",
   "label": "Local taxes & referenda",
-  "mentionsWithOutcomes": 42,
+  "mentionsWithOutcomes": 43,
   "placesScanned": 73,
   "placesWithMentions": 68,
   "topic": "local-taxes",

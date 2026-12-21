@@ -1,9 +1,9 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-17T16:08:22Z",
+  "generatedAt": "2026-12-21T19:01:59Z",
   "source": "Walton County (teammunicode agenda/minutes PDFs, poppler+OCR)",
   "place": "Walton County",
-  "count": 25
+  "count": 24
  },
  "summary": {
   "flags": [
@@ -13,13 +13,13 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2027-01-07",
+  "lastActivity": "2027-01-19",
   "topicTotals": {
-   "development": 10,
-   "rezoning": 14,
    "special-land-use": 6,
-   "variance": 13,
-   "contract": 11,
+   "variance": 12,
+   "development": 10,
+   "rezoning": 13,
+   "contract": 10,
    "alpr": 1,
    "appointment": 4,
    "budget": 5,
@@ -35,6 +35,17 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Board of Appeals Regular Meeting",
+    "date": "2027-01-19",
+    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Agenda-35a7821bb7024c10886be94716c0e3ea.pdf",
+    "tags": [
+     "special-land-use",
+     "variance"
+    ],
+    "excerpt": "… u - Property located at 4995 Old Highway 138 - Parcel C0530003F00 - District 3 4.4. SP26-0354 - Special Exception requesting customer contact as a home-based business – Applicant/Owner: Nicholas A Pajor – Property located a …",
+    "excerptTerm": "special exception"
+   },
    {
     "title": "Planning Commission Meeting",
     "date": "2027-01-07",
@@ -239,19 +250,9 @@
      "special-land-use",
      "variance"
     ]
-   },
-   {
-    "title": "Board of Appeals Regular Meeting",
-    "date": "2026-05-19",
-    "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Agenda-f181a3856a664a85b893a338279bf01f.pdf",
-    "tags": [
-     "variance"
-    ],
-    "excerpt": "… nce 2. APPROVAL OF MINUTES 2.1. Additions/Deletions 3. OLD BUSINESS 4. NEW BUSINESS 4.1. V26-0099- Variance to reduce lot width on 10.17 acres to create 2 buildable 5 acre lots with Lot 2 being 100’ and Lot 3 being …",
-    "excerptTerm": "variance"
    }
   ],
-  "landUseMeetings": 22,
+  "landUseMeetings": 21,
   "alprItems": [
    {
     "title": "Board of Commissioners Regular Meeting",
@@ -352,11 +353,51 @@
    }
   ],
   "budgetCitations": 5,
-  "landUseCitations": 21,
+  "landUseCitations": 20,
   "alprCitations": 1,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "21",
+   "date": "2027-01-19",
+   "body": "Board of Appeals",
+   "title": "Board of Appeals Regular Meeting",
+   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Agenda-35a7821bb7024c10886be94716c0e3ea.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Agenda-35a7821bb7024c10886be94716c0e3ea.pdf",
+   "textMethod": "pdftotext",
+   "textChars": 2097,
+   "pdfSha256": "ab91490d701ac57c0d2c5c3a169120551af789421cffb34a65dc45088627ccb1",
+   "topics": {
+    "special-land-use": 1,
+    "variance": 1
+   },
+   "tags": [
+    "special-land-use",
+    "variance"
+   ],
+   "matchedTerms": [
+    "special exception",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "special-land-use": {
+     "term": "special exception",
+     "excerpt": "… u - Property located at 4995 Old Highway 138 - Parcel C0530003F00 - District 3 4.4. SP26-0354 - Special Exception requesting customer contact as a home-based business – Applicant/Owner: Nicholas A Pajor – Property located a …",
+     "context": "agenda-action"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… ce 2. APPROVAL OF MINUTES 2.1. Additions/Deletions 3. OLD BUSINESS 4. NEW BUSINESS 4.1. V26-0340 – Variance to build a deck 5 feet in the non-buildable buffer - Applicant/Owner: Jack Banks – Property located …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "15",
    "date": "2027-01-07",
@@ -1430,94 +1471,6 @@
    "flags": [
     "land-use",
     "budget"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "14",
-   "date": "2026-05-19",
-   "body": "Board of Appeals",
-   "title": "Board of Appeals Regular Meeting",
-   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Agenda-f181a3856a664a85b893a338279bf01f.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Agenda-f181a3856a664a85b893a338279bf01f.pdf",
-   "textMethod": "pdftotext",
-   "textChars": 1641,
-   "pdfSha256": "8554df3824b6fba9078a3458224fe20b96c6973bdd0436d7d7b117ac2e9bd635",
-   "topics": {
-    "variance": 1
-   },
-   "tags": [
-    "variance"
-   ],
-   "matchedTerms": [
-    "variance"
-   ],
-   "topicExcerpts": {
-    "variance": {
-     "term": "variance",
-     "excerpt": "… nce 2. APPROVAL OF MINUTES 2.1. Additions/Deletions 3. OLD BUSINESS 4. NEW BUSINESS 4.1. V26-0099- Variance to reduce lot width on 10.17 acres to create 2 buildable 5 acre lots with Lot 2 being 100’ and Lot 3 being …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "9",
-   "date": "2026-05-07",
-   "body": "Planning Commission",
-   "title": "Planning Commission Meeting",
-   "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Agenda-0b1c76abd308478c9e9d3154ad73a631.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/waltonco-pubu/MEET-Agenda-0b1c76abd308478c9e9d3154ad73a631.pdf",
-   "textMethod": "pdftotext",
-   "textChars": 2711,
-   "pdfSha256": "aa570fcefc28c95937ce22e5d1860212a675acc1640259ec0b04f14072842ad9",
-   "topics": {
-    "contract": 1,
-    "rezoning": 1,
-    "special-land-use": 1,
-    "variance": 1
-   },
-   "tags": [
-    "contract",
-    "rezoning",
-    "special-land-use",
-    "variance"
-   ],
-   "matchedTerms": [
-    "conditional use",
-    "contract",
-    "rezon",
-    "variance"
-   ],
-   "topicExcerpts": {
-    "contract": {
-     "term": "contract",
-     "excerpt": "… .75 from R1GS to R1OSC and remove previous zoning conditions on the 74.79 acres- Applicant: Baldpates General Contracting, Walton County, GA Planning Commission Meeting 5/7/2026 …",
-     "context": "agenda-action"
-    },
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… SS 4. NEW BUSINESS 4.1. LU26-0083 & Z26-0081 – Land Use Change from Highway Corridor to Suburban and Rezone 2.10 acres from R1 to A1 to have personal outside animals – Applicant/Owner: Isidro Miranda Gonzalez – prope …",
-     "context": "agenda-action"
-    },
-    "special-land-use": {
-     "term": "conditional use",
-     "excerpt": "… 3 4.3. LU26-0100, CU26-0092, and Z26-0093 – Land Use Change from Village Center to Highway Corridor, Conditional Use for outside storage of commercial vehicles and for 3 diesel pumps; Rezone 3.21 acres on C0080006 from B2/A2 t …",
-     "context": "agenda-action"
-    },
-    "variance": {
-     "term": "variance",
-     "excerpt": "… Parcel C1770030E00 - District 4 4.2. Z26-0085 - Rezone 7.12 acres from A2 to A for an animal rescue and Variance on the setbacks - Applicant/Owner: Lisa Kario - property located at 5531 Hillview Drive - Map/Parce …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
    ],
    "dataCenterItems": []
   }
