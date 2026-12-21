@@ -104,27 +104,51 @@ jobs:
       - name: Enrich GA bills with party vote tallies
         run: python scripts/enrich_bills_with_party_votes.py assets/data/ga-bills.json assets/data/ga-member-votes.json assets/data/ga-members.json
 
-      - name: Commit and push generated data
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f assets/data/ga-bills.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Update Georgia legislative bill data"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - generated data was NOT committed"
-              exit 1
-            fi
-          fi
+      - name: Commit generated data
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/ga-bills.json
+          message: Update Georgia legislative bill data
+
+      # Split sponsorship out of the monolithic bill file into a ~4KB shared index +
+      # per-member slices (median ~12KB), so the Sponsored Legislation tab on a
+      # legislator profile stops fetching all 6.9MB of ga-bills.json to render one
+      # member's rows. Must run in the SAME job that rewrote ga-bills.json: the slices
+      # are derived from its sponsors[], so leaving them to a separate trigger is how
+      # they would go stale against it. Derived from the just-committed file joined
+      # with ga-members.json for the roster check. See scripts/build_sponsorship_slices.py.
+      - name: Build per-member sponsorship slices
+        run: python scripts/build_sponsorship_slices.py
+
+      - name: Commit per-member sponsorship slices
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/ga-sponsorship-index.json assets/data/ga-sponsorship
+          message: Rebuild per-member sponsorship slices
+
+      # ga-bills.html reads a slim list index + per-bill detail shards instead of the
+      # whole ga-bills.json (issue #624). Derived from the file committed above, and run in
+      # the SAME job that rewrote it so the index cannot go stale against it. The index
+      # drops metadata.partyTallyEnrichedAt, so a run where only that stamp moved rebuilds
+      # byte-identical files and commits nothing. See scripts/build_ga_bills_index.py.
+      - name: Build GA bills list index and detail shards
+        run: python scripts/build_ga_bills_index.py
+
+      - name: Commit GA bills list index and detail shards
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/ga-bills-index.json assets/data/ga-bill-details
+          message: Rebuild GA bills list index and detail shards
+
+      # The ONE push of this job (tech-debt F35): every step above committed locally, so
+      # a failure anywhere before this point leaves main untouched, and the report and the
+      # sibling publish below never describe or ship data main does not have. A rejected
+      # push is retried after a rebase.
+      - name: Push generated data
+        uses: ./.github/actions/commit-data
+        with:
+          push: 'true'
+          failure-label: this run's generated data (bills, sponsorship slices, index)
 
       # After the commit, not before: the report describes a record that has
       # already shipped. One issue, refreshed in place, so the history of
@@ -151,66 +175,6 @@ jobs:
           else
             echo "Creating tracking issue"
             gh issue create --title "$ISSUE_TITLE" --body-file "$report"
-          fi
-
-      # Split sponsorship out of the monolithic bill file into a ~4KB shared index +
-      # per-member slices (median ~12KB), so the Sponsored Legislation tab on a
-      # legislator profile stops fetching all 6.9MB of ga-bills.json to render one
-      # member's rows. Must run in the SAME job that rewrote ga-bills.json: the slices
-      # are derived from its sponsors[], so leaving them to a separate trigger is how
-      # they would go stale against it. Derived from the just-committed file joined
-      # with ga-members.json for the roster check. See scripts/build_sponsorship_slices.py.
-      - name: Build per-member sponsorship slices
-        run: python scripts/build_sponsorship_slices.py
-
-      - name: Commit per-member sponsorship slices
-        run: |
-          set -e
-          git add -A assets/data/ga-sponsorship-index.json assets/data/ga-sponsorship
-          if git diff --cached --quiet; then
-            echo "No changes to sponsorship slices"
-          else
-            git commit -m "Rebuild per-member sponsorship slices"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - sponsorship slices were NOT committed"
-              exit 1
-            fi
-          fi
-
-      # ga-bills.html reads a slim list index + per-bill detail shards instead of the
-      # whole ga-bills.json (issue #624). Derived from the file committed above, and run in
-      # the SAME job that rewrote it so the index cannot go stale against it. The index
-      # drops metadata.partyTallyEnrichedAt, so a run where only that stamp moved rebuilds
-      # byte-identical files and commits nothing. See scripts/build_ga_bills_index.py.
-      - name: Build GA bills list index and detail shards
-        run: python scripts/build_ga_bills_index.py
-
-      - name: Commit GA bills list index and detail shards
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A assets/data/ga-bills-index.json assets/data/ga-bill-details
-          if git diff --cached --quiet; then
-            echo "No changes to the bills index"
-          else
-            git commit -m "Rebuild GA bills list index and detail shards"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - bills index was NOT committed"
-              exit 1
-            fi
           fi
 
       # Publish inline so this scheduled update propagates to ga-legislation. The
@@ -247,7 +211,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: unpushed-ga-bills
-          path: assets/data/ga-bills.json
+          path: |
+            assets/data/ga-bills.json
+            assets/data/ga-bills-index.json
+            assets/data/ga-bill-details
+            assets/data/ga-sponsorship-index.json
+            assets/data/ga-sponsorship
           if-no-files-found: ignore
           retention-days: 14
 
