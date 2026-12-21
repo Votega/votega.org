@@ -100,34 +100,13 @@ jobs:
           python scripts/check_ga_vote_status.py assets/data/ga-member-votes.json \
             --session "$session" --warn-only
 
-      - name: Commit and push generated data
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f assets/data/ga-member-votes.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          elif python scripts/only_keys_changed.py assets/data/ga-member-votes.json metadata.generatedAt; then
-            # Only the generatedAt timestamp moved — committing would add a
-            # near-full ~15 MB revision for no real change. Revert and skip.
-            # See CODEBASE-REVIEW-2026-08-18.md finding 5.6.
-            echo "Only metadata.generatedAt changed — skipping redundant commit"
-            git restore --staged assets/data/ga-member-votes.json
-            git checkout -- assets/data/ga-member-votes.json
-          else
-            git commit -m "Update Georgia legislative vote data"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - generated data was NOT committed"
-              exit 1
-            fi
-          fi
+      - name: Commit generated data (pushed once, after the scorecard)
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/ga-member-votes.json
+          message: Update Georgia legislative vote data
+          ignore-file: assets/data/ga-member-votes.json
+          ignore-keys: metadata.generatedAt
 
       # After the commit, not before: the report describes a record that has
       # already shipped. One issue, refreshed in place, so the history of thin
@@ -165,53 +144,21 @@ jobs:
         run: python scripts/build_member_votes_slices.py
 
       - name: Commit per-member vote slices
-        run: |
-          set -e
-          git add -A assets/data/ga-votes-index.json assets/data/ga-votes
-          if git diff --cached --quiet; then
-            echo "No changes to vote slices"
-          else
-            git commit -m "Rebuild per-member vote slices"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - vote slices were NOT committed"
-              exit 1
-            fi
-          fi
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/ga-votes-index.json assets/data/ga-votes
+          message: Rebuild per-member vote slices
 
       - name: Enrich GA bills with party vote tallies
         run: python scripts/enrich_bills_with_party_votes.py assets/data/ga-bills.json assets/data/ga-member-votes.json assets/data/ga-members.json
 
       - name: Commit enriched GA bills data
-        run: |
-          set -e
-          git add -f assets/data/ga-bills.json
-          if git diff --cached --quiet; then
-            echo "No changes to ga-bills.json"
-          elif python scripts/only_keys_changed.py assets/data/ga-bills.json metadata.partyTallyEnrichedAt; then
-            # Same guard as the votes file above: this ~9 MB file also carries a
-            # per-run timestamp (partyTallyEnrichedAt). See finding 5.6.
-            echo "Only partyTallyEnrichedAt changed — skipping redundant commit"
-            git restore --staged assets/data/ga-bills.json
-            git checkout -- assets/data/ga-bills.json
-          else
-            git commit -m "Enrich GA bills with party vote tallies"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - generated data was NOT committed"
-              exit 1
-            fi
-          fi
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/ga-bills.json
+          message: Enrich GA bills with party vote tallies
+          ignore-file: assets/data/ga-bills.json
+          ignore-keys: metadata.partyTallyEnrichedAt
 
       # ga-bills.html reads a slim list index + per-bill detail shards instead of the
       # whole ga-bills.json (issue #624). Derived from the file committed above, and run in
@@ -222,26 +169,37 @@ jobs:
         run: python scripts/build_ga_bills_index.py
 
       - name: Commit GA bills list index and detail shards
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A assets/data/ga-bills-index.json assets/data/ga-bill-details
-          if git diff --cached --quiet; then
-            echo "No changes to the bills index"
-          else
-            git commit -m "Rebuild GA bills list index and detail shards"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - bills index was NOT committed"
-              exit 1
-            fi
-          fi
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/ga-bills-index.json assets/data/ga-bill-details
+          message: Rebuild GA bills list index and detail shards
+
+      # Derived scorecard: party-unity + participation per legislator, computed from the
+      # freshly generated ga-member-votes.json joined with the committed ga-members.json.
+      # Built here (not in its own workflow) because it depends on the vote data this job
+      # just rewrote, and the GITHUB_TOKEN commit above won't trigger a separate on:push
+      # workflow (see project_sibling_publish_trigger_gotcha).
+      - name: Generate voting scorecard
+        run: python scripts/generate_party_unity.py
+
+      - name: Commit voting scorecard
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/ga-party-unity.json
+          message: Update GA legislator voting scorecard
+          ignore-file: assets/data/ga-party-unity.json
+          ignore-keys: metadata.generatedAt
+
+      # The ONE push of this job (tech-debt F35, #623): every step above committed
+      # locally, so a failure anywhere before this point leaves main untouched, and the
+      # data is never half-published (votes without their slices, bills without their
+      # index). The sibling publishes follow the push on purpose, so a sibling repo never
+      # shows data that main does not have. A rejected push is retried after a rebase.
+      - name: Push generated data
+        uses: ./.github/actions/commit-data
+        with:
+          push: 'true'
+          failure-label: this run's generated data (votes, slices, bills, index, scorecard)
 
       # This job also rewrites ga-bills.json (the enrichment above), so publish it to
       # ga-legislation here too — same inline-publish reasoning as update-ga-bills.yml:
@@ -262,38 +220,6 @@ jobs:
         env:
           GA_LEGISLATORS_TOKEN: ${{ secrets.GA_LEGISLATORS_TOKEN }}
         run: python3 scripts/publish_ga_legislators.py votes
-
-      # Derived scorecard: party-unity + participation per legislator, computed from the
-      # freshly generated ga-member-votes.json joined with the committed ga-members.json.
-      # Built here (not in its own workflow) because it depends on the vote data this job
-      # just rewrote, and the GITHUB_TOKEN commit above won't trigger a separate on:push
-      # workflow (see project_sibling_publish_trigger_gotcha).
-      - name: Generate voting scorecard
-        run: python scripts/generate_party_unity.py
-
-      - name: Commit voting scorecard
-        run: |
-          set -e
-          git add -f assets/data/ga-party-unity.json
-          if git diff --cached --quiet; then
-            echo "No changes to ga-party-unity.json"
-          elif python scripts/only_keys_changed.py assets/data/ga-party-unity.json metadata.generatedAt; then
-            echo "Only metadata.generatedAt changed — skipping redundant commit"
-            git restore --staged assets/data/ga-party-unity.json
-            git checkout -- assets/data/ga-party-unity.json
-          else
-            git commit -m "Update GA legislator voting scorecard"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - scorecard was NOT committed"
-              exit 1
-            fi
-          fi
 
       # Mirror the derived scorecard to the sibling repo alongside the raw votes it came
       # from (sessions/<biennium>/scorecard.{json,csv,schema.json} + scorecard-latest.json).
@@ -325,6 +251,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: unpushed-ga-member-votes
-          path: assets/data/ga-member-votes.json
+          path: |
+            assets/data/ga-member-votes.json
+            assets/data/ga-votes-index.json
+            assets/data/ga-votes
+            assets/data/ga-bills.json
+            assets/data/ga-bills-index.json
+            assets/data/ga-bill-details
+            assets/data/ga-party-unity.json
           if-no-files-found: ignore
           retention-days: 14
