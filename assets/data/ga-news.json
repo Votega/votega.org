@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-21T00:02:11.232524+00:00",
+    "generatedAt": "2026-12-21T09:54:35.785394+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,20 +24,27 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 123,
+    "count": 124,
     "windowDays": 45,
-    "entityTagged": 75,
+    "entityTagged": 76,
     "topicCounts": {
-      "elections": 30,
+      "elections": 31,
       "courts": 18,
       "healthcare": 12,
       "ethics": 5,
       "education": 10,
-      "budget": 8
+      "budget": 7
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000335": {
+      "name": "Keisha Lance Bottoms",
+      "url": null,
+      "candidateIds": [
+        "challenger-keisha-bottoms-gov-2026"
+      ]
+    },
     "vg-ga-p-000466": {
       "name": "David Dillie",
       "url": null,
@@ -107,13 +114,6 @@
       "url": null,
       "candidateIds": [
         "ga-house-103-2026-d-1"
-      ]
-    },
-    "vg-ga-p-000335": {
-      "name": "Keisha Lance Bottoms",
-      "url": null,
-      "candidateIds": [
-        "challenger-keisha-bottoms-gov-2026"
       ]
     },
     "vg-ga-p-000261": {
@@ -205,6 +205,30 @@
   },
   "mergedEntities": {},
   "items": [
+    {
+      "id": "8647b456a4a7",
+      "title": "Bottoms reaffirms pledge to pause data centers as Georgia advocates press for action",
+      "url": "https://georgiarecorder.com/2026/12/21/bottoms-reaffirms-pledge-to-pause-data-centers-as-georgia-advocates-press-for-action/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-21T09:00:17+00:00",
+      "snippet": "Georgia lawmakers convening next month face mounting pressure to rein in the rapid expansion of energy-hungry data centers. While Gov.-elect Keisha Lance Bottoms campaigned heavily on enacting a state",
+      "entityIds": [
+        "vg-ga-p-000335"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "52da032fd28f",
+      "title": "Gallery: Visual journalist documents 2026 across Coastal Georgia",
+      "url": "https://thecurrentga.org/2026/12/21/gallery-visual-journalist-documents-2026-across-coastal-georgia/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-21T05:36:00+00:00",
+      "snippet": "Visual journalist Justin Taylor shares a collection of photographs captured during a 3,500-mile journey across Coastal Georgia throughout 2026.\nThe Current is an inclusive nonprofit, non-partisan news",
+      "entityIds": [],
+      "topics": []
+    },
     {
       "id": "000deeebadd0",
       "title": "Effingham Superior Court hears another challenge to Dillie’s candidacy",
@@ -563,18 +587,6 @@
       ],
       "topics": [
         "healthcare"
-      ]
-    },
-    {
-      "id": "cc45140c8341",
-      "title": "Taxes, 911 system among top concerns for county leaders",
-      "url": "https://thecurrentga.org/2026/12/16/taxes-911-system-among-top-concerns-for-county-leaders/",
-      "source": "The Current GA",
-      "publishedAt": "2026-12-16T17:59:05+00:00",
-      "snippet": "The Association County Commissioners of Georgia will ask lawmakers to fund upgrades to the state's outdated 911 system and address discrepancies regarding local option sales taxes and utility franchis",
-      "entityIds": [],
-      "topics": [
-        "budget"
       ]
     },
     {
