@@ -1,0 +1,89 @@
+name: Commit generated data
+description: >
+  Stage generated files, skip a commit whose only change is a run timestamp, and commit
+  locally. With push: 'true' it also pushes everything committed so far, retrying on a
+  race with another job. A job can commit after each step and push once at the end, so a
+  failure part-way leaves the branch untouched (tech-debt F35, issue #623).
+
+inputs:
+  paths:
+    description: Space-separated paths to stage (git add -f -A). Leave empty with push-only.
+    required: false
+    default: ''
+  message:
+    description: Commit message. Required when paths is set.
+    required: false
+    default: ''
+  ignore-file:
+    description: A JSON file in paths whose only-timestamp changes are not worth a commit.
+    required: false
+    default: ''
+  ignore-keys:
+    description: Space-separated dotted keys of ignore-file that may change without a commit.
+    required: false
+    default: ''
+  push:
+    description: "'true' to push after committing (also pushes earlier local commits)."
+    required: false
+    default: 'false'
+  failure-label:
+    description: Names what was lost in the error when the push fails.
+    required: false
+    default: generated data
+
+runs:
+  using: composite
+  steps:
+    - name: Commit and/or push
+      shell: bash
+      env:
+        PATHS: ${{ inputs.paths }}
+        MESSAGE: ${{ inputs.message }}
+        IGNORE_FILE: ${{ inputs.ignore-file }}
+        IGNORE_KEYS: ${{ inputs.ignore-keys }}
+        PUSH: ${{ inputs.push }}
+        LABEL: ${{ inputs.failure-label }}
+        SCRIPTS: ${{ github.workspace }}/scripts
+      run: |
+        set -e
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+
+        if [ -n "$PATHS" ]; then
+          # Word-splitting is intended: PATHS is a space-separated list of repo paths.
+          # shellcheck disable=SC2086
+          git add -f -A $PATHS
+          if git diff --cached --quiet; then
+            echo "No changes to commit for: $PATHS"
+          elif [ -n "$IGNORE_FILE" ] && python "$SCRIPTS/only_keys_changed.py" "$IGNORE_FILE" $IGNORE_KEYS; then
+            # Only a per-run timestamp moved; a commit would add a near-full revision of
+            # a large file for no real change (CODEBASE-REVIEW-2026-08-18.md finding 5.6).
+            echo "Only $IGNORE_KEYS changed in $IGNORE_FILE - skipping redundant commit"
+            git restore --staged -- $PATHS
+            git checkout -- $IGNORE_FILE
+          else
+            git commit -m "$MESSAGE"
+          fi
+        fi
+
+        if [ "$PUSH" = "true" ]; then
+          # Skip only when git positively says there is nothing ahead; if the count cannot
+          # be read (shallow checkout without the ref), push anyway.
+          if ahead=$(git rev-list --count origin/main..HEAD 2>/dev/null) && [ "$ahead" = "0" ]; then
+            echo "Nothing to push"
+            exit 0
+          fi
+          pushed=0
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push; then pushed=1; break; fi
+            # A failed rebase leaves the tree mid-rebase; the next attempt (and any later
+            # step) must start from a clean branch.
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed, retrying..."
+            sleep 5
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "::error::Push failed after 3 attempts - $LABEL was NOT committed"
+            exit 1
+          fi
+        fi
