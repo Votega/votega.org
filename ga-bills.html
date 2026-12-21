@@ -501,16 +501,16 @@ breadcrumb:
   </div>
 
   <div class="bills-status-bar" id="statusPills">
-    <button class="bills-status-btn active" data-status="">All</button>
-    <button class="bills-status-btn" data-status="signed">Signed</button>
-    <button class="bills-status-btn" data-status="vetoed">Vetoed</button>
-    <button class="bills-status-btn" data-status="pending">Sent to Governor</button>
-    <button class="bills-status-btn" data-status="passed">Passed</button>
-    <button class="bills-status-btn" data-status="progress">In progress</button>
-    <button class="bills-status-btn" data-status="stalled">Stalled</button>
-    <button class="bills-status-btn" data-status="committee">In committee</button>
-    <button class="bills-status-btn" data-status="died">Died in committee</button>
-    <button class="bills-status-btn" data-status="failed">Failed</button>
+    <button class="bills-status-btn active" data-status="" aria-pressed="true">All</button>
+    <button class="bills-status-btn" data-status="signed" aria-pressed="false">Signed</button>
+    <button class="bills-status-btn" data-status="vetoed" aria-pressed="false">Vetoed</button>
+    <button class="bills-status-btn" data-status="pending" aria-pressed="false">Sent to Governor</button>
+    <button class="bills-status-btn" data-status="passed" aria-pressed="false">Passed</button>
+    <button class="bills-status-btn" data-status="progress" aria-pressed="false">In progress</button>
+    <button class="bills-status-btn" data-status="stalled" aria-pressed="false">Stalled</button>
+    <button class="bills-status-btn" data-status="committee" aria-pressed="false">In committee</button>
+    <button class="bills-status-btn" data-status="died" aria-pressed="false">Died in committee</button>
+    <button class="bills-status-btn" data-status="failed" aria-pressed="false">Failed</button>
     <button class="bills-status-btn" id="partyLineToggle" style="margin-left:auto;" aria-pressed="false">&#9889; Party-line votes only</button>
   </div>
 
@@ -1088,7 +1088,7 @@ breadcrumb:
 
     const anchorId = billAnchorId(bill);
     return '<div class="bill-card" id="' + anchorId + '">'
-      + '<div class="bill-card-header" onclick="toggleBill(\'' + anchorId + '\')" aria-expanded="false">'
+      + '<div class="bill-card-header" role="button" tabindex="0" aria-expanded="false" aria-controls="' + anchorId + '-detail">'
       + '<div class="bill-top-row">'
       + '<div style="flex:1">'
       + '<div class="bill-id-status">'
@@ -1111,10 +1111,25 @@ breadcrumb:
       + '</div>'
       + '</div>'
       + (bill._full
-          ? '<div class="bill-detail">' + detailInnerHtml(bill) + '</div>'
-          : '<div class="bill-detail" data-pending="1"></div>')
+          ? '<div class="bill-detail" id="' + anchorId + '-detail">' + detailInnerHtml(bill) + '</div>'
+          : '<div class="bill-detail" id="' + anchorId + '-detail" data-pending="1"></div>')
       + '</div>';
   }
+
+  // Cards open from the mouse or the keyboard: one delegated handler on the list instead of
+  // an inline onclick per card (audit A-1/S-2). The header is role=button + tabindex=0, so
+  // Enter and Space activate it.
+  elList.addEventListener('click', function (e) {
+    const hdr = e.target.closest('.bill-card-header');
+    if (hdr && hdr.parentNode.id) window.toggleBill(hdr.parentNode.id);
+  });
+  elList.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const hdr = e.target.closest('.bill-card-header');
+    if (!hdr || e.target !== hdr || !hdr.parentNode.id) return;
+    e.preventDefault();               // Space would otherwise scroll the page
+    window.toggleBill(hdr.parentNode.id);
+  });
 
   // ── Toggle card expand ────────────────────────────────────────────────────
   window.toggleBill = function (anchorId) {
@@ -1454,8 +1469,9 @@ breadcrumb:
       return;
     }
 
-    document.querySelectorAll('#statusPills .bills-status-btn:not(#partyLineToggle)').forEach(function (b) { b.classList.remove('active'); });
+    document.querySelectorAll('#statusPills .bills-status-btn:not(#partyLineToggle)').forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
     btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
     statusFilter = btn.dataset.status;
     applyFilters();
     window.vgTrack && window.vgTrack('bills_filter', { control: 'status', value: btn.dataset.status || 'all' });
@@ -1662,7 +1678,7 @@ breadcrumb:
     statusFilter = '';
     partyLineOnly = false;
     document.querySelectorAll('.bills-tab').forEach(function (b) { b.classList.toggle('active', b.dataset.chamber === ''); });
-    document.querySelectorAll('#statusPills .bills-status-btn:not(#partyLineToggle)').forEach(function (b) { b.classList.toggle('active', b.dataset.status === ''); });
+    document.querySelectorAll('#statusPills .bills-status-btn:not(#partyLineToggle)').forEach(function (b) { b.classList.toggle('active', b.dataset.status === ''); b.setAttribute('aria-pressed', b.dataset.status === '' ? 'true' : 'false'); });
     document.getElementById('partyLineToggle').classList.remove('active');
     document.getElementById('partyLineToggle').setAttribute('aria-pressed', 'false');
   }

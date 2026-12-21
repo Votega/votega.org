@@ -79,6 +79,14 @@ a:hover,
 a:focus {
   color: var(--hover-col);
 }
+/* Links inside running text are told apart from the words around them by more than colour:
+   the link colour has only 2.37:1 against body text, short of WCAG 1.4.1's 3:1 (UI/UX review
+   A-3). Class-less links in paragraphs and in plain (class-less) lists only, so cards, buttons,
+   tabs, tag and post lists, nav and breadcrumbs keep their own styling. */
+main :is(p, ul:not([class]) > li, ol:not([class]) > li):not(.breadcrumbs *) a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 blockquote {
   color: var(--mid-col);
   font-style: italic;
