@@ -1,0 +1,68 @@
+{
+  "about": "The last federal veto list read from senate.gov, kept so an outage cannot look like \"no vetoes\". Written by scripts/watch_vetoes.py, only when the list or its availability changes.",
+  "source": "https://www.senate.gov/legislative/vetoes/TrumpDJ2.xml",
+  "vetoes": [
+    {
+      "congress": 119,
+      "type": "hr",
+      "number": "185",
+      "title": "Epstein Files Transparency Act II",
+      "vetoed": "2026-12-16",
+      "pocket": false,
+      "message": "H.Doc. 119-216",
+      "messageUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc216/pdf/CDOC-119hdoc216.pdf",
+      "chambers": {
+        "House": {
+          "outcome": "overridden",
+          "date": "2026-12-17",
+          "yea": 415,
+          "nay": 5
+        },
+        "Senate": {
+          "outcome": "overridden",
+          "date": "2026-12-17",
+          "yea": 98,
+          "nay": 1
+        }
+      }
+    },
+    {
+      "congress": 119,
+      "type": "hr",
+      "number": "504",
+      "title": "Miccosukee Reserved Area Amendments Act",
+      "vetoed": "2025-12-29",
+      "pocket": false,
+      "message": "H.Doc. 119-120",
+      "messageUrl": "https://www.govinfo.gov/content/pkg/CREC-2026-01-02/pdf/CREC-2026-01-02-house.pdf",
+      "chambers": {
+        "House": {
+          "outcome": "sustained",
+          "date": "2026-01-08",
+          "yea": 236,
+          "nay": 188
+        }
+      }
+    },
+    {
+      "congress": 119,
+      "type": "hr",
+      "number": "131",
+      "title": "Finish the Arkansas Valley Conduit Act",
+      "vetoed": "2025-12-29",
+      "pocket": false,
+      "message": "H.Doc. 119-119",
+      "messageUrl": "https://www.govinfo.gov/content/pkg/CREC-2026-01-02/pdf/CREC-2026-01-02-house.pdf",
+      "chambers": {
+        "House": {
+          "outcome": "sustained",
+          "date": "2026-01-08",
+          "yea": 248,
+          "nay": 177
+        }
+      }
+    }
+  ],
+  "failingSince": null,
+  "error": null
+}
