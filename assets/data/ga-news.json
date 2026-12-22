@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-22T09:42:19.637475+00:00",
+    "generatedAt": "2026-12-22T18:30:43.850376+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -26,27 +26,32 @@
     ],
     "count": 125,
     "windowDays": 45,
-    "entityTagged": 77,
+    "entityTagged": 76,
     "topicCounts": {
-      "healthcare": 13,
-      "education": 11,
-      "elections": 29,
+      "elections": 30,
+      "budget": 7,
+      "healthcare": 12,
       "courts": 17,
       "ethics": 5,
-      "budget": 6
+      "education": 10
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
-    "vg-ga-p-000264": {
-      "name": "Jon Ossoff",
-      "url": null,
-      "bioguideId": "O000174"
-    },
     "vg-ga-p-000263": {
       "name": "Raphael G. Warnock",
       "url": null,
       "bioguideId": "W000790"
+    },
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
+    },
+    "vg-ga-p-000264": {
+      "name": "Jon Ossoff",
+      "url": null,
+      "bioguideId": "O000174"
     },
     "vg-ga-p-000335": {
       "name": "Keisha Lance Bottoms",
@@ -86,11 +91,6 @@
       "candidateIds": [
         "ga-house-3-2026-r-1"
       ]
-    },
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
-      "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000039": {
       "name": "Chris Carr",
@@ -197,6 +197,64 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "3d4dc868104f",
+      "title": "Warnock Unveils Plan to Get Dark Money Out of Politics",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-unveils-plan-to-get-dark-money-out-of-politics/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2026-12-22T17:09:22+00:00",
+      "snippet": "Today, Senator Warnock announced a series of policy proposals to increase transparency in campaign financing and address the influence of dark money in politics Senator Warnock is renewing his push to",
+      "entityIds": [
+        "vg-ga-p-000263"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "263ee1862020",
+      "title": "After 70 years of civil rights organizing, the SCLC looks to a new generation",
+      "url": "https://www.gpb.org/news/2026/12/22/after-70-years-of-civil-rights-organizing-the-sclc-looks-new-generation",
+      "source": "GPB News",
+      "publishedAt": "2026-12-22T15:33:00+00:00",
+      "snippet": "The Atlanta-based Southern Christian Leadership Conference announced its plans for the organization's 70th anniversary.",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "6cbfe46e56ed",
+      "title": "GPB morning headlines for December 22, 2026",
+      "url": "https://www.gpb.org/news/2026/12/22/gpb-morning-headlines-for-december-22-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-22T13:46:31+00:00",
+      "snippet": "The National Weather Service says a strong weather system will approach Georgia Wednesday; Georgia lawmakers are gearing up to hear budget requests come January. That includes asks to bolster state he",
+      "entityIds": [],
+      "topics": [
+        "budget"
+      ]
+    },
+    {
+      "id": "82c7d28a691d",
+      "title": "Georgia clinics prepare for changes to prescription drug program that could limit access",
+      "url": "https://www.gpb.org/news/2026/12/22/georgia-clinics-prepare-for-changes-prescription-drug-program-could-limit-access",
+      "source": "GPB News",
+      "publishedAt": "2026-12-22T13:02:00+00:00",
+      "snippet": "Since the 1990s, the 340B Drug Pricing Program has required companies to sell prescriptions drugs at deep discounts. That's about to change.",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "e8d8952a7a4e",
+      "title": "Gov. Kemp Announces $4.4 Million Invested in Five Community Site Development Projects",
+      "url": "https://gov.georgia.gov/press-releases/2026-12-22/gov-kemp-announces-44-million-invested-five-community-site-development",
+      "source": "Gov. Brian Kemp (press)",
+      "publishedAt": "2026-12-22T12:00:00+00:00",
+      "snippet": "ATLANTA – Governor Brian P. Kemp today announced the fifth round of grants from the Rural Site Development Initiative (RSDI) within the OneGeorgia Authority, totaling $4.4 million for five local proje",
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
+      "topics": []
+    },
+    {
       "id": "2cdd5e09e51a",
       "title": "Ossoff calls on RFK Jr. to fill empty CDC roles, citing record high measles cases",
       "url": "https://georgiarecorder.com/2026/12/21/ossoff-calls-on-rfk-jr-to-fill-empty-cdc-roles-citing-record-high-measles-cases/",
@@ -208,30 +266,6 @@
       ],
       "topics": [
         "healthcare"
-      ]
-    },
-    {
-      "id": "4adfb31453ba",
-      "title": "Georgia Today: Storms this week; Ossoff calls for CDC rehires; Holiday season and heart disease",
-      "url": "https://www.gpb.org/news/2026/12/21/georgia-today-storms-week-ossoff-calls-for-cdc-rehires-holiday-season-and-heart",
-      "source": "GPB News",
-      "publishedAt": "2026-12-21T21:11:00+00:00",
-      "snippet": "On the Dec. 21 edition: Significant storms are expected to hit Georgia this week; Georgia U.S. Sen. Jon Ossoff calls for the rehiring of CDC staff; and the food we eat during the holiday season may ca",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": []
-    },
-    {
-      "id": "d04ab8c50486",
-      "title": "Rudolph isn't the only deer that glows, according to University of Georgia researchers",
-      "url": "https://www.gpb.org/news/2026/12/21/rudolph-isnt-the-only-deer-glows-according-university-of-georgia-researchers",
-      "source": "GPB News",
-      "publishedAt": "2026-12-21T20:52:00+00:00",
-      "snippet": "Research from the University of Georgia suggests that reindeer named Rudolph aren’t the only deer that glow in the dark.",
-      "entityIds": [],
-      "topics": [
-        "education"
       ]
     },
     {
@@ -833,18 +867,6 @@
       "topics": [
         "elections"
       ]
-    },
-    {
-      "id": "8b4ae13c622e",
-      "title": "ICYMI: Warnock Legislation to Protect Military Benefits for Surviving Spouses Passes Senate",
-      "url": "https://www.warnock.senate.gov/newsroom/press-releases/icymi-warnock-legislation-to-protect-military-benefits-for-surviving-spouses-passes-senate/",
-      "source": "Sen. Raphael Warnock (press)",
-      "publishedAt": "2026-12-14T21:31:10+00:00",
-      "snippet": "Last week, Senators Reverend Raphael Warnock and Jerry Moran’s bipartisan Love Lives On Act passed the U.S. Senate as part of the Major Richard Star Take Care of America’s Veterans Act The legislation",
-      "entityIds": [
-        "vg-ga-p-000263"
-      ],
-      "topics": []
     },
     {
       "id": "9e69cb108930",
@@ -1720,30 +1742,6 @@
       "entityIds": [],
       "topics": [
         "budget"
-      ]
-    },
-    {
-      "id": "d2900164325f",
-      "title": "Gov. Kemp: HDI America Invests $47 Million in Candler County",
-      "url": "https://gov.georgia.gov/press-releases/2026-11-17/gov-kemp-hdi-america-invests-47-million-candler-county",
-      "source": "Gov. Brian Kemp (press)",
-      "publishedAt": "2026-11-17T12:00:00+00:00",
-      "snippet": "MUNICH – Governor Brian P. Kemp today announced that HDI America plans to invest $47 million in a new manufacturing facility in Candler County, creating 185 new jobs over the next several years.",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
-      "topics": []
-    },
-    {
-      "id": "9a263b80641c",
-      "title": "Georgia begins construction on new psychiatric hospital for prisoners",
-      "url": "https://georgiarecorder.com/2026/11/17/georgia-begins-construction-on-new-forensic-psychiatric-hospital-for-prisoners/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-11-17T10:00:21+00:00",
-      "snippet": "Georgia has officially broken ground on a new $409 million forensic psychiatric hospital — the first to be built in more than 50 years — aimed at serving the more than 800 Georgians who are currently ",
-      "entityIds": [],
-      "topics": [
-        "healthcare"
       ]
     },
     {
