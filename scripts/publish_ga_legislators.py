@@ -985,7 +985,7 @@ def assert_archive_paths(artifacts, slug):
 
 
 def refuse_if_published(slug, overwrite):
-    """The Contents API PUT silently replaces a file that exists. Re-publishing a closed
+    """Publishing silently replaces a file that exists. Re-publishing a closed
     biennium is rarely intended, so require --overwrite when its votes.json is already
     there. Only checks when a token is set (a dry run writes to disk, not the repo)."""
     token = os.environ.get(TOKEN_ENV)
