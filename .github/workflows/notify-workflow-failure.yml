@@ -66,15 +66,46 @@ on:
 
 permissions:
   issues: write
+  actions: read   # list a cancelled run's jobs
+  checks: read    # read their annotations, to tell a timeout from a manual cancel
 
 jobs:
   open-or-update-issue:
-    if: contains(fromJSON('["failure", "timed_out"]'), github.event.workflow_run.conclusion)
+    # A job that hits its `timeout-minutes` ends the run as "cancelled", not
+    # "timed_out", so cancelled runs come in too and the first step sorts them.
+    if: contains(fromJSON('["failure", "timed_out", "cancelled"]'), github.event.workflow_run.conclusion)
     runs-on: ubuntu-24.04  # pinned through the 2026 general — see RECURRING-TASKS.md
     timeout-minutes: 10
 
     steps:
+      # Someone cancelling a run, or a newer run replacing it, is not a failure.
+      # Only a timeout leaves the "exceeded the maximum execution time" annotation.
+      - name: Decide whether this run needs an issue
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          report=true
+          if [ "$CONCLUSION" = "cancelled" ]; then
+            report=false
+            jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
+              --jq '.jobs[] | select(.conclusion == "cancelled") | .id')
+            for job in $jobs; do
+              notes=$(gh api "repos/$GH_REPO/check-runs/$job/annotations" --jq '.[].message')
+              if grep -q 'exceeded the maximum execution time' <<< "$notes"; then
+                report=true
+              fi
+            done
+          fi
+          echo "Run $RUN_ID ended as $CONCLUSION; report=$report"
+          echo "report=$report" >> "$GITHUB_OUTPUT"
+
       - name: Open or update a deduplicated failure issue
+        if: steps.check.outputs.report == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}

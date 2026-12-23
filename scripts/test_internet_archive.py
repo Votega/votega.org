@@ -167,12 +167,47 @@ def enricher_cases(tmp):
     check('no keys: no mirror, no download', (E.enrich_order(o, 2026), 'iaUrl' in o), (False, False))
 
 
+def time_budget_cases(tmp):
+    """A run that reaches its budget keeps what it finished and leaves the rest."""
+    E = load_enricher({'IA_ACCESS_KEY': '', 'IA_SECRET_KEY': '', 'EO_ENRICH_ARCHIVE': '0'})
+    E.OUTPUT_DIR = tmp
+    E.TEXT_DIR = os.path.join(tmp, 'eo-text')
+    E.download_pdf = lambda url: b'%PDF-1.4 order'
+    E.extract_text = lambda pdf: ('text', 'fake')
+    clock = [0]
+    real = E.time.monotonic
+
+    def tick():
+        clock[0] += 1
+        return clock[0]
+
+    path = os.path.join(tmp, 'ga-executive-orders-2026.json')
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump({'orders': [{'number': n, 'url': f'https://gov.georgia.gov/{n}'}
+                              for n in ('a', 'b', 'c')]}, f)
+
+    def hashed():
+        with open(path, encoding='utf-8') as f:
+            return ['sha256' in o for o in json.load(f)['orders']]
+
+    try:
+        E.time.monotonic = tick
+        E.enrich_year(2026, deadline=3)
+        check('budget reached: finished orders are saved', hashed(), [True, True, False])
+        E.enrich_year(2026)
+        check('next run finishes the rest', hashed(), [True, True, True])
+    finally:
+        E.time.monotonic = real
+
+
 def main():
     import tempfile
     upload_cases()
     spn2_cases()
     with tempfile.TemporaryDirectory() as tmp:
         enricher_cases(tmp)
+    with tempfile.TemporaryDirectory() as tmp:
+        time_budget_cases(tmp)
     if failures:
         print(f"\n{len(failures)} failure(s)")
         sys.exit(1)

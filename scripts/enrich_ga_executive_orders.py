@@ -87,6 +87,22 @@ _MIRROR_RETRY_NULLS = _MIRROR_MODE == 'retry'
 _IA_ITEM_PREFIX = os.environ.get('EO_IA_ITEM_PREFIX', 'votega-ga-executive-orders')
 
 
+def _env_float(name, default):
+    try:
+        return float(os.environ.get(name) or default)
+    except ValueError:
+        return float(default)
+
+
+# Time budget for the whole run, in seconds (0 = none). Results are written once
+# per year, after its loop, so a job killed at its timeout loses everything and
+# the next run starts over: a batch too big for one run then never lands. That
+# happened on 2026-12-22, when 148 orders were posted at once. Past the budget no
+# further order is started; the rest keep their missing keys, which is what makes
+# a later run pick them up.
+_TIME_BUDGET = _env_float('EO_TIME_BUDGET', 0)
+
+
 class _Mirror:
     uploads_left = int(os.environ.get('EO_IA_MAX_UPLOADS') or 100)
     consecutive_fails = 0
@@ -137,13 +153,6 @@ _PDF_HEADERS = {
     'User-Agent': 'votega.org/1.0 (executive-orders-enricher)',
     'Accept':     'application/pdf',
 }
-
-def _env_float(name, default):
-    try:
-        return float(os.environ.get(name) or default)
-    except ValueError:
-        return float(default)
-
 
 # Circuit breaker: when archive.org is genuinely unreachable (CI runner IPs are
 # refused/timed out, or an outage), keep failing fast instead of burning tens of
@@ -497,8 +506,21 @@ def _write_text(pdf, tpath, number):
 
 # ── Per-year driver ───────────────────────────────────────────────────────────
 
-def enrich_year(year):
-    """Enrich every order for one year. Returns True if the JSON file changed."""
+def _needs_work(order, year):
+    """True if the order still lacks its hash, text or first archive attempt."""
+    if not order.get('url') or not order.get('number'):
+        return False
+    return ('sha256' not in order
+            or not os.path.exists(text_path(year, order['number']))
+            or (_ARCHIVE_ENABLED and 'archiveUrl' not in order))
+
+
+def enrich_year(year, deadline=None):
+    """Enrich every order for one year. Returns True if the JSON file changed.
+
+    `deadline` is a time.monotonic() value; once it passes, the remaining orders
+    are left for a later run and what is done so far is still written.
+    """
     path = os.path.join(OUTPUT_DIR, f"ga-executive-orders-{year}.json")
     if not os.path.exists(path):
         print(f"  {year}: no data file — skipping")
@@ -510,7 +532,12 @@ def enrich_year(year):
     print(f"Enriching {len(orders)} order(s) for {year}...")
 
     changed = 0
-    for order in orders:
+    for i, order in enumerate(orders):
+        if deadline is not None and time.monotonic() >= deadline:
+            left = sum(_needs_work(o, year) for o in orders[i:])
+            print(f"  Time budget used up: {left} order(s) still to enrich for {year}; "
+                  "saving progress, a later run continues")
+            break
         try:
             if enrich_order(order, year):
                 changed += 1
@@ -529,8 +556,9 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     years = parse_years(argv)
     any_change = False
+    deadline = time.monotonic() + _TIME_BUDGET if _TIME_BUDGET > 0 else None
     for year in years:
-        if enrich_year(year):
+        if enrich_year(year, deadline):
             any_change = True
     print("Enrichment complete." + ("" if any_change else " No JSON changes."))
 
