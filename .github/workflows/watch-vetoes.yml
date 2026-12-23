@@ -41,21 +41,9 @@ jobs:
           python scripts/watch_vetoes.py --apply | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Commit the veto list if it changed
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -f docs/veto-watch.json ]; then git add docs/veto-watch.json; fi
-          if git diff --cached --quiet; then
-            echo "No change"
-            exit 0
-          fi
-          git commit -m "Veto watch: the federal veto list changed"
-          for attempt in 1 2 3; do
-            if git pull --rebase origin main && git push; then exit 0; fi
-            echo "Push attempt $attempt failed, retrying..."
-            git rebase --abort 2>/dev/null || true
-            sleep 5
-          done
-          echo "::error::Push failed after 3 attempts - docs/veto-watch.json was NOT committed"
-          exit 1
+        uses: ./.github/actions/commit-data
+        with:
+          optional-paths: docs/veto-watch.json
+          message: "Veto watch: the federal veto list changed"
+          push: 'true'
+          failure-label: docs/veto-watch.json

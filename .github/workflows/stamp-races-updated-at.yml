@@ -42,27 +42,13 @@ jobs:
           echo "Comparing against $BASE"
           python3 scripts/stamp_races_updated_at.py --base "$BASE"
 
+      # A GITHUB_TOKEN bot commit does not re-trigger this on:push workflow, so
+      # this cannot loop; even if it did, the stamp-only commit is not a content
+      # change, so the next run would be a no-op.
       - name: Commit and push if the stamp changed
-        run: |
-          set -e
-          if git diff --quiet -- assets/data/races.json; then
-            echo "updatedAt already current — nothing to commit"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/data/races.json
-          git commit -m "Stamp races.json updatedAt"
-          # A GITHUB_TOKEN bot commit does not re-trigger this on:push workflow, so
-          # this cannot loop; even if it did, the stamp-only commit is not a content
-          # change, so the next run would be a no-op.
-          pushed=0
-          for attempt in 1 2 3; do
-            if git pull --rebase origin main && git push; then pushed=1; break; fi
-            echo "Push attempt $attempt failed, retrying..."
-            sleep 5
-          done
-          if [ "$pushed" -ne 1 ]; then
-            echo "::error::Push failed after 3 attempts - updatedAt was NOT corrected"
-            exit 1
-          fi
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/races.json
+          message: Stamp races.json updatedAt
+          push: 'true'
+          failure-label: the corrected updatedAt

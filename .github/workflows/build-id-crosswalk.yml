@@ -52,39 +52,21 @@ jobs:
         id: validate
         run: python scripts/validate_id_crosswalk.py --report-out "$RUNNER_TEMP/id-crosswalk-changes.md"
 
+      # A weekly run that moved only the timestamp says nothing, so it is not
+      # committed. The ledger is strict-paths: it is append-only, so a minted vgId is
+      # always material even though it is a different file from the one whose keys
+      # are ignored.
       - name: Commit and push
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f assets/data/id-crosswalk.json assets/data/id-crosswalk-ledger.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          elif git diff --cached --quiet -- assets/data/id-crosswalk-ledger.json \
-               && python scripts/only_keys_changed.py assets/data/id-crosswalk.json \
-                    metadata.generatedAt; then
-            # Nothing was assigned and the crosswalk moved only its timestamp, so
-            # committing would add a revision of a ~1.7k-line file that says
-            # nothing. This runs weekly, so without the guard the history fills
-            # with empty Sundays. The ledger is checked FIRST and separately: it
-            # is append-only, so a minted vgId is always material even though it
-            # is a different file from the one whose keys we are blanking.
-            echo "Only metadata.generatedAt changed - skipping redundant commit"
-            git restore --staged assets/data/id-crosswalk.json assets/data/id-crosswalk-ledger.json
-            git checkout -- assets/data/id-crosswalk.json assets/data/id-crosswalk-ledger.json
-          else
-            git commit -m "Update ID crosswalk"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - generated data was NOT committed"
-              exit 1
-            fi
-          fi
+        uses: ./.github/actions/commit-data
+        with:
+          paths: >-
+            assets/data/id-crosswalk.json
+            assets/data/id-crosswalk-ledger.json
+          message: Update ID crosswalk
+          ignore-file: assets/data/id-crosswalk.json
+          ignore-keys: metadata.generatedAt
+          strict-paths: assets/data/id-crosswalk-ledger.json
+          push: 'true'
 
       # After the commit: the report describes a record that has already shipped.
       # One issue, refreshed in place; weekly, so the comment is unconditional.

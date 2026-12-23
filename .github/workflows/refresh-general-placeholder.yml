@@ -100,26 +100,12 @@ jobs:
 
       - name: Commit and push the refreshed preview
         if: steps.generate.outputs.results_loaded != 'true'
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f _data/election_results/ga-general-2026-results.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Refresh general-election ballot preview from races.json"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - refreshed preview was NOT committed"
-              exit 1
-            fi
-          fi
+        uses: ./.github/actions/commit-data
+        with:
+          paths: _data/election_results/ga-general-2026-results.json
+          message: Refresh general-election ballot preview from races.json
+          push: 'true'
+          failure-label: refreshed preview
 
       # After the commit: the report describes a preview that has already
       # shipped. One issue, refreshed in place; because this runs daily and on

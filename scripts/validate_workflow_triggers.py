@@ -75,6 +75,10 @@ NOTIFIER = WORKFLOWS / "notify-workflow-failure.yml"
 # `git add assets/data/y-*.json assets/data/dir` both count.
 GIT_ADD = re.compile(r"git\s+add\s+(?:-f\s+)?(?P<paths>[^\n;&|]+)")
 
+# The shared commit step. Its `paths` and `optional-paths` inputs are the other way a
+# workflow adds files; a workflow using it has no `git add` line of its own.
+COMMIT_ACTION = "./.github/actions/commit-data"
+
 
 def workflow_files():
     return sorted(WORKFLOWS.glob("*.yml")) + sorted(WORKFLOWS.glob("*.yaml"))
@@ -103,6 +107,10 @@ def committed_paths(path, doc):
                     if token.startswith("-"):
                         continue
                     written.add(token.strip("'\""))
+            if step.get("uses") == COMMIT_ACTION:
+                inputs = step.get("with") or {}
+                for key in ("paths", "optional-paths"):
+                    written.update((inputs.get(key) or "").split())
     return written
 
 

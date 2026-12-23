@@ -48,35 +48,26 @@ jobs:
         if: steps.window.outputs.active == 'true'
         run: python scripts/watch_ga_soap_rollover.py | tee "$RUNNER_TEMP/watch.txt"
 
-      - name: Commit and push the log
-        id: commit
+      - name: Prepare the commit message
+        id: message
         if: steps.window.outputs.active == 'true'
         run: |
           set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/ga-soap-rollover-watch.json
-          if git diff --cached --quiet; then
-            echo "No change"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git commit -m "SOAP rollover watch: $(grep CHANGED "$RUNNER_TEMP/watch.txt" | head -1)"
-          pushed=0
-          for attempt in 1 2 3; do
-            if git pull --rebase origin main && git push; then pushed=1; break; fi
-            echo "Push attempt $attempt failed, retrying..."
-            sleep 5
-          done
-          if [ "$pushed" -ne 1 ]; then
-            echo "::error::Push failed after 3 attempts - the log was NOT committed"
-            exit 1
-          fi
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "message=SOAP rollover watch: $(grep CHANGED "$RUNNER_TEMP/watch.txt" | head -1)" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push the log
+        id: commit
+        if: steps.window.outputs.active == 'true'
+        uses: ./.github/actions/commit-data
+        with:
+          paths: docs/ga-soap-rollover-watch.json
+          message: ${{ steps.message.outputs.message }}
+          push: 'true'
+          failure-label: the log
 
       # A comment on one issue is the notification: watchers get an email per change.
       - name: Report the change
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.committed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_TITLE: "legis.ga.gov SOAP: new biennium watch"

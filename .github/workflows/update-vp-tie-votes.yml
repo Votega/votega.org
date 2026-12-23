@@ -56,26 +56,11 @@ jobs:
             $ALLOW_COLLAPSE
 
       - name: Commit and push generated data
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f assets/data/vp-tie-votes.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Update VP tie-breaking vote data"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - generated data was NOT committed"
-              exit 1
-            fi
-          fi
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/vp-tie-votes.json
+          message: Update VP tie-breaking vote data
+          push: 'true'
 
       - name: Report what changed
         run: |
