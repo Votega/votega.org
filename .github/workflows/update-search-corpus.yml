@@ -68,30 +68,13 @@ jobs:
           python scripts/validate_search_corpus.py assets/data/search-entities.json             --baseline-ref HEAD             --report-out "$RUNNER_TEMP/search-corpus-changes.md"
 
       - name: Commit and push generated data
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f assets/data/search-entities.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          elif python scripts/only_keys_changed.py assets/data/search-entities.json metadata.generatedAt; then
-            echo "Only metadata.generatedAt changed — skipping redundant commit"
-            git restore --staged assets/data/search-entities.json
-            git checkout -- assets/data/search-entities.json
-          else
-            git commit -m "Update site search index"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - generated data was NOT committed"
-              exit 1
-            fi
-          fi
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/search-entities.json
+          message: Update site search index
+          ignore-file: assets/data/search-entities.json
+          ignore-keys: metadata.generatedAt
+          push: 'true'
 
       # After the commit, not before: the report describes an index that has
       # already shipped. One issue, refreshed in place. The body is rewritten

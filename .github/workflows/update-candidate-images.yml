@@ -56,26 +56,14 @@ jobs:
           python scripts/validate_candidate_images.py assets/data/candidate-image-cache.json             --baseline-ref HEAD             --report-out "$RUNNER_TEMP/candidate-images-changes.md"
 
       - name: Commit and push cached portraits
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f assets/img/candidates assets/data/candidate-image-cache.json
-          if git diff --cached --quiet; then
-            echo "No new portraits to commit"
-          else
-            git commit -m "Cache government candidate portraits"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - portraits were NOT committed"
-              exit 1
-            fi
-          fi
+        uses: ./.github/actions/commit-data
+        with:
+          paths: >-
+            assets/img/candidates
+            assets/data/candidate-image-cache.json
+          message: Cache government candidate portraits
+          push: 'true'
+          failure-label: portraits
 
       # After the commit: the report describes a cache that has already shipped.
       # One issue, refreshed in place.

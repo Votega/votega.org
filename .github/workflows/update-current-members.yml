@@ -100,38 +100,29 @@ jobs:
             --baseline-ref HEAD \
             --report-out "$RUNNER_TEMP/federal-members-changes.md"
 
-      - name: Commit and push generated data
-        id: commit
+      # Did this run open a new Congress? Compared against HEAD, so it must run before
+      # the commit, with the same committed_congress() the generator uses, so a
+      # roster that predates metadata.congress still resolves via the index.
+      - name: Check for a Congress turnover
+        id: turnover
         run: |
           set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          # federal-congresses/: a mid-term departure's snapshot, written by this run
-          # (lib/federal_pages.snapshot_departed); otherwise unchanged.
-          git add -f assets/data/current-members.json \
-                     assets/data/federal-sponsorship-index.json \
-                     assets/data/federal-sponsorship \
-                     assets/data/federal-congresses
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
-            # Did this run open a new Congress? Compared against HEAD before the
-            # commit, with the same committed_congress() the generator uses, so a
-            # roster that predates metadata.congress still resolves via the index.
-            turnover=$(python3 scripts/federal_turnover_committed.py)
-            echo "turnover=$turnover" >> "$GITHUB_OUTPUT"
-            git commit -m "Update current Congress member data (members, leadership, GA delegation sponsorship)"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - generated data was NOT committed"
-              exit 1
-            fi
-          fi
+          turnover=$(python3 scripts/federal_turnover_committed.py)
+          echo "turnover=$turnover" >> "$GITHUB_OUTPUT"
+
+      # federal-congresses/: a mid-term departure's snapshot, written by this run
+      # (lib/federal_pages.snapshot_departed); otherwise unchanged.
+      - name: Commit and push generated data
+        id: commit
+        uses: ./.github/actions/commit-data
+        with:
+          paths: >-
+            assets/data/current-members.json
+            assets/data/federal-sponsorship-index.json
+            assets/data/federal-sponsorship
+            assets/data/federal-congresses
+          message: Update current Congress member data (members, leadership, GA delegation sponsorship)
+          push: 'true'
 
       # A turnover commit brings the new Congress's members (GA's newcomers among
       # them), but their per-member vote slices are built only by the weekly votes
@@ -142,7 +133,7 @@ jobs:
       # has its own final-freeze gate, so the operator's freeze_confirmed is passed
       # through rather than re-asked.
       - name: Dispatch the votes run after a Congress turnover
-        if: steps.commit.outputs.turnover == 'true'
+        if: steps.commit.outputs.committed == 'true' && steps.turnover.outputs.turnover == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FREEZE_CONFIRMED: ${{ inputs.freeze_confirmed && 'true' || 'false' }}

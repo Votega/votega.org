@@ -95,35 +95,22 @@ jobs:
           for y in $EO_YEARS; do files+=("assets/data/ga-executive-orders-${y}.json"); done
           python scripts/validate_ga_executive_orders.py "${files[@]}"             --baseline-ref HEAD             --report-out "$RUNNER_TEMP/ga-executive-orders-changes.md"
 
-      - name: Commit if changed
+      - name: Prepare the commit
+        id: message
         run: |
           set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
           mkdir -p assets/data/eo-text
-          # A brand-new year has no file until its first order, and `git add` of a
-          # missing path is fatal -- so only add the year file when it exists.
-          for y in $EO_YEARS; do
-            if [ -f "assets/data/ga-executive-orders-${y}.json" ]; then
-              git add "assets/data/ga-executive-orders-${y}.json"
-            fi
-          done
-          git add assets/data/eo-text
-          if git diff --cached --quiet; then
-            echo "No new executive orders"
-          else
-            git commit -m "Update GA executive orders ${EO_YEARS// /, } ($(date -u '+%Y-%m-%d'))"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - generated data was NOT committed"
-              exit 1
-            fi
-          fi
+          echo "message=Update GA executive orders ${EO_YEARS// /, } ($(date -u '+%Y-%m-%d'))" >> "$GITHUB_OUTPUT"
+
+      # A brand-new year has no file until its first order, so the year files are
+      # optional-paths: staged only when they exist.
+      - name: Commit if changed
+        uses: ./.github/actions/commit-data
+        with:
+          paths: assets/data/eo-text
+          optional-paths: assets/data/ga-executive-orders-*.json
+          message: ${{ steps.message.outputs.message }}
+          push: 'true'
 
       # After the commit, not before: the report describes data that has already
       # shipped. One issue, refreshed in place. This job runs TWICE daily, so the

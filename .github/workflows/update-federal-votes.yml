@@ -118,54 +118,27 @@ jobs:
             assets/data/federal-member-votes.json \
             assets/data/current-members.json
 
+      # The run-scoped counters move on every run by design (an incremental run
+      # fetches a handful, a full refresh ~1,600), so they are ignored alongside
+      # the timestamp: without them a quiet week would still commit a full
+      # revision of the monolith, the index and all 16 slices. The nominee file
+      # keeps its own stamp when its lists are unchanged, so a change to it is a
+      # real one (strict-paths).
       - name: Commit and push generated data
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f assets/data/federal-member-votes.json \
-                     assets/data/federal-en-bloc-nominees.json \
-                     assets/data/federal-votes-index.json \
-                     assets/data/federal-votes \
-                     assets/data/federal-votes-keyvotes.json \
-                     assets/data/federal-party-unity.json
-          # The run-scoped counters move on every run by design (an incremental run
-          # fetches a handful, a full refresh ~1,600), so they are listed alongside
-          # the timestamp: without them a quiet week would still commit a full
-          # revision of the monolith, the index and all 16 slices. The nominee file
-          # keeps its own stamp when its lists are unchanged, so a staged change to
-          # it is a real one.
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          elif git diff --cached --quiet -- assets/data/federal-en-bloc-nominees.json \
-               && python scripts/only_keys_changed.py assets/data/federal-member-votes.json \
-                 metadata.generatedAt metadata.rollCallsFetchedThisRun metadata.updateMode; then
-            echo "Only run-scoped metadata changed — skipping redundant commit"
-            git restore --staged assets/data/federal-member-votes.json \
-                                 assets/data/federal-en-bloc-nominees.json \
-                                 assets/data/federal-votes-index.json \
-                                 assets/data/federal-votes \
-                                 assets/data/federal-votes-keyvotes.json \
-                                 assets/data/federal-party-unity.json
-            git checkout -- assets/data/federal-member-votes.json \
-                            assets/data/federal-en-bloc-nominees.json \
-                            assets/data/federal-votes-index.json \
-                            assets/data/federal-votes \
-                            assets/data/federal-votes-keyvotes.json \
-                            assets/data/federal-party-unity.json
-          else
-            git commit -m "Update federal legislative vote data (GA delegation)"
-            pushed=0
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying..."
-              sleep 5
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::Push failed after 3 attempts - generated data was NOT committed"
-              exit 1
-            fi
-          fi
+        uses: ./.github/actions/commit-data
+        with:
+          paths: >-
+            assets/data/federal-member-votes.json
+            assets/data/federal-en-bloc-nominees.json
+            assets/data/federal-votes-index.json
+            assets/data/federal-votes
+            assets/data/federal-votes-keyvotes.json
+            assets/data/federal-party-unity.json
+          message: Update federal legislative vote data (GA delegation)
+          ignore-file: assets/data/federal-member-votes.json
+          ignore-keys: metadata.generatedAt metadata.rollCallsFetchedThisRun metadata.updateMode
+          strict-paths: assets/data/federal-en-bloc-nominees.json
+          push: 'true'
 
       # Published from here, not left to publish-federal-delegation-to-ga-federal-legislators.yml's
       # `paths` trigger: that trigger watches a file this workflow writes, and
