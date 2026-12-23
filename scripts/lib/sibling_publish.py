@@ -1,8 +1,8 @@
 """Shared helper for publishing generated artifacts to a sibling GitHub repo.
 
 Each `publish_*_*.py` generator builds an in-memory dict of {remote_path: bytes} and
-hands it here. With the repo's token env var set, every artifact is PUT via the GitHub
-Contents API; without it, the script runs as a DRY RUN, writing the artifacts under
+hands it here. With the repo's token env var set, the changed artifacts are pushed as one
+commit via the GitHub Git Data API; without it, the script runs as a DRY RUN, writing the artifacts under
 $OUT_DIR (default ./out) so the generators can be exercised locally.
 
 Keeping this in one place means every sibling-repo publisher shares identical, tested
@@ -22,16 +22,15 @@ import time
 import urllib.error
 import urllib.request
 
-# Retry the GitHub Contents API on transient failures only, per the project's
+# Retry the GitHub API on transient failures only, per the project's
 # retry convention (CLAUDE.md): HTTP 429 and 5xx are retryable; 4xx (e.g. 404,
 # 422) are not and propagate immediately. Without this, a single transient 500
-# from the API aborts a multi-file publish partway through — and since LICENSE
-# and NOTICE.md are appended last, a mid-run failure would leave them unwritten.
+# from the API aborts the whole publish.
 _RETRYABLE_STATUSES = frozenset({429, 500, 502, 503, 504})
 _MAX_ATTEMPTS = 5
 # urlopen has no timeout by default, so one stalled connection hung the publish for
 # as long as the job was allowed to run. Per-socket-operation, not total: generous
-# enough for a multi-MB contents-API PUT.
+# enough for a multi-MB blob upload.
 _TIMEOUT_SECONDS = 120
 
 
@@ -253,9 +252,9 @@ def build_json(obj):
 #     not a convention, it is a collision.
 #   * ga-races-elections has two publishers and no index at all.
 #   * A publisher cannot merge itself into a shared index without a lost update.
-#     _put_content reads the SHA then PUTs, and its 409/422 retry RE-READS THE
-#     SHA AND OVERWRITES rather than re-merging — so two overlapping runs would
-#     silently drop one publisher's entry. Concurrency groups are per-workflow
+#     _publish writes whole files, and when the branch moves under it, it rebuilds
+#     the commit with THE SAME BYTES rather than re-merging — so two overlapping
+#     runs would silently drop one publisher's entry. Concurrency groups are per-workflow
 #     and do not protect two different workflows from each other.
 #   * Listing another dataset's paths statically cannot carry its FRESHNESS. A
 #     repo index stamped with the publishing job's own clock tells a consumer
@@ -425,57 +424,92 @@ def _blob_sha(data):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def _put_content(url, remote_path, data, headers):
-    """PUT one file, creating or updating it. Fetches the existing sha first.
-
-    Retries once on 409/422 by re-fetching the sha: the Contents API is eventually
-    consistent, so a create can 422 ("sha wasn't supplied") when a stale read missed
-    an existing file, and an update can 409 when the sha moved between read and write.
-    Re-reading the sha and retrying resolves both. Returns None without writing when
-    the file already holds exactly these bytes: the Contents API commits an
-    identical PUT anyway, which made about 10 empty commits per sibling repo a day. On a fatal error the API's own
-    JSON message is printed, since "Unprocessable Entity" alone is undiagnosable.
-    """
-    for attempt in range(2):
-        body = {
-            "message": f"Publish {remote_path} from votega.org",
-            "content": base64.b64encode(data).decode(),
-        }
-        sha = _get_sha(url, headers)
-        if sha and sha == _blob_sha(data):
-            return None
-        if sha:
-            body["sha"] = sha
-        req = urllib.request.Request(
-            url, data=json.dumps(body).encode(), method="PUT", headers=headers
-        )
-        try:
-            return json.loads(_urlopen_retry(req))
-        except urllib.error.HTTPError as e:
-            if e.code in (409, 422) and attempt == 0:
-                continue  # stale/missing sha — re-read and retry once
-            detail = ""
-            try:
-                detail = " — " + e.read().decode("utf-8", "replace").strip()
-            except Exception:
-                pass
-            print(f"  FAILED {remote_path}: HTTP {e.code}{detail}")
-            raise
+def _api(method, url, headers, body=None):
+    """One GitHub API call, returning the parsed JSON. Retries via _urlopen_retry."""
+    data = None if body is None else json.dumps(body).encode()
+    req = urllib.request.Request(url, data=data, method=method, headers=headers)
+    return json.loads(_urlopen_retry(req))
 
 
 def _publish(repo, artifacts, token):
+    """Publish every changed artifact to `repo`'s default branch in ONE commit.
+
+    Uses the Git Data API (blobs, tree, commit, ref update). Nothing is visible to a
+    consumer until the final ref update, so a failure partway through leaves the repo
+    exactly as it was rather than with JSON, CSV, schema and manifest out of step.
+    Like the per-file upsert it replaced, paths not in `artifacts` are left alone.
+
+    Files already holding these bytes are left out, and when none differ no commit is
+    made. If another publisher moves the branch first, the ref update is refused (it
+    is never forced) and the commit is rebuilt on the new head.
+    """
     headers = {
         "Authorization": f"token {token}",
         "Accept": "application/vnd.github.v3+json",
         "Content-Type": "application/json",
     }
-    for remote_path, data in artifacts.items():
-        url = f"https://api.github.com/repos/{repo}/contents/{remote_path}"
-        result = _put_content(url, remote_path, data, headers)
-        if result is None:
-            print(f"  unchanged {remote_path}")
-        else:
-            print(f"  published {remote_path}: {result['commit']['sha'][:9]}")
+    api = f"https://api.github.com/repos/{repo}"
+    try:
+        branch = _api("GET", api, headers)["default_branch"]
+        uploaded = set()
+        for attempt in range(_MAX_ATTEMPTS):
+            head = _api("GET", f"{api}/git/ref/heads/{branch}", headers)["object"]["sha"]
+            base = _api("GET", f"{api}/git/commits/{head}", headers)["tree"]["sha"]
+            # A truncated listing only means some unchanged files are sent again; the
+            # tree comparison below still prevents an empty commit.
+            listing = _api("GET", f"{api}/git/trees/{base}?recursive=1", headers)
+            current = {e["path"]: e for e in listing["tree"] if e["type"] == "blob"}
+            changed = {path: _blob_sha(data) for path, data in artifacts.items()
+                       if current.get(path, {}).get("sha") != _blob_sha(data)}
+            if not changed:
+                break
+            for path, sha in changed.items():
+                if sha not in uploaded:
+                    _api("POST", f"{api}/git/blobs", headers, {
+                        "content": base64.b64encode(artifacts[path]).decode(),
+                        "encoding": "base64"})
+                    uploaded.add(sha)
+            tree = _api("POST", f"{api}/git/trees", headers, {
+                "base_tree": base,
+                "tree": [{"path": path, "type": "blob", "sha": sha,
+                          "mode": current.get(path, {}).get("mode", "100644")}
+                         for path, sha in changed.items()]})["sha"]
+            if tree == base:
+                changed = {}
+                break
+            commit = _api("POST", f"{api}/git/commits", headers, {
+                "message": _commit_message(changed), "tree": tree, "parents": [head]})["sha"]
+            try:
+                _api("PATCH", f"{api}/git/refs/heads/{branch}", headers,
+                     {"sha": commit, "force": False})
+            except urllib.error.HTTPError as e:
+                if e.code not in (409, 422) or attempt == _MAX_ATTEMPTS - 1:
+                    raise
+                time.sleep(2 ** attempt)  # the branch moved; rebuild on the new head
+                continue
+            break
+    except urllib.error.HTTPError as e:
+        detail = ""
+        try:
+            detail = " — " + e.read().decode("utf-8", "replace").strip()
+        except Exception:
+            pass
+        print(f"  FAILED publishing to {repo}: HTTP {e.code} {e.url}{detail}")
+        raise
+
+    for path in artifacts:
+        print(f"  {'published' if path in changed else 'unchanged'} {path}")
+    if changed:
+        print(f"  {len(changed)} file(s) in one commit: {commit[:9]}")
+
+
+def _commit_message(paths):
+    if len(paths) == 1:
+        return f"Publish {next(iter(paths))} from votega.org"
+    listing = "\n".join(sorted(paths)[:50])
+    if len(paths) > 50:
+        listing += f"\n... and {len(paths) - 50} more"
+    return f"Publish {len(paths)} files from votega.org\n\n{listing}"
 
 
 def _dry_run(artifacts, out_dir):
@@ -523,7 +557,7 @@ def publish_or_dry_run(repo, artifacts, token_env, validate=None):
         if in_ci and out_dir is None:
             raise RuntimeError(
                 f"refusing to dry-run in CI: {token_env} is empty. This publisher "
-                f"pushes to {repo} via the GitHub Contents API and needs the token. "
+                f"pushes to {repo} via the GitHub API and needs the token. "
                 f"Set the {token_env} secret on this repository, or set OUT_DIR to "
                 f"write artifacts to disk on purpose."
             )

@@ -13,8 +13,8 @@ county can reskin its website at any time. Millage changes once a year, when DOR
 posts a new workbook, and rebuilding it means re-downloading ~14MB of
 spreadsheets. Bolting it on would do that ~100 times a year for nothing.
 
-Splitting is safe because lib.sibling_publish._publish PUTs each artifact path
-through the GitHub Contents API individually — it is an upsert, not a tree
+Splitting is safe because lib.sibling_publish._publish commits only the artifact
+paths it is given, on top of the existing tree — it is an upsert, not a tree
 replace — so this publisher touches only the paths it names and leaves the
 agenda-mention data alone. For the same reason it must NOT write `latest.json`:
 that index belongs to the mentions publisher. Instead this publisher writes its

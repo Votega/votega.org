@@ -11,9 +11,9 @@ run's freshness and applied it to monthly data.
 What is pinned, and why:
   * NO PUBLISHER DESCRIBES ANOTHER'S DATA. Each writes only its own
     data/<dataset>/manifest.json. A shared, merged index is impossible to write
-    safely: _put_content reads the SHA then PUTs, and its 409/422 retry re-reads
-    the SHA and OVERWRITES rather than re-merging, so two overlapping runs would
-    silently drop one publisher's entry.
+    safely: _publish writes whole files, and when the branch moves under it, it
+    commits the same bytes again rather than re-merging, so two overlapping runs
+    would silently drop one publisher's entry.
   * CO-TENANT PUBLISHERS SHARE NO PATH except LICENSE and NOTICE.md, which are
     byte-identical by design. Any other overlap means one job clobbers the other.
   * generatedAt IS THE DATA'S OWN TIMESTAMP and is required.

@@ -1013,8 +1013,8 @@ meaning as a bills pointer and is untouched.
 that one runs twice weekly, because a county can reskin its site any time.
 Millage changes once a year and rebuilding it costs a 14MB download, so bolting
 it on would do that ~100 times a year for nothing. Splitting is safe because
-`lib.sibling_publish._publish` PUTs each artifact path through the Contents API
-individually — an upsert, not a tree replace — so the millage job leaves the
+`lib.sibling_publish._publish` commits only the artifact paths it is given, on top
+of the existing tree — an upsert, not a tree replace — so the millage job leaves the
 agenda-mention data untouched. It therefore must **not** write `latest.json`,
 which the mentions publisher owns; that index lists the millage paths statically
 instead, since they are stable whichever job ran last.
