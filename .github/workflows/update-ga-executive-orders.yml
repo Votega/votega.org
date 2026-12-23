@@ -62,6 +62,10 @@ jobs:
           # also uploaded to an account-owned item (iaUrl). Unset, nothing changes.
           IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
           IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+          # 20 of the job's 30 minutes. A big batch then lands over several runs
+          # instead of timing out with nothing committed.
+          EO_TIME_BUDGET: '1200'
+          PYTHONUNBUFFERED: '1'   # so a killed run still shows how far it got
         run: python scripts/enrich_ga_executive_orders.py
 
       # Two tiers, and the split is the point. Tier 1 is the file against ITSELF --
