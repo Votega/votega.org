@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-22T18:30:43.850376+00:00",
+    "generatedAt": "2026-12-23T00:53:22.296340+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,47 +24,56 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 125,
+    "count": 130,
     "windowDays": 45,
-    "entityTagged": 76,
+    "entityTagged": 77,
     "topicCounts": {
-      "elections": 30,
-      "budget": 7,
+      "education": 11,
       "healthcare": 12,
-      "courts": 17,
-      "ethics": 5,
-      "education": 10
+      "elections": 33,
+      "courts": 20,
+      "budget": 8,
+      "ethics": 4
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000466": {
+      "name": "David Dillie",
+      "url": null,
+      "candidateIds": [
+        "ga-house-161-2026-d-1"
+      ]
+    },
+    "vg-ga-p-000014": {
+      "name": "Bill Hitchens",
+      "url": null,
+      "ocdPersonId": "ocd-person/4a9ef816-9130-4510-a19e-3124e3f2aeed",
+      "rosterId": "ocd-person/4a9ef816-9130-4510-a19e-3124e3f2aeed",
+      "candidateIds": [
+        "ga-house-161-2026-r-1"
+      ]
+    },
     "vg-ga-p-000263": {
       "name": "Raphael G. Warnock",
       "url": null,
       "bioguideId": "W000790"
-    },
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
-      "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000264": {
       "name": "Jon Ossoff",
       "url": null,
       "bioguideId": "O000174"
     },
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
+    },
     "vg-ga-p-000335": {
       "name": "Keisha Lance Bottoms",
       "url": null,
       "candidateIds": [
         "challenger-keisha-bottoms-gov-2026"
-      ]
-    },
-    "vg-ga-p-000466": {
-      "name": "David Dillie",
-      "url": null,
-      "candidateIds": [
-        "ga-house-161-2026-d-1"
       ]
     },
     "vg-ga-p-000262": {
@@ -197,6 +206,97 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "1b58e71414f2",
+      "title": "Brief, positive, and emotionally charged interactions can help people connect",
+      "url": "https://www.gpb.org/news/2026/12/22/brief-positive-and-emotionally-charged-interactions-can-help-people-connect",
+      "source": "GPB News",
+      "publishedAt": "2026-12-22T21:50:00+00:00",
+      "snippet": "A researcher with the University of Georgia defines evanescent interactions as brief moments when “strangers exchange gestures that create a ‘spark’ between them.”",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
+      "id": "e5455d46eb23",
+      "title": "More Georgians poised to gain Medicaid coverage, but feds deny request for extra funds",
+      "url": "https://georgiarecorder.com/2026/12/22/more-georgians-poised-to-gain-medicaid-coverage-but-feds-deny-request-for-extra-funds/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-22T21:36:01+00:00",
+      "snippet": "The federal government has denied Georgia’s request to increase the federal share of funding for Gov. Brian Kemp’s Pathways to Coverage Medicaid health insurance program for the working poor when it r",
+      "entityIds": [],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "46cbc62c0112",
+      "title": "Georgia judge overturns victory of Democratic state House candidate after eligibility challenge",
+      "url": "https://www.gpb.org/news/2026/12/22/georgia-judge-overturns-victory-of-democratic-state-house-candidate-after",
+      "source": "GPB News",
+      "publishedAt": "2026-12-22T21:19:24+00:00",
+      "snippet": "A Georgia judge has overturned the election of a Democratic state House candidate and declared the Republican incumbent the only qualified candidate. A judge ruled Tuesday that David Dillie is ineligi",
+      "entityIds": [
+        "vg-ga-p-000466"
+      ],
+      "topics": [
+        "elections",
+        "courts"
+      ]
+    },
+    {
+      "id": "8516f05804f8",
+      "title": "GPB evening headlines for December 22, 2026",
+      "url": "https://www.gpb.org/news/2026/12/22/gpb-evening-headlines-for-december-22-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-22T21:09:32+00:00",
+      "snippet": "Georgia lawmakers are gearing up to hear budget requests come January. Holiday traffic builds as a storm approaches Georgia.",
+      "entityIds": [],
+      "topics": [
+        "budget"
+      ]
+    },
+    {
+      "id": "d634494fecb0",
+      "title": "Democratic victory in Savannah-area House seat overturned by Effingham County judge",
+      "url": "https://georgiarecorder.com/2026/12/22/democratic-victory-in-savannah-area-house-seat-overturned-by-effingham-county-judge/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-22T20:57:57+00:00",
+      "snippet": "An Effingham County Superior Court judge has invalidated a Savannah-area state House election, handing the contest to a Republican incumbent and narrowing Democrats’ already slim hold over the state H",
+      "entityIds": [],
+      "topics": [
+        "elections",
+        "courts"
+      ]
+    },
+    {
+      "id": "cffd89f56658",
+      "title": "Georgia Today: State House race invalid; Holiday traffic; New Atlanta police chief",
+      "url": "https://www.gpb.org/news/2026/12/22/georgia-today-state-house-race-invalid-holiday-traffic-new-atlanta-police-chief",
+      "source": "GPB News",
+      "publishedAt": "2026-12-22T19:55:44+00:00",
+      "snippet": "On the Dec. 22 edition: The Democrats' edge in the Georgia House gets a little bit smaller; holiday traffic builds as a storm makes its way to Georgia; and Atlanta names its new police chief:",
+      "entityIds": [],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "ca2faa75feb7",
+      "title": "Effingham judge quashes Dillie’s state House election victory, reinstates Hitchens",
+      "url": "https://thecurrentga.org/2026/12/22/effingham-judge-quashes-dillies-state-house-election-victory-reinstates-hitchens/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-22T19:45:18+00:00",
+      "snippet": "An Effingham County Superior Court judge annulled Democrat David Dillie's state House election victory and ordered Republican incumbent Bill Hitchens to be sworn in, following allegations that Dillie ",
+      "entityIds": [
+        "vg-ga-p-000014"
+      ],
+      "topics": [
+        "elections",
+        "courts"
+      ]
+    },
+    {
       "id": "3d4dc868104f",
       "title": "Warnock Unveils Plan to Get Dark Money Out of Politics",
       "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-unveils-plan-to-get-dark-money-out-of-politics/",
@@ -209,6 +309,19 @@
       "topics": [
         "elections"
       ]
+    },
+    {
+      "id": "960787ab012b",
+      "title": "Sens. Ossoff & Rev. Warnock Delivering Federal Funding to Strengthen Georgia’s Commercial Truck Driving Workforce",
+      "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-rev-warnock-delivering-federal-funding-to-strengthen-georgias-commercial-truck-driving-workforce/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-22T17:07:51+00:00",
+      "snippet": "Warner Robins, Ga. — U.S. Senators Jon Ossoff and Reverend Raphael Warnock are delivering bipartisan infrastructure law funding to grow Georgia’s commercial truck driving workforce. Sens. Ossoff and R",
+      "entityIds": [
+        "vg-ga-p-000263",
+        "vg-ga-p-000264"
+      ],
+      "topics": []
     },
     {
       "id": "263ee1862020",
@@ -231,16 +344,6 @@
       "topics": [
         "budget"
       ]
-    },
-    {
-      "id": "82c7d28a691d",
-      "title": "Georgia clinics prepare for changes to prescription drug program that could limit access",
-      "url": "https://www.gpb.org/news/2026/12/22/georgia-clinics-prepare-for-changes-prescription-drug-program-could-limit-access",
-      "source": "GPB News",
-      "publishedAt": "2026-12-22T13:02:00+00:00",
-      "snippet": "Since the 1990s, the 340B Drug Pricing Program has required companies to sell prescriptions drugs at deep discounts. That's about to change.",
-      "entityIds": [],
-      "topics": []
     },
     {
       "id": "e8d8952a7a4e",
@@ -442,21 +545,6 @@
       "entityIds": [],
       "topics": [
         "healthcare"
-      ]
-    },
-    {
-      "id": "8c07ae936736",
-      "title": "North Georgia lawmaker fined after blaming AI tool for errors on campaign finance filings",
-      "url": "https://thecurrentga.org/2026/12/18/north-georgia-lawmaker-fined-after-blaming-ai-tool-for-errors-on-campaign-finance-filings/",
-      "source": "The Current GA",
-      "publishedAt": "2026-12-18T21:00:13+00:00",
-      "snippet": "The Georgia State Ethics Commission fined State Rep. Mitchell Horner $2,500 for campaign finance violations involving unreported contributions and expenditure errors, some of which the lawmaker attrib",
-      "entityIds": [
-        "vg-ga-p-000163"
-      ],
-      "topics": [
-        "elections",
-        "ethics"
       ]
     },
     {
@@ -701,20 +789,6 @@
       "snippet": "ATLANTA — The supervisory board of German automaker Volkswagen AG announced Wednesday that it had approved subsidiary Audi AG’s plan to build its first U.S. plant in Georgia, opening the spigot for an",
       "entityIds": [],
       "topics": []
-    },
-    {
-      "id": "c62fa084b3bd",
-      "title": "Sen. Ossoff Backing Bipartisan Bill to Expand Mental Health Services for Georgia Veterans",
-      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-backing-bipartisan-bill-to-expand-mental-health-services-for-georgia-veterans/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-16T20:20:11+00:00",
-      "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff is backing a bipartisan bill to expand mental health services for Georgia veterans.   Sen. Ossoff is cosponsoring the bipartisan Health Care for Homeless Vet",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": [
-        "healthcare"
-      ]
     },
     {
       "id": "b81fc346597e",
