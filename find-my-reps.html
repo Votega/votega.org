@@ -28,7 +28,7 @@ css:
   }
   .fmr-btn:disabled { opacity:0.6; cursor:default; }
   .fmr-privacy { font-size:0.78rem; color:var(--color-text-secondary); margin:0.4rem 0 0; }
-  .fmr-status { margin-top:0.9rem; font-size:0.9rem; }
+  .fmr-status { margin-top:0.9rem; font-size:0.9rem; scroll-margin-top:5rem; }
   .fmr-status.err { color:var(--color-danger); }
   .fmr-results { margin-top:1rem; display:grid; gap:0.9rem; }
   .fmr-matched { font-size:0.85rem; color:var(--color-text-secondary); margin:0 0 0.25rem; }
@@ -279,11 +279,21 @@ css:
     }
   }
 
-  function render(loc, fed, ga) {
+  // Results land below the fold on a phone, so bring the count and what follows into view.
+  function revealResults() {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    status.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  // `quiet` renders without moving the page: a result restored on load was not asked for just now.
+  function render(loc, fed, ga, quiet) {
     out.innerHTML = View.renderReps(loc, fed, ga, { fedHref: fedHref, gaHref: gaHref });
     districtNote(loc);
-    status.textContent = '';
+    // The live region is what tells a screen reader the results have arrived.
+    var seats = out.querySelectorAll('.fmr-repcard').length;
+    status.textContent = 'Showing ' + seats + ' seat' + (seats === 1 ? '' : 's') + ' below.';
     status.className = 'fmr-status';
+    if (!quiet) revealResults();
   }
 
   var busy = false;
@@ -309,7 +319,7 @@ css:
 
     Promise.all([locPromise, loadFed(), loadJson(GA_URL)])
       .then(function (r) {
-        render(r[0], r[1], r[2]);
+        render(r[0], r[1], r[2], method.indexOf('carried_') === 0);
         // Outcome only — never the address, coordinates, or resolved districts.
         window.vgTrack && window.vgTrack('reps_lookup', { method: method, outcome: 'success' });
       }).catch(function (err) {
