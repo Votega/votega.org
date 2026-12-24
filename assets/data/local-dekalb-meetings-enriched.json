@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-21T19:01:56Z",
+  "generatedAt": "2026-12-24T16:14:22Z",
   "source": "DeKalb County (Legistar structured API)",
   "place": "DeKalb County",
   "count": 25
@@ -13,18 +13,18 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-15",
+  "lastActivity": "2027-01-07",
   "topicTotals": {
-   "appointment": 82,
-   "rezoning": 50,
-   "contract": 768,
-   "comprehensive-plan": 5,
-   "development": 17,
-   "alpr": 10,
-   "local-taxes": 29,
-   "data-center": 20,
-   "budget": 3,
-   "special-land-use": 35
+   "rezoning": 54,
+   "special-land-use": 35,
+   "appointment": 77,
+   "contract": 739,
+   "comprehensive-plan": 6,
+   "development": 18,
+   "alpr": 9,
+   "local-taxes": 32,
+   "data-center": 19,
+   "budget": 3
   },
   "dataCenterItems": [
    {
@@ -50,6 +50,17 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Planning Commission",
+    "date": "2027-01-07",
+    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4536&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+    "tags": [
+     "rezoning",
+     "special-land-use"
+    ],
+    "excerpt": "COMMISSION DISTRICT(S): 2 and 6 Application of Vipin Bhimji c/o Battle Law, P.C. to rezone property from R-100 (Residential Medium Lot-100) zoning district to RSM (Small Lot Residential Mix) zoning district to …",
+    "excerptTerm": "rezon"
+   },
    {
     "title": "Board of Commissioners",
     "date": "2026-12-08",
@@ -260,20 +271,9 @@
     ],
     "excerpt": "… hnology Product Solutions and Related Services (Cooperative Agreement No. 23-6692-01). For use by Fire Rescue to obtain dashcam equipment through the competitively let County / Omnia contract for the purchase of dashcam equipment, related accessor …",
     "excerptTerm": "dashcam"
-   },
-   {
-    "title": "Committee of the Whole",
-    "date": "2026-08-18",
-    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4485&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-    "terms": [
-     "dash cam",
-     "dashcam"
-    ],
-    "excerpt": "… hnology Product Solutions and Related Services (Cooperative Agreement No. 23-6692-01). For use by Fire Rescue to obtain dashcam equipment through the competitively let County / Omnia contract for the purchase of dashcam equipment, related accessor …",
-    "excerptTerm": "dashcam"
    }
   ],
-  "alprMeetings": 10,
+  "alprMeetings": 9,
   "localTaxItems": [
    {
     "title": "Board of Commissioners",
@@ -443,25 +443,120 @@
    }
   ],
   "budgetCitations": 3,
-  "landUseCitations": 10,
-  "alprCitations": 10,
+  "landUseCitations": 11,
+  "alprCitations": 9,
   "dataCenterCitations": 3
  },
  "meetings": [
+  {
+   "eventId": 4536,
+   "date": "2027-01-07",
+   "body": "Planning Commission",
+   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4536&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+   "itemCount": 11,
+   "topics": {
+    "rezoning": 4,
+    "special-land-use": 1
+   },
+   "matchedTerms": [
+    "land use permit",
+    "rezon",
+    "slup",
+    "special land use"
+   ],
+   "topicExcerpts": {
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "COMMISSION DISTRICT(S): 2 and 6 Application of Vipin Bhimji c/o Battle Law, P.C. to rezone property from R-100 (Residential Medium Lot-100) zoning district to RSM (Small Lot Residential Mix) zoning district to …",
+     "context": "agenda-action"
+    },
+    "special-land-use": {
+     "term": "special land use",
+     "excerpt": "COMMISSION DISTRICT(S): 5 and 7 Application of Alfonso Doughty/Justin Alto for a Special Land Use Permit (SLUP) for an addition to an existing place of worship in the C-1 (Local Commercial) and the Hidden Hills Overla …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": [],
+   "landUseItems": [
+    {
+     "title": "COMMISSION DISTRICT(S): 2 and 6 Application of Vipin Bhimji c/o Battle Law, P.C. to rezone property from R-100 (Residential Medium Lot-100) zoning district to RSM (Small Lot Reside",
+     "matterFile": "2026-1263",
+     "matterType": "Ordinance",
+     "tags": [
+      "rezoning"
+     ],
+     "passed": null,
+     "action": null,
+     "mover": null,
+     "districts": "2 and 6 Application of Vipin Bhimji c/o Battle Law, P.C. to rezone property from R-100 (Residential Medium Lot-100) zoning district to RSM (Small Lot Residential Mix) zoning district to allow the development of single-family homes, at 3430 N. Druid Hills Road"
+    },
+    {
+     "title": "COMMISSION DISTRICT(S): 4 and 7 Application Rahber Investments, LLC c/o Battle Law, P.C. to rezone properties from R-100 (Residential Medium Lot-100) zoning district to RSM (Small ",
+     "matterFile": "2026-1600",
+     "matterType": "Ordinance",
+     "tags": [
+      "rezoning"
+     ],
+     "passed": null,
+     "action": null,
+     "mover": null,
+     "districts": "4 and 7 Application Rahber Investments, LLC c/o Battle Law, P.C. to rezone properties from R-100 (Residential Medium Lot-100) zoning district to RSM (Small Lot Residential Mix) zoning district to allow a cottage-court community, at 5313 & 5323 Rockbridge Road"
+    },
+    {
+     "title": "COMMISSION DISTRICT(S): 4 and 6 Application of Stryant Investments, LLC c/o Battle Law, P.C. to rezone property from R-75 (Residential Medium Lot-75) zoning district to R-60 (Resid",
+     "matterFile": "2026-1601",
+     "matterType": "Ordinance",
+     "tags": [
+      "rezoning"
+     ],
+     "passed": null,
+     "action": null,
+     "mover": null,
+     "districts": "4 and 6 Application of Stryant Investments, LLC c/o Battle Law, P.C. to rezone property from R-75 (Residential Medium Lot-75) zoning district to R-60 (Residential Small Lot-60) zoning district to allow single-family homes, at 1433 Rupert Road"
+    },
+    {
+     "title": "COMMISSION DISTRICT(S): 4 and 7 Application of Usman Gandhi to rezone property from RSM (Small Lot Residential Mix) zoning district to C-1 (Local Commercial) zoning district to all",
+     "matterFile": "2026-1602",
+     "matterType": "Ordinance",
+     "tags": [
+      "rezoning"
+     ],
+     "passed": null,
+     "action": null,
+     "mover": null,
+     "districts": "4 and 7 Application of Usman Gandhi to rezone property from RSM (Small Lot Residential Mix) zoning district to C-1 (Local Commercial) zoning district to allow the development of a shopping center, at 385 N. Deshon Road"
+    },
+    {
+     "title": "COMMISSION DISTRICT(S): 5 and 7 Application of Alfonso Doughty/Justin Alto for a Special Land Use Permit (SLUP) for an addition to an existing place of worship in the C-1 (Local Co",
+     "matterFile": "2026-1604",
+     "matterType": "Ordinance",
+     "tags": [
+      "special-land-use"
+     ],
+     "passed": null,
+     "action": null,
+     "mover": null,
+     "districts": "5 and 7 Application of Alfonso Doughty/Justin Alto for a Special Land Use Permit (SLUP) for an addition to an existing place of worship in the C-1 (Local Commercial) and the Hidden Hills Overlay District, at 4957 Redan Road"
+    }
+   ]
+  },
   {
    "eventId": 4501,
    "date": "2026-12-15",
    "body": "Board of Commissioners",
    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4501&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "itemCount": 127,
+   "itemCount": 154,
    "topics": {
-    "appointment": 4,
+    "appointment": 7,
     "rezoning": 3,
-    "contract": 36,
-    "comprehensive-plan": 1,
-    "development": 2,
+    "contract": 49,
+    "comprehensive-plan": 2,
+    "development": 3,
     "alpr": 1,
-    "local-taxes": 3,
+    "local-taxes": 6,
     "data-center": 1,
     "budget": 1
    },
@@ -475,6 +570,7 @@
     "multifamily",
     "operating budget",
     "purchase order",
+    "reappoint",
     "rezon",
     "splost",
     "warehouse"
@@ -550,9 +646,9 @@
      "tags": [
       "rezoning"
      ],
-     "passed": null,
-     "action": null,
-     "mover": null,
+     "passed": "Pass",
+     "action": "Approved with conditions",
+     "mover": "Chakira Johnson",
      "districts": "4 and 6 Application of Jared Samples to rezone property from C-1 (Local Commercial) zoning district to MR-2 (Medium Density Residential-2) zoning district to allow residential development, at 5561-5567 Memorial Drive"
     },
     {
@@ -562,9 +658,9 @@
      "tags": [
       "rezoning"
      ],
-     "passed": null,
-     "action": null,
-     "mover": null,
+     "passed": "Pass",
+     "action": "Denied",
+     "mover": "Chakira Johnson",
      "districts": "4 and 6 Application of David Metzger to rezone property from R-85 (Residential Medium Lot-85) zoning district to OIT (Office-Institutional-Transitional) zoning district to allow a child daycare center, for more than seven (7) children, at 3970 Norman Road"
     },
     {
@@ -574,9 +670,9 @@
      "tags": [
       "comprehensive-plan"
      ],
-     "passed": null,
-     "action": null,
-     "mover": null,
+     "passed": "Pass",
+     "action": "Deferred",
+     "mover": "Nicole Massiah",
      "districts": "All Districts Application of the Director of Planning and Sustainability for a text amendment to amend Chapter 01: Issues, Opportunities, & Goals of the Comprehensive Land Use Plan. This amendment is for the adoption of the Comprehensive Housing Plan and its vision, goals, and strategies for addressing housing affordability and housing quality challenges. This text amendment is County-wide"
     },
     {
@@ -586,9 +682,9 @@
      "tags": [
       "rezoning"
      ],
-     "passed": null,
-     "action": null,
-     "mover": null,
+     "passed": "Pass",
+     "action": "Approved Substitute with Conditions",
+     "mover": "Nicole Massiah",
      "districts": "3 and 7 Application of Cultivate Communities c/o Battle Law, P.C. to rezone property from the R-100 (Residential Medium Lot-100) zoning district to the RSM (Small Lot Residential Mix) zoning district to allow a residential development"
     },
     {
@@ -598,10 +694,22 @@
      "tags": [
       "development"
      ],
-     "passed": null,
-     "action": null,
-     "mover": null,
+     "passed": "Pass",
+     "action": "Approved",
+     "mover": "Nicole Massiah",
      "districts": "Commission Districts 1 & 6 This agenda item approves an allocation of Two Million Five Hundred Thousand Dollars ($2,500,000) from the DeKalb County Affordable Housing Fund to the Decide DeKalb Development Authority (“Decide DeKalb”) to provide a Housing Catalyst Multifamily Gap Financing Loan to The Frazier at Olde Towne Gordon, a 144-unit mixed-income multifamily development at 3535 to 3553 Chamblee Dunwoody Road in Chamblee"
+    },
+    {
+     "title": "Commission District(s): Commission Districts 4 & 7 This agenda item authorizes the allocation of an amount not to exceed Two Million Dollars ($2,000,000) from the Affordable Housin",
+     "matterFile": "2026-1703",
+     "matterType": "Resolution",
+     "tags": [
+      "development"
+     ],
+     "passed": "Pass",
+     "action": "Approved",
+     "mover": "Nicole Massiah",
+     "districts": "Commission Districts 4 & 7 This agenda item authorizes the allocation of an amount not to exceed Two Million Dollars ($2,000,000) from the Affordable Housing Fund to Decide DeKalb Development Authority (“Decide DeKalb”), as Housing Investment Program Sub-Program Administrator, to provide a DeKalb Housing Catalyst Fund loan not to exceed $2,000,000 in support of the anticipated ownership interest of the Housing Authority of the County of DeKalb, Georgia (“HADC”) in Affinitee at Stone Mountain, a 360-unit multifamily community located at 2700 Summit Creek Drive, Stone Mountain, Georgia 30083"
     },
     {
      "title": "Commission District(s): All CO - Change Order No. 1 to Contract No. 2000781 Cooperative Agreement for Maintenance, Repair, Operating Supplies, Industrial Supplies, and Related Prod",
@@ -623,10 +731,22 @@
      "tags": [
       "data-center"
      ],
-     "passed": null,
-     "action": null,
-     "mover": null,
+     "passed": "Pass",
+     "action": "Deferred",
+     "mover": "Nicole Massiah",
      "districts": "All Commission Districts A Resolution of the Board of Commissioners of DeKalb County, Georgia Urging the Administration to Expand the Definition of Data Centers"
+    },
+    {
+     "title": "COMMISSION DISTRICT(S): All Districts Application of the Director of Planning and Sustainability for a text amendment to amend Chapter 01: Issues, Opportunities, & Goals of the Com",
+     "matterFile": "2026-1261",
+     "matterType": "Ordinance",
+     "tags": [
+      "comprehensive-plan"
+     ],
+     "passed": "Pass",
+     "action": "Approved",
+     "mover": "Nicole Massiah",
+     "districts": "All Districts Application of the Director of Planning and Sustainability for a text amendment to amend Chapter 01: Issues, Opportunities, & Goals of the Comprehensive Land Use Plan. This amendment is for the adoption of the Comprehensive Housing Plan and its vision, goals, and strategies for addressing housing affordability and housing quality challenges. This text amendment is County-wide"
     }
    ]
   },
@@ -944,7 +1064,7 @@
    "date": "2026-11-19",
    "body": "Board of Commissioners - Zoning Meeting",
    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4541&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "itemCount": 32,
+   "itemCount": 33,
    "topics": {
     "rezoning": 8,
     "special-land-use": 10,
@@ -1651,7 +1771,7 @@
    "date": "2026-11-05",
    "body": "Planning Commission",
    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4535&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "itemCount": 24,
+   "itemCount": 25,
    "topics": {
     "rezoning": 6,
     "special-land-use": 7,
@@ -3255,99 +3375,6 @@
      "action": "Deferred with a stop",
      "mover": "Nicole Massiah",
      "districts": "All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKalb County and Board of Commissioners Review of the Study Before DeKalb County’s Data Center Moratorium Can Be Lifted"
-    }
-   ]
-  },
-  {
-   "eventId": 4485,
-   "date": "2026-08-18",
-   "body": "Committee of the Whole",
-   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4485&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "itemCount": 134,
-   "topics": {
-    "appointment": 8,
-    "contract": 42,
-    "alpr": 1,
-    "data-center": 1,
-    "special-land-use": 1
-   },
-   "matchedTerms": [
-    "appoint",
-    "contract",
-    "dash cam",
-    "dashcam",
-    "data center",
-    "land use permit",
-    "procurement",
-    "purchase order",
-    "slup",
-    "special land use"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "APPOINTMENTS",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "Purchasing & Contracting",
-     "context": "agenda-action"
-    },
-    "alpr": {
-     "term": "dashcam",
-     "excerpt": "… hnology Product Solutions and Related Services (Cooperative Agreement No. 23-6692-01). For use by Fire Rescue to obtain dashcam equipment through the competitively let County / Omnia contract for the purchase of dashcam equipment, related accessor …",
-     "context": "agenda-action"
-    },
-    "data-center": {
-     "term": "data center",
-     "excerpt": "… trict(s): All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKalb County and Board of Commissioners Review of the Study Before DeKalb County’s Data …",
-     "context": "agenda-action"
-    },
-    "special-land-use": {
-     "term": "special land use",
-     "excerpt": "Commission District(s): 4 and 7 Application of Rooted in Christ Academy, LLC c/o Chiquita Stokes for a Special Land Use Permit (SLUP) to allow a child daycare facility for up to six children in the R-100 (Residential Medium Lot-100) zoning …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use",
-    "data-center",
-    "alpr"
-   ],
-   "dataCenterItems": [
-    {
-     "title": "Commission District(s): All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKa",
-     "date": "2026-08-18",
-     "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4485&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-     "excerpt": "… trict(s): All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKalb County and Board of Commissioners Review of the Study Before DeKalb County’s Data …",
-     "excerptTerm": "data center"
-    }
-   ],
-   "landUseItems": [
-    {
-     "title": "Commission District(s): All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKa",
-     "matterFile": "2026-0244",
-     "matterType": "Resolution",
-     "tags": [
-      "data-center"
-     ],
-     "passed": null,
-     "action": null,
-     "mover": null,
-     "districts": "All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKalb County and Board of Commissioners Review of the Study Before DeKalb County’s Data Center Moratorium Can Be Lifted"
-    },
-    {
-     "title": "Commission District(s): 4 and 7 Application of Rooted in Christ Academy, LLC c/o Chiquita Stokes for a Special Land Use Permit (SLUP) to allow a child daycare facility for up to si",
-     "matterFile": "2026-0712",
-     "matterType": "Ordinance",
-     "tags": [
-      "special-land-use"
-     ],
-     "passed": null,
-     "action": null,
-     "mover": null,
-     "districts": "4 and 7 Application of Rooted in Christ Academy, LLC c/o Chiquita Stokes for a Special Land Use Permit (SLUP) to allow a child daycare facility for up to six children in the R-100 (Residential Medium Lot-100) zoning district, at 6706 Princeton Park Trail"
     }
    ]
   }

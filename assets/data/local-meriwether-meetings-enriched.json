@@ -1,30 +1,28 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-21T19:02:00Z",
+  "generatedAt": "2026-12-24T16:14:25Z",
   "source": "Meriwether County (civicplus agenda/minutes PDFs, poppler+OCR)",
   "place": "Meriwether County",
   "count": 25
  },
  "summary": {
   "flags": [
-   "alpr",
    "budget",
    "data-center",
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-14",
+  "lastActivity": "2026-12-29",
   "topicTotals": {
-   "annexation": 1,
    "appointment": 17,
-   "budget": 12,
-   "contract": 18,
+   "annexation": 1,
+   "budget": 11,
+   "contract": 17,
    "data-center": 5,
    "development": 2,
-   "local-taxes": 16,
+   "local-taxes": 15,
    "rezoning": 7,
-   "variance": 1,
-   "alpr": 1
+   "variance": 1
   },
   "dataCenterItems": [
    {
@@ -116,18 +114,8 @@
    }
   ],
   "landUseMeetings": 12,
-  "alprItems": [
-   {
-    "title": "Agenda April 13, 2026, Regular Meeting 6:00 p.m.",
-    "date": "2026-04-13",
-    "sourceUrl": "https://www.meriwethercountyga.gov/AgendaCenter/ViewFile/Agenda/_04132026-641",
-    "terms": [
-     "body cam",
-     "body-worn"
-    ]
-   }
-  ],
-  "alprMeetings": 1,
+  "alprItems": [],
+  "alprMeetings": 0,
   "localTaxItems": [
    {
     "title": "Agenda December 14, 2026 Regular Meeting 6:00 p.m.",
@@ -265,19 +253,9 @@
      "splost",
      "tax digest"
     ]
-   },
-   {
-    "title": "Agenda April 13, 2026, Regular Meeting 6:00 p.m.",
-    "date": "2026-04-13",
-    "sourceUrl": "https://www.meriwethercountyga.gov/AgendaCenter/ViewFile/Agenda/_04132026-641",
-    "terms": [
-     "millage",
-     "splost",
-     "tax digest"
-    ]
    }
   ],
-  "localTaxCitations": 16,
+  "localTaxCitations": 15,
   "budgetItems": [
    {
     "title": "Agenda December 14, 2026 Regular Meeting 6:00 p.m.",
@@ -383,23 +361,44 @@
      "budget amendment",
      "budget-then-decision"
     ]
-   },
-   {
-    "title": "Agenda April 13, 2026, Regular Meeting 6:00 p.m.",
-    "date": "2026-04-13",
-    "sourceUrl": "https://www.meriwethercountyga.gov/AgendaCenter/ViewFile/Agenda/_04132026-641",
-    "terms": [
-     "budget amendment",
-     "budget-then-decision"
-    ]
    }
   ],
-  "budgetCitations": 12,
+  "budgetCitations": 11,
   "landUseCitations": 7,
-  "alprCitations": 1,
+  "alprCitations": 0,
   "dataCenterCitations": 5
  },
  "meetings": [
+  {
+   "id": "666",
+   "date": "2026-12-29",
+   "body": "Board of Commissioners",
+   "title": "Agenda December 29, 2026 Regular Meeting 6:00 p.m.",
+   "sourceUrl": "https://www.meriwethercountyga.gov/AgendaCenter/ViewFile/Agenda/_12292026-666",
+   "textSource": "agenda",
+   "textSourceUrl": "https://www.meriwethercountyga.gov/AgendaCenter/ViewFile/Agenda/_12292026-666",
+   "textMethod": "pdftotext",
+   "textChars": 4098,
+   "pdfSha256": "369e7006ee8461a4a041167c722dc04e52ee91c9455c007cb5f7d00561c69876",
+   "topics": {
+    "appointment": 1
+   },
+   "tags": [
+    "appointment"
+   ],
+   "matchedTerms": [
+    "appoint"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… ance Amendment 26-02 – Appendix A, Article 7, Section 7.1, Table 7.1 – R-1 Minimum Lot Area Requirements XI. APPOINTMENTS 1. Appointment to the Pine Mountain Regional Library Board to fill an expired term. This is a three-year …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [],
+   "dataCenterItems": []
+  },
   {
    "id": "665",
    "date": "2026-12-14",
@@ -1278,50 +1277,6 @@
    ],
    "topicExcerpts": {},
    "flags": [
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "641",
-   "date": "2026-04-13",
-   "body": "Board of Commissioners",
-   "title": "Agenda April 13, 2026, Regular Meeting 6:00 p.m.",
-   "sourceUrl": "https://www.meriwethercountyga.gov/AgendaCenter/ViewFile/Agenda/_04132026-641",
-   "textSource": "agenda",
-   "textSourceUrl": "https://www.meriwethercountyga.gov/AgendaCenter/ViewFile/Agenda/_04132026-641",
-   "textMethod": "ocr",
-   "textChars": 20689,
-   "pdfSha256": "0d1fc4e8ac5e687900b62e05b2801ab126999df6cfa72b0eb67030992918e5d7",
-   "topics": {
-    "alpr": 1,
-    "appointment": 1,
-    "budget": 1,
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "alpr",
-    "appointment",
-    "budget",
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "appoint",
-    "body cam",
-    "body-worn",
-    "budget amendment",
-    "budget-then-decision",
-    "contract",
-    "millage",
-    "splost",
-    "tax digest"
-   ],
-   "topicExcerpts": {},
-   "flags": [
-    "budget",
-    "alpr",
     "local-taxes"
    ],
    "dataCenterItems": []

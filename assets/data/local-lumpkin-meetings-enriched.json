@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-21T19:02:00Z",
+  "generatedAt": "2026-12-24T16:14:24Z",
   "source": "Lumpkin County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Lumpkin County",
   "count": 25
@@ -11,17 +11,28 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2027-01-04",
+  "lastActivity": "2027-01-11",
   "topicTotals": {
+   "development": 8,
+   "variance": 4,
    "appointment": 6,
-   "contract": 9,
-   "local-taxes": 10,
-   "variance": 3,
-   "development": 7,
+   "contract": 8,
+   "local-taxes": 9,
    "budget": 5
   },
   "dataCenterItems": [],
   "landUseItems": [
+   {
+    "title": "Planning Commission Regular Meeting",
+    "date": "2027-01-11",
+    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4606,plainText=false)",
+    "tags": [
+     "development",
+     "variance"
+    ],
+    "excerpt": "… 4 Character Area: Gateway Corridor Overlay Case 196 is a request for approval of a master plan for a 272-unit multifamily development and future commercial lots per Sec. 26-603 and 27-3.1.10 (5) (A) entitled Legends at Chestatee …",
+    "excerptTerm": "multifamily"
+   },
    {
     "title": "Planning Commission Regular Meeting",
     "date": "2026-12-14",
@@ -97,7 +108,7 @@
     "excerptTerm": "subdivision"
    }
   ],
-  "landUseMeetings": 8,
+  "landUseMeetings": 9,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -181,17 +192,9 @@
      "ad valorem",
      "millage"
     ]
-   },
-   {
-    "title": "Lumpkin County Board of Commissioners Work Session",
-    "date": "2026-10-06",
-    "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4379,plainText=false)",
-    "terms": [
-     "splost"
-    ]
    }
   ],
-  "localTaxCitations": 10,
+  "localTaxCitations": 9,
   "budgetItems": [
    {
     "title": "Lumpkin County Board of Commissioners Regular Meeting",
@@ -235,11 +238,52 @@
    }
   ],
   "budgetCitations": 5,
-  "landUseCitations": 8,
+  "landUseCitations": 9,
   "alprCitations": 0,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "1376",
+   "date": "2027-01-11",
+   "body": "Planning Commission",
+   "title": "Planning Commission Regular Meeting",
+   "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4606,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4606,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 1950,
+   "pdfSha256": "07dd741e7a4704906793f1e3d9b8ca240e987649184605d3f35c80ce05c88d18",
+   "topics": {
+    "development": 1,
+    "variance": 1
+   },
+   "tags": [
+    "development",
+    "variance"
+   ],
+   "matchedTerms": [
+    "multifamily",
+    "subdivision",
+    "variance"
+   ],
+   "topicExcerpts": {
+    "development": {
+     "term": "multifamily",
+     "excerpt": "… 4 Character Area: Gateway Corridor Overlay Case 196 is a request for approval of a master plan for a 272-unit multifamily development and future commercial lots per Sec. 26-603 and 27-3.1.10 (5) (A) entitled Legends at Chestatee …",
+     "context": "agenda-action"
+    },
+    "variance": {
+     "term": "variance",
+     "excerpt": "… Deborah A Phelps Parcel Number: 090 054 Character Area: Agriculture Preservation Case 205 is requesting variances from Section 30-7 (7) (manufacturer name and serial number) and Section 30-10 (8) (minimum length/width in excess …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1431",
    "date": "2027-01-04",
@@ -1095,46 +1139,6 @@
    },
    "flags": [
     "land-use"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1097",
-   "date": "2026-10-06",
-   "body": "Board of Commissioners",
-   "title": "Lumpkin County Board of Commissioners Work Session",
-   "sourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4379,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://lumpkincoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4379,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 2456,
-   "pdfSha256": "41506d5ed441887e1512d8e7080d0537626ff24a9d4094b376882c2c3bf6a685",
-   "topics": {
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "contract",
-    "splost"
-   ],
-   "topicExcerpts": {
-    "contract": {
-     "term": "contract",
-     "excerpt": "… tion Establishing a Code of Conduct for Boards, Authorities, & Committee Members (County Clerk Melissa Witcher) • CONTRACTS/AGREEMENTS 10. 2026-085 Animal Services Professional Vet Services (Animal Services Manager Wayne Marshall) 11. …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… by Branan) 18. Amendment of Pay in Lieu of Benefits for Elected Officials (Finance Director Abby Branan) 19. 2026 SPLOST 2026 Work Plan Amendment (Finance Director Abby Branan) • COUNTY MANAGER • ASSISTANT COUNTY MANAGER & DEPARTMENT H …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "local-taxes"
    ],
    "dataCenterItems": []
   }
