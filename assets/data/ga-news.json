@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-23T18:25:45.846852+00:00",
+    "generatedAt": "2026-12-24T01:00:58.234902+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -28,16 +28,31 @@
     "windowDays": 45,
     "entityTagged": 82,
     "topicCounts": {
+      "courts": 21,
       "healthcare": 13,
       "education": 11,
       "elections": 32,
-      "courts": 20,
-      "budget": 6,
-      "ethics": 4
+      "ethics": 4,
+      "budget": 4
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000263": {
+      "name": "Raphael G. Warnock",
+      "url": null,
+      "bioguideId": "W000790"
+    },
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
+    },
+    "vg-ga-p-000256": {
+      "name": "Rick W. Allen",
+      "url": null,
+      "bioguideId": "A000372"
+    },
     "vg-ga-p-000466": {
       "name": "David Dillie",
       "url": null,
@@ -54,20 +69,10 @@
         "ga-house-161-2026-r-1"
       ]
     },
-    "vg-ga-p-000263": {
-      "name": "Raphael G. Warnock",
-      "url": null,
-      "bioguideId": "W000790"
-    },
     "vg-ga-p-000264": {
       "name": "Jon Ossoff",
       "url": null,
       "bioguideId": "O000174"
-    },
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
-      "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000335": {
       "name": "Keisha Lance Bottoms",
@@ -171,24 +176,6 @@
         "ga-house-151-2026-r-1"
       ]
     },
-    "vg-ga-p-000030": {
-      "name": "Burt Jones",
-      "url": null,
-      "ocdPersonId": "ocd-person/ddfab174-3a42-42c0-946e-0ce3169c4d1b",
-      "rosterId": "ocd-person/ddfab174-3a42-42c0-946e-0ce3169c4d1b",
-      "candidateIds": [
-        "challenger-burt-jones-gov-2026"
-      ]
-    },
-    "vg-ga-p-000111": {
-      "name": "Jon Burns",
-      "url": null,
-      "ocdPersonId": "ocd-person/64012657-d026-411c-9525-3232524a5145",
-      "rosterId": "ocd-person/64012657-d026-411c-9525-3232524a5145",
-      "candidateIds": [
-        "ga-house-159-2026-r-1"
-      ]
-    },
     "vg-ga-p-000253": {
       "name": "Mike Collins",
       "url": null,
@@ -196,15 +183,32 @@
       "candidateIds": [
         "challenger-mike-collins-senate-2026"
       ]
-    },
-    "vg-ga-p-000256": {
-      "name": "Rick W. Allen",
-      "url": null,
-      "bioguideId": "A000372"
     }
   },
   "mergedEntities": {},
   "items": [
+    {
+      "id": "84a89f476533",
+      "title": "WATCH: Warnock Highlights Georgia Wins in 2026 Bipartisan Farm Bill",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/watch-warnock-highlights-georgia-wins-in-2026-bipartisan-farm-bill/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2026-12-23T22:03:21+00:00",
+      "snippet": "As the only Southern Democrat on the Senate Agriculture Committee, Senator Reverend Raphael Warnock helped secure the first bipartisan Farm Bill in nearly a decade, delivering critical wins for Georgi",
+      "entityIds": [
+        "vg-ga-p-000263"
+      ],
+      "topics": []
+    },
+    {
+      "id": "4900ec3cad70",
+      "title": "Georgia Today: Heavy rain; Eminent domain fight; Rising prices",
+      "url": "https://www.gpb.org/news/2026/12/23/georgia-today-heavy-rain-eminent-domain-fight-rising-prices",
+      "source": "GPB News",
+      "publishedAt": "2026-12-23T20:31:00+00:00",
+      "snippet": "On the Dec. 23 edition: Today's rain might be tomorrow's black ice; Landowners in middle Georgia lose their eminent domain fight; and American families are in a tough position right now.",
+      "entityIds": [],
+      "topics": []
+    },
     {
       "id": "9e74e499de6b",
       "title": "GPB evening headlines for December 23, 2026",
@@ -236,6 +240,32 @@
       "topics": []
     },
     {
+      "id": "9d67f9f442b0",
+      "title": "Gov. Kemp Announces 236 Appointments and Reappointments to Boards and Authorities",
+      "url": "https://gov.georgia.gov/press-releases/2026-12-23/gov-kemp-announces-236-appointments-and-reappointments-boards-and",
+      "source": "Gov. Brian Kemp (press)",
+      "publishedAt": "2026-12-23T12:00:00+00:00",
+      "snippet": "Atlanta, GA – Governor Brian P. Kemp today announced 236 appointments and reappointments to various state boards, authorities, and commissions.",
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
+      "topics": []
+    },
+    {
+      "id": "d9d686523271",
+      "title": "Gov. Kemp Announces State Court, District Attorney Appointments",
+      "url": "https://gov.georgia.gov/press-releases/2026-12-23/gov-kemp-announces-state-court-district-attorney-appointments",
+      "source": "Gov. Brian Kemp (press)",
+      "publishedAt": "2026-12-23T12:00:00+00:00",
+      "snippet": "ATLANTA – Governor Brian P. Kemp today announced the following judicial and prosecutorial appointments: Tornear’e Wiggins to the State Court of Douglas County, filling the vacancy created by the resig",
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
+      "topics": [
+        "courts"
+      ]
+    },
+    {
       "id": "0ad50a911ee2",
       "title": "Commentary: Georgia paid for its children’s care. Did they get it?",
       "url": "https://georgiarecorder.com/2026/12/23/georgia-paid-for-its-childrens-care-did-they-get-it/",
@@ -246,6 +276,18 @@
       "topics": [
         "healthcare"
       ]
+    },
+    {
+      "id": "50e97b945b65",
+      "title": "2026 Farm Bill Signed into Law by President Trump",
+      "url": "http://allen.house.gov/news/documentsingle.aspx?DocumentID=7496",
+      "source": "Rep. Rick Allen (GA-12, press)",
+      "publishedAt": "2026-12-23T05:00:00+00:00",
+      "snippet": "Today, President Donald J. Trump signed H.R. 11270, the Farm, Food, and National Security Act of 2026, otherwise known as Farm Bill 2.0, into law, the first to be signed into law since 2018. Upon the ",
+      "entityIds": [
+        "vg-ga-p-000256"
+      ],
+      "topics": []
     },
     {
       "id": "1b58e71414f2",
@@ -284,18 +326,6 @@
       "topics": [
         "elections",
         "courts"
-      ]
-    },
-    {
-      "id": "8516f05804f8",
-      "title": "GPB evening headlines for December 22, 2026",
-      "url": "https://www.gpb.org/news/2026/12/22/gpb-evening-headlines-for-december-22-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-22T21:09:32+00:00",
-      "snippet": "Georgia lawmakers are gearing up to hear budget requests come January. Holiday traffic builds as a storm approaches Georgia.",
-      "entityIds": [],
-      "topics": [
-        "budget"
       ]
     },
     {
@@ -891,18 +921,6 @@
       "topics": [
         "healthcare"
       ]
-    },
-    {
-      "id": "fe7ca43fd372",
-      "title": "Warnock Leads Senate Colleagues in Pushing for ICE Reforms Following Fatal Vehicle Stops",
-      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-leads-senate-colleagues-in-pushing-for-ice-reforms-following-fatal-vehicle-stops/",
-      "source": "Sen. Raphael Warnock (press)",
-      "publishedAt": "2026-12-15T15:46:16+00:00",
-      "snippet": "In a new letter, Senator Reverend Raphael Warnock is pressing DHS Secretary Markwayne Mullin to strengthen training, vetting, and accountability standards for ICE agents following a string of fatal en",
-      "entityIds": [
-        "vg-ga-p-000263"
-      ],
-      "topics": []
     },
     {
       "id": "9804ac3c4efd",
@@ -1529,18 +1547,6 @@
       "topics": []
     },
     {
-      "id": "5294f0bff6fe",
-      "title": "Gov. Kemp: Cortizo to Build First US Facility, Create 150 New Jobs in Ware County",
-      "url": "https://gov.georgia.gov/press-releases/2026-12-01/gov-kemp-cortizo-build-first-us-facility-create-150-new-jobs-ware-county",
-      "source": "Gov. Brian Kemp (press)",
-      "publishedAt": "2026-12-01T12:00:00+00:00",
-      "snippet": "ATLANTA – Governor Brian P. Kemp today announced that Cortizo, a supplier for the architectural and industrial sectors, will invest $42 million in its first U.S. facility in Waycross, creating 150 new",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
-      "topics": []
-    },
-    {
       "id": "280c7316733b",
       "title": "House Democrats’ majority in Georgia could depend on the outcome of Tuesday’s legislative runoff",
       "url": "https://georgiarecorder.com/2026/12/01/house-democrats-majority-in-georgia-could-depend-on-the-outcome-of-tuesdays-legislative-runoff/",
@@ -1579,22 +1585,6 @@
       "snippet": "Georgians will continue to get some relief when they fill up their gas tanks during the month of December. The state’s gas tax will now be suspended until Dec. 30, Gov. Brian Kemp announced Monday. Th",
       "entityIds": [
         "vg-ga-p-000024"
-      ],
-      "topics": [
-        "budget"
-      ]
-    },
-    {
-      "id": "7f52092cda2c",
-      "title": "Gov. Kemp Announces Extension of State Gas Tax Suspension",
-      "url": "https://gov.georgia.gov/press-releases/2026-11-30/gov-kemp-announces-extension-state-gas-tax-suspension",
-      "source": "Gov. Brian Kemp (press)",
-      "publishedAt": "2026-11-30T12:00:00+00:00",
-      "snippet": "ATLANTA – Governor Brian P. Kemp announced that today, after further consultation with Lieutenant Governor Burt Jones and Speaker of the House Jon Burns, he is extending a state of emergency due to gl",
-      "entityIds": [
-        "vg-ga-p-000024",
-        "vg-ga-p-000030",
-        "vg-ga-p-000111"
       ],
       "topics": [
         "budget"
@@ -1902,18 +1892,6 @@
       "publishedAt": "2026-11-17T00:00:00+00:00",
       "snippet": null,
       "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "50e97b945b65",
-      "title": "Ground broken for veterans cemetery project in Augusta",
-      "url": "http://allen.house.gov/news/documentsingle.aspx?DocumentID=7487",
-      "source": "Rep. Rick Allen (GA-12, press)",
-      "publishedAt": "2026-11-13T05:00:00+00:00",
-      "snippet": "Originally Published in FOX54 News\nBy: Daniel Matesevac\n\nAUGUSTA, Ga. (WFXG) – Friday morning, local, state and national leaders came together to break ground on the site for the Georgia Memorial Vete",
-      "entityIds": [
-        "vg-ga-p-000256"
-      ],
       "topics": []
     },
     {
