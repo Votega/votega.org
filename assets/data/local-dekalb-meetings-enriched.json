@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-24T16:14:22Z",
+  "generatedAt": "2026-12-28T19:50:08Z",
   "source": "DeKalb County (Legistar structured API)",
   "place": "DeKalb County",
   "count": 25
@@ -16,14 +16,14 @@
   "lastActivity": "2027-01-07",
   "topicTotals": {
    "rezoning": 54,
-   "special-land-use": 35,
-   "appointment": 77,
-   "contract": 739,
+   "special-land-use": 34,
+   "contract": 729,
+   "appointment": 78,
+   "development": 19,
+   "local-taxes": 31,
    "comprehensive-plan": 6,
-   "development": 18,
-   "alpr": 9,
-   "local-taxes": 32,
-   "data-center": 19,
+   "alpr": 8,
+   "data-center": 18,
    "budget": 3
   },
   "dataCenterItems": [
@@ -60,6 +60,16 @@
     ],
     "excerpt": "COMMISSION DISTRICT(S): 2 and 6 Application of Vipin Bhimji c/o Battle Law, P.C. to rezone property from R-100 (Residential Medium Lot-100) zoning district to RSM (Small Lot Residential Mix) zoning district to …",
     "excerptTerm": "rezon"
+   },
+   {
+    "title": "Committee of the Whole",
+    "date": "2027-01-05",
+    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4731&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+    "tags": [
+     "development"
+    ],
+    "excerpt": "… Department of Watershed Management (DWM) to obtain construction services for renovations and installations at Roadhaven Warehouse and painting at the Scott Candler Plant. Seeking increase to contract term through June 30, 2027. Awarded to The Home D …",
+    "excerptTerm": "warehouse"
    },
    {
     "title": "Board of Commissioners",
@@ -260,21 +270,20 @@
     ],
     "excerpt": "Commission District(s): All CO - Change Order No. 6 to Contract No. 1257650 BodyWorn™ Body Camera System (Multi-Year)(Sole Source). For use by the Marshal’s Office, Police Services (PS) and Animal Enforcement Servi …",
     "excerptTerm": "body cam"
-   },
-   {
-    "title": "Board of Commissioners",
-    "date": "2026-08-25",
-    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4487&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-    "terms": [
-     "dash cam",
-     "dashcam"
-    ],
-    "excerpt": "… hnology Product Solutions and Related Services (Cooperative Agreement No. 23-6692-01). For use by Fire Rescue to obtain dashcam equipment through the competitively let County / Omnia contract for the purchase of dashcam equipment, related accessor …",
-    "excerptTerm": "dashcam"
    }
   ],
-  "alprMeetings": 9,
+  "alprMeetings": 8,
   "localTaxItems": [
+   {
+    "title": "Committee of the Whole",
+    "date": "2027-01-05",
+    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4731&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+    "terms": [
+     "splost"
+    ],
+    "excerpt": "… and Fire Rescue (FR) to obtain on call architect and engineering services. Seeking increase in contract funds utilizing SPLOST funds for initial concept, cost feasibility, and preliminary design for a proposed Police Special Operations / Evidence …",
+    "excerptTerm": "splost"
+   },
    {
     "title": "Board of Commissioners",
     "date": "2026-12-15",
@@ -406,7 +415,7 @@
     "excerptTerm": "splost"
    }
   ],
-  "localTaxCitations": 13,
+  "localTaxCitations": 14,
   "budgetItems": [
    {
     "title": "Board of Commissioners",
@@ -443,8 +452,8 @@
    }
   ],
   "budgetCitations": 3,
-  "landUseCitations": 11,
-  "alprCitations": 9,
+  "landUseCitations": 12,
+  "alprCitations": 8,
   "dataCenterCitations": 3
  },
  "meetings": [
@@ -544,19 +553,81 @@
    ]
   },
   {
+   "eventId": 4731,
+   "date": "2027-01-05",
+   "body": "Committee of the Whole",
+   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4731&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
+   "itemCount": 98,
+   "topics": {
+    "contract": 36,
+    "appointment": 8,
+    "development": 1,
+    "local-taxes": 1
+   },
+   "matchedTerms": [
+    "appoint",
+    "contract",
+    "reappoint",
+    "splost",
+    "warehouse"
+   ],
+   "topicExcerpts": {
+    "contract": {
+     "term": "contract",
+     "excerpt": "Purchasing & Contracting",
+     "context": "agenda-action"
+    },
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "APPOINTMENTS NOT REQUIRING BOARD ACTION - FOR INFORMATION ONLY",
+     "context": "agenda-action"
+    },
+    "development": {
+     "term": "warehouse",
+     "excerpt": "… Department of Watershed Management (DWM) to obtain construction services for renovations and installations at Roadhaven Warehouse and painting at the Scott Candler Plant. Seeking increase to contract term through June 30, 2027. Awarded to The Home D …",
+     "context": "agenda-action"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… and Fire Rescue (FR) to obtain on call architect and engineering services. Seeking increase in contract funds utilizing SPLOST funds for initial concept, cost feasibility, and preliminary design for a proposed Police Special Operations / Evidence …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use",
+    "local-taxes"
+   ],
+   "dataCenterItems": [],
+   "landUseItems": [
+    {
+     "title": "Commission District(s): All CO - Change Order No. 1 to Contract No. 2000781 Cooperative Agreement for Maintenance, Repair, Operating Supplies, Industrial Supplies, and Related Prod",
+     "matterFile": "2026-1641",
+     "matterType": "Resolution",
+     "tags": [
+      "contract",
+      "development"
+     ],
+     "passed": null,
+     "action": null,
+     "mover": null,
+     "districts": "All CO - Change Order No. 1 to Contract No. 2000781 Cooperative Agreement for Maintenance, Repair, Operating Supplies, Industrial Supplies, and Related Products and Services (OMNIA Partners Contract No. 16154). For use by the Department of Watershed Management (DWM) to obtain construction services for renovations and installations at Roadhaven Warehouse and painting at the Scott Candler Plant. Seeking increase to contract term through June 30, 2027. Awarded to The Home Depot, Inc. CONTRACT TERM INCREASE ONLY"
+    }
+   ]
+  },
+  {
    "eventId": 4501,
    "date": "2026-12-15",
    "body": "Board of Commissioners",
    "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4501&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "itemCount": 154,
+   "itemCount": 151,
    "topics": {
     "appointment": 7,
     "rezoning": 3,
-    "contract": 49,
+    "contract": 45,
     "comprehensive-plan": 2,
     "development": 3,
     "alpr": 1,
-    "local-taxes": 6,
+    "local-taxes": 4,
     "data-center": 1,
     "budget": 1
    },
@@ -670,7 +741,7 @@
      "tags": [
       "comprehensive-plan"
      ],
-     "passed": "Pass",
+     "passed": null,
      "action": "Deferred",
      "mover": "Nicole Massiah",
      "districts": "All Districts Application of the Director of Planning and Sustainability for a text amendment to amend Chapter 01: Issues, Opportunities, & Goals of the Comprehensive Land Use Plan. This amendment is for the adoption of the Comprehensive Housing Plan and its vision, goals, and strategies for addressing housing affordability and housing quality challenges. This text amendment is County-wide"
@@ -719,9 +790,9 @@
       "contract",
       "development"
      ],
-     "passed": null,
-     "action": null,
-     "mover": null,
+     "passed": "Pass",
+     "action": "Deferred with a stop",
+     "mover": "Robert Patrick",
      "districts": "All CO - Change Order No. 1 to Contract No. 2000781 Cooperative Agreement for Maintenance, Repair, Operating Supplies, Industrial Supplies, and Related Products and Services (OMNIA Partners Contract No. 16154). For use by the Department of Watershed Management (DWM) to obtain construction services for renovations and installations at Roadhaven Warehouse and painting at the Scott Candler Plant. Seeking increase to contract term through June 30, 2027. Awarded to The Home Depot, Inc. CONTRACT TERM INCREASE ONLY"
     },
     {
@@ -732,7 +803,7 @@
       "data-center"
      ],
      "passed": "Pass",
-     "action": "Deferred",
+     "action": "Deferred with a stop",
      "mover": "Nicole Massiah",
      "districts": "All Commission Districts A Resolution of the Board of Commissioners of DeKalb County, Georgia Urging the Administration to Expand the Definition of Data Centers"
     },
@@ -3282,99 +3353,6 @@
      "action": "Approved with conditions per staff recommendation",
      "mover": "Marion Williams",
      "districts": "3 and 7 Application of Mohammad Lodi for a Special Land Use Permit (SLUP) to allow an alcohol outlet (beer and wine sales) in the C-1 (Local Commercial) zoning district, at 4110 Glenwood Road, Ste. A"
-    }
-   ]
-  },
-  {
-   "eventId": 4487,
-   "date": "2026-08-25",
-   "body": "Board of Commissioners",
-   "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4487&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-   "itemCount": 143,
-   "topics": {
-    "special-land-use": 1,
-    "appointment": 7,
-    "contract": 42,
-    "data-center": 1,
-    "alpr": 1
-   },
-   "matchedTerms": [
-    "appoint",
-    "contract",
-    "dash cam",
-    "dashcam",
-    "data center",
-    "land use permit",
-    "procurement",
-    "purchase order",
-    "slup",
-    "special land use"
-   ],
-   "topicExcerpts": {
-    "special-land-use": {
-     "term": "special land use",
-     "excerpt": "Commission District(s): 4 and 7 Application of Rooted in Christ Academy, LLC c/o Chiquita Stokes for a Special Land Use Permit (SLUP) to allow a child daycare facility for up to six children in the R-100 (Residential Medium Lot-100) zoning …",
-     "context": "agenda-action"
-    },
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "APPOINTMENTS NOT REQUIRING BOARD ACTION - FOR INFORMATION ONLY",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "Commission District(s): All Commission Districts The renewal of a contract with The Urban League of Greater Atlanta for the operation of the DeKalb County water and sewer customer assistance pro …",
-     "context": "agenda-action"
-    },
-    "data-center": {
-     "term": "data center",
-     "excerpt": "… trict(s): All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKalb County and Board of Commissioners Review of the Study Before DeKalb County’s Data …",
-     "context": "agenda-action"
-    },
-    "alpr": {
-     "term": "dashcam",
-     "excerpt": "… hnology Product Solutions and Related Services (Cooperative Agreement No. 23-6692-01). For use by Fire Rescue to obtain dashcam equipment through the competitively let County / Omnia contract for the purchase of dashcam equipment, related accessor …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use",
-    "data-center",
-    "alpr"
-   ],
-   "dataCenterItems": [
-    {
-     "title": "Commission District(s): All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKa",
-     "date": "2026-08-25",
-     "sourceUrl": "https://dekalbcountyga.legistar.com/MeetingDetail.aspx?LEGID=4487&GID=570&G=38B42E79-166F-4337-AE30-3665ECD50E7A",
-     "excerpt": "… trict(s): All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKalb County and Board of Commissioners Review of the Study Before DeKalb County’s Data …",
-     "excerptTerm": "data center"
-    }
-   ],
-   "landUseItems": [
-    {
-     "title": "Commission District(s): 4 and 7 Application of Rooted in Christ Academy, LLC c/o Chiquita Stokes for a Special Land Use Permit (SLUP) to allow a child daycare facility for up to si",
-     "matterFile": "2026-0712",
-     "matterType": "Ordinance",
-     "tags": [
-      "special-land-use"
-     ],
-     "passed": "Pass",
-     "action": "Deferred with a stop",
-     "mover": "Chakira Johnson",
-     "districts": "4 and 7 Application of Rooted in Christ Academy, LLC c/o Chiquita Stokes for a Special Land Use Permit (SLUP) to allow a child daycare facility for up to six children in the R-100 (Residential Medium Lot-100) zoning district, at 6706 Princeton Park Trail"
-    },
-    {
-     "title": "Commission District(s): All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKa",
-     "matterFile": "2026-0244",
-     "matterType": "Resolution",
-     "tags": [
-      "data-center"
-     ],
-     "passed": "Pass",
-     "action": "Deferred with a stop",
-     "mover": "Nicole Massiah",
-     "districts": "All Commission Districts A Resolution Requiring an Independent, Third-Party Health and Environmental Study of Data Centers and Their Possible Impact on DeKalb County and Board of Commissioners Review of the Study Before DeKalb County’s Data Center Moratorium Can Be Lifted"
     }
    ]
   }
