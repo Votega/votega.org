@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-29T05:17:59.147134+00:00",
+    "generatedAt": "2026-12-29T14:13:55.648033+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,20 +24,25 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 136,
+    "count": 133,
     "windowDays": 45,
-    "entityTagged": 85,
+    "entityTagged": 84,
     "topicCounts": {
-      "courts": 21,
-      "budget": 4,
       "elections": 29,
-      "education": 11,
+      "courts": 21,
       "healthcare": 12,
-      "ethics": 4
+      "education": 10,
+      "ethics": 4,
+      "budget": 3
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000250": {
+      "name": "Clay Fuller",
+      "url": null,
+      "bioguideId": "F000485"
+    },
     "vg-ga-p-000024": {
       "name": "Brian Kemp",
       "url": null,
@@ -52,15 +57,6 @@
       "name": "Jon Ossoff",
       "url": null,
       "bioguideId": "O000174"
-    },
-    "vg-ga-p-000035": {
-      "name": "Carolyn Hugley",
-      "url": null,
-      "ocdPersonId": "ocd-person/0f5a9273-2fc6-458f-af59-b75070a1dc76",
-      "rosterId": "ocd-person/0f5a9273-2fc6-458f-af59-b75070a1dc76",
-      "candidateIds": [
-        "ga-house-141-2026-d-1"
-      ]
     },
     "vg-ga-p-000039": {
       "name": "Chris Carr",
@@ -186,6 +182,20 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "69739522f096",
+      "title": "Georgia congressman says pushing for cleanup of PFAS pollution is personal",
+      "url": "https://georgiarecorder.com/2026/12/29/georgia-congressman-says-pushing-for-cleanup-of-pfas-pollution-is-personal/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2026-12-29T09:00:48+00:00",
+      "snippet": "Northwest Georgia’s newest congressman has taken on the cause of cleaning up PFAS pollution back home in his district.  U.S. Rep. Clay Fuller, a Lookout Mountain Republican who won a 2026 special elec",
+      "entityIds": [
+        "vg-ga-p-000250"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
       "id": "89adda8cf6f0",
       "title": "Kemp gives former lawmakers new public roles",
       "url": "https://capitol-beat.org/2026/12/kemp-gives-former-lawmakers-new-public-roles/?utm_source=rss&utm_medium=rss&utm_campaign=kemp-gives-former-lawmakers-new-public-roles",
@@ -264,18 +274,6 @@
       ]
     },
     {
-      "id": "934f6a29178f",
-      "title": "SNAP assistance across Georgia has dropped since the passage of Trump's spending bill",
-      "url": "https://www.gpb.org/news/2026/12/28/snap-assistance-across-georgia-has-dropped-the-passage-of-trumps-spending-bill",
-      "source": "GPB News",
-      "publishedAt": "2026-12-28T15:48:00+00:00",
-      "snippet": "The passage of the latest Farm Bill will delay states' responsibility to pay for SNAP, but losses have already been reported.",
-      "entityIds": [],
-      "topics": [
-        "budget"
-      ]
-    },
-    {
       "id": "221c875ccfbf",
       "title": "Sen. Ossoff Statement on Cuba Strikes",
       "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-statement-on-cuba-strikes/",
@@ -287,30 +285,6 @@
       ],
       "topics": [
         "elections"
-      ]
-    },
-    {
-      "id": "21da197de267",
-      "title": "Falcons kicker Jake Moody sets team record with 64-yard field goal",
-      "url": "https://www.gpb.org/news/2026/12/28/falcons-kicker-jake-moody-sets-team-record-64-yard-field-goal",
-      "source": "GPB News",
-      "publishedAt": "2026-12-28T14:44:00+00:00",
-      "snippet": "Atlanta Falcons kicker Jake Moody set a team record with a 64-yard field goal with 6 seconds left in the second quarter. The previous long for the Falcons was 59 yards set by Hall of Famer Morten Ande",
-      "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "c52fa3503da3",
-      "title": "Speaker-designee Carolyn Hugley says the Legislature will continue education efforts",
-      "url": "https://www.gpb.org/news/2026/12/28/speaker-designee-carolyn-hugley-says-the-legislature-will-continue-education",
-      "source": "GPB News",
-      "publishedAt": "2026-12-28T13:59:00+00:00",
-      "snippet": "Ahead of the 2027 legislative session, Georgia House Speaker-designee Carolyn Hugley said she expects the Legislature will revisit some of the priorities they've worked on for years, including educati",
-      "entityIds": [
-        "vg-ga-p-000035"
-      ],
-      "topics": [
-        "education"
       ]
     },
     {
@@ -1872,20 +1846,6 @@
       "publishedAt": "2026-11-20T00:00:00+00:00",
       "snippet": null,
       "entityIds": [],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
-      "id": "e6f448b21a47",
-      "title": "Incoming Secretary of State Penny Brown Reynolds announces bipartisan transition team",
-      "url": "https://georgiarecorder.com/2026/11/19/incoming-secretary-of-state-penny-brown-reynolds-announces-bipartisan-transition-team/",
-      "source": "Georgia Recorder",
-      "publishedAt": "2026-11-19T20:21:20+00:00",
-      "snippet": "Secretary of State-elect Penny Brown Reynolds has named the transition team that will help her step into the role of election chief.  Democrats flip statewide offices up and down the ballot in Georgia",
-      "entityIds": [
-        "vg-ga-p-000361"
-      ],
       "topics": [
         "elections"
       ]
