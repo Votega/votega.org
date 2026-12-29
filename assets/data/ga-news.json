@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-29T14:13:55.648033+00:00",
+    "generatedAt": "2026-12-29T21:40:13.587918+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,29 +24,26 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 133,
+    "count": 136,
     "windowDays": 45,
-    "entityTagged": 84,
+    "entityTagged": 87,
     "topicCounts": {
+      "healthcare": 13,
       "elections": 29,
-      "courts": 21,
-      "healthcare": 12,
-      "education": 10,
+      "education": 11,
+      "courts": 20,
       "ethics": 4,
       "budget": 3
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
-    "vg-ga-p-000250": {
-      "name": "Clay Fuller",
+    "vg-ga-p-000335": {
+      "name": "Keisha Lance Bottoms",
       "url": null,
-      "bioguideId": "F000485"
-    },
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
-      "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
+      "candidateIds": [
+        "challenger-keisha-bottoms-gov-2026"
+      ]
     },
     "vg-ga-p-000263": {
       "name": "Raphael G. Warnock",
@@ -57,6 +54,16 @@
       "name": "Jon Ossoff",
       "url": null,
       "bioguideId": "O000174"
+    },
+    "vg-ga-p-000250": {
+      "name": "Clay Fuller",
+      "url": null,
+      "bioguideId": "F000485"
+    },
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000039": {
       "name": "Chris Carr",
@@ -78,13 +85,6 @@
       "rosterId": "ocd-person/4a9ef816-9130-4510-a19e-3124e3f2aeed",
       "candidateIds": [
         "ga-house-161-2026-r-1"
-      ]
-    },
-    "vg-ga-p-000335": {
-      "name": "Keisha Lance Bottoms",
-      "url": null,
-      "candidateIds": [
-        "challenger-keisha-bottoms-gov-2026"
       ]
     },
     "vg-ga-p-000466": {
@@ -182,6 +182,102 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "5cc04a28fdb4",
+      "title": "GPB evening headlines for December 29, 2026",
+      "url": "https://www.gpb.org/news/2026/12/29/gpb-evening-headlines-for-december-29-2026",
+      "source": "GPB News",
+      "publishedAt": "2026-12-29T20:15:06+00:00",
+      "snippet": "Tickets to the swearing-in of Keisha Lance Bottoms as the next governor of Georgia have sold out.\nThe federal government has approved Georgia’s partial Medicaid expansion program for another four year",
+      "entityIds": [
+        "vg-ga-p-000335"
+      ],
+      "topics": [
+        "healthcare"
+      ]
+    },
+    {
+      "id": "3881f0ca9870",
+      "title": "Tickets sell out for Keisha Lance Bottoms' inauguration as Georgia governor",
+      "url": "https://www.gpb.org/news/2026/12/29/tickets-sell-out-for-keisha-lance-bottoms-inauguration-georgia-governor",
+      "source": "GPB News",
+      "publishedAt": "2026-12-29T18:54:00+00:00",
+      "snippet": "Georgians were invited to reserve complimentary tickets to witness Gov.-elect Keisha Lance Bottoms' swearing-in as Georgia's 84th governor on Jan. 12 at State Farm Arena — but seats went fast.",
+      "entityIds": [
+        "vg-ga-p-000335"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "d3e53a671bb3",
+      "title": "Warnock Appointed to Senate Foreign Relations Committee",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-appointed-to-senate-foreign-relations-committee/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2026-12-29T17:23:55+00:00",
+      "snippet": "Senator Reverend Warnock will continue to serve on the Senate Finance, Agriculture, and Aging Committees Washington, D.C. – Today, U.S. Senator Reverend Raphael Warnock (D-GA) announced his appointmen",
+      "entityIds": [
+        "vg-ga-p-000263"
+      ],
+      "topics": []
+    },
+    {
+      "id": "446eaf8f8c87",
+      "title": "Here’s what Atlanta airport's 2-year road closure means for travelers",
+      "url": "https://www.gpb.org/news/2026/12/29/heres-what-atlanta-airports-2-year-road-closure-means-for-travelers",
+      "source": "GPB News",
+      "publishedAt": "2026-12-29T16:53:00+00:00",
+      "snippet": "The Jan. 11 closure of the South Lower Roadway will change for two years the way drivers enter, park and exit the Domestic Terminal of  Hartsfield-Jackson Atlanta International Airport.",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "0609ee16c988",
+      "title": "Longleaf pines once dominated the South. Fort Valley State University is replanting the giant trees",
+      "url": "https://www.gpb.org/news/2026/12/29/longleaf-pines-once-dominated-the-south-fort-valley-state-university-replanting-the",
+      "source": "GPB News",
+      "publishedAt": "2026-12-29T16:33:00+00:00",
+      "snippet": "Fort Valley State University is working with the National Wildlife Federation to replant one hundred acres of longleaf pines, the towering trees once plentiful in Georgia.",
+      "entityIds": [],
+      "topics": [
+        "education"
+      ]
+    },
+    {
+      "id": "b5d5381dda17",
+      "title": "Two years after the BioLab fire, new soil findings offer answers but not closure",
+      "url": "https://www.gpb.org/news/2026/12/29/two-years-after-the-biolab-fire-new-soil-findings-offer-answers-not-closure",
+      "source": "GPB News",
+      "publishedAt": "2026-12-29T16:17:00+00:00",
+      "snippet": "More than two years after the 2024 BioLab chemical fire in Conyers, Georgia, new state records and independent soil testing by GPB reveal findings about dioxins, furans and hexavalent chromium, but qu",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "f9b4cb77950d",
+      "title": "Georgia Today: South GA flooding; Keisha Lance Bottom inauguration; Savannah River nuclear waste",
+      "url": "https://www.gpb.org/news/2026/12/29/georgia-today-south-ga-flooding-keisha-lance-bottom-inauguration-savannah-river",
+      "source": "GPB News",
+      "publishedAt": "2026-12-29T16:01:55+00:00",
+      "snippet": "On the December 29th edition: More Flooding is expected to hit South Georgia's Brantley County; Tickets to the inauguration of Governor Keisha Lance Bottoms have sold out; And the Department of Energy",
+      "entityIds": [
+        "vg-ga-p-000335"
+      ],
+      "topics": []
+    },
+    {
+      "id": "6c23eddf008b",
+      "title": "Sen. Ossoff’s Bipartisan Bill to Boost Georgia’s Forestry Industry Signed into Law",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoffs-bipartisan-bill-to-boost-georgias-forestry-industry-signed-into-law/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-29T15:38:18+00:00",
+      "snippet": "Sen. Ossoff first introduced the bipartisan bill in 2023 & re-introduced it again last year Washington, D.C. — U.S. Senator Jon Ossoff’s bipartisan bill to help grow Georgia’s forestry industry is now",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
       "id": "69739522f096",
       "title": "Georgia congressman says pushing for cleanup of PFAS pollution is personal",
       "url": "https://georgiarecorder.com/2026/12/29/georgia-congressman-says-pushing-for-cleanup-of-pfas-pollution-is-personal/",
@@ -208,26 +304,6 @@
       "topics": []
     },
     {
-      "id": "2c19a0062101",
-      "title": "GPB evening headlines for December 28, 2026",
-      "url": "https://www.gpb.org/news/2026/12/28/gpb-evening-headlines-for-december-28-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-28T20:46:29+00:00",
-      "snippet": "Recovery efforts continued in South Georgia today after significant flooding last week damaged homes and businesses.\nAlthough the new Farm Bill lets states off the hook for some SNAP payments, many pe",
-      "entityIds": [],
-      "topics": []
-    },
-    {
-      "id": "d13ca3942b34",
-      "title": "Georgia Today: Georgia reacts to Cuba strikes; Amtrak route; South Georgia flooding",
-      "url": "https://www.gpb.org/news/2026/12/28/georgia-today-georgia-reacts-cuba-strikes-amtrak-route-south-georgia-flooding",
-      "source": "GPB News",
-      "publishedAt": "2026-12-28T19:46:44+00:00",
-      "snippet": "On the Dec. 28 edition: Georgia politicians react to last night's military strikes on Cuba; Amtrak plans to revive a route that passes through Southeast Georgia; and communities are trying to rebuild ",
-      "entityIds": [],
-      "topics": []
-    },
-    {
       "id": "538800bf1b94",
       "title": "NOW LAW: Warnock-Led Bipartisan Bill Protects Military Benefits for Surviving Spouses",
       "url": "https://www.warnock.senate.gov/newsroom/press-releases/now-law-warnock-led-bipartisan-bill-protects-military-benefits-for-surviving-spouses/",
@@ -250,16 +326,6 @@
       "topics": [
         "courts"
       ]
-    },
-    {
-      "id": "e693892bf690",
-      "title": "Gov. Kemp visits South Georgia regions affected by recent flooding",
-      "url": "https://www.gpb.org/news/2026/12/28/gov-kemp-visits-south-georgia-regions-affected-by-recent-flooding",
-      "source": "GPB News",
-      "publishedAt": "2026-12-28T18:19:00+00:00",
-      "snippet": "Significant flooding in South Georgia from heavy rainfall last Wednesday and Thursday has damaged buildings and closed roads — and may not be over.",
-      "entityIds": [],
-      "topics": []
     },
     {
       "id": "a28b1a584cca",
@@ -332,18 +398,6 @@
       "topics": [
         "healthcare"
       ]
-    },
-    {
-      "id": "3fe17012295d",
-      "title": "ADVISORY: Gov. Kemp, GEMA Director Lamb to Hold Press Conference on Flooding in South Georgia",
-      "url": "https://gov.georgia.gov/press-releases/2026-12-26/advisory-gov-kemp-gema-director-lamb-hold-press-conference-flooding-south",
-      "source": "Gov. Brian Kemp (press)",
-      "publishedAt": "2026-12-26T12:00:00+00:00",
-      "snippet": "ATLANTA - On Sunday, December 27, Governor Brian Kemp and GEMA/HS Director Josh Lamb will hold a press conference to provide an update on flooding in South Georgia.",
-      "entityIds": [
-        "vg-ga-p-000024"
-      ],
-      "topics": []
     },
     {
       "id": "8fe9e16fc06b",
@@ -432,9 +486,9 @@
       "topics": []
     },
     {
-      "id": "d9d686523271",
+      "id": "eda072ce660c",
       "title": "Gov. Kemp Announces State Court, District Attorney Appointments",
-      "url": "https://gov.georgia.gov/press-releases/2026-12-23/gov-kemp-announces-state-court-district-attorney-appointments",
+      "url": "https://gov.georgia.gov/press-releases/2026-12-23/gov-kemp-announces-state-court-district-attorney-appointments-0",
       "source": "Gov. Brian Kemp (press)",
       "publishedAt": "2026-12-23T12:00:00+00:00",
       "snippet": "ATLANTA – Governor Brian P. Kemp today announced the following judicial and prosecutorial appointments: Tornear’e Wiggins to the State Court of Douglas County, filling the vacancy created by the resig",
@@ -773,20 +827,6 @@
       ]
     },
     {
-      "id": "a5a082caba90",
-      "title": "Warnock Votes to Pass 2026 Bipartisan Farm Bill",
-      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-votes-to-pass-2026-bipartisan-farm-bill/",
-      "source": "Sen. Raphael Warnock (press)",
-      "publishedAt": "2026-12-18T15:50:04+00:00",
-      "snippet": "As the only Southern Democrat on the Senate Agriculture Committee, Senator Reverend Raphael Warnock helped secure the first bipartisan Farm Bill in nearly a decade, delivering critical wins for Georgi",
-      "entityIds": [
-        "vg-ga-p-000263"
-      ],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
       "id": "00e957c4d88f",
       "title": "Sens. Ossoff & Rev. Warnock Delivering Over $32 Million Through Bipartisan Infrastructure Law to Reduce Car Accidents",
       "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-rev-warnock-delivering-over-32-million-through-bipartisan-infrastructure-law-to-reduce-car-accidents/",
@@ -851,20 +891,6 @@
       "entityIds": [],
       "topics": [
         "elections",
-        "courts"
-      ]
-    },
-    {
-      "id": "92af928d64dc",
-      "title": "Sens. Ossoff, Kelly Introduce Bill to Ban Stock Trading by Members of Congress, President & Vice President, & Supreme Court Justices",
-      "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-kelly-introduce-bill-to-ban-stock-trading-by-members-of-congress-president-vice-president-supreme-court-justices/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-17T21:58:46+00:00",
-      "snippet": "Legislation builds on Sens. Ossoff & Kelly’s years of work to ban congressional stock trading Bill mirrors House effort led by Reps. Magaziner, Jaypal Washington, D.C. — U.S. Senator Jon Ossoff is int",
-      "entityIds": [
-        "vg-ga-p-000264"
-      ],
-      "topics": [
         "courts"
       ]
     },
@@ -1595,6 +1621,18 @@
       "topics": [
         "elections"
       ]
+    },
+    {
+      "id": "31ef89649662",
+      "title": "ADVISORY: Gov. and First Lady Kemp to Host 2026 Capitol Christmas Tree Lighting",
+      "url": "https://gov.georgia.gov/press-releases/2026-12-01/advisory-gov-and-first-lady-kemp-host-2026-capitol-christmas-tree",
+      "source": "Gov. Brian Kemp (press)",
+      "publishedAt": "2026-12-01T12:00:00+00:00",
+      "snippet": "ATLANTA - On Wednesday, December 2, Governor and First Lady Kemp will be joined by Georgia leaders and special guests, Clark Howard and the Atlanta Boys Choir, to commemorate the start of the 2026 hol",
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
+      "topics": []
     },
     {
       "id": "280c7316733b",
