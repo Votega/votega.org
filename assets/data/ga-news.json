@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-30T13:25:27.352699+00:00",
+    "generatedAt": "2026-12-30T20:59:14.458911+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -26,18 +26,23 @@
     ],
     "count": 132,
     "windowDays": 45,
-    "entityTagged": 86,
+    "entityTagged": 85,
     "topicCounts": {
       "elections": 29,
-      "healthcare": 13,
       "courts": 19,
-      "education": 10,
+      "healthcare": 12,
+      "education": 11,
       "ethics": 4,
       "budget": 3
     },
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
+    },
     "vg-ga-p-000335": {
       "name": "Keisha Lance Bottoms",
       "url": null,
@@ -45,25 +50,10 @@
         "challenger-keisha-bottoms-gov-2026"
       ]
     },
-    "vg-ga-p-000263": {
-      "name": "Raphael G. Warnock",
-      "url": null,
-      "bioguideId": "W000790"
-    },
     "vg-ga-p-000264": {
       "name": "Jon Ossoff",
       "url": null,
       "bioguideId": "O000174"
-    },
-    "vg-ga-p-000250": {
-      "name": "Clay Fuller",
-      "url": null,
-      "bioguideId": "F000485"
-    },
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
-      "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000039": {
       "name": "Chris Carr",
@@ -72,6 +62,16 @@
       "candidateIds": [
         "challenger-chris-carr-gov-2026"
       ]
+    },
+    "vg-ga-p-000263": {
+      "name": "Raphael G. Warnock",
+      "url": null,
+      "bioguideId": "W000790"
+    },
+    "vg-ga-p-000250": {
+      "name": "Clay Fuller",
+      "url": null,
+      "bioguideId": "F000485"
     },
     "vg-ga-p-000256": {
       "name": "Rick W. Allen",
@@ -182,6 +182,55 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "8289d325c9a4",
+      "title": "Brian Kemp honored while state’s GOP shifts direction",
+      "url": "https://thecurrentga.org/2026/12/30/brian-kemp-honored-while-states-gop-shifts-direction/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-30T20:20:35+00:00",
+      "snippet": "As Governor Brian Kemp prepares to leave office following a historic election loss to Democrat Keisha Lance Bottoms, a new portrait of him and First Lady Marty Kemp was unveiled at the Georgia State C",
+      "entityIds": [
+        "vg-ga-p-000024",
+        "vg-ga-p-000335"
+      ],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
+      "id": "691a76da1e27",
+      "title": "New tool helps Georgians challenge denied public records requests",
+      "url": "https://thecurrentga.org/2026/12/30/new-tool-helps-georgians-challenge-denied-public-records-requests/",
+      "source": "The Current GA",
+      "publishedAt": "2026-12-30T20:02:47+00:00",
+      "snippet": "The Georgia First Amendment Foundation has launched the Georgia Open Records Case Index, a new tool designed to help citizens and journalists navigate legal precedents to better access government reco",
+      "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "a69a2d00e229",
+      "title": "Sen. Ossoff Delivering Nearly $3 Million in Federal Funding for Natural Gas Infrastructure Upgrades",
+      "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-delivering-nearly-3-million-in-federal-funding-for-natural-gas-infrastructure-upgrades/",
+      "source": "Sen. Jon Ossoff (press)",
+      "publishedAt": "2026-12-30T14:50:22+00:00",
+      "snippet": "Sen. Ossoff delivering Federal funding to Sparta, Monroe, Warner Robins, Bainbridge Washington, D.C. — U.S. Senator Jon Ossoff is delivering bipartisan infrastructure law funding for natural gas infra",
+      "entityIds": [
+        "vg-ga-p-000264"
+      ],
+      "topics": []
+    },
+    {
+      "id": "855d9ddf3302",
+      "title": "Carr Announces National Settlement Requiring Snap to Implement Groundbreaking Safety Measures",
+      "url": "https://law.georgia.gov/press-releases/2026-12-30/carr-announces-national-settlement-requiring-snap-implement",
+      "source": "Attorney General Chris Carr (press)",
+      "publishedAt": "2026-12-30T12:00:00+00:00",
+      "snippet": "ATLANTA, GA – Georgia Attorney General Chris Carr has joined a bipartisan coalition of 38 attorneys general in securing a $337 million settlement with Snap Inc. that requires the company to implement ",
+      "entityIds": [
+        "vg-ga-p-000039"
+      ],
+      "topics": []
+    },
+    {
       "id": "325c2e81e469",
       "title": "The blue tsunami, an FBI seizure of 2020 ballots and the other Georgia stories that shaped 2026",
       "url": "https://georgiarecorder.com/2026/12/30/the-blue-tsunami-an-fbi-seizure-of-2020-ballots-and-the-other-georgia-stories-that-shaped-2026/",
@@ -191,34 +240,6 @@
       "entityIds": [],
       "topics": [
         "elections"
-      ]
-    },
-    {
-      "id": "3b9dd464e6a0",
-      "title": "Bottoms picks mix of veterans, newcomers to push her legislative agenda",
-      "url": "https://capitol-beat.org/2026/12/bottoms-picks-mix-of-veterans-newcomers-to-push-her-legislative-agenda/?utm_source=rss&utm_medium=rss&utm_campaign=bottoms-picks-mix-of-veterans-newcomers-to-push-her-legislative-agenda",
-      "source": "Capitol Beat",
-      "publishedAt": "2026-12-29T23:04:13+00:00",
-      "snippet": "ATLANTA — Gov.-elect Keisha Lance Bottoms has assembled an eight-member team to push her legislation in the General Assembly when lawmakers convene in January. The Democratic successor to term-limited",
-      "entityIds": [
-        "vg-ga-p-000335"
-      ],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
-      "id": "5cc04a28fdb4",
-      "title": "GPB evening headlines for December 29, 2026",
-      "url": "https://www.gpb.org/news/2026/12/29/gpb-evening-headlines-for-december-29-2026",
-      "source": "GPB News",
-      "publishedAt": "2026-12-29T20:15:06+00:00",
-      "snippet": "Tickets to the swearing-in of Keisha Lance Bottoms as the next governor of Georgia have sold out.\nThe federal government has approved Georgia’s partial Medicaid expansion program for another four year",
-      "entityIds": [
-        "vg-ga-p-000335"
-      ],
-      "topics": [
-        "healthcare"
       ]
     },
     {
@@ -419,11 +440,11 @@
       "url": "https://gov.georgia.gov/document/2026-executive-order/12242601/download",
       "source": "Gov. Brian Kemp (executive orders)",
       "publishedAt": "2026-12-24T00:00:00+00:00",
-      "snippet": "State of Emergency signed December 24, 2026.",
+      "snippet": "WHEREAS: On December 23 and 24, 2026, heavy rainfall moved across South Georgia, producing widespread rainfall totals of six to eight inches, with some areas receiving eight to ten inches or more…",
       "category": "State of Emergency",
       "orderNumber": "12.24.26.01",
       "archiveUrl": null,
-      "sha256": null,
+      "sha256": "85e3156335d08efb7b60e65a584c0fa64bb786fd9642fa7cdd871b86c38ea0a6",
       "entityIds": [
         "vg-ga-p-000024"
       ],
@@ -497,15 +518,17 @@
       "url": "https://gov.georgia.gov/document/2026-executive-order/12232602/download",
       "source": "Gov. Brian Kemp (executive orders)",
       "publishedAt": "2026-12-23T00:00:00+00:00",
-      "snippet": "Other signed December 23, 2026.",
+      "snippet": "I, as Governor of the State of Georgia, have been informed by officials of the Private Colleges and Universities Authority (the “Issuer”) that on April 28, 2025, the Issuer adopted (i) a Bond…",
       "category": "Other",
       "orderNumber": "12.23.26.02",
       "archiveUrl": null,
-      "sha256": null,
+      "sha256": "d4550a7ea9c9b929394f1607d23ee571bb223e9b87df60b80582db08cd3c38b3",
       "entityIds": [
         "vg-ga-p-000024"
       ],
-      "topics": []
+      "topics": [
+        "education"
+      ]
     },
     {
       "id": "9ad38164642d",
@@ -513,11 +536,11 @@
       "url": "https://gov.georgia.gov/document/2026-executive-order/12232601/download",
       "source": "Gov. Brian Kemp (executive orders)",
       "publishedAt": "2026-12-23T00:00:00+00:00",
-      "snippet": "Other signed December 23, 2026.",
+      "snippet": "I have been informed by officials of the Georgia Housing and Finance Authority (the “Issuer”) that the Issuer desires to sell and issue up to and including $1,000,000,000 of its single family…",
       "category": "Other",
       "orderNumber": "12.23.26.01",
       "archiveUrl": null,
-      "sha256": null,
+      "sha256": "dc114e4a5b17908d2025ad992d84391ff1b4bf9d2de0ba1bdf772a97b2e4161e",
       "entityIds": [
         "vg-ga-p-000024"
       ],
@@ -706,18 +729,6 @@
       ]
     },
     {
-      "id": "0ff062329e9a",
-      "title": "Election deniers scramble to keep hold over Georgia’s election board before Democrats take office",
-      "url": "https://thecurrentga.org/2026/12/19/election-deniers-scramble-to-keep-hold-over-georgias-election-board-before-democrats-take-office/",
-      "source": "The Current GA",
-      "publishedAt": "2026-12-19T20:54:21+00:00",
-      "snippet": "Conservative activists aligned with the Election Integrity Network are attempting to pass new bylaws to maintain control of Georgia's State Election Board following the 2026 midterms.\nThe Current is a",
-      "entityIds": [],
-      "topics": [
-        "elections"
-      ]
-    },
-    {
       "id": "a020239a6204",
       "title": "McBath Reflects on End of 119th Congress: 13 Bills Led into Law, Millions Brought Back to District, and Over 3,200 Constituents Served",
       "url": "https://mcbath.house.gov/2026/12/18/mcbath-reflects-on-end-of-119th-congress-13-bills-led-into-law-millions-brought-back-to-district-and-over-3200-constituents-served/",
@@ -793,19 +804,6 @@
       "topics": [
         "healthcare"
       ]
-    },
-    {
-      "id": "00e957c4d88f",
-      "title": "Sens. Ossoff & Rev. Warnock Delivering Over $32 Million Through Bipartisan Infrastructure Law to Reduce Car Accidents",
-      "url": "https://www.ossoff.senate.gov/press-releases/sens-ossoff-rev-warnock-delivering-over-32-million-through-bipartisan-infrastructure-law-to-reduce-car-accidents/",
-      "source": "Sen. Jon Ossoff (press)",
-      "publishedAt": "2026-12-18T15:24:48+00:00",
-      "snippet": "Sens. Ossoff, Rev. Warnock delivering Federal funding to Acworth, Albany, Forsyth County, Greene County, Henry County, Oconee County, Sumter County Washington, D.C. — U.S. Senators Jon Ossoff and Reve",
-      "entityIds": [
-        "vg-ga-p-000263",
-        "vg-ga-p-000264"
-      ],
-      "topics": []
     },
     {
       "id": "c24b032cfe1f",
@@ -1232,6 +1230,19 @@
       ],
       "topics": [
         "education"
+      ]
+    },
+    {
+      "id": "b200d954499d",
+      "title": "Seven months later, Georgia Supreme Court affirms judge-elect’s election",
+      "url": "https://capitol-beat.org/2026/12/seven-months-later-georgia-supreme-court-affirms-judge-elects-election/?utm_source=rss&utm_medium=rss&utm_campaign=seven-months-later-georgia-supreme-court-affirms-judge-elects-election",
+      "source": "Capitol Beat",
+      "publishedAt": "2026-12-10T16:03:18+00:00",
+      "snippet": "ATLANTA — Voters picked the winner of a superior court race in Clayton County in May, and this week the Georgia Supreme Court ruled the winner can hold office. In the May 19 nonpartisan general electi",
+      "entityIds": [],
+      "topics": [
+        "elections",
+        "courts"
       ]
     },
     {
@@ -1756,20 +1767,6 @@
       ],
       "topics": [
         "ethics"
-      ]
-    },
-    {
-      "id": "b97ed1acb5a4",
-      "title": "Carr Joins Multistate Suit Against Dollar General for Deceptive Product Advertising",
-      "url": "https://law.georgia.gov/press-releases/2026-11-24/carr-joins-multistate-suit-against-dollar-general-deceptive-product",
-      "source": "Attorney General Chris Carr (press)",
-      "publishedAt": "2026-11-24T12:00:00+00:00",
-      "snippet": "ATLANTA, GA – Georgia Attorney General Chris Carr has joined the Federal Trade Commission (FTC) and 29 states in filing a lawsuit against Dollar General Corporation (Dollar General) for engaging in lo",
-      "entityIds": [
-        "vg-ga-p-000039"
-      ],
-      "topics": [
-        "courts"
       ]
     },
     {
