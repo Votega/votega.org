@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-28T19:50:09Z",
+  "generatedAt": "2026-12-31T17:10:15Z",
   "source": "Macon-Bibb County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Macon-Bibb County",
   "count": 25
@@ -12,14 +12,14 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-15",
+  "lastActivity": "2027-01-05",
   "topicTotals": {
    "appointment": 24,
-   "budget": 25,
+   "budget": 24,
+   "contract": 23,
+   "local-taxes": 23,
    "comprehensive-plan": 6,
-   "contract": 24,
-   "development": 19,
-   "local-taxes": 24,
+   "development": 17,
    "variance": 8,
    "alpr": 5,
    "special-land-use": 2
@@ -195,17 +195,9 @@
     "tags": [
      "development"
     ]
-   },
-   {
-    "title": "Pre-Commission Meeting",
-    "date": "2026-05-05",
-    "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3484,plainText=false)",
-    "tags": [
-     "development"
-    ]
    }
   ],
-  "landUseMeetings": 21,
+  "landUseMeetings": 19,
   "alprItems": [
    {
     "title": "Board of Commissioners Meeting",
@@ -258,6 +250,24 @@
   ],
   "alprMeetings": 5,
   "localTaxItems": [
+   {
+    "title": "Pre-Commission Meeting",
+    "date": "2027-01-05",
+    "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3819,plainText=false)",
+    "terms": [
+     "ad valorem",
+     "splost"
+    ]
+   },
+   {
+    "title": "Board of Commissioners Meeting",
+    "date": "2027-01-05",
+    "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3823,plainText=false)",
+    "terms": [
+     "ad valorem",
+     "splost"
+    ]
+   },
    {
     "title": "Pre-Commission Meeting",
     "date": "2026-12-15",
@@ -474,36 +484,28 @@
      "special purpose local option",
      "splost"
     ]
+   }
+  ],
+  "localTaxCitations": 23,
+  "budgetItems": [
+   {
+    "title": "Pre-Commission Meeting",
+    "date": "2027-01-05",
+    "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3819,plainText=false)",
+    "terms": [
+     "budget transfer"
+    ]
    },
    {
     "title": "Board of Commissioners Meeting",
-    "date": "2026-06-02",
-    "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3550,plainText=false)",
+    "date": "2027-01-05",
+    "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3823,plainText=false)",
     "terms": [
-     "general obligation bond",
-     "local option sales tax",
-     "special purpose local option",
-     "splost"
+     "budget transfer"
     ],
-    "excerpt": "… er, Mayor) d. An Ordinance of the Macon-Bibb County Commission to Authorize Transfers and Appropriations of 2018 SPLOST Funds to Fund Recreation, Courthouse and Road Projects as Provided Herein. (Sponsored by: Lester M. Miller, Mayor) …",
-    "excerptTerm": "splost"
+    "excerpt": "… ter M. Miller, Mayor) t. An Ordinance Of The Macon-Bibb County Commission To Authorize A Budget Transfer Within The Facilities Management Budget, In The Amount Of $25,000.00, For The Purpose Of Paying Contract Lab …",
+    "excerptTerm": "budget transfer"
    },
-   {
-    "title": "Pre-Commission Meeting",
-    "date": "2026-06-02",
-    "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3536,plainText=false)",
-    "terms": [
-     "general obligation bond",
-     "local option sales tax",
-     "special purpose local option",
-     "splost"
-    ],
-    "excerpt": "… b. An Ordinance of the Macon-Bibb County Commission to Authorize Transfers and Appropriations of 2018 SPLOST Funds to Fund Recreation, Courthouse and Road Projects as Provided Herein. (Sponsored by: Lester M. Miller, …",
-    "excerptTerm": "splost"
-   }
-  ],
-  "localTaxCitations": 24,
-  "budgetItems": [
    {
     "title": "Pre-Commission Meeting",
     "date": "2026-12-15",
@@ -715,41 +717,166 @@
     ],
     "excerpt": "… e To Provide Assistance To Enhance Security During Fifa Events (Sponsored by: Lester M. Miller, Mayor) 7. Proposed Budgets for FY2027 a. An Ordinance Of The Macon-Bibb County Commission To Adopt The Economic And Community …",
     "excerptTerm": "proposed budget"
-   },
-   {
-    "title": "Board of Commissioners Meeting",
-    "date": "2026-06-02",
-    "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3550,plainText=false)",
-    "terms": [
-     "annual budget",
-     "budget amendment",
-     "budget transfer",
-     "budget-then-decision"
-    ],
-    "excerpt": "… of 225 (Sponsored by: Lester M. Miller, Mayor) c. An Ordinance Of The Macon-Bibb County Commission To Authorize Budget Transfers, In A Total Amount Of $313,910.00, As Provided Herein, To Fund Purchases For The I.T., Aviation, Solid Waste, And …",
-    "excerptTerm": "budget transfer"
-   },
-   {
-    "title": "Pre-Commission Meeting",
-    "date": "2026-06-02",
-    "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3536,plainText=false)",
-    "terms": [
-     "annual budget",
-     "budget amendment",
-     "budget presentation",
-     "budget transfer",
-     "budget-then-decision",
-     "decision-then-budget",
-     "proposed budget"
-    ]
    }
   ],
-  "budgetCitations": 25,
-  "landUseCitations": 21,
+  "budgetCitations": 24,
+  "landUseCitations": 19,
   "alprCitations": 5,
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "2625",
+   "date": "2027-01-05",
+   "body": "Board of Commissioners",
+   "title": "Committee on Committees",
+   "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3821,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3821,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 2545,
+   "pdfSha256": "c7117cbe89f546e7bd820dc99bcd1ae8c19274230c3f46b879c9a43ca779226b",
+   "topics": {
+    "appointment": 1
+   },
+   "tags": [
+    "appointment"
+   ],
+   "matchedTerms": [
+    "appoint"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… es from the January 6, 2026 meeting of Committee on Committees (Sponsored by: Lester M. Miller, Mayor) 3. Appointment of the Third Member 4. Discussion of Committees 5. Adjourn Committee on Committees …",
+     "context": "unknown"
+    }
+   },
+   "flags": [],
+   "dataCenterItems": []
+  },
+  {
+   "id": "2539",
+   "date": "2027-01-05",
+   "body": "Board of Commissioners",
+   "title": "Pre-Commission Meeting",
+   "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3819,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3819,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 190636,
+   "pdfSha256": "728fc9ee917e1dfd953597fc0b85ea5009a8f45a247a2db577f2f87215e9d67c",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "ad valorem",
+    "appoint",
+    "budget transfer",
+    "contract",
+    "procurement",
+    "purchase order",
+    "reappoint",
+    "splost"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… spose of, or lease property as provided in O.C.G.A. § 50-14-3(b)(1)(E); and Discussion or deliberation on the appointment, employment, compensation, hiring, disciplinary action or dismissal, or periodic evaluation or rating of a cou …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "budget transfer",
+     "excerpt": "… 200,000.00, To Provide Minor Home Repairs For Low-Income Homeowners In Macon-Bibb County was approved. 7. Budget Transfer December 15, 2026 Page 7 of 10 …",
+     "context": "unknown"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… on, Ga 31216 Legal recommends approval (Sponsored by: Lester M. Miller, Mayor) 7. Agreements and Contracts a. A Resolution Of The Macon-Bibb County Commission Authorizing The Payment Of An Invoice In The Amou …",
+     "context": "agenda-action"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… $216,779.86, For The Purchase And Installation Of Synthetic Turf At Filmore Thomas Park, To Be Paid From The SPLOST 2018 Fund – Recreation – Filmore Thomas – Property Line Item; (Sponsored by: Lester M. Miller, Mayor) c. …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "budget",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
+  {
+   "id": "2527",
+   "date": "2027-01-05",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Meeting",
+   "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3823,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3823,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 176331,
+   "pdfSha256": "e55bc70b936edd1abc1aa84191be495b7bc9d85fe6f3b2876f49d9e43b6dc0a1",
+   "topics": {
+    "appointment": 1,
+    "budget": 1,
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "appointment",
+    "budget",
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "ad valorem",
+    "appoint",
+    "budget transfer",
+    "contract",
+    "procurement",
+    "purchase order",
+    "reappoint",
+    "splost"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… spose of, or lease property as provided in O.C.G.A. § 50-14-3(b)(1)(E); and Discussion or deliberation on the appointment, employment, compensation, hiring, disciplinary action or dismissal, or periodic evaluation or rating of a cou …",
+     "context": "unknown"
+    },
+    "budget": {
+     "term": "budget transfer",
+     "excerpt": "… ter M. Miller, Mayor) t. An Ordinance Of The Macon-Bibb County Commission To Authorize A Budget Transfer Within The Facilities Management Budget, In The Amount Of $25,000.00, For The Purpose Of Paying Contract Lab …",
+     "context": "agenda-action"
+    },
+    "contract": {
+     "term": "contract",
+     "excerpt": "… g. A Resolution Of The Macon-Bibb County Commission Authorizing The Mayor To Execute An Independent Contractor Agreement With David Jordan Enterpises, LLC, In The Amount Of $309,500.00, For The Construction …",
+     "context": "agenda-action"
+    },
+    "local-taxes": {
+     "term": "splost",
+     "excerpt": "… $216,779.86, For The Purchase And Installation Of Synthetic Turf At Filmore Thomas Park, To Be Paid From The SPLOST 2018 Fund – Recreation – Filmore Thomas – Property Line Item; (Sponsored by: Lester M. Miller, Mayor) j. A Resol …",
+     "context": "unknown"
+    }
+   },
+   "flags": [
+    "budget",
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "2607",
    "date": "2026-12-15",
@@ -2525,227 +2652,6 @@
    },
    "flags": [
     "land-use",
-    "budget",
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2131",
-   "date": "2026-05-05",
-   "body": "Board of Commissioners",
-   "title": "Pre-Commission Meeting",
-   "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3484,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3484,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 1189194,
-   "pdfSha256": "60f3601f598d190e1e00efeeaae29276d11109ff2c7486c35950c059939cee14",
-   "topics": {
-    "appointment": 1,
-    "budget": 1,
-    "contract": 1,
-    "development": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "appointment",
-    "budget",
-    "contract",
-    "development",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "amendment to the budget",
-    "annual budget",
-    "appoint",
-    "award of",
-    "balanced budget",
-    "budget adoption",
-    "budget amendment",
-    "budget calendar",
-    "budget message",
-    "budget ordinance",
-    "budget transfer",
-    "budget-then-decision",
-    "capital budget",
-    "contract",
-    "decision-then-budget",
-    "general obligation bond",
-    "mixed use",
-    "mixed-use",
-    "multi-family",
-    "operating budget",
-    "procurement",
-    "purchase order",
-    "recommended budget",
-    "splost",
-    "subdivision"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… oval of minutes from the April 21, 2026 Special Called Meeting (Sponsored by: Lester M. Miller, Mayor) 3. Appointments to Authorities, Boards and Committees a. A Resolution Of The Macon-Bibb County Commission Submitting A Sla …",
-     "context": "agenda-action"
-    },
-    "budget": {
-     "term": "budget transfer",
-     "excerpt": "… nagement Contract was approved. b. An Ordinance Of The Macon-Bibb County Commission To Authorize Budget Transfers, In A Total Amount Of $257,167.00, As Provided Herein, To Fund Various Regular Departmental Expenses (Spo …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… 2936 Broadway, Macon, GA Legal recommends approval (Sponsored by: Lester M. Miller, Mayor) 5. Agreements, Contracts and Purchase Orders a. A Resolution Of The Macon-Bibb County Commission To Authorize The Mayor To Exe …",
-     "context": "agenda-action"
-    },
-    "development": {
-     "term": "subdivision",
-     "excerpt": "… GREEMENT (hereinafter “Agreement”) is entered into by and between Macon- Bibb County Government (“County”), a political subdivision of the State of Georgia, and New England Trauma Services, LLC (“Contractor”), a foreign limited liability corporation w …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… 0.00 For The Completion Of The Law Enforcement Center Expansion And Upgrade Project, To Be Paid From The 2025 SPLOST Fund – Public Safety – Sheriff Buildings Line Item (Sponsored by: Lester M. Miller, Mayor) c. …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "land-use",
-    "budget",
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2356",
-   "date": "2026-04-21",
-   "body": "Board of Commissioners",
-   "title": "Special Called Commission Meeting",
-   "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3470,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3470,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 1262248,
-   "pdfSha256": "2845caa40b87906d85a375b7c7574456f682c67ad1a4fd789a341cbcac3dc31a",
-   "topics": {
-    "appointment": 1,
-    "budget": 1,
-    "contract": 1,
-    "development": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "appointment",
-    "budget",
-    "contract",
-    "development",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "apartment",
-    "appoint",
-    "budget amendment",
-    "budget transfer",
-    "budget-then-decision",
-    "contract",
-    "procurement",
-    "purchase order",
-    "splost",
-    "subdivision"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… spose of, or lease property as provided in O.C.G.A. § 50-14-3(b)(1)(E); and Discussion or deliberation on the appointment, employment, compensation, hiring, disciplinary action or dismissal, or periodic evaluation or rating of a cou …",
-     "context": "unknown"
-    },
-    "budget": {
-     "term": "budget transfer",
-     "excerpt": "… ored by: Lester M. Miller, Mayor) b. An Ordinance Of The Macon-Bibb County Commission To Authorize Budget Transfers, In A Total Amount Of $257,167.00, As Provided Herein, To Fund Various Regular Departmental Expenses (Spon …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… ion And The Traffic Unit (Sponsored by: Lester M. Miller, Mayor, Joey Hulett, Commissioner) 4. Contracts and Agreements a. A Resolution Of The Macon-Bibb County Commission Ratifying The Signing Of An Agre …",
-     "context": "agenda-action"
-    },
-    "development": {
-     "term": "subdivision",
-     "excerpt": "… ate, lying and being in the City of Macon, Bibb County, Georgia in the Vineville District and being known as Lot 5 of a subdivision of Lot 53 of the Napier Property as shown by plat recorded in Plat Book 72, Folio 264, Clerk’s Office, Bibb Superior Co …",
-     "context": "unknown"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… $1,271,811.62 For Network Configuration Services For Macon-Bibb County Courthouse, To Be Paid From 2018 SPLOST Funds – Public Safety – It Upgrade – Property Line Item (Sponsored by: Lester M. Miller, Mayor, Joey Hulett, …",
-     "context": "unknown"
-    }
-   },
-   "flags": [
-    "land-use",
-    "budget",
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2389",
-   "date": "2026-04-07",
-   "body": "Board of Commissioners",
-   "title": "Board of Commissioners Meeting",
-   "sourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3455,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://maconbibbcoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3455,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 200805,
-   "pdfSha256": "0d8de328f6105ec78cac72188bb90015ae8321d44f107ddd8d17d0bf778070c6",
-   "topics": {
-    "appointment": 1,
-    "budget": 1,
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "appointment",
-    "budget",
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "ad valorem",
-    "appoint",
-    "award of",
-    "budget amendment",
-    "budget transfer",
-    "budget-then-decision",
-    "contract",
-    "procurement",
-    "purchase order",
-    "special purpose local option",
-    "splost"
-   ],
-   "topicExcerpts": {
-    "appointment": {
-     "term": "appoint",
-     "excerpt": "… by: Lester M. Miller, Mayor) 7. Consent Agenda a. A Resolution Of The Macon-Bibb County Commission To Appoint Joveta Turner As Chief Human Resources Officer (Sponsored by: Lester M. Miller, Mayor) …",
-     "context": "agenda-action"
-    },
-    "budget": {
-     "term": "budget transfer",
-     "excerpt": "… etery (Sponsored by: Lester M. Miller, Mayor) r. An Ordinance Of The Macon-Bibb County Commission To Authorize A Budget Transfer Within The Airport Fund, In The Amount Of $168,000.00, From The Fuel And Lubricants Line Item To The Building And …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "purchase order",
-     "excerpt": "… f. Resolution Of The Macon-Bibb County Commission To Approve A Change Order, In The Amount Of $23,551.96, To The Purchase Order For Progressive Communications, Llc, To Be Paid From The District Attorney’s Budget – Communications & Data - …",
-     "context": "agenda-action"
-    },
-    "local-taxes": {
-     "term": "splost",
-     "excerpt": "… nt With Bryx, Inc., In The Amount Of $1,256,750.00, To Upgrade The Fire Station Alert Systems, To Be Paid From The Splost 2018 Fund – Public Safety – Fire Upgrades Line Item; (Sponsored by: Lester M. Miller, Mayor) f. Resolution …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
     "budget",
     "local-taxes"
    ],

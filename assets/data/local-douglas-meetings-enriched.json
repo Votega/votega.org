@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-28T19:50:09Z",
+  "generatedAt": "2026-12-31T17:06:07Z",
   "source": "Douglas County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Douglas County",
   "count": 25
@@ -13,20 +13,20 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-15",
+  "lastActivity": "2027-01-05",
   "topicTotals": {
+   "rezoning": 7,
    "appointment": 5,
    "budget": 9,
-   "contract": 15,
-   "local-taxes": 14,
+   "contract": 14,
+   "local-taxes": 13,
    "special-land-use": 2,
    "variance": 7,
    "annexation": 5,
-   "rezoning": 6,
    "development": 5,
    "comprehensive-plan": 2,
    "data-center": 1,
-   "alpr": 2
+   "alpr": 1
   },
   "dataCenterItems": [
    {
@@ -36,6 +36,16 @@
    }
   ],
   "landUseItems": [
+   {
+    "title": "Planning Zoning and BOC",
+    "date": "2027-01-05",
+    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7771,plainText=false)",
+    "tags": [
+     "rezoning"
+    ],
+    "excerpt": "… Application signed by John Behnke. Commission District #3. Z2027-06 BV1 401 Thornton Road, LLC – a request for a rezoning zoning to amend the PUD (planned unit development) to allow for manufacturing, warehou …",
+    "excerptTerm": "rezon"
+   },
    {
     "title": "Planning Zoning Variance",
     "date": "2026-12-14",
@@ -179,7 +189,7 @@
     "excerptTerm": "rezon"
    }
   ],
-  "landUseMeetings": 15,
+  "landUseMeetings": 16,
   "alprItems": [
    {
     "title": "BOC Commission Meeting",
@@ -190,19 +200,9 @@
     ],
     "excerpt": "… ement, with automatic annual renewals for a total term of five (5) years (Dec. 1, 2026 – Nov. 30, 2031), with Axon Enterprise, Inc. for tasers, at a cost of $80,860 for the first year and $149,078.28 per year for each subsequent year, and t …",
     "excerptTerm": "axon enterprise"
-   },
-   {
-    "title": "BOC Work Session",
-    "date": "2026-08-31",
-    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7517,plainText=false)",
-    "terms": [
-     "axon enterprise"
-    ],
-    "excerpt": "… ar agreement, with automatic annual renewals for a total term of five (5) years (Dec. 1, 2026 – Nov. 30, 2031), with Axon Enterprise, Inc. for tasers, at a cost of $80,860 for the first year and $149,078.28 per year for each subsequent year, and to …",
-    "excerptTerm": "axon enterprise"
    }
   ],
-  "alprMeetings": 2,
+  "alprMeetings": 1,
   "localTaxItems": [
    {
     "title": "BOC Commission Meeting",
@@ -329,18 +329,9 @@
      "millage",
      "splost"
     ]
-   },
-   {
-    "title": "BOC Work Session",
-    "date": "2026-08-31",
-    "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7517,plainText=false)",
-    "terms": [
-     "millage",
-     "splost"
-    ]
    }
   ],
-  "localTaxCitations": 14,
+  "localTaxCitations": 13,
   "budgetItems": [
    {
     "title": "BOC Commission Meeting",
@@ -440,11 +431,43 @@
    }
   ],
   "budgetCitations": 9,
-  "landUseCitations": 14,
-  "alprCitations": 2,
+  "landUseCitations": 15,
+  "alprCitations": 1,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "1399",
+   "date": "2027-01-05",
+   "body": "Planning & Zoning",
+   "title": "Planning Zoning and BOC",
+   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7771,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7771,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 3785,
+   "pdfSha256": "3b1d5535ffd4b2d353d375a761e4cc4cdb77706b57c275e55026eefcd0daf903",
+   "topics": {
+    "rezoning": 1
+   },
+   "tags": [
+    "rezoning"
+   ],
+   "matchedTerms": [
+    "rezon"
+   ],
+   "topicExcerpts": {
+    "rezoning": {
+     "term": "rezon",
+     "excerpt": "… Application signed by John Behnke. Commission District #3. Z2027-06 BV1 401 Thornton Road, LLC – a request for a rezoning zoning to amend the PUD (planned unit development) to allow for manufacturing, warehou …",
+     "context": "agenda-action"
+    }
+   },
+   "flags": [
+    "land-use"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "1181",
    "date": "2026-12-15",
@@ -1629,56 +1652,6 @@
     "local-taxes": {
      "term": "millage",
      "excerpt": "… ugust 17, 2026. 3. Executive Session Minutes of August 17, 2026 and August 18, 2026. 4. Special Called Meeting Minutes (Millage Rate) of August 10, 2026 and August 18, 2026. FINANCIAL REPORT 5. Acceptance of the monthly Financial/Budget Repo …",
-     "context": "public-comment"
-    }
-   },
-   "flags": [
-    "alpr",
-    "local-taxes"
-   ],
-   "dataCenterItems": []
-  },
-  {
-   "id": "1209",
-   "date": "2026-08-31",
-   "body": "Board of Commissioners",
-   "title": "BOC Work Session",
-   "sourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7517,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://douglascountyga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7517,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 5923,
-   "pdfSha256": "4cafa86e636c654e3a525bc7c34c6db1b6e11c63c1053842dfcb8dd8d40a5f91",
-   "topics": {
-    "alpr": 1,
-    "contract": 1,
-    "local-taxes": 1
-   },
-   "tags": [
-    "alpr",
-    "contract",
-    "local-taxes"
-   ],
-   "matchedTerms": [
-    "axon enterprise",
-    "contract",
-    "millage",
-    "splost"
-   ],
-   "topicExcerpts": {
-    "alpr": {
-     "term": "axon enterprise",
-     "excerpt": "… ar agreement, with automatic annual renewals for a total term of five (5) years (Dec. 1, 2026 – Nov. 30, 2031), with Axon Enterprise, Inc. for tasers, at a cost of $80,860 for the first year and $149,078.28 per year for each subsequent year, and to …",
-     "context": "agenda-action"
-    },
-    "contract": {
-     "term": "contract",
-     "excerpt": "… ze the Chairman to sign all related documents pending final legal review. (Steve Balfour) 15. Approval to renew the contract with Mobile Communications America for Outdoor Siren Maintenance for $14,862.00 to be funded by the EMA budget, and …",
-     "context": "agenda-action"
-    },
-    "local-taxes": {
-     "term": "millage",
-     "excerpt": "… 17, 2026. () 3. Executive Session Minutes of August 17, 2026 and August 18, 2026. () 4. Special Called Meeting Minutes (Millage Rate) of August 10, 2026 and August 18, 2026. () FINANCIAL REPORT 5. Acceptance of the monthly Financial/Budget Rep …",
      "context": "public-comment"
     }
    },

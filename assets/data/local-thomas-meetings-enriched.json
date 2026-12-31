@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-28T19:50:14Z",
+  "generatedAt": "2026-12-31T17:13:33Z",
   "source": "Thomas County (nimblecal agenda/minutes PDFs, poppler+OCR)",
   "place": "Thomas County",
   "count": 25
@@ -13,13 +13,13 @@
    "local-taxes",
    "millage-budget"
   ],
-  "lastActivity": "2026-12-16",
+  "lastActivity": "2027-01-05",
   "topicTotals": {
+   "contract": 9,
+   "local-taxes": 7,
    "appointment": 2,
    "budget": 9,
-   "contract": 8,
    "development": 5,
-   "local-taxes": 6,
    "rezoning": 5,
    "comprehensive-plan": 3,
    "special-land-use": 3,
@@ -113,6 +113,14 @@
   "alprMeetings": 3,
   "localTaxItems": [
    {
+    "title": "Purchasing Committee",
+    "date": "2027-01-05",
+    "sourceUrl": "https://thomascountyboc.org/uploads/files/82/c5/82c5ca1fa898a7c24089950d2d5296f2.pdf",
+    "terms": [
+     "splost"
+    ]
+   },
+   {
     "title": "Commissioners' Board Meeting",
     "date": "2026-12-08",
     "sourceUrl": "https://thomascountyboc.org/uploads/files/bc/ff/bcffc27c592298658a39d2be422815d5.pdf",
@@ -167,7 +175,7 @@
     ]
    }
   ],
-  "localTaxCitations": 6,
+  "localTaxCitations": 7,
   "budgetItems": [
    {
     "title": "Commissioners' Board Meeting",
@@ -264,6 +272,36 @@
   "dataCenterCitations": 0
  },
  "meetings": [
+  {
+   "id": "2027-01-05-purchasing-committee",
+   "date": "2027-01-05",
+   "body": "Purchasing Committee",
+   "title": "Purchasing Committee",
+   "sourceUrl": "https://thomascountyboc.org/uploads/files/82/c5/82c5ca1fa898a7c24089950d2d5296f2.pdf",
+   "textSource": "agenda",
+   "textSourceUrl": "https://thomascountyboc.org/uploads/files/82/c5/82c5ca1fa898a7c24089950d2d5296f2.pdf",
+   "textMethod": "ocr",
+   "textChars": 34986,
+   "pdfSha256": "3a44a43d75bdd87b07b501e5ce6c74ec10f1d59f1574cc1352e5fae690dbe9c4",
+   "topics": {
+    "contract": 1,
+    "local-taxes": 1
+   },
+   "tags": [
+    "contract",
+    "local-taxes"
+   ],
+   "matchedTerms": [
+    "contract",
+    "purchase order",
+    "splost"
+   ],
+   "topicExcerpts": {},
+   "flags": [
+    "local-taxes"
+   ],
+   "dataCenterItems": []
+  },
   {
    "id": "2026-12-16-public-works-committee",
    "date": "2026-12-16",
@@ -947,24 +985,6 @@
    "textMethod": "ocr",
    "textChars": 355,
    "pdfSha256": "ecf1e6a71523dada15c17dae368ba0daeed13ecf2c713d7d636fa720ad866f3c",
-   "topics": {},
-   "tags": [],
-   "matchedTerms": [],
-   "topicExcerpts": {},
-   "flags": [],
-   "dataCenterItems": []
-  },
-  {
-   "id": "2026-08-18-emergency-services",
-   "date": "2026-08-18",
-   "body": "Emergency Services",
-   "title": "Emergency Services Committee",
-   "sourceUrl": "https://thomascountyboc.org/uploads/files/4b/29/4b29cfe5e030e860edb2fe450f352e99.pdf",
-   "textSource": "agenda",
-   "textSourceUrl": "https://thomascountyboc.org/uploads/files/4b/29/4b29cfe5e030e860edb2fe450f352e99.pdf",
-   "textMethod": "ocr",
-   "textChars": 371,
-   "pdfSha256": "217bc8c063d98fd9c611067248992d32ed3602b67d97a003f5f438035b76d6b4",
    "topics": {},
    "tags": [],
    "matchedTerms": [],

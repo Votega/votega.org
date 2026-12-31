@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generatedAt": "2026-12-28T19:50:14Z",
+  "generatedAt": "2026-12-31T17:13:34Z",
   "source": "Jackson County (civicclerk agenda/minutes PDFs, poppler+OCR)",
   "place": "Jackson County",
   "count": 25
@@ -12,15 +12,15 @@
    "land-use",
    "local-taxes"
   ],
-  "lastActivity": "2026-12-21",
+  "lastActivity": "2027-01-04",
   "topicTotals": {
-   "appointment": 11,
+   "appointment": 12,
    "budget": 7,
    "comprehensive-plan": 12,
    "contract": 9,
    "data-center": 2,
    "development": 8,
-   "rezoning": 14,
+   "rezoning": 13,
    "annexation": 4,
    "special-land-use": 2,
    "local-taxes": 3
@@ -190,19 +190,9 @@
     ],
     "excerpt": "… unty Board of Commissioners - July 20, 2026 Request to rezone from A-2 (Agricultural Rural Farm District) to AR (Agricultural Residential District) to subdivide in …",
     "excerptTerm": "rezon"
-   },
-   {
-    "title": "Planning Commission Meeting",
-    "date": "2026-06-25",
-    "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1903,plainText=false)",
-    "tags": [
-     "rezoning"
-    ],
-    "excerpt": "… h, Jr., 749 Bolton-Gordon Road, Commerce; 5.137 acres (Map 012/Parcel 015) Request to rezone from A-2 (Agricultural Rural Farm District) to AR (Agricultural Residential District) to subdivide in …",
-    "excerptTerm": "rezon"
    }
   ],
-  "landUseMeetings": 17,
+  "landUseMeetings": 16,
   "alprItems": [],
   "alprMeetings": 0,
   "localTaxItems": [
@@ -305,11 +295,42 @@
    }
   ],
   "budgetCitations": 7,
-  "landUseCitations": 15,
+  "landUseCitations": 14,
   "alprCitations": 0,
   "dataCenterCitations": 1
  },
  "meetings": [
+  {
+   "id": "932",
+   "date": "2027-01-04",
+   "body": "Board of Commissioners",
+   "title": "Board of Commissioners Meeting",
+   "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1995,plainText=false)",
+   "textSource": "agenda",
+   "textSourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1995,plainText=false)",
+   "textMethod": "pdftotext",
+   "textChars": 4913,
+   "pdfSha256": "2e255b4957b1d9b87c27caa248d7acd481f3e4192974c8b263aae1b533a63f91",
+   "topics": {
+    "appointment": 1
+   },
+   "tags": [
+    "appointment"
+   ],
+   "matchedTerms": [
+    "appoint",
+    "reappoint"
+   ],
+   "topicExcerpts": {
+    "appointment": {
+     "term": "appoint",
+     "excerpt": "… to address the board on any item that is not listed on this agenda. 6. Reports 7. Recognitions, Appointments, and Special Items A. Administration of the Oath of Office to Elected County Commissioners …",
+     "context": "unknown"
+    }
+   },
+   "flags": [],
+   "dataCenterItems": []
+  },
   {
    "id": "944",
    "date": "2026-12-21",
@@ -1462,38 +1483,6 @@
     }
    },
    "flags": [],
-   "dataCenterItems": []
-  },
-  {
-   "id": "890",
-   "date": "2026-06-25",
-   "body": "Planning Commission",
-   "title": "Planning Commission Meeting",
-   "sourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1903,plainText=false)",
-   "textSource": "agenda",
-   "textSourceUrl": "https://jacksoncoga.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1903,plainText=false)",
-   "textMethod": "pdftotext",
-   "textChars": 2069,
-   "pdfSha256": "a4fe38e297d782feb86355e507b9228bfebb627dc955e0f9d5adef1fb769a5c4",
-   "topics": {
-    "rezoning": 1
-   },
-   "tags": [
-    "rezoning"
-   ],
-   "matchedTerms": [
-    "rezon"
-   ],
-   "topicExcerpts": {
-    "rezoning": {
-     "term": "rezon",
-     "excerpt": "… h, Jr., 749 Bolton-Gordon Road, Commerce; 5.137 acres (Map 012/Parcel 015) Request to rezone from A-2 (Agricultural Rural Farm District) to AR (Agricultural Residential District) to subdivide in …",
-     "context": "agenda-action"
-    }
-   },
-   "flags": [
-    "land-use"
-   ],
    "dataCenterItems": []
   }
  ]
