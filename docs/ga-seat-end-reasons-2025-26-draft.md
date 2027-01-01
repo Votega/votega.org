@@ -13,11 +13,11 @@ Totals: did-not-run 29, lost 21, resigned 10, deceased 1.
 
 Harbison's source: https://senatepress.net/dean-of-the-senate-announces-retirement-following-more-than-33-years-of-public-service.html
 
-The other 58 entries still await approval.
-
 - **Ed Harbison** -> `lost`: Announced on March 4, 2026 that he would not seek re-election. Qualified on March 6, 2026 and lost the Democratic primary on May 19, 2026.
 - **Sharon Henderson** -> `did-not-run`: Suspended by Executive Order of the Governor effective January 22, 2026. Ran for State Senate District 43 in 2026 (lost the Democratic primary).
 - **Adrienne White Carden** -> `did-not-run`: Won the June 16, 2026 special election for this seat and was sworn in June 26, 2026. Served the remainder of the term and did not run for the full term.
+
+The other 58 entries still await approval.
 
 ## All entries
 
