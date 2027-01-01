@@ -9,7 +9,11 @@ after the new roster is published. Applying earlier makes the build refuse entri
 
 Totals: did-not-run 29, lost 21, resigned 10, deceased 1.
 
-## Judgement calls to check
+## Judgement calls (decided by the site owner, 2027-01-01: keep all three)
+
+Harbison's source: https://senatepress.net/dean-of-the-senate-announces-retirement-following-more-than-33-years-of-public-service.html
+
+The other 58 entries still await approval.
 
 - **Ed Harbison** -> `lost`: Announced on March 4, 2026 that he would not seek re-election. Qualified on March 6, 2026 and lost the Democratic primary on May 19, 2026.
 - **Sharon Henderson** -> `did-not-run`: Suspended by Executive Order of the Governor effective January 22, 2026. Ran for State Senate District 43 in 2026 (lost the Democratic primary).
