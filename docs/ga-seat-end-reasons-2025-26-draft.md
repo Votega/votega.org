@@ -1,4 +1,4 @@
-# Seat history: why each 2025-26 hold ended (draft for approval)
+# Seat history: why each 2025-26 hold ended (approved 2027-01-01, not yet applied)
 
 Needed by `build_seat_holds.py` once the January 2027 rollover drops these 61 members from the roster.
 Generated 2027-01-01 from the approved departure labels. `endedBy` describes this seat only
@@ -17,7 +17,7 @@ Harbison's source: https://senatepress.net/dean-of-the-senate-announces-retireme
 - **Sharon Henderson** -> `did-not-run`: Suspended by Executive Order of the Governor effective January 22, 2026. Ran for State Senate District 43 in 2026 (lost the Democratic primary).
 - **Adrienne White Carden** -> `did-not-run`: Won the June 16, 2026 special election for this seat and was sworn in June 26, 2026. Served the remainder of the term and did not run for the full term.
 
-The other 58 entries still await approval.
+The site owner approved the other 58 entries on 2027-01-01.
 
 ## All entries
 
