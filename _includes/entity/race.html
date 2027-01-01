@@ -1,4 +1,6 @@
 
+{%- if page.entity -%}{% include court-challenge.html race=page.entity.id %}{%- endif -%}
+
 <div id="raceContent">
   {%- comment -%} Server-rendered summary for crawlers / no-JS; JS overwrites #raceContent. See scripts/build_entity_pages.py {%- endcomment -%}
   {%- if page.entity -%}
