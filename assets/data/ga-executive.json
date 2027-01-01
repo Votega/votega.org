@@ -1,7 +1,7 @@
 {
   "_note": "Hand-maintained. `officials` serve now; `incoming` are certified winners waiting for their swearing-in (start date and predecessor live on the seat in ga-executive-seats.json); `former` are past officials, kept because seat history and the id crosswalk read them: never delete one. At a swearing-in run scripts/promote_executives.py; do not move records by hand. Only the Governor is limited to two consecutive terms.",
   "metadata": {
-    "updatedAt": "2026-12-20",
+    "updatedAt": "2027-01-01",
     "source": "georgia.gov",
     "jurisdiction": "Georgia",
     "termCycle": "2023–2027"
@@ -252,21 +252,21 @@
     },
     {
       "title": "Public Service Commission - District 5",
-      "name": "Tricia Pridemore",
-      "firstName": "Tricia",
-      "lastName": "Pridemore",
-      "id": "exec:ga-pridemore-tricia",
+      "name": "Shelia Edwards",
+      "firstName": "Shelia",
+      "lastName": "Edwards",
+      "id": "exec:ga-edwards-shelia",
       "officeId": "ga-psc-5",
-      "party": "Republican",
-      "termStartYear": 2018,
-      "termNote": "Serves through Dec 31, 2026",
+      "electedCandidateId": "challenger-shelia-edwards-psc5-2026",
+      "party": "Democrat",
+      "termStartYear": 2027,
+      "termNote": "Elected November 2026.",
       "phone": null,
-      "email": "tpridemore@psc.ga.gov",
+      "email": null,
       "Constituent Services": "https://psc.ga.gov/contact-the-gpsc/",
-      "officialWebsiteUrl": "https://psc.ga.gov/about-the-psc/commissioners/tricia-pridemore/",
-      "imageUrl": "https://psc.ga.gov/site/assets/files/1036//commissioner_pridemore-1.png",
-      "Reelection": "Ran for U.S. House District 11 in 2026; did not advance past the May 19 Republican primary.",
-      "Reelection Campaign Website": null
+      "officialWebsiteUrl": "https://psc.ga.gov/",
+      "imageUrl": "https://run.imgix.net/8ea288e7-d606-4890-b018-7acc0a4d05c9/a158ae97-73d8-49cb-81ca-f4ae2aadab30/a158ae97-73d8-49cb-81ca-f4ae2aadab30.jpg?ixlib=js-3.8.0&bri=0&con=0&sat=0&high=0&shad=0&usm=0&rect=0%2C643%2C4284%2C4284&auto=compress%2Cformat&fit=fillmax&w=640&q=75&s=b933a26ef29f79f31f30adfe789a186b",
+      "candidateProfileId": "challenger-shelia-edwards-psc5-2026"
     }
   ],
   "incoming": [
@@ -429,26 +429,22 @@
       "officialWebsiteUrl": "https://oci.georgia.gov/",
       "imageUrl": "https://static.wixstatic.com/media/4eaf82_f9abe00b6814491180afdb5b3c9938cd~mv2_d_4096_2731_s_4_2.jpg/v1/fill/w_460,h_704,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/4eaf82_f9abe00b6814491180afdb5b3c9938cd~mv2_d_4096_2731_s_4_2.jpg",
       "candidateProfileId": "challenger-keisha-waites-inscom-2026"
-    },
-    {
-      "title": "Public Service Commission - District 5",
-      "electTitle": "Public Service Commissioner-elect, District 5",
-      "name": "Shelia Edwards",
-      "firstName": "Shelia",
-      "lastName": "Edwards",
-      "id": "exec:ga-edwards-shelia",
-      "officeId": "ga-psc-5",
-      "electedCandidateId": "challenger-shelia-edwards-psc5-2026",
-      "party": "Democrat",
-      "termStartYear": 2027,
-      "termNote": "Elected November 2026.",
-      "phone": null,
-      "email": null,
-      "Constituent Services": "https://psc.ga.gov/contact-the-gpsc/",
-      "officialWebsiteUrl": "https://psc.ga.gov/",
-      "imageUrl": "https://run.imgix.net/8ea288e7-d606-4890-b018-7acc0a4d05c9/a158ae97-73d8-49cb-81ca-f4ae2aadab30/a158ae97-73d8-49cb-81ca-f4ae2aadab30.jpg?ixlib=js-3.8.0&bri=0&con=0&sat=0&high=0&shad=0&usm=0&rect=0%2C643%2C4284%2C4284&auto=compress%2Cformat&fit=fillmax&w=640&q=75&s=b933a26ef29f79f31f30adfe789a186b",
-      "candidateProfileId": "challenger-shelia-edwards-psc5-2026"
     }
   ],
-  "former": []
+  "former": [
+    {
+      "title": "Public Service Commission - District 5",
+      "name": "Tricia Pridemore",
+      "firstName": "Tricia",
+      "lastName": "Pridemore",
+      "id": "exec:ga-pridemore-tricia",
+      "officeId": "ga-psc-5",
+      "party": "Republican",
+      "termStartYear": 2018,
+      "termNote": "Serves through Dec 31, 2026",
+      "imageUrl": "https://psc.ga.gov/site/assets/files/1036//commissioner_pridemore-1.png",
+      "Reelection": "Ran for U.S. House District 11 in 2026; did not advance past the May 19 Republican primary.",
+      "leftOffice": "2027-01-01"
+    }
+  ]
 }
