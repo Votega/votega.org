@@ -1,0 +1,22 @@
+{%- comment -%}
+  Neutral "result under court challenge" note, driven by _data/court_challenges.yml.
+  include.race = a race id shows that race's note (nothing if it has none);
+  without it, every entry is listed, each linking to its race page.
+{%- endcomment -%}
+{%- if include.race -%}
+  {%- assign challenges = site.data.court_challenges | where: "race", include.race -%}
+{%- else -%}
+  {%- assign challenges = site.data.court_challenges -%}
+{%- endif -%}
+{%- if challenges and challenges.size > 0 -%}
+<div role="note" style="margin:1rem 0 1.25rem;padding:.75rem 1rem;background:var(--color-warning-tint);border-left:4px solid var(--color-warning);border-radius:0 6px 6px 0;font-size:.9rem;line-height:1.5;color:var(--color-text);">
+  <strong><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> {% if include.race or challenges.size == 1 %}Result under court challenge{% else %}Results under court challenge{% endif %}</strong>
+  {%- for c in challenges %}
+  <div style="margin-top:.35rem;">
+    {%- unless include.race %}{% assign url = site.data.entity_urls['race'][c.race] %}{% if url %}<a href="{{ url | relative_url }}">{{ c.seat }}</a>{% else %}<a href="{{ '/race.html' | relative_url }}?id={{ c.race }}">{{ c.seat }}</a>{% endif %}: {% endunless -%}
+    {{ c.status | escape }}
+    <span style="color:var(--color-text-secondary);">As of {{ c.asOf }}. Source: <a href="{{ c.sourceUrl }}" target="_blank" rel="noopener">{{ c.sourceName }}</a>.</span>
+  </div>
+  {%- endfor %}
+</div>
+{%- endif -%}

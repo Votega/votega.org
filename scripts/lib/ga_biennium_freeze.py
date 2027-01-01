@@ -49,6 +49,13 @@ def _member_slug(member_id):
     return member_slug(member_id)
 
 
+def _curated_content(path):
+    """The curated key votes without the run timestamp, which every refresh rewrites."""
+    doc = _load(path)
+    (doc.get("metadata") or {}).pop("generatedAt", None)
+    return doc
+
+
 def freeze(tag, gids, data_dir, out_root, *, overwrite=False, no_votes_ok=(), include_curated=False):
     """Copy `gids`' record and slices for biennium `tag` into out_root/<tag>/.
 
@@ -146,7 +153,7 @@ def freeze(tag, gids, data_dir, out_root, *, overwrite=False, no_votes_ok=(), in
         if not os.path.exists(src):
             raise FreezeError(f"curated key votes missing: {src}")
         if os.path.exists(dst):
-            if _bytes(src) != _bytes(dst):
+            if _curated_content(src) != _curated_content(dst):
                 if not overwrite:
                     raise FreezeError(f"frozen {CURATED} differs from live; pass overwrite to replace it")
                 curated_copy.append((src, dst))

@@ -93,6 +93,19 @@ def test_curated_copied_when_asked():
     check("curated copied", rj(frozen(out, "curated-ga-bill-votes.json")), {"c": 1})
 
 
+def test_curated_timestamp_alone_is_not_a_change():
+    d, out = fresh()
+    src = os.path.join(d, "curated-ga-bill-votes.json")
+    wj(src, {"metadata": {"generatedAt": "one"}, "c": 1})
+    F.freeze("2025_26", ["123"], d, out, include_curated=True)
+    wj(src, {"metadata": {"generatedAt": "two"}, "c": 1})
+    F.freeze("2025_26", ["123"], d, out, include_curated=True)
+    check("frozen copy kept", rj(frozen(out, "curated-ga-bill-votes.json"))["metadata"]["generatedAt"], "one")
+    wj(src, {"metadata": {"generatedAt": "two"}, "c": 2})
+    raises("changed curated votes still refused",
+           lambda: F.freeze("2025_26", ["123"], d, out, include_curated=True), "differs from live")
+
+
 def test_missing_vote_slice_refused():
     d, out = fresh(with_votes=False)
     raises("missing slice", lambda: F.freeze("2025_26", ["123"], d, out), "123")

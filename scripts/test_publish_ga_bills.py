@@ -90,8 +90,9 @@ with tempfile.TemporaryDirectory() as root:
 
 arts = P.build_artifacts()
 latest = json.loads(arts["latest.json"])
-check("today latest.json lists no earlier biennium (the freeze is the current one)",
-      latest["earlierBienniums"], [])
+check("latest.json lists the 2025-2026 freeze only once the biennium has moved on",
+      "2025-2026" in [b["biennium"] for b in latest.get("earlierBienniums") or []],
+      P.BIENNIUM != "2025-2026")
 check("current-session fields unchanged", sorted(k for k in latest if k != "earlierBienniums"),
       ["activeSession", "biennium", "billCount", "currentSession", "generatedAt", "sessions"])
 
@@ -124,8 +125,12 @@ rows = list(csv.reader(io.StringIO(arts[csv_key].decode())))
 check("CSV columns appended in order", rows[0][-5:],
       ["secondChamberSponsor", "legislationType", "stage", "houseCommittee", "senateCommittee"])
 check("CSV keeps its old columns first", rows[0][:3], ["identifier", "billType", "chamber"])
-signed = next((r for r in rows[1:] if r[rows[0].index("stage")].startswith("Signed")), None)
-check("CSV carries a stage label", signed is not None, True)
+every_row = [row for k in arts if k.endswith("/bills.csv")
+             for row in list(csv.reader(io.StringIO(arts[k].decode())))[1:]]
+# A biennium that has just convened has no signed bill yet.
+check("CSV carries a stage label",
+      any(r[rows[0].index("stage")].startswith("Signed") for r in every_row),
+      any(((b.get("stage") or {}).get("label") or "").startswith("Signed") for b in real["bills"]))
 
 try:
     import jsonschema  # noqa: E402

@@ -43,6 +43,10 @@ def mem(chamber, district, **kw):
     return m
 
 
+# The fixtures describe the 2025-2026 roster, whatever lib/ga_sessions says today.
+F.BIENNIUM = "2025-2026"
+
+
 def recount(d):
     for i, m in enumerate(d["members"]):
         m["id"] = f"id-{i}"
@@ -137,7 +141,10 @@ print("the live committed roster passes (the shape the real freeze will see)")
 live = os.path.join(HERE, "..", "assets", "data", "ga-members.json")
 if os.path.exists(live):
     with open(live, encoding="utf-8") as fh:
-        check("assets/data/ga-members.json", F.check(json.load(fh), "2025-2026"), [])
+        committed = json.load(fh)
+        # Filed under its own biennium: the committed roster turns over every two years.
+        own = committed["metadata"]["session"].replace("_", "-20")
+        check("assets/data/ga-members.json", F.check(committed, own), [])
 
 if failures:
     print(f"\n{len(failures)} FAILED: {failures}")
