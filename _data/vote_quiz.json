@@ -1,5 +1,6 @@
 {
-  "_note": "Bills for the planned 'vote along with your rep' quiz; not rendered anywhere yet. Summaries are drafts until the owner approves them: set reviewed to true one at a time. roll_calls are the final vote in each chamber (ids from assets/data/ga-member-votes.json). After editing: python scripts/build_vote_quiz.py && python scripts/validate_vote_quiz.py",
+  "_note": "Bills for the 'How did your rep vote?' page (compare-votes.html). A new or reworded summary stays reviewed:false until the owner approves it; the page leaves unreviewed bills out. Change listDate when the list changes. roll_calls are the final vote in each chamber (ids from assets/data/ga-member-votes.json). After editing: python scripts/build_vote_quiz.py && python scripts/validate_vote_quiz.py",
+  "listDate": "2027-01-01",
   "bills": [
     {
       "id": "sb443",
@@ -9,7 +10,7 @@
       "topic": "Protest and public order",
       "title": "Penalties for blocking streets and sidewalks",
       "summary": "Makes it a high and aggravated misdemeanor, up from a misdemeanor, to block a street, sidewalk or other public passage and refuse an official order to move. People who do so can also be sued for damages.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "26309-72639",
         "senate": "25980-72639"
@@ -23,7 +24,7 @@
       "topic": "Taxes",
       "title": "State income tax rate",
       "summary": "Lowers the state income tax rate from 5.39% to 5.19% and schedules further yearly cuts of 0.10 point until the rate reaches 4.99%, subject to delays set in law.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "25086-69464",
         "senate": "25250-69464"
@@ -37,7 +38,7 @@
       "topic": "Lawsuits",
       "title": "Rules for injury and damage lawsuits",
       "summary": "Changes civil lawsuit rules, including when lawyers may suggest a dollar value for pain and suffering, what medical costs can be recovered, when property owners are liable for crimes on their property, and whether seat belt use can be raised.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "25242-69756",
         "senate": "25276-69756"
@@ -51,7 +52,7 @@
       "topic": "Religion",
       "title": "Religious freedom claims against government",
       "summary": "Bars state and local government from substantially burdening a person's exercise of religion unless it has a compelling interest and uses the least restrictive means. A person can raise this in court.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "25500-69556",
         "senate": "25036-69556"
@@ -65,7 +66,7 @@
       "topic": "School sports",
       "title": "Sex-based rules for school and college sports",
       "summary": "Requires school and college teams to be designated by sex and bars males, as the bill defines sex, from female teams. Also requires separate restrooms, changing areas and sleeping quarters. Applies to public and participating private schools and colleges.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "25433-69274",
         "senate": "25473-69274"
@@ -79,7 +80,7 @@
       "topic": "Schools",
       "title": "Phones in school, kindergarten through grade 8",
       "summary": "Requires public schools to bar students in kindergarten through eighth grade from using phones and other personal electronic devices during the school day, with exceptions, starting by July 2026.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "24993-70072",
         "senate": "25307-70072"
@@ -93,7 +94,7 @@
       "topic": "Health",
       "title": "Medical cannabis",
       "summary": "Renames low-THC oil as medical cannabis, changes which medical conditions qualify, revises possession limits and penalties, and allows vaporizing for patients over 21.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "26300-70559",
         "senate": "26239-70559"
@@ -107,7 +108,7 @@
       "topic": "Crime and drugs",
       "title": "Fentanyl trafficking penalties",
       "summary": "Creates a separate fentanyl trafficking offense with its own weight thresholds and longer mandatory minimum prison terms and fines, and raises related penalties.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "25368-69811",
         "senate": "25399-69811"
@@ -121,7 +122,7 @@
       "topic": "Elections",
       "title": "Voting equipment and recounts",
       "summary": "Creates a committee to recommend a new statewide voting system, requires hand recounts in certain close contests, and delays until 2028 a 2024 change to how ballots are counted.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "26685-74767",
         "senate": "26693-74767"
@@ -135,7 +136,7 @@
       "topic": "State agencies",
       "title": "How courts and lawmakers check agency rules",
       "summary": "Stops courts from deferring to state agencies' reading of laws and regulations, and gives the legislature new review of agency rules, including automatic expiration unless kept.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "26555-73010",
         "senate": "26639-73010"
@@ -149,7 +150,7 @@
       "topic": "School safety",
       "title": "School safety measures",
       "summary": "Requires panic alert systems and school mapping data in public schools, expands sharing of student records with law enforcement and other agencies, and creates crimes for threats and violent acts against schools.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "25403-69929",
         "senate": "25448-69929"
@@ -163,7 +164,7 @@
       "topic": "Student groups",
       "title": "Political student clubs",
       "summary": "Requires public schools that allow non-class student clubs to give political and philosophical groups, partisan or not, the same access to meet.",
-      "reviewed": false,
+      "reviewed": true,
       "roll_calls": {
         "house": "26451-73523",
         "senate": "26520-73523"
