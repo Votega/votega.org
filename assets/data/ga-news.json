@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2027-01-01T01:45:19.915573+00:00",
+    "generatedAt": "2027-01-01T10:29:09.318965+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,12 +24,12 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 132,
+    "count": 134,
     "windowDays": 45,
-    "entityTagged": 85,
+    "entityTagged": 86,
     "topicCounts": {
+      "elections": 29,
       "education": 11,
-      "elections": 28,
       "budget": 4,
       "healthcare": 12,
       "courts": 15,
@@ -51,17 +51,17 @@
         "challenger-chris-carr-gov-2026"
       ]
     },
+    "vg-ga-p-000024": {
+      "name": "Brian Kemp",
+      "url": null,
+      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
+    },
     "vg-ga-p-000335": {
       "name": "Keisha Lance Bottoms",
       "url": null,
       "candidateIds": [
         "challenger-keisha-bottoms-gov-2026"
       ]
-    },
-    "vg-ga-p-000024": {
-      "name": "Brian Kemp",
-      "url": null,
-      "rosterId": "ocd-person/600e5c48-f5c0-4535-a219-60a5fd94c38f"
     },
     "vg-ga-p-000263": {
       "name": "Raphael G. Warnock",
@@ -166,6 +166,18 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "0c5bb0bf9784",
+      "title": "Georgia’s next General Assembly will be more diverse",
+      "url": "https://georgiarecorder.com/2027/01/01/georgias-next-general-assembly-will-be-more-diverse/",
+      "source": "Georgia Recorder",
+      "publishedAt": "2027-01-01T09:00:04+00:00",
+      "snippet": "Georgia’s Legislature will be slightly more diverse when lawmakers return to the Gold Dome this month.  That growing diversity, which comes as Georgia voters also just elected a slate of history-makin",
+      "entityIds": [],
+      "topics": [
+        "elections"
+      ]
+    },
+    {
       "id": "5a291765bce1",
       "title": "GPB evening headlines for December 31, 2026",
       "url": "https://www.gpb.org/news/2026/12/31/gpb-evening-headlines-for-december-31-2026",
@@ -252,6 +264,22 @@
       "publishedAt": "2026-12-31T04:37:04+00:00",
       "snippet": "ATLANTA — Georgia has its first national park. President Donald Trump signed legislation Wednesday that redesignates Ocmulgee Mounds National Historical Park. as a national park The Macon-area attract",
       "entityIds": [],
+      "topics": []
+    },
+    {
+      "id": "0dba0d276cab",
+      "title": "Extending the State of Emergency for Severe Weather",
+      "url": "https://gov.georgia.gov/document/2026-executive-order/12312601/download",
+      "source": "Gov. Brian Kemp (executive orders)",
+      "publishedAt": "2026-12-31T00:00:00+00:00",
+      "snippet": "State of Emergency signed December 31, 2026.",
+      "category": "State of Emergency",
+      "orderNumber": "12.31.26.01",
+      "archiveUrl": "https://web.archive.org/web/20270101021624/https://gov.georgia.gov/document/2026-executive-order/12312601/download",
+      "sha256": null,
+      "entityIds": [
+        "vg-ga-p-000024"
+      ],
       "topics": []
     },
     {
