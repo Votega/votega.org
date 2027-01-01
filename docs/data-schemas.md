@@ -219,3 +219,7 @@ Derived from `ga-bills.json` by `scripts/build_ga_bills_index.py` so `ga-bills.h
 
 ## GA bill sponsors (`ga-bills.json`, `ga-sponsorship-index.json`, `ga-sponsorship/<gid>.json`)
 `sponsors[]` is the legislature's `Authors` list (`{name, legisGaGovId, primary}`; `primary` = first listed). `secondChamberSponsor` is its separate `Sponsor` field: `{name, legisGaGovId, chamber}`, the senator sponsoring a House measure or the reverse (`chamber` is theirs: `upper`/`lower`), `null` when the source lists none, and **absent** on a bill not re-fetched since the field was added, so absent never means none. It is deliberately outside `sponsors[]` so nothing counts it as co-sponsorship; any reader of who is on a bill must look at both. Slice buckets are `p`, `c`, `ss` (Senate sponsor), `hs` (House sponsor), and each index row is the four counts in that order; frozen indexes written earlier carry two.
+
+## vote-quiz-votes.json
+
+Member yes/no votes for the bills in `_data/vote_quiz.json`, for the planned "vote along with your rep" page (nothing renders it yet). Built by `scripts/build_vote_quiz.py`, checked by `scripts/validate_vote_quiz.py`. It outlives the rollover: roll calls no longer in `ga-member-votes.json` are carried forward. Members are keyed by roster `id`.
