@@ -97,7 +97,8 @@ for name, m in published.items():
     check(f'{name}: estVolume', round(m['estVolume'], 2), round(d['estVolume'], 2))
 
 print("\n=== the merged member no longer carries one filer's counters ===")
-collins = published.get('Michael A. Collins')
+# By id: the display name follows the filer's latest disclosure ("Michael A. Collins", then "Mike").
+collins = next((m for m in published.values() if m.get('bioguideId') == 'C001129'), None)
 if collins:
     print(f"  tradeCount={collins['tradeCount']} purchases={collins['purchases']} "
           f"sales={collins['sales']} estVolume={collins['estVolume']:,.2f}")
