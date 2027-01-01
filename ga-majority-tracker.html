@@ -295,6 +295,8 @@ share-description: "Current partisan balance of the Georgia General Assembly. Se
   }
 </style>
 
+{% include court-challenge.html %}
+
 <!-- Stats banner (populated by JS) -->
 {%- comment -%} Server-rendered fallback; JS overwrites each card. See scripts/build_render_data.py {%- endcomment -%}
 {%- assign maj = site.data.rendered.ga_majority -%}
