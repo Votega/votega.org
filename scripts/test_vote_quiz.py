@@ -33,6 +33,11 @@ def raises(fn):
 doc = bq.build([BILL], SOURCE, {})
 check("only yes and no votes are kept",
       doc["bills"][0]["votes"]["house"]["members"] == {"a": "yes", "b": "no"})
+split = bq.build([BILL], SOURCE, {}, {"a": "D", "b": "R"})
+check("the party split is counted",
+      split["bills"][0]["votes"]["house"]["party"] == {"D": [1, 0], "R": [0, 1]})
+check("a party split survives a member leaving the rosters",
+      bq.build([BILL], SOURCE, split, {"a": "D"}) == split)
 rolled = {"voteIds": [], "votes": {}, "memberVotes": {}}
 check("a roll call gone after the rollover is carried forward",
       bq.build([BILL], rolled, doc) == doc)
@@ -46,5 +51,8 @@ check("a draft summary blocks launch",
 bills = bq.load_json(bq.LIST_FILE)["bills"]
 found = problems(bills, bq.load_json(bq.OUT_FILE))
 check("committed list and vote file agree " + "; ".join(found), not found)
+
+check("every bill shown on the page is approved",
+      not problems(bills, bq.load_json(bq.OUT_FILE), require_reviewed=True))
 
 sys.exit(1 if failures else 0)

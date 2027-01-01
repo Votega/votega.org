@@ -1,0 +1,292 @@
+---
+layout: default
+title: How did your rep vote?
+permalink: /compare-votes/
+share-description: "Answer questions on Georgia bills, then see how your state House and Senate members voted."
+# Unlisted until the owner links it: nothing points here, and it stays out of
+# search engines, the sitemap and site search.
+noindex: true
+sitemap: false
+search: false
+---
+
+<style>
+  .vq-row { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem; }
+  .vq-input, .vq-select { flex:1; min-width:220px; padding:8px; font-size:1rem; border:1px solid var(--color-border); border-radius:6px; background:var(--color-surface-raised); color:var(--color-text); }
+  .vq-btn { padding:8px 16px; font-weight:600; border-radius:6px; cursor:pointer; border:1px solid var(--color-accent); background:var(--color-surface-raised); color:var(--color-link); }
+  .vq-btn-main { background:var(--color-accent); color:var(--color-on-accent); }
+  .vq-btn[aria-pressed="true"] { background:var(--color-accent); color:var(--color-on-accent); }
+  .vq-btn:disabled { opacity:0.6; cursor:default; }
+  .vq-answer { min-width:6rem; }
+  .vq-meta { font-size:0.85rem; color:var(--color-text-secondary); }
+  .vq-status.err { color:var(--color-danger); }
+  .vq-card, .vq-bill { border:1px solid var(--color-border); border-radius:10px; background:var(--color-surface-raised); padding:0.85rem 1rem; margin-bottom:0.75rem; }
+  .vq-card h3, .vq-bill h3 { font-size:1.05rem; margin:0 0 0.35rem; }
+  .vq-card p { margin:0.2rem 0 0; }
+  .vq-score { font-weight:700; font-size:1.15rem; }
+  .vq-bill ul { list-style:none; padding:0; margin:0 0 0.5rem; }
+  .vq-mark { font-size:0.85rem; color:var(--color-text-secondary); white-space:nowrap; }
+</style>
+
+<h1>How did your rep vote?</h1>
+<p>Say how you would have voted on bills the Georgia General Assembly passed in 2025 and 2026. Then see how your state representative and state senator voted.</p>
+<p class="vq-meta">Your answers stay on this device. No account is needed, and they are never sent to VoteGA.</p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+
+<section id="vqPlace">
+  <h2>1. Where do you live?</h2>
+  <div class="vq-row">
+    <input type="text" id="vqAddress" class="vq-input" placeholder="Street address, or ZIP code" autocomplete="street-address" aria-label="Street address or ZIP code">
+    <button type="button" id="vqBtn" class="vq-btn vq-btn-main">Find my districts</button>
+  </div>
+  <div class="vq-row" id="vqCountyRow">
+    <select id="vqCounty" class="vq-select" aria-label="Or choose your county"><option value="">Or choose your county…</option></select>
+  </div>
+  <p class="vq-meta">A street address is sent only to the U.S. Census geocoder to look up your districts.</p>
+  <p id="vqStatus" class="vq-status" role="status" aria-live="polite"></p>
+  <div id="vqPick" hidden>
+    <p class="vq-meta" id="vqPickNote"></p>
+    <div class="vq-row">
+      <label>State House district <select id="vqHouse" class="vq-select"></select></label>
+      <label>State Senate district <select id="vqSenate" class="vq-select"></select></label>
+    </div>
+    <button type="button" id="vqStart" class="vq-btn vq-btn-main">Continue</button>
+  </div>
+</section>
+
+<section id="vqQuiz" hidden>
+  <h2 id="vqProgress" tabindex="-1"></h2>
+  <div class="vq-bill">
+    <h3 id="vqTitle"></h3>
+    <p id="vqSummary"></p>
+    <p class="vq-meta"><a id="vqLink" target="_blank" rel="noopener">Read the official bill</a></p>
+  </div>
+  <div class="vq-row" role="group" aria-label="Your vote">
+    <button type="button" class="vq-btn vq-answer" data-answer="yes">Yes</button>
+    <button type="button" class="vq-btn vq-answer" data-answer="no">No</button>
+    <button type="button" class="vq-btn vq-answer" data-answer="skip">Skip</button>
+  </div>
+  <button type="button" id="vqBack" class="vq-btn">Back</button>
+</section>
+
+<section id="vqResults" hidden>
+  <h2 id="vqResultsHead" tabindex="-1">How they voted</h2>
+  <div id="vqMembers"></div>
+  <p class="vq-meta">These bills are a small sample of the thousands filed. A member’s vote can reflect an amendment, a procedure or a reason a short summary does not show.</p>
+  <div id="vqBills"></div>
+  <div class="vq-row">
+    <button type="button" id="vqChange" class="vq-btn">Change my answers</button>
+    <button type="button" id="vqMove" class="vq-btn">Change districts</button>
+    <button type="button" id="vqClear" class="vq-btn">Clear my answers</button>
+  </div>
+</section>
+
+<h2>How the bills were chosen</h2>
+<p>Each bill passed both the House and the Senate, was signed into law, and had at least 15% of votes on the losing side in one chamber or the other. No topic has more than two bills. From the bills that met those tests, the list mixes votes that followed party lines with votes that split a party. The list was chosen by hand and is dated <span id="vqListDate"></span>. Summaries describe what a bill changes and leave out sponsors and parties.</p>
+<p>A match counts only bills where you answered Yes or No and the member voted Yes or No. Skips, absences and abstentions are left out. No score is shown for fewer than five such bills. New members have no record on these bills.</p>
+<p class="vq-meta">Vote data: Georgia General Assembly, via <a href="{{ '/open-data' | relative_url }}">VoteGA open data</a>.</p>
+
+{%- assign scripts = "sample-ballot,ga-districts,voter-location,html-escape,zip-districts,find-my-reps-view,address-lookup,vote-quiz" | split: "," -%}
+{%- for name in scripts %}
+{%- assign path = "/assets/scripts/" | append: name | append: ".js" %}
+<script src="{{ path | relative_url }}?v={{ site.data.asset_hashes[path] | default: site.data.asset_hashes._build }}"></script>
+{%- endfor %}
+<script>
+(function () {
+  'use strict';
+  var LIST = {{ site.data.vote_quiz | jsonify }};
+  var GA_URLS = {{ site.data.entity_urls['ga-legislator'] | jsonify }} || {};
+  var CHALLENGES = {{ site.data.court_challenges | jsonify }} || [];
+  var KEY = 'vg_vote_quiz';
+
+  var Quiz = window.VoteQuiz, View = window.FindMyRepsView, esc = window.VoteGA.escapeHtml;
+  var bills = LIST.bills.filter(function (b) { return b.reviewed && !b.alternate; });
+  var $ = function (id) { return document.getElementById(id); };
+  var answers = load(), at = 0, data = null, tracked = {};
+
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      return saved && saved.listDate === LIST.listDate ? saved.answers || {} : {};
+    } catch (_) { return {}; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ listDate: LIST.listDate, answers: answers })); } catch (_) { /* private mode */ }
+  }
+  // Only that a quiz was started or finished: never an answer or a district.
+  function trackOnce(name) {
+    if (tracked[name]) return;
+    tracked[name] = true;
+    if (window.vgTrack) window.vgTrack(name);
+  }
+
+  function getJson(path) {
+    return fetch('/' + path).then(function (r) {
+      if (!r.ok) throw new Error('Data file unavailable: ' + path);
+      return r.json();
+    });
+  }
+  function loadData() {
+    if (data) return Promise.resolve(data);
+    return Promise.all([getJson('assets/data/ga-members.json'), getJson('assets/data/vote-quiz-votes.json')])
+      .then(function (r) { data = { roster: r[0].members, votes: r[1] }; return data; });
+  }
+
+  function say(message, isError) {
+    $('vqStatus').textContent = message;
+    $('vqStatus').className = isError ? 'vq-status err' : 'vq-status';
+  }
+
+  function show(id) {
+    ['vqPlace', 'vqQuiz', 'vqResults'].forEach(function (s) { $(s).hidden = s !== id; });
+  }
+
+  // ---- Step 1: districts ---------------------------------------------------
+  function fill(select, list) {
+    select.innerHTML = (list.length === 1 ? '' : '<option value="">Choose…</option>')
+      + list.map(function (d) { return '<option value="' + Number(d) + '">District ' + Number(d) + '</option>'; }).join('');
+  }
+  function pick(loc, note) {
+    fill($('vqHouse'), loc.stateHouse);
+    fill($('vqSenate'), loc.stateSenate);
+    $('vqPickNote').textContent = note || '';
+    $('vqPick').hidden = false;
+    say('');
+  }
+  function clearPick() { $('vqPick').hidden = true; }
+  var SEVERAL = ' touches more than one district, so choose yours below. Enter a street address to have them filled in.';
+
+  var lookup = window.AddressLookup.createAddressLookup({
+    input: $('vqAddress'),
+    button: $('vqBtn'),
+    subject: 'your districts',
+    fallbackPhrase: 'choose your county below',
+    setStatus: say,
+    onStart: clearPick,
+    onRefuse: clearPick,
+    onResolve: function (loc) { pick(View.normalizeAddressLoc(loc)); },
+    onZip: function (zip) {
+      clearPick();
+      return window.ZipDistricts.load('/').then(function (table) {
+        var found = window.ZipDistricts.lookup(zip, table);
+        var loc = found.status === 'ok' ? View.zipLoc(zip, table.zips[zip]) : null;
+        if (!loc) { say('That ZIP code has no districts on file. Enter your street address or choose your county.', true); return 'zip_unknown'; }
+        pick(loc, 'ZIP ' + zip + SEVERAL);
+        return 'zip';
+      }, function () { say('ZIP code data could not be loaded. Choose your county below.', true); return 'zip_error'; });
+    },
+  });
+
+  function countyMaps() {
+    return {
+      usHouse: typeof COUNTY_US_HOUSE_DISTRICTS !== 'undefined' ? COUNTY_US_HOUSE_DISTRICTS : null,
+      stateSenate: typeof COUNTY_SENATE_DISTRICTS !== 'undefined' ? COUNTY_SENATE_DISTRICTS : null,
+      stateHouse: typeof COUNTY_HOUSE_DISTRICTS !== 'undefined' ? COUNTY_HOUSE_DISTRICTS : null,
+    };
+  }
+  if (typeof COUNTY_HOUSE_DISTRICTS === 'undefined') {
+    $('vqCountyRow').hidden = true;
+  } else {
+    View.countyNames(COUNTY_HOUSE_DISTRICTS).forEach(function (county) {
+      var opt = document.createElement('option');
+      opt.value = county;
+      opt.textContent = county;
+      $('vqCounty').appendChild(opt);
+    });
+  }
+  $('vqCounty').addEventListener('change', function () {
+    if (this.value) pick(View.countyLoc(this.value, countyMaps()), this.value + ' County' + SEVERAL);
+  });
+  $('vqBtn').addEventListener('click', function () { lookup.run(); });
+  $('vqAddress').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lookup.run(); } });
+
+  // Districts found earlier this visit on another page.
+  var stored = window.VoterLocation && window.VoterLocation.load();
+  var carried = stored && View.carriedLocation(stored, countyMaps());
+  if (carried) pick(carried.loc, 'Filled in from your earlier lookup this visit (' + carried.where + ').');
+
+  $('vqStart').addEventListener('click', function () {
+    if (!$('vqHouse').value && !$('vqSenate').value) { say('Choose at least one district.', true); return; }
+    say('Loading…');
+    loadData().then(function () {
+      say('');
+      at = 0;
+      while (at < bills.length && answers[bills[at].id]) at++;
+      if (at === bills.length) results(); else question();
+    }).catch(function (err) {
+      if (window.console) console.error(err);
+      say('The vote data could not be loaded. Please try again.', true);
+    });
+  });
+
+  // ---- Step 2: one bill at a time ------------------------------------------
+  function question() {
+    var bill = bills[at];
+    var rc = bill.roll_calls.house || bill.roll_calls.senate;
+    show('vqQuiz');
+    $('vqProgress').textContent = '2. Bill ' + (at + 1) + ' of ' + bills.length + ': ' + bill.topic;
+    $('vqTitle').textContent = bill.identifier + ': ' + bill.title;
+    $('vqSummary').textContent = bill.summary;
+    // The second half of a roll call id is the bill's legis.ga.gov number.
+    $('vqLink').href = 'https://www.legis.ga.gov/legislation/' + rc.split('-')[1];
+    $('vqBack').disabled = at === 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.vq-answer'), function (b) {
+      b.setAttribute('aria-pressed', String(answers[bill.id] === b.getAttribute('data-answer')));
+    });
+    $('vqProgress').focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.vq-answer'), function (button) {
+    button.addEventListener('click', function () {
+      answers[bills[at].id] = button.getAttribute('data-answer');
+      save();
+      trackOnce('vote_quiz_start');
+      at++;
+      if (at < bills.length) question(); else results();
+    });
+  });
+  $('vqBack').addEventListener('click', function () { if (at > 0) { at--; question(); } });
+
+  // ---- Step 3: results -----------------------------------------------------
+  function results() {
+    var seats = [], cards = '';
+    [['house', 'Rep.', 'State House', $('vqHouse').value], ['senate', 'Sen.', 'State Senate', $('vqSenate').value]]
+      .forEach(function (s) {
+        var chamber = s[0], district = s[3];
+        if (!district) return;
+        var member = Quiz.findMember(data.roster, chamber, district);
+        var office = s[2] + ' District ' + district;
+        var note = CHALLENGES.filter(function (c) { return c.race === 'ga-' + chamber + '-' + district + '-2026'; })
+          .map(function (c) {
+            return '<p class="vq-meta">Result under court challenge. ' + esc(c.status) + ' (As of ' + esc(c.asOf) + ', <a href="'
+              + esc(c.sourceUrl) + '" target="_blank" rel="noopener">' + esc(c.sourceName) + '</a>.)</p>';
+          }).join('');
+        if (!member) {
+          cards += '<div class="vq-card"><h3>' + esc(office) + '</h3><p>Seat currently vacant</p>' + note + '</div>';
+          return;
+        }
+        var result = Quiz.compare(bills, data.votes, answers, member.id, chamber);
+        var href = GA_URLS[member.id] || '/ga-member.html?id=' + encodeURIComponent(member.id);
+        seats.push({ label: s[1] + ' ' + member.name, chamber: chamber, result: result });
+        cards += '<div class="vq-card"><h3><a href="' + esc(href) + '">' + esc(member.name) + '</a></h3>'
+          + '<p class="vq-meta">' + esc(office) + ' · ' + esc(member.party) + '</p>'
+          + '<p class="vq-score">' + esc(Quiz.headline(result)) + '</p>' + note + '</div>';
+      });
+    $('vqMembers').innerHTML = cards;
+    $('vqBills').innerHTML = Quiz.renderBills(bills, data.votes, answers, seats);
+    show('vqResults');
+    $('vqResultsHead').focus();
+    trackOnce('vote_quiz_finish');
+  }
+  $('vqChange').addEventListener('click', function () { at = 0; question(); });
+  $('vqMove').addEventListener('click', function () { show('vqPlace'); });
+  $('vqClear').addEventListener('click', function () {
+    answers = {};
+    try { localStorage.removeItem(KEY); } catch (_) { /* private mode */ }
+    at = 0;
+    show('vqPlace');
+    say('Your answers were cleared from this device.');
+  });
+
+  $('vqListDate').textContent = window.VoteGA.formatDate(LIST.listDate);
+})();
+</script>
