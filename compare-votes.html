@@ -24,6 +24,8 @@ search: false
   .vq-card h3, .vq-bill h3 { font-size:1.05rem; margin:0 0 0.35rem; }
   .vq-card p { margin:0.2rem 0 0; }
   .vq-score { font-weight:700; font-size:1.15rem; }
+  .vq-contact { overflow-wrap:anywhere; }
+  .vq-bill { scroll-margin-top:5rem; }
   .vq-bill ul { list-style:none; padding:0; margin:0 0 0.5rem; }
   .vq-mark { font-size:0.85rem; color:var(--color-text-secondary); white-space:nowrap; }
 </style>
@@ -72,6 +74,7 @@ search: false
 <section id="vqResults" hidden>
   <h2 id="vqResultsHead" tabindex="-1">How they voted</h2>
   <div id="vqMembers"></div>
+  <div id="vqDiffs"></div>
   <p class="vq-meta">These bills are a small sample of the thousands filed. A member’s vote can reflect an amendment, a procedure or a reason a short summary does not show.</p>
   <div id="vqBills"></div>
   <div class="vq-row">
@@ -269,9 +272,10 @@ search: false
         seats.push({ label: s[1] + ' ' + member.name, chamber: chamber, result: result });
         cards += '<div class="vq-card"><h3><a href="' + esc(href) + '">' + esc(member.name) + '</a></h3>'
           + '<p class="vq-meta">' + esc(office) + ' · ' + esc(member.party) + '</p>'
-          + '<p class="vq-score">' + esc(Quiz.headline(result)) + '</p>' + note + '</div>';
+          + '<p class="vq-score">' + esc(Quiz.headline(result)) + '</p>' + Quiz.contactPrompt(result, member) + note + '</div>';
       });
     $('vqMembers').innerHTML = cards;
+    $('vqDiffs').innerHTML = Quiz.renderDifferences(bills, seats);
     $('vqBills').innerHTML = Quiz.renderBills(bills, data.votes, answers, seats);
     show('vqResults');
     $('vqResultsHead').focus();

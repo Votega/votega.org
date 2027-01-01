@@ -85,6 +85,43 @@
       : ' <span class="vq-mark"><i class="fa-solid fa-not-equal" aria-hidden="true"></i> Different</span>';
   }
 
+  function billAnchor(id) { return 'vq-bill-' + id; }
+
+  function differing(result) {
+    return result.rows.filter(function (r) { return r.same === false; });
+  }
+
+  /**
+   * The summary above the results: for each member, the bills where they voted
+   * the other way, as jump links. Empty when nothing can be compared.
+   *   seats  as renderBills takes
+   */
+  function renderDifferences(bills, seats) {
+    var names = {};
+    bills.forEach(function (b) { names[b.id] = b.identifier; });
+    var lines = seats.filter(function (s) { return s.result.compared; }).map(function (s) {
+      var rows = differing(s.result);
+      if (!rows.length) return '<li>' + esc(s.label) + ' voted the same way you did on every bill compared.</li>';
+      return '<li>' + esc(s.label) + ' voted differently on ' + rows.length + ': '
+        + rows.map(function (r) {
+          return '<a href="#' + esc(billAnchor(r.id)) + '">' + esc(names[r.id]) + '</a>';
+        }).join(', ') + '</li>';
+    });
+    return lines.length ? '<ul>' + lines.join('') + '</ul>' : '';
+  }
+
+  /** How to reach a member who voted differently; empty if they never did. */
+  function contactPrompt(result, member) {
+    if (!differing(result).length) return '';
+    var ways = [];
+    if (member.phone) {
+      ways.push('<a href="tel:' + esc(String(member.phone).replace(/[^0-9+]/g, '')) + '">' + esc(member.phone) + '</a>');
+    }
+    if (member.email) ways.push('<a href="mailto:' + esc(member.email) + '">' + esc(member.email) + '</a>');
+    if (!ways.length) return '';
+    return '<p class="vq-contact"><strong>Voted differently? Tell them.</strong> ' + ways.join(' · ') + '</p>';
+  }
+
   var PARTY = { D: 'Democrats', R: 'Republicans', I: 'Independents' };
 
   function chamberTally(label, rc) {
@@ -122,7 +159,7 @@
         return '<li><span>' + esc(seat.label) + '</span>: <strong>'
           + esc(memberVote(row, seat.result, seat.chamber)) + '</strong>' + mark(row.same) + '</li>';
       }).join('');
-      return '<article class="vq-bill"><h3>' + esc(bill.identifier) + ': ' + esc(bill.title) + '</h3>'
+      return '<article class="vq-bill" id="' + esc(billAnchor(bill.id)) + '"><h3>' + esc(bill.identifier) + ': ' + esc(bill.title) + '</h3>'
         + '<ul><li><span>You</span>: <strong>' + WORD[answers[bill.id] || 'skip'] + '</strong></li>'
         + lines + '</ul>'
         + '<p class="vq-meta">Final votes, yes–no: '
@@ -141,5 +178,7 @@
     headline: headline,
     whyListed: whyListed,
     renderBills: renderBills,
+    renderDifferences: renderDifferences,
+    contactPrompt: contactPrompt,
   };
 })();

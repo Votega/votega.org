@@ -51,3 +51,21 @@ test('suspended and departed members leave the seat vacant', () => {
   assert.strictEqual(VoteQuiz.findMember(roster, 'house', 1).id, '2');
   assert.strictEqual(VoteQuiz.findMember(roster, 'senate', 1), null);
 });
+
+test('differences are linked to their bills and offer a way to reach the member', () => {
+  const result = VoteQuiz.compare(bills, doc, allYes, 'sen', 'senate');
+  const html = VoteQuiz.renderDifferences(bills, [{ label: 'Sen. S', chamber: 'senate', result }]);
+  assert.match(html, /voted differently on 5: <a href="#vq-bill-a">A<\/a>/);
+  const prompt = VoteQuiz.contactPrompt(result, { phone: '404-656-0000', email: 's@example.org' });
+  assert.match(prompt, /href="tel:4046560000"/);
+  assert.match(prompt, /href="mailto:s@example.org"/);
+});
+
+test('a member who agreed, or has no record, gets no contact prompt', () => {
+  const member = { phone: '404-656-0000' };
+  const same = VoteQuiz.compare(bills, doc, allYes, 'rep', 'house');
+  assert.strictEqual(VoteQuiz.contactPrompt(same, member), '');
+  const none = VoteQuiz.compare(bills, doc, allYes, 'newcomer', 'house');
+  assert.strictEqual(VoteQuiz.contactPrompt(none, member), '');
+  assert.strictEqual(VoteQuiz.renderDifferences(bills, [{ label: 'Rep. N', result: none }]), '');
+});
