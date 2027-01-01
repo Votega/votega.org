@@ -227,6 +227,11 @@ if committed is not None:
     check("committed: approved names are flagged booleans",
           {type(s.get("nameApproved")) for s in cs if s["kind"] == "new"} <= {bool}, True)
 
+for staged, last, full in [("Lee", "Lee, Sr.", "Eric W. Lee, Sr."), ("Black", "Black, Jr.", "Gary Black, Jr."),
+                           ("Guest", "Guest IV", "Mack Guest IV"), ("Jones", "Jones II", "Harold Jones II")]:
+    check("suffix in legis lastName: %s" % last, E._same_surname(staged, last, full), True)
+check("suffix does not excuse another surname", E._same_surname("Lee", "Ashlee, Sr.", "Jo Ashlee, Sr."), False)
+
 if failures:
     print("FAIL (%d):" % len(failures))
     for f in failures:

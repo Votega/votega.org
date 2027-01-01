@@ -89,17 +89,20 @@ with tempfile.TemporaryDirectory() as root:
 
 print("against the committed data:")
 latest = json.loads(P.build_votes()["latest.json"])
-check("latest.json lists the 2017-2024 archive today",
+# 2025-2026 joins the earlier list, and stops being the current roster, at the session bump.
+moved_on = P.BIENNIUM != "2025-2026"
+check("latest.json lists the earlier bienniums",
       [b["biennium"] for b in latest["earlierBienniums"]],
-      ["2023-2024", "2021-2022", "2019-2020", "2017-2018"])
+      (["2025-2026"] if moved_on else []) + ["2023-2024", "2021-2022", "2019-2020", "2017-2018"])
 check("current fields unchanged", sorted(k for k in latest if k != "earlierBienniums"),
       ["activeSession", "biennium", "currentRoster", "currentSession", "generatedAt",
        "rosterArchive", "sessions"])
-check("rosterArchive still points at the frozen 2025-2026 roster",
-      latest["rosterArchive"], "sessions/2025-2026/members.json")
+check("rosterArchive points at the current biennium's frozen roster, once there is one",
+      latest["rosterArchive"], None if moved_on else "sessions/2025-2026/members.json")
 if os.path.exists(P.SRC_SCORECARD):
     sc = json.loads(P.build_scorecard()["scorecard-latest.json"])
-    check("scorecard-latest.json has no earlier scorecard yet", sc["earlierBienniums"], [])
+    check("scorecard-latest.json lists 2025-2026 only once it is an earlier biennium",
+          [b["biennium"] for b in sc["earlierBienniums"]], ["2025-2026"] if moved_on else [])
 
 if failures:
     print(f"\n{len(failures)} failure(s)")
