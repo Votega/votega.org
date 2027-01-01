@@ -47,8 +47,9 @@ def exits(fn, *a):
 
 
 print("sessions")
-check("daily iteration unchanged", S.all_session_ids(), ["2025_26", "2026_ss"])
-check("preserved set unchanged", S.preserved_session_ids(), ["2025_26"])
+check("daily iteration is the configured sessions", S.all_session_ids(), list(S.SESSION_NAMES))
+check("every session but the active one is preserved", S.preserved_session_ids(),
+      [t for t in S.SESSION_NAMES if t != S.ACTIVE_SESSION])
 check("archive tags kept out of daily iteration",
       [t for t in S.ARCHIVE_SESSIONS if t in S.all_session_ids()], [])
 for tag, slug in [("2023_24", "2023-2024"), ("2021_22", "2021-2022"),

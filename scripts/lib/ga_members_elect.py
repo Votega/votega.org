@@ -110,16 +110,25 @@ def _words(text):
     return [_norm(w) for w in re.split(r"[\s\-]+", text or "") if _norm(w)]
 
 
+def _surname_words(text):
+    """_words without trailing generational suffixes: legis.ga.gov writes them into
+    lastName ('Jones II', 'Walker, III'), and a staged lastName never carries one."""
+    words = _words(text)
+    while len(words) > 1 and _SUFFIX.match(words[-1]):
+        words.pop()
+    return words
+
+
 def _same_surname(staged_last, legis_last, legis_name):
     """True when the staged surname and the legislature's name for the person agree as
     whole words: the staged surname is the legislature's lastName or the end of its full
     name, or (a compound surname such as 'Daniels Hooper') ends in the legislature's
     lastName. Never a substring match: 'Lee' must not match 'Ashlee'."""
-    staged = _words(staged_last)
+    staged = _surname_words(staged_last)
     if not staged:
         return False
-    legis = _words(legis_last)
-    full = _words(legis_name)
+    legis = _surname_words(legis_last)
+    full = _surname_words(legis_name)
     return (staged == legis
             or staged == full[-len(staged):]
             or (bool(legis) and staged[-len(legis):] == legis))
