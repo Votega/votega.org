@@ -1,0 +1,113 @@
+# Bills for the planned "vote along with your rep" quiz. Not rendered anywhere yet.
+# Summaries are drafts until the owner approves them: set reviewed: true one at a time.
+# roll_calls are the final vote in each chamber (ids from assets/data/ga-member-votes.json).
+# After editing: python scripts/build_vote_quiz.py && python scripts/validate_vote_quiz.py
+bills:
+  - id: sb443
+    session: "2025_26"
+    identifier: "SB 443"
+    alternate: false
+    topic: "Protest and public order"
+    title: "Penalties for blocking streets and sidewalks"
+    summary: "Makes it a high and aggravated misdemeanor, up from a misdemeanor, to block a street, sidewalk or other public passage and refuse an official order to move. People who do so can also be sued for damages."
+    reviewed: false
+    roll_calls: {house: "26309-72639", senate: "25980-72639"}
+  - id: hb111
+    session: "2025_26"
+    identifier: "HB 111"
+    alternate: false
+    topic: "Taxes"
+    title: "State income tax rate"
+    summary: "Lowers the state income tax rate from 5.39% to 5.19% and schedules further yearly cuts of 0.10 point until the rate reaches 4.99%, subject to delays set in law."
+    reviewed: false
+    roll_calls: {house: "25086-69464", senate: "25250-69464"}
+  - id: sb68
+    session: "2025_26"
+    identifier: "SB 68"
+    alternate: false
+    topic: "Lawsuits"
+    title: "Rules for injury and damage lawsuits"
+    summary: "Changes civil lawsuit rules, including when lawyers may suggest a dollar value for pain and suffering, what medical costs can be recovered, when property owners are liable for crimes on their property, and whether seat belt use can be raised."
+    reviewed: false
+    roll_calls: {house: "25242-69756", senate: "25276-69756"}
+  - id: sb36
+    session: "2025_26"
+    identifier: "SB 36"
+    alternate: false
+    topic: "Religion"
+    title: "Religious freedom claims against government"
+    summary: "Bars state and local government from substantially burdening a person's exercise of religion unless it has a compelling interest and uses the least restrictive means. A person can raise this in court."
+    reviewed: false
+    roll_calls: {house: "25500-69556", senate: "25036-69556"}
+  - id: sb1
+    session: "2025_26"
+    identifier: "SB 1"
+    alternate: false
+    topic: "School sports"
+    title: "Sex-based rules for school and college sports"
+    summary: "Requires school and college teams to be designated by sex and bars males, as the bill defines sex, from female teams. Also requires separate restrooms, changing areas and sleeping quarters. Applies to public and participating private schools and colleges."
+    reviewed: false
+    roll_calls: {house: "25433-69274", senate: "25473-69274"}
+  - id: hb340
+    session: "2025_26"
+    identifier: "HB 340"
+    alternate: false
+    topic: "Schools"
+    title: "Phones in school, kindergarten through grade 8"
+    summary: "Requires public schools to bar students in kindergarten through eighth grade from using phones and other personal electronic devices during the school day, with exceptions, starting by July 2026."
+    reviewed: false
+    roll_calls: {house: "24993-70072", senate: "25307-70072"}
+  - id: sb220
+    session: "2025_26"
+    identifier: "SB 220"
+    alternate: false
+    topic: "Health"
+    title: "Medical cannabis"
+    summary: "Renames low-THC oil as medical cannabis, changes which medical conditions qualify, revises possession limits and penalties, and allows vaporizing for patients over 21."
+    reviewed: false
+    roll_calls: {house: "26300-70559", senate: "26239-70559"}
+  - id: sb79
+    session: "2025_26"
+    identifier: "SB 79"
+    alternate: false
+    topic: "Crime and drugs"
+    title: "Fentanyl trafficking penalties"
+    summary: "Creates a separate fentanyl trafficking offense with its own weight thresholds and longer mandatory minimum prison terms and fines, and raises related penalties."
+    reviewed: false
+    roll_calls: {house: "25368-69811", senate: "25399-69811"}
+  - id: sb3ex
+    session: "2026_ss"
+    identifier: "SB 3EX"
+    alternate: false
+    topic: "Elections"
+    title: "Voting equipment and recounts"
+    summary: "Creates a committee to recommend a new statewide voting system, requires hand recounts in certain close contests, and delays until 2028 a 2024 change to how ballots are counted."
+    reviewed: false
+    roll_calls: {house: "26685-74767", senate: "26693-74767"}
+  - id: hb1247
+    session: "2025_26"
+    identifier: "HB 1247"
+    alternate: false
+    topic: "State agencies"
+    title: "How courts and lawmakers check agency rules"
+    summary: "Stops courts from deferring to state agencies' reading of laws and regulations, and gives the legislature new review of agency rules, including automatic expiration unless kept."
+    reviewed: false
+    roll_calls: {house: "26555-73010", senate: "26639-73010"}
+  - id: hb268
+    session: "2025_26"
+    identifier: "HB 268"
+    alternate: true
+    topic: "School safety"
+    title: "School safety measures"
+    summary: "Requires panic alert systems and school mapping data in public schools, expands sharing of student records with law enforcement and other agencies, and creates crimes for threats and violent acts against schools."
+    reviewed: false
+    roll_calls: {house: "25403-69929", senate: "25448-69929"}
+  - id: sb552
+    session: "2025_26"
+    identifier: "SB 552"
+    alternate: true
+    topic: "Student groups"
+    title: "Political student clubs"
+    summary: "Requires public schools that allow non-class student clubs to give political and philosophical groups, partisan or not, the same access to meet."
+    reviewed: false
+    roll_calls: {house: "26451-73523", senate: "26520-73523"}
