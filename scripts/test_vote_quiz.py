@@ -3,7 +3,6 @@
 import os
 import sys
 
-import yaml
 
 import build_vote_quiz as bq
 from validate_vote_quiz import problems
@@ -44,8 +43,7 @@ check("a good pair validates", problems([BILL], doc) == [])
 check("a draft summary blocks launch",
       any("not approved" in p for p in problems([BILL], doc, require_reviewed=True)))
 
-with open(bq.LIST_FILE, encoding="utf-8") as f:
-    bills = yaml.safe_load(f)["bills"]
+bills = bq.load_json(bq.LIST_FILE)["bills"]
 found = problems(bills, bq.load_json(bq.OUT_FILE))
 check("committed list and vote file agree " + "; ".join(found), not found)
 

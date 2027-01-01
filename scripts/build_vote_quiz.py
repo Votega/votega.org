@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write assets/data/vote-quiz-votes.json from _data/vote_quiz.yml.
+"""Write assets/data/vote-quiz-votes.json from _data/vote_quiz.json.
 
 The quiz compares a visitor's answers with how members voted on a fixed list of
 bills. Their member votes are copied out of ga-member-votes.json into a small file
@@ -8,7 +8,7 @@ rollover the 2025-26 roll calls are no longer in it. A roll call already in the
 output is carried forward when the source has dropped it; one found in neither
 stops the build, so the file is never rewritten with votes missing.
 
-Summaries stay in the YAML: this file holds vote data only.
+Summaries stay in that list: this file holds vote data only.
 
 Run: python scripts/build_vote_quiz.py
 """
@@ -16,12 +16,10 @@ import json
 import os
 import sys
 
-import yaml
-
 from lib.atomic_io import write_json_atomic
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIST_FILE = os.path.join(ROOT, "_data", "vote_quiz.yml")
+LIST_FILE = os.path.join(ROOT, "_data", "vote_quiz.json")
 VOTES_FILE = os.path.join(ROOT, "assets", "data", "ga-member-votes.json")
 OUT_FILE = os.path.join(ROOT, "assets", "data", "vote-quiz-votes.json")
 
@@ -67,8 +65,7 @@ def build(bills, source, previous):
 
 
 def main():
-    with open(LIST_FILE, encoding="utf-8") as f:
-        bills = yaml.safe_load(f)["bills"]
+    bills = load_json(LIST_FILE)["bills"]
     previous = load_json(OUT_FILE) if os.path.exists(OUT_FILE) else {}
     try:
         doc = build(bills, load_json(VOTES_FILE), previous)

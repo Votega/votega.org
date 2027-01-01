@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check _data/vote_quiz.yml against assets/data/vote-quiz-votes.json.
+"""Check _data/vote_quiz.json against assets/data/vote-quiz-votes.json.
 
 Run: python scripts/validate_vote_quiz.py [--require-reviewed]
 
@@ -7,8 +7,6 @@ Run: python scripts/validate_vote_quiz.py [--require-reviewed]
 """
 import os
 import sys
-
-import yaml
 
 from build_vote_quiz import LIST_FILE, OUT_FILE, load_json
 
@@ -50,8 +48,7 @@ def problems(bills, doc, require_reviewed=False):
 
 
 def main():
-    with open(LIST_FILE, encoding="utf-8") as f:
-        bills = yaml.safe_load(f)["bills"]
+    bills = load_json(LIST_FILE)["bills"]
     found = problems(bills, load_json(OUT_FILE), "--require-reviewed" in sys.argv)
     for p in found:
         print(f"ERROR: {p}")

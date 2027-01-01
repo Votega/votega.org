@@ -222,4 +222,4 @@ Derived from `ga-bills.json` by `scripts/build_ga_bills_index.py` so `ga-bills.h
 
 ## vote-quiz-votes.json
 
-Member yes/no votes for the bills in `_data/vote_quiz.yml`, for the planned "vote along with your rep" page (nothing renders it yet). Built by `scripts/build_vote_quiz.py`, checked by `scripts/validate_vote_quiz.py`. It outlives the rollover: roll calls no longer in `ga-member-votes.json` are carried forward. Members are keyed by roster `id`.
+Member yes/no votes for the bills in `_data/vote_quiz.json`, for the planned "vote along with your rep" page (nothing renders it yet). Built by `scripts/build_vote_quiz.py`, checked by `scripts/validate_vote_quiz.py`. It outlives the rollover: roll calls no longer in `ga-member-votes.json` are carried forward. Members are keyed by roster `id`.
