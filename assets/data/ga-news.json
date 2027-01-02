@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2027-01-01T19:14:58.548152+00:00",
+    "generatedAt": "2027-01-02T01:46:19.637056+00:00",
     "source": "Curated Georgia RSS feeds (_data/news_sources.yml)",
     "sources": [
       "Georgia Recorder",
@@ -24,7 +24,7 @@
       "Rep. Rick Allen (GA-12, press)",
       "Gov. Brian Kemp (executive orders)"
     ],
-    "count": 134,
+    "count": 132,
     "windowDays": 45,
     "entityTagged": 86,
     "topicCounts": {
@@ -38,6 +38,11 @@
     "disclaimer": "Headlines and short excerpts are aggregated for civic information and link to the original publisher. VoteGA does not host article text. Source selection is a curated, published list (_data/news_sources.yml)."
   },
   "entities": {
+    "vg-ga-p-000263": {
+      "name": "Raphael G. Warnock",
+      "url": null,
+      "bioguideId": "W000790"
+    },
     "vg-ga-p-000264": {
       "name": "Jon Ossoff",
       "url": null,
@@ -62,11 +67,6 @@
       "candidateIds": [
         "challenger-keisha-bottoms-gov-2026"
       ]
-    },
-    "vg-ga-p-000263": {
-      "name": "Raphael G. Warnock",
-      "url": null,
-      "bioguideId": "W000790"
     },
     "vg-ga-p-000250": {
       "name": "Clay Fuller",
@@ -166,6 +166,18 @@
   "mergedEntities": {},
   "items": [
     {
+      "id": "f9bbc1dc82bb",
+      "title": "Warnock Statement on Latest Attack on Iran",
+      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-statement-on-latest-attack-on-iran/",
+      "source": "Sen. Raphael Warnock (press)",
+      "publishedAt": "2027-01-02T01:30:30+00:00",
+      "snippet": "Washington, D.C. – Today, Senator Reverend Raphael Warnock’s (D-GA), a newly appointed member of the U.S. Senate Committee on Foreign Relations, released the following statement in response to reporti",
+      "entityIds": [
+        "vg-ga-p-000263"
+      ],
+      "topics": []
+    },
+    {
       "id": "434e1053e561",
       "title": "Sen. Ossoff Announces Lower Prices of 15 Prescription Drugs for Georgia Seniors on Medicare",
       "url": "https://www.ossoff.senate.gov/press-releases/sen-ossoff-announces-lower-prices-of-15-prescription-drugs-for-georgia-seniors-on-medicare/",
@@ -223,16 +235,6 @@
         "elections",
         "education"
       ]
-    },
-    {
-      "id": "e68c5517431c",
-      "title": "New year, no fee: Atlanta civil rights museum offers free admission for first half of 2027",
-      "url": "https://www.gpb.org/news/2026/12/31/new-year-no-fee-atlanta-civil-rights-museum-offers-free-admission-for-first-half-of",
-      "source": "GPB News",
-      "publishedAt": "2026-12-31T16:38:00+00:00",
-      "snippet": "People under age 24 will not be charged to enter the National Center for Civil and Human rights until July.",
-      "entityIds": [],
-      "topics": []
     },
     {
       "id": "fefa376bec80",
@@ -799,18 +801,6 @@
       "snippet": "Washington, D.C. — U.S. Senator Jon Ossoff is working with Republicans and Democrats to fight the opioid epidemic.  Sen. Ossoff cosponsored the Rural Communities Opioid Response Program (RCORP) Author",
       "entityIds": [
         "vg-ga-p-000264"
-      ],
-      "topics": []
-    },
-    {
-      "id": "b68d549b9253",
-      "title": "Warnock-Led Bipartisan Bill to Level the Playing Field for American Shrimpers Heads to President’s Desk",
-      "url": "https://www.warnock.senate.gov/newsroom/press-releases/warnock-led-bipartisan-bill-to-level-the-playing-field-for-american-shrimpers-heads-to-presidents-desk/",
-      "source": "Sen. Raphael Warnock (press)",
-      "publishedAt": "2026-12-21T15:00:30+00:00",
-      "snippet": "The U.S. Congress overwhelmingly passed Senator Warnock’s bipartisan Save Our Shrimpers Act, legislation that protects American shrimpers and businesses against unfair foreign trade practices by oppos",
-      "entityIds": [
-        "vg-ga-p-000263"
       ],
       "topics": []
     },
@@ -1867,16 +1857,6 @@
       "entityIds": [
         "vg-ga-p-000024"
       ],
-      "topics": []
-    },
-    {
-      "id": "0d447467445e",
-      "title": "USG Enrollment Surges to Record High, Marking Fourth Year of Growth",
-      "url": "https://www.usg.edu/news/release/usg-enrollment-surges-to-record-high-2026/",
-      "source": "University System of Georgia",
-      "publishedAt": "2026-11-18T00:00:00+00:00",
-      "snippet": null,
-      "entityIds": [],
       "topics": []
     }
   ]
